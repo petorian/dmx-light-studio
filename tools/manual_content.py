@@ -1,5 +1,5 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.26.0'
+VERSION = '0.26.1'
 EDITION = '13 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
@@ -460,9 +460,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
      'Assign to pad eerst welke toewijzing je wilt vervangen.']),
    ('figure', 'live-pad-editor'),
    ('p',
-    'De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de '
-    'opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en '
-    'ON/OFF rechtsboven. Langere namen gebruiken maximaal twee regels.'),
+    'De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en het type SCENE, CHASE, MOVEMENT of SHOW rechtsboven. Een gevulde, oplichtende tegel is actief. Live-tegels hebben geen extra statusregel. Langere namen gebruiken maximaal twee regels.'),
    ('h', 'Controleren vóór gebruik'),
    ('steps',
     ['Test iedere fixture apart en controleer kanaalmodus en adres.',
@@ -474,26 +472,20 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ('h', 'Een pad aan en uit zetten'),
    ('steps',
     ['Open Live. Neem bewust Manual over als Art-Net of een andere bron nog de uitgang bestuurt.',
-     'Druk eenmaal op een pad om te starten. Een gevulde pad met ON is actief. Druk opnieuw op '
-     'dezelfde pad om hem uit te zetten.']),
+     'Druk eenmaal op een pad om te starten. Een gevulde, oplichtende pad is actief. Druk opnieuw op dezelfde pad om hem uit te zetten.']),
    ('figure', 'live-pad-grid'),
    ('figure', 'live-toggle'),
    ('table',
     (['Status', 'Betekenis'],
-     [['OFF', 'De pad is toegewezen, maar niet actief.'],
-      ['ON / PLAYING', 'De playback speelt. Een actieve Show-pad toont SHOW.'],
-      ['ON / PAUSED', 'De playbacktijd staat stil.'],
-      ['ON / HOLDING', 'Een gewone chase is klaar en houdt zijn laatste scene vast.'],
-      ['ON met BLACKOUT',
-       'De playback blijft actief. Het licht wordt onderdrukt volgens het profiel; positiekanalen '
-       'blijven doorlopen.']])),
+     [['Omlijnde pad', 'De pad is toegewezen, maar niet actief.'],
+      ['Gevulde pad', 'De playback is actief. Het type rechtsboven blijft SCENE, CHASE, MOVEMENT of SHOW.'],
+      ['Pause all', 'De playbacktijd staat stil; de actieve tegels blijven gevuld. Resume all hervat de playback.'],
+      ['Chase afgelopen', 'Een gewone chase is klaar en houdt zijn laatste scene vast.'],
+      ['BLACKOUT ACTIVE',
+       'De playback blijft actief en de tegel blijft gevuld. Het licht wordt onderdrukt volgens het profiel; positiekanalen blijven doorlopen. De blackoutstatus staat bovenaan, niet op de tegels.']])),
    ('h', 'Losse pads combineren of een Show starten'),
    ('p',
-    'Maximaal vier losse scene-, chase- of Movement-pads kunnen samen spelen als hun kanalen niet '
-    'overlappen. Een nieuwe pad stopt elke playback waarmee hij ook maar één kanaal deelt; andere '
-    'playbacks lopen door. Hij schrijft alleen zijn eigen kanalen. Overige kanalen van een '
-    'vervangen playback houden hun laatste waarde. Stop output wist ook die achtergebleven '
-    'waarden. Druk bijvoorbeeld opnieuw op de strobepad om alleen strobe uit te zetten.'),
+    'Maximaal vier losse scene-, chase- of Movement-pads kunnen samen spelen als hun kanalen niet overlappen. Een nieuwe pad stopt elke playback waarmee hij ook maar één kanaal deelt; andere playbacks lopen door. De nieuwe pad neemt zijn eigen kanalen over. De overige kanalen van een vervangen playback gaan naar hun uitstand: standaard nul, of de expliciete uitwaarde uit het profiel. Posities en gekoppelde fine-kanalen blijven op hun huidige stand, zodat armen niet plots verspringen. Er blijft dus geen oude strobe actief op kanalen die de nieuwe pad niet gebruikt. Druk opnieuw op een actieve strobepad om die playback uit te zetten.'),
    ('figure', 'layers-live'),
    ('p',
     'Een Show-pad neemt alle output over en gebruikt de acties van zijn eigen stappen. Andere '
@@ -632,8 +624,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ['steps',
     ['Open Live, kies zo nodig Take manual control en druk eerst op Stop output. Daarmee zet je '
      'ook achtergebleven laser- en macrowaarden op nul.',
-     'Zet blackout uit wanneer je wilt beginnen. Start DK Blue en daarna DK Slow Move. Beide pads '
-     'tonen ON.',
+     'Zet blackout uit wanneer je wilt beginnen. Start DK Blue en daarna DK Slow Move. Beide pads lichten op.',
      'Kies DK Amber, DK Magenta of DK Color Cycle. De nieuwe kleur vervangt de vorige '
      'kleurplayback; DK Slow Move blijft lopen.',
      'Druk op DK Strobe om strobe toe te voegen. Druk opnieuw op DK Strobe om alleen de strobe uit '
@@ -865,9 +856,8 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
       ['Herhaald inloggen',
        'Gebruik dezelfde hostnaam of hetzelfde IP. Na herstart, verlopen sessie of '
        'wachtwoordwijziging is opnieuw aanmelden normaal.'],
-      ['Pad is ON maar lamp blijft donker',
-       'Staat BLACKOUT ACTIVE aan? Bevat de scene ook dimmer en kleurwaarden? Een ON-pad betekent '
-       'actief, niet dat de lamp terugmelding geeft.'],
+      ['Pad is actief maar lamp blijft donker',
+       'Staat BLACKOUT ACTIVE aan? Bevat de scene ook dimmer en kleurwaarden? Een gevulde pad betekent actief, niet dat de lamp terugmelding geeft.'],
       ['Pad schakelt andere pads uit',
        'De kanaalselecties overlappen. Oude complete scenes bevatten alle 512 kanalen. Gebruik '
        'losse selecties uit het hoofdstuk Scenes opnemen en kanalen kiezen.'],
@@ -969,8 +959,7 @@ SHOTS = [(5,
  (10,
   'live-pad-grid',
   'Een actieve Show in Live',
-  'Birthday toont SHOW en ON. De Show bestuurt alle output; losse scene-, chase- en Movement-pads '
-  'zijn tijdelijk uitgeschakeld.'),
+  'Birthday is gevuld en toont rechtsboven SHOW. De Show bestuurt alle output; losse scene-, chase- en Movement-pads zijn tijdelijk uitgeschakeld.'),
  (10,
   'live-transport',
   'De algemene transportknoppen',
@@ -984,8 +973,7 @@ SHOTS = [(5,
  (10,
   'layers-live',
   'Drie playbacks tegelijk',
-  'Kleur, beweging en strobe tonen tegelijk ON. Druk opnieuw op de strobepad om alleen de strobe '
-  'uit te zetten.'),
+  'Kleur, beweging en strobe lichten tegelijk op. Rechtsboven staat het type van iedere pad. Druk opnieuw op de strobepad om alleen de strobe uit te zetten.'),
  (3,
   'live-header',
   'De compacte vaste balk',
@@ -994,9 +982,8 @@ SHOTS = [(5,
   'secties op dezelfde plek onder de hoofdnavigatie.'),
  (10,
   'live-toggle',
-  'ON tegenover OFF',
-  'Een gevulde pad met ON is actief. Druk opnieuw op dezelfde pad om die playback uit te zetten. '
-  'Andere pads met verschillende kanalen blijven actief.'),
+  'Actief en niet actief',
+  'Een gevulde, oplichtende pad is actief. Het type staat rechtsboven. Druk opnieuw op dezelfde pad om die playback uit te zetten. Andere pads met verschillende kanalen blijven actief.'),
  (12,
   'show-import-file',
   'Een showbestand kiezen',

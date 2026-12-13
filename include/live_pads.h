@@ -17,6 +17,19 @@ class LayerMixer {
   bool moving() const { for(const auto& l:layers)if(l.used&&(l.chase||l.movement))return true;return false; }
   int findPad(int pad) const { if(pad<0)return -1;for(unsigned i=0;i<playbackCount;++i)if(layers[i].used&&layers[i].pad==pad)return int(i);return -1; }
   void clear(){for(auto& l:layers){l.used=false;l.player.stop();}base.fill(0);}
+  void replaceOverlaps(const Library& lib,const ChannelMask& incoming) {
+    // Release every channel owned by an evicted playback. Preserve actual
+    // positions (including fine bytes), but stop its remaining light/effects.
+    auto released=blackoutPolicy(lib);released.keep.reset();
+    for(const auto& f:lib.fixtures)if(f.used)for(unsigned off=0;off<fixtures::width(f.profile,lib.profiles);++off){
+      const auto channel=fixtures::channel(f.profile,off,lib.profiles);
+      if(channel.position){released.keep.set(f.address+off);if(channel.fine)released.keep.set(f.address+channel.fine-1);}
+    }
+    for(auto& l:layers)if(l.used&&(l.mask&incoming).any()){
+      for(unsigned c=1;c<=512;++c)if(l.mask[c]&&!released.keep[c])base[c]=released.values[c];
+      l.used=false;l.player.stop();
+    }
+  }
   dmx::Frame composed(const Library& lib) const {
     auto frame=base;for(const auto& l:layers)if(l.used) {const auto& values=(l.chase||l.movement)?l.player.frame:lib.scenes[l.target].values;for(unsigned c=1;c<=512;++c)if(l.mask[c])frame[c]=values[c];}frame[0]=0;return frame;
   }
@@ -67,8 +80,7 @@ class LayerMixer {
       for(unsigned c=1;c<=512;++c)if(mask[c])from.values[c]=origin[c];
       if(!sceneValid(lib,from))return false;
     }
-    base=origin; // Unaffected channels hold their current output, including replaced cues.
-    for(auto& l:layers)if(l.used&&(l.mask&mask).any())l.used=false;
+    base=origin;replaceOverlaps(lib,mask);
     auto& l=layers[slot];l.used=false;l.player.stop();l.mask=mask;l.movement=false;l.preview=false;l.chase=chase;l.target=target;l.pad=pad;l.instance=++generation;
     if(chase&&!l.player.start(lib,target,origin,now))return false;
     l.player.speed=100;l.used=true;publish(lib,e,now);return true;
@@ -92,9 +104,9 @@ class LayerMixer {
     const auto mask=movementMask(lib,m);int slot=-1;
     for(unsigned i=0;i<playbackCount;++i)if(!layers[i].used||(layers[i].mask&mask).any()){slot=int(i);break;}
     if(slot<0)return false;
-    base=e.sourceOutput(now);for(auto& l:layers)if(l.used&&(l.mask&mask).any())l.used=false;
+    const auto origin=e.sourceOutput(now);base=origin;replaceOverlaps(lib,mask);
     auto& l=layers[slot];l.used=false;l.chase=false;l.movement=true;l.preview=preview;l.motion=m;l.mask=mask;l.target=target;l.pad=pad;l.instance=++generation;l.started=l.rendered=now;
-    l.player.stop();l.player.running=true;l.player.speed=100;l.player.last=now;l.player.origin=l.player.frame=base;
+    l.player.stop();l.player.running=true;l.player.speed=100;l.player.last=now;l.player.origin=l.player.frame=origin;
     renderMovement(lib,l);l.used=true;publish(lib,e,now);return true;
   }
   bool launchPad(const Library& lib,control::Engine& e,unsigned pad,bool restart,bool locked,uint32_t now) {

@@ -91,9 +91,9 @@
     check(!$('padGrid').children[0].classList.contains('is-active'),'No active glow before server confirmation');
     await until(()=>!studioBusy&&padPending===-1&&state.studio.activePad===0);
     check(launches()===n+1,'Rapid double tap submits one launch command');
-    check(padButtons[0].badge.textContent==='✓ ON'&&!$('padGrid').children[0].classList.contains('is-pulsing'),'Applied scene stays lit without chase animation');
-    $('padGrid').children[0].click();await until(()=>!studioBusy&&padPending===-1&&state.studio.activePad===-1);check(launches()===n+1&&padButtons[0].badge.textContent==='OFF','Active pad toggles off without restarting');
-    $('padGrid').children[0].click();await until(()=>!studioBusy&&padPending===-1&&state.studio.activePad===0);check(padButtons[0].badge.textContent==='✓ ON','Inactive pad toggles back on with a clear ON badge');
+    check(padButtons[0].b.classList.contains('is-active')&&padButtons[0].kind.textContent==='SCENE'&&!$('padGrid').children[0].classList.contains('is-pulsing'),'Applied scene stays lit without chase animation');
+    $('padGrid').children[0].click();await until(()=>!studioBusy&&padPending===-1&&state.studio.activePad===-1);check(launches()===n+1&&padButtons[0].b.getAttribute('aria-pressed')==='false','Active pad toggles off without restarting');
+    $('padGrid').children[0].click();await until(()=>!studioBusy&&padPending===-1&&state.studio.activePad===0);check(padButtons[0].b.classList.contains('is-active')&&padButtons[0].kind.textContent==='SCENE','Inactive pad toggles back on with a filled tile');
     check(!document.getElementById('padActiveList'),'Individual stop rows are removed');
     await pause(200);check(getComputedStyle(padButtons[0].b).backgroundColor!==getComputedStyle(padButtons[1].b).backgroundColor,'Active pad has a filled background distinct from inactive pads');
     window.mockRejectPad=true;$('padGrid').children[1].click();await until(()=>!studioBusy&&padPending===-1);
@@ -108,9 +108,14 @@
     mockState.studio.running=false;mockState.studio.finished=true;apply(structuredClone(mockState));
     check($('padGrid').children[12].textContent.includes('HOLDING')&&!$('padGrid').children[12].classList.contains('is-pulsing'),'Finished chase holds the final scene with a steady status');
     mockState.blackout=true;apply(structuredClone(mockState));$('padGrid').children[1].click();await until(()=>!studioBusy&&padPending===-1&&state.studio.activePad===1);
-    check(state.blackout&&$('padGrid').children[1].textContent.includes('BLACKOUT'),'Changing pads preserves blackout and labels suppressed output');
+    check(state.blackout&&padButtons[1].status.hidden&&!padButtons[1].status.textContent.includes('OUTPUT OFF'),'Changing pads preserves blackout without a misleading output-off status');
     $('padStop').click();await until(()=>!studioBusy&&state.studio.activePad===-1);
     check(mockState.output.every(v=>v===0)&&state.blackout,'Stop output clears values and retains blackout');
+    mockCatalog.movements[0]={name:'Wave',fixture:0,offsets:[1,2,3,4,5,6],channels:6,cycle:4000,low:0,high:255,pattern:0,spread:100,reverse:false};mockCatalog.pads[3]={kind:3,target:0,name:'',color:4};studioData=structuredClone(mockCatalog);
+    mockState.mode='show';mockState.blackout=true;mockState.studio.playbacks=[{kind:'movement',target:0,pad:3,slot:0,instance:42,channels:6,cycle:4000,running:true,paused:false}];apply(structuredClone(mockState));
+    check(padButtons[3].kind.textContent==='MOVEMENT'&&padButtons[3].b.classList.contains('is-active')&&padButtons[3].status.hidden&&!padButtons[3].status.textContent.includes('OUTPUT OFF'),'Movement keeps its type and active appearance under blackout without a visible status line');
+    mockState.studio.playbacks[0].paused=true;apply(structuredClone(mockState));check(padButtons[3].b.classList.contains('is-active')&&!padButtons[3].b.classList.contains('is-pulsing')&&padButtons[3].status.hidden,'Paused pad remains filled without extra status text');
+    mockState.studio.playbacks=[];
     mockState.blackout=false;mockState.mode='artnet';apply(structuredClone(mockState));
     check([...$('padGrid').children].every(b=>b.disabled)&&!$('takeManual').hidden,'Art-Net requires explicit Manual takeover before pad playback');
     mockState.mode='scheduled';mockState.schedule.armed=true;apply(structuredClone(mockState));openWorkspace('program','pads');

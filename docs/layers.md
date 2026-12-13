@@ -31,12 +31,13 @@ verschillen zonder overlap. Bijvoorbeeld: kleur, beweging, strobe en LED-strip.
 Een scene-pad blijft verlicht; een lopende chase-pad pulseert.
 
 Een nieuwe pad met overlap stopt de hele overlappende playback. De nieuwe pad
-neemt zijn aangevinkte kanalen over. Andere kanalen houden hun laatste waarde;
-andere actieve playbacks lopen door zonder herstart. Een complete scene omvat
+neemt zijn aangevinkte kanalen over. Overige kanalen van de vervangen playback
+gaan naar nul of hun expliciete profiel-uitwaarde. Posities en fine-kanalen
+houden hun actuele stand. Andere actieve playbacks lopen door zonder herstart. Een complete scene omvat
 alle kanalen en vervangt daardoor alle actieve playbacks.
 
 Vanaf 0.15.1 zijn Live-pads toggles: druk opnieuw op de actieve pad om hem
-uit te zetten. De pad krijgt een gevulde kleur en een ON-label. Uit zetten
+uit te zetten. De pad krijgt een gevulde kleur; rechtsboven staat het type. Uit zetten
 zet alleen de geselecteerde kanalen van die playback op nul. Het herstelt
 geen eerdere onderliggende scene. Pause all en Restart all gelden voor alle
 playbacks. Stop output zet het hele universe nul. Blackout blijft onafhankelijk.

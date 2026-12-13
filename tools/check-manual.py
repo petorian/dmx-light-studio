@@ -44,7 +44,7 @@ def check(language):
         assert page_map[f'chapter-{chapter}']<=actual
         if chapter<len(CHAPTERS):assert actual<page_map[f'chapter-{chapter+1}'],(chapter,name,actual)
         assert ' '.join(caption.split()) in ' '.join(pages[actual-1].split()),name
-    for required in (['Live-pads instellen en gebruiken','Update pad','Stop output','HOLDING','ON','OFF','Import show','Check show','Bestanden importeren en delen','DK Slow Move','Zonder bestaand wifi-netwerk: de hotspot','http://192.168.4.1','Shows samenstellen','Add action','Synced from browser','Movement'] if language=='nl' else ['Setting up and using Live pads','Building Shows','Importing and sharing files','Update pad','Stop output','HOLDING','ON','OFF','Import show','Check show','http://192.168.4.1','Add action','Synced from browser','Movement']):
+    for required in (['Live-pads instellen en gebruiken','Update pad','Stop output','SCENE','CHASE','MOVEMENT','SHOW','Import show','Check show','Bestanden importeren en delen','DK Slow Move','Zonder bestaand wifi-netwerk: de hotspot','http://192.168.4.1','Shows samenstellen','Add action','Synced from browser','Movement'] if language=='nl' else ['Setting up and using Live pads','Building Shows','Importing and sharing files','Update pad','Stop output','SCENE','CHASE','MOVEMENT','SHOW','Import show','Check show','http://192.168.4.1','Add action','Synced from browser','Movement']):
         assert required in text,required
     for stale in ['Nogmaals op dezelfde actieve pad drukken doet niets','Elke playback heeft een eigen Stop','Gebruik Stop bij een actieve playback','toont APPLIED']:
         assert stale not in ' '.join(text.split()),stale

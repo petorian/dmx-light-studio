@@ -3,6 +3,44 @@
 #include "backup_model.h"
 inline void layerTests(void (*checked)(bool,int)) {
 #define L(v) checked((v),__LINE__)
+  {
+    auto fixture=std::make_unique<studio::Library>();auto& bank=*fixture;
+    bank.fixtures[0].used=true;bank.fixtures[0].profile=2;std::strcpy(bank.fixtures[0].name,"Effects");
+    for(unsigned i=0;i<3;++i){auto& scene=bank.scenes[i];scene.used=true;std::strcpy(scene.name,"Strobe");scene.mask.reset();bank.pads[i].kind=studio::PadKind::Scene;bank.pads[i].target=uint8_t(i);}
+    for(unsigned c:{2u,6u,7u}){bank.scenes[0].mask.set(c);bank.scenes[0].values[c]=180;}
+    bank.scenes[1].mask.set(2);bank.scenes[1].values[2]=90;
+    bank.scenes[2].mask.set(3);bank.scenes[2].values[3]=210;
+    control::Engine engine;engine.mode=control::Mode::Manual;engine.master=255;engine.manual[1]=100;engine.manual[4]=77;
+    studio::LayerMixer layers;
+    L(layers.launchPad(bank,engine,0,false,false,0));L(layers.launchPad(bank,engine,2,false,false,0));
+    L(layers.launchPad(bank,engine,1,false,false,0));
+    L(layers.findPad(0)<0&&layers.findPad(1)>=0&&layers.findPad(2)>=0);
+    L(engine.manual[2]==90&&engine.manual[6]==0&&engine.manual[7]==0);
+    L(engine.manual[1]==100&&engine.manual[3]==210&&engine.manual[4]==77);
+    // A replacement chase releases leftovers immediately, while its owned
+    // non-fading strobe channel holds until the transition ends, without a zero spike.
+    bank.shows[0].used=true;std::strcpy(bank.shows[0].name,"Fade");bank.shows[0].count=1;bank.shows[0].steps[0]={1,1000,1000};
+    bank.pads[3].kind=studio::PadKind::Chase;bank.pads[3].target=0;
+    L(layers.launchPad(bank,engine,0,false,false,10));L(layers.launchPad(bank,engine,3,false,false,10));
+    L(engine.playback[2]==180&&engine.playback[6]==0&&engine.playback[7]==0&&engine.playback[3]==210);
+    layers.update(bank,engine,510);L(engine.playback[2]==180&&engine.playback[6]==0&&engine.playback[7]==0);
+    layers.update(bank,engine,1010);L(engine.playback[2]==90&&engine.playback[6]==0&&engine.playback[7]==0);
+  }
+  {
+    auto fixture=std::make_unique<studio::Library>();auto& bank=*fixture;auto& profile=bank.profiles[0];
+    profile.count=6;profile.reviewed=true;profile.channels[0].function=fixtures::Function::Strobe;
+    profile.channels[1].function=fixtures::Function::Pan;profile.channels[1].position=true;profile.channels[1].fine=3;
+    profile.channels[3].function=fixtures::Function::Strobe;profile.channels[3].blackout=128;
+    profile.channels[4].function=fixtures::Function::Strobe;profile.channels[4].blackout=-1;
+    bank.fixtures[0].used=true;bank.fixtures[0].profile=3;std::strcpy(bank.fixtures[0].name,"Custom");
+    for(unsigned i=0;i<2;++i){auto& scene=bank.scenes[i];scene.used=true;std::strcpy(scene.name,"Effect");scene.mask.reset();bank.pads[i].kind=studio::PadKind::Scene;bank.pads[i].target=uint8_t(i);}
+    for(unsigned c=1;c<=5;++c){bank.scenes[0].mask.set(c);bank.scenes[0].values[c]=uint8_t(c*30);}
+    bank.scenes[1].mask.set(1);bank.scenes[1].values[1]=80;
+    control::Engine engine;engine.mode=control::Mode::Manual;engine.master=255;studio::LayerMixer layers;
+    L(layers.launchPad(bank,engine,0,false,false,0));L(layers.launchPad(bank,engine,1,false,false,0));
+    L(engine.manual[1]==80&&engine.manual[2]==60&&engine.manual[3]==90);
+    L(engine.manual[4]==128&&engine.manual[5]==0); // Keep during blackout is not keep after eviction.
+  }
   auto owned=std::make_unique<studio::Library>();auto& lib=*owned;
   auto& f=lib.fixtures[0];f.used=true;f.profile=2;std::strcpy(f.name,"Ayra");
   for(unsigned i=0;i<8;++i){auto& scene=lib.scenes[i];scene.used=true;std::strcpy(scene.name,"Cue");scene.mask.reset();scene.mask.set(i<2?3:i<4?2:i<6?4:5);scene.values[i<2?3:i<4?2:i<6?4:5]=uint8_t(i%2?0:200);}

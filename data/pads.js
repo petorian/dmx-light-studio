@@ -10,13 +10,13 @@ function makePad(index,edit){
   const b=document.createElement('button');b.type='button';b.className='launch-pad';
   const top=document.createElement('span');top.className='pad-top';
   const number=document.createElement('span');number.textContent=String(index+1).padStart(2,'0');
-  const kind=document.createElement('span');kind.className='pad-kind';const badge=document.createElement('span');badge.className='pad-state';top.append(number,kind,badge);
+  const kind=document.createElement('span');kind.className='pad-kind pad-type';top.append(number,kind);
   const name=document.createElement('strong');name.className='pad-name';
-  const status=document.createElement('span');status.className='pad-status';
+  const status=document.createElement('span');status.className='pad-status';status.hidden=!edit;
   b.append(top,name,status);
   b.onclick=()=>edit?selectPad(index):triggerPad(index);
   (edit?$('padEditorGrid'):$('padGrid')).append(b);
-  return {b,kind,name,status,badge};
+  return {b,kind,name,status};
 }
 for(let i=0;i<16;i++){padButtons.push(makePad(i,false));padEditButtons.push(makePad(i,true));}
 padPalette.forEach(([name],i)=>$('padColor').append(new Option(name,i)));
@@ -93,15 +93,14 @@ function renderPads(){
       view.b.style.setProperty('--pad-color',padPalette[pad.color]?.[1]||padPalette[5][1]);view.kind.textContent=pad.kind===1?'SCENE':pad.kind===2?'CHASE':pad.kind===3?'MOVEMENT':pad.kind===4?'SHOW':'—';view.name.textContent=padTitle(pad);view.name.title=padTitle(pad);
       const on=!edit&&!!layer,pulse=on&&layer.kind!=='scene'&&layer.running&&!layer.paused;
       view.b.classList.toggle('is-empty',!assigned);view.b.classList.toggle('is-active',on);view.b.classList.toggle('is-pulsing',pulse);view.b.classList.toggle('is-selected',edit&&i===padEditIndex);
-      view.badge.hidden=edit||!assigned;view.badge.textContent=!connected?'?':on?'✓ ON':'OFF';
       view.b.setAttribute('aria-pressed',String(edit?i===padEditIndex:on));view.b.disabled=edit?studioBusy:busy||!canPlay||!ready||(layers.some(l=>l.kind==='sequence')&&!on&&pad.kind!==4);
-      view.status.textContent=edit?(i===padEditIndex?'EDITING':ready?(pad.kind===1?'Scene ':pad.kind===2?'Chase ':pad.kind===4?'Show ':'Movement ')+(pad.target+1):assigned?'UNAVAILABLE':'UNASSIGNED'):padPending===i?'SENDING…':!connected&&assigned?'DISCONNECTED':on?(s.blackout?'BLACKOUT · OUTPUT OFF':(layer.kind==='scene'?(layer.channels??512)+' CH':layer.kind==='movement'?layerActivity(layer)+' · '+(layer.cycle/1000).toFixed(1)+' SEC':layerActivity(layer)+' · STEP '+(layer.step+1))):assigned?(ready?(target.channels??target.offsets?.length??512)+' CH':'UNAVAILABLE'):'UNASSIGNED';
-      view.b.setAttribute('aria-label',(edit?'Edit pad ':'Pad ')+(i+1)+': '+padTitle(pad)+'. '+view.status.textContent+(edit?'':on?'. Press to turn off.':'. Press to turn on.'));
+      view.status.textContent=edit?(i===padEditIndex?'EDITING':ready?(pad.kind===1?'Scene ':pad.kind===2?'Chase ':pad.kind===4?'Show ':'Movement ')+(pad.target+1):assigned?'UNAVAILABLE':'UNASSIGNED'):padPending===i?'SENDING…':!connected&&assigned?'DISCONNECTED':on?(layer.kind==='scene'?'APPLIED · '+(layer.channels??512)+' CH':layer.kind==='movement'?layerActivity(layer)+' · '+(layer.cycle/1000).toFixed(1)+' SEC':layerActivity(layer)+' · STEP '+(layer.step+1)):assigned?(ready?(target.channels??target.offsets?.length??512)+' CH':'UNAVAILABLE'):'UNASSIGNED';
+      view.b.setAttribute('aria-label',(edit?'Edit pad ':'Pad ')+(i+1)+': '+padTitle(pad)+'. '+(assigned?view.kind.textContent+'. ':'')+view.status.textContent+(edit?'':on?'. Press to turn off.':'. Press to turn on.'));
     }
   }
   $('assignScene').disabled=locked||s?.mode!=='manual'||sceneNameDirty||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)||!studioData?.scenes?.[Number($('sceneSlot').value)];$('assignShow').disabled=locked||s?.mode!=='manual'||draftDirty||!studioData?.shows?.[Number($('showSlot').value)];
   $('padEmptyNotice').hidden=pads.some(p=>p.kind);
-  const notice=!connected?'Disconnected · pad states are unavailable.':s.failed?'DMX driver error · pads are disabled.':!canPlay?'Choose Take manual control before starting pads.':s.blackout?'BLACKOUT ACTIVE · pads can run, but DMX output remains at zero.':'';
+  const notice=!connected?'Disconnected · pad states are unavailable.':s.failed?'DMX driver error · pads are disabled.':!canPlay?'Choose Take manual control before starting pads.':s.blackout?'BLACKOUT ACTIVE · light is suppressed; movement keeps updating according to the fixture profiles.':'';
   $('padSourceNotice').hidden=!notice;$('padSourceNotice').textContent=notice;
   $('padNowTitle').textContent=!connected?'Disconnected':layers.length===1?layerName(layers[0]):layers.length?layers.length+' active playbacks':canPlay?'Ready':'External control';
   $('padNowDetail').textContent=!connected?'Waiting for the controller':layers.length?(layers.some(l=>l.kind==='sequence')?'Show owns all output · tap its pad to stop':'Tap a lit pad to turn it off · other pads keep playing')+(s.blackout?' · BLACKOUT ACTIVE':''):canPlay?'Tap a pad on or off · up to 4 can play together':'Pads do not change the control source automatically';

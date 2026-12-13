@@ -804,8 +804,8 @@
     "en": "Choose a recognizable Pad color, click Update pad, then Save library. If all pads are assigned, Assign to pad first asks which assignment you want to replace."
   },
   "chapter.10.block.4": {
-    "source": "De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en ON/OFF rechtsboven. Langere namen gebruiken maximaal twee regels.",
-    "en": "The pad color is an identification color you choose. It is not automatically calculated from the stored lighting color. The name is centered on the pad, with its number at the top left and ON/OFF at the top right. Longer names use up to two lines."
+    "source": "De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en het type SCENE, CHASE, MOVEMENT of SHOW rechtsboven. Een gevulde, oplichtende tegel is actief. Live-tegels hebben geen extra statusregel. Langere namen gebruiken maximaal twee regels.",
+    "en": "The pad color is an identification color you choose. It is not automatically calculated from the saved light color. The name is centered, with the number at the top left and the type SCENE, CHASE, MOVEMENT or SHOW at the top right. A filled, lit tile is active. Live tiles have no extra status line. Longer names use up to two lines."
   },
   "chapter.10.block.5": {
     "source": "Controleren vóór gebruik",
@@ -836,8 +836,8 @@
     "en": "Open Live. Deliberately take Manual control if Art-Net or another source still controls the output."
   },
   "chapter.10.block.8.1": {
-    "source": "Druk eenmaal op een pad om te starten. Een gevulde pad met ON is actief. Druk opnieuw op dezelfde pad om hem uit te zetten.",
-    "en": "Press a pad once to start. A filled pad marked ON is active. Press the same pad again to turn it off."
+    "source": "Druk eenmaal op een pad om te starten. Een gevulde, oplichtende pad is actief. Druk opnieuw op dezelfde pad om hem uit te zetten.",
+    "en": "Tap a pad once to start it. A filled, lit pad is active. Tap the same pad again to turn it off."
   },
   "chapter.10.block.11.0.0": {
     "source": "Status",
@@ -848,52 +848,52 @@
     "en": "Meaning"
   },
   "chapter.10.block.11.1.0.0": {
-    "source": "OFF",
-    "en": "OFF"
+    "source": "Omlijnde pad",
+    "en": "Outlined pad"
   },
   "chapter.10.block.11.1.0.1": {
     "source": "De pad is toegewezen, maar niet actief.",
     "en": "The pad is assigned but inactive."
   },
   "chapter.10.block.11.1.1.0": {
-    "source": "ON / PLAYING",
-    "en": "ON / PLAYING"
+    "source": "Gevulde pad",
+    "en": "Filled pad"
   },
   "chapter.10.block.11.1.1.1": {
-    "source": "De playback speelt. Een actieve Show-pad toont SHOW.",
-    "en": "Playback is running. An active Show pad displays SHOW."
+    "source": "De playback is actief. Het type rechtsboven blijft SCENE, CHASE, MOVEMENT of SHOW.",
+    "en": "The playback is active. The type at the top right remains SCENE, CHASE, MOVEMENT or SHOW."
   },
   "chapter.10.block.11.1.2.0": {
-    "source": "ON / PAUSED",
-    "en": "ON / PAUSED"
+    "source": "Pause all",
+    "en": "Pause all"
   },
   "chapter.10.block.11.1.2.1": {
-    "source": "De playbacktijd staat stil.",
-    "en": "The playback clock is frozen."
+    "source": "De playbacktijd staat stil; de actieve tegels blijven gevuld. Resume all hervat de playback.",
+    "en": "Playback timing is paused; active tiles remain filled. Resume all resumes playback."
   },
   "chapter.10.block.11.1.3.0": {
-    "source": "ON / HOLDING",
-    "en": "ON / HOLDING"
+    "source": "Chase afgelopen",
+    "en": "Chase finished"
   },
   "chapter.10.block.11.1.3.1": {
     "source": "Een gewone chase is klaar en houdt zijn laatste scene vast.",
     "en": "An ordinary chase has finished and is holding its last scene."
   },
   "chapter.10.block.11.1.4.0": {
-    "source": "ON met BLACKOUT",
-    "en": "ON with BLACKOUT"
+    "source": "BLACKOUT ACTIVE",
+    "en": "BLACKOUT ACTIVE"
   },
   "chapter.10.block.11.1.4.1": {
-    "source": "De playback blijft actief. Het licht wordt onderdrukt volgens het profiel; positiekanalen blijven doorlopen.",
-    "en": "Playback remains active. Light is suppressed according to the profile; position channels keep updating."
+    "source": "De playback blijft actief en de tegel blijft gevuld. Het licht wordt onderdrukt volgens het profiel; positiekanalen blijven doorlopen. De blackoutstatus staat bovenaan, niet op de tegels.",
+    "en": "Playback stays active and the tile remains filled. Light is suppressed according to the profile; position channels keep updating. Blackout status is shown in the header, not on the tiles."
   },
   "chapter.10.block.12": {
     "source": "Losse pads combineren of een Show starten",
     "en": "Combining individual pads or starting a Show"
   },
   "chapter.10.block.13": {
-    "source": "Maximaal vier losse scene-, chase- of Movement-pads kunnen samen spelen als hun kanalen niet overlappen. Een nieuwe pad stopt elke playback waarmee hij ook maar één kanaal deelt; andere playbacks lopen door. Hij schrijft alleen zijn eigen kanalen. Overige kanalen van een vervangen playback houden hun laatste waarde. Stop output wist ook die achtergebleven waarden. Druk bijvoorbeeld opnieuw op de strobepad om alleen strobe uit te zetten.",
-    "en": "Up to four individual scene, chase or Movement pads can play together if their channels do not overlap. A new pad stops every playback with which it shares even one channel; other playbacks continue. It writes only its own channels. Remaining channels of a replaced playback hold their last value. Stop output clears those leftover values too. For example, press the strobe pad again to turn off only strobe."
+    "source": "Maximaal vier losse scene-, chase- of Movement-pads kunnen samen spelen als hun kanalen niet overlappen. Een nieuwe pad stopt elke playback waarmee hij ook maar één kanaal deelt; andere playbacks lopen door. De nieuwe pad neemt zijn eigen kanalen over. De overige kanalen van een vervangen playback gaan naar hun uitstand: standaard nul, of de expliciete uitwaarde uit het profiel. Posities en gekoppelde fine-kanalen blijven op hun huidige stand, zodat armen niet plots verspringen. Er blijft dus geen oude strobe actief op kanalen die de nieuwe pad niet gebruikt. Druk opnieuw op een actieve strobepad om die playback uit te zetten.",
+    "en": "Up to four individual scene, chase or Movement pads can play together if their channels do not overlap. A new pad stops every playback with which it shares even one channel; other playbacks continue. The new pad takes over its own channels. Remaining channels of a replaced playback go to their off value: zero by default, or the explicit off value from the profile. Positions and linked fine channels hold their current values so arms do not jump. An old strobe therefore does not remain active on channels the new pad does not use. Tap an active strobe pad again to stop that playback."
   },
   "chapter.10.block.15": {
     "source": "Een Show-pad neemt alle output over en gebruikt de acties van zijn eigen stappen. Andere scene-/chase-/Movement-pads zijn tijdens de Show uitgeschakeld. Een andere Show-pad vervangt de huidige Show.",
@@ -1176,8 +1176,8 @@
     "en": "Open Live, choose Take manual control if needed, and press Stop output first. This also zeros leftover laser and macro values."
   },
   "chapter.12.block.14.1": {
-    "source": "Zet blackout uit wanneer je wilt beginnen. Start DK Blue en daarna DK Slow Move. Beide pads tonen ON.",
-    "en": "Release blackout when ready to begin. Start DK Blue, then DK Slow Move. Both pads show ON."
+    "source": "Zet blackout uit wanneer je wilt beginnen. Start DK Blue en daarna DK Slow Move. Beide pads lichten op.",
+    "en": "Release blackout when ready to begin. Start DK Blue, then DK Slow Move. Both pads light up."
   },
   "chapter.12.block.14.2": {
     "source": "Kies DK Amber, DK Magenta of DK Color Cycle. De nieuwe kleur vervangt de vorige kleurplayback; DK Slow Move blijft lopen.",
@@ -1632,12 +1632,12 @@
     "en": "Use the same hostname or IP address. Signing in again after a restart, session expiry or password change is normal."
   },
   "chapter.16.block.1.1.13.0": {
-    "source": "Pad is ON maar lamp blijft donker",
-    "en": "Pad is ON but light stays dark"
+    "source": "Pad is actief maar lamp blijft donker",
+    "en": "Pad is active but the light stays dark"
   },
   "chapter.16.block.1.1.13.1": {
-    "source": "Staat BLACKOUT ACTIVE aan? Bevat de scene ook dimmer en kleurwaarden? Een ON-pad betekent actief, niet dat de lamp terugmelding geeft.",
-    "en": "Is BLACKOUT ACTIVE enabled? Does the scene include dimmer and color values? An ON pad means active, not that the light has reported back."
+    "source": "Staat BLACKOUT ACTIVE aan? Bevat de scene ook dimmer en kleurwaarden? Een gevulde pad betekent actief, niet dat de lamp terugmelding geeft.",
+    "en": "Is BLACKOUT ACTIVE enabled? Does the scene include dimmer and color values? A filled pad means active, not that the light has reported back."
   },
   "chapter.16.block.1.1.14.0": {
     "source": "Pad schakelt andere pads uit",
@@ -1876,8 +1876,8 @@
     "en": "An active Show in Live"
   },
   "shot.live-pad-grid.caption": {
-    "source": "Birthday toont SHOW en ON. De Show bestuurt alle output; losse scene-, chase- en Movement-pads zijn tijdelijk uitgeschakeld.",
-    "en": "Birthday shows SHOW and ON. The Show controls all output; individual scene, chase and Movement pads are temporarily disabled."
+    "source": "Birthday is gevuld en toont rechtsboven SHOW. De Show bestuurt alle output; losse scene-, chase- en Movement-pads zijn tijdelijk uitgeschakeld.",
+    "en": "Birthday is filled and shows SHOW at the top right. The Show controls all output; individual scene, chase and Movement pads are temporarily disabled."
   },
   "shot.live-transport.title": {
     "source": "De algemene transportknoppen",
@@ -1900,8 +1900,8 @@
     "en": "Three playbacks together"
   },
   "shot.layers-live.caption": {
-    "source": "Kleur, beweging en strobe tonen tegelijk ON. Druk opnieuw op de strobepad om alleen de strobe uit te zetten.",
-    "en": "Color, movement and strobe all show ON. Press the strobe pad again to turn off only strobe."
+    "source": "Kleur, beweging en strobe lichten tegelijk op. Rechtsboven staat het type van iedere pad. Druk opnieuw op de strobepad om alleen de strobe uit te zetten.",
+    "en": "Color, movement and strobe are lit together. The type of each pad appears at the top right. Tap the strobe pad again to turn off only the strobe."
   },
   "shot.live-header.title": {
     "source": "De compacte vaste balk",
@@ -1912,12 +1912,12 @@
     "en": "In all four sections, source selection, the small output preview and blackout sit compactly above navigation. Click the output preview for channel details. Take manual control has the same position below the main navigation in every section."
   },
   "shot.live-toggle.title": {
-    "source": "ON tegenover OFF",
-    "en": "ON versus OFF"
+    "source": "Actief en niet actief",
+    "en": "Active and inactive"
   },
   "shot.live-toggle.caption": {
-    "source": "Een gevulde pad met ON is actief. Druk opnieuw op dezelfde pad om die playback uit te zetten. Andere pads met verschillende kanalen blijven actief.",
-    "en": "A filled pad marked ON is active. Press the same pad again to turn that playback off. Other pads with different channels remain active."
+    "source": "Een gevulde, oplichtende pad is actief. Het type staat rechtsboven. Druk opnieuw op dezelfde pad om die playback uit te zetten. Andere pads met verschillende kanalen blijven actief.",
+    "en": "A filled, lit pad is active. Its type is shown at the top right. Tap the same pad again to stop that playback. Other pads using different channels remain active."
   },
   "shot.show-import-file.title": {
     "source": "Een showbestand kiezen",

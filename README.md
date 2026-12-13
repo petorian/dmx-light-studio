@@ -4,7 +4,7 @@ A standalone, browser-controlled DMX controller for the M5Stack ATOM S3 Lite.
 Program and run lighting without keeping a computer connected. Art-Net input
 also lets a computer or lighting console control the same DMX output.
 
-**0.26.0 — pre-1.0 preview.** The app is usable, but setup, recovery and release
+**0.26.1 — pre-1.0 preview.** The app is usable, but setup, recovery and release
 installation still need broader hardware testing before a 1.0 stability promise.
 
 ![Live pads](data/manual-images/overview.jpg)
@@ -63,6 +63,11 @@ widths without JavaScript errors. Static web assets are compressed at build time
 Wi-Fi transfer size; manifests and firmware URLs are fingerprinted to prevent stale updates.
 The 0.26.0 test was a reinstall of the same version, not a cross-version web upgrade.
 
+Version 0.26.1 keeps Live pads focused on their name and type, with active playback
+shown by the filled tile. Replacing an overlapping pad also releases the outgoing
+playback’s other effect channels, preventing leftover strobe output. Position and
+fine channels hold their current values.
+
 ## Support development
 
 [**☕ Buy me a coffee on Ko-fi**](https://ko-fi.com/petorian)
@@ -76,8 +81,8 @@ The two guides cover the same chapters, procedures and screenshots:
 
 | Language | PDF | Standalone offline HTML |
 | --- | --- | --- |
-| Nederlands | [Handleiding](output/pdf/DMX-Light-Studio-Handleiding-NL-v0.26.0.pdf) | [HTML](output/html/DMX-Light-Studio-Handleiding-NL-v0.26.0.html) |
-| English | [User guide](output/pdf/DMX-Light-Studio-User-Guide-EN-v0.26.0.pdf) | [HTML](output/html/DMX-Light-Studio-User-Guide-EN-v0.26.0.html) |
+| Nederlands | [Handleiding](output/pdf/DMX-Light-Studio-Handleiding-NL-v0.26.1.pdf) | [HTML](output/html/DMX-Light-Studio-Handleiding-NL-v0.26.1.html) |
+| English | [User guide](output/pdf/DMX-Light-Studio-User-Guide-EN-v0.26.1.pdf) | [HTML](output/html/DMX-Light-Studio-User-Guide-EN-v0.26.1.html) |
 
 ## Development and checks
 

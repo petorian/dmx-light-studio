@@ -18,10 +18,11 @@ const pw=require(process.argv[2]||'playwright'),root=path.resolve(__dirname,'..'
       assert.equal(measured.columns,width>=520?4:width>=390?3:2);assert(!measured.overflow);assert.deepEqual(measured.clipped,[]);
       assert(measured.gridTop<300,JSON.stringify(measured));if(width>=520)assert(measured.gridBottom<900,JSON.stringify(measured));
       const padGeometry=await page.evaluate(()=>[...document.querySelectorAll('#padGrid .launch-pad')].map(p=>{
-        const pad=p.getBoundingClientRect(),name=p.querySelector('.pad-name').getBoundingClientRect(),top=p.querySelector('.pad-top').getBoundingClientRect(),bottom=p.querySelector('.pad-status').getBoundingClientRect(),badge=p.querySelector('.pad-state').getBoundingClientRect();
-        return {centered:Math.abs((name.left+name.right-pad.left-pad.right)/2)<1,vertical:Math.abs((name.top+name.bottom-pad.top-pad.bottom)/2)<4,clear:name.top>=top.bottom&&name.bottom<=bottom.top,badgeAtRight:Math.abs(badge.right-top.right)<1};
+        const pad=p.getBoundingClientRect(),name=p.querySelector('.pad-name').getBoundingClientRect(),top=p.querySelector('.pad-top').getBoundingClientRect(),badge=p.querySelector('.pad-type').getBoundingClientRect();
+        return {centered:Math.abs((name.left+name.right-pad.left-pad.right)/2)<1,vertical:Math.abs((name.top+name.bottom-pad.top-pad.bottom)/2)<4,clear:name.top>=top.bottom&&name.bottom<=pad.bottom-8,badgeAtRight:Math.abs(badge.right-top.right)<1&&badge.width>0&&badge.left>=top.left+12};
       }));
       assert(padGeometry.every(p=>p.centered&&p.vertical&&p.clear&&p.badgeAtRight),JSON.stringify({width,padGeometry}));
+      assert.equal(await page.locator('#padGrid .pad-status:visible').count(),0,'No status lines on Live pads');
       assert.equal(await page.locator('#blackout').evaluate(e=>getComputedStyle(e).animationName),'none');
       const beforePulse=await page.evaluate(()=>mockCommands.length);
       await page.evaluate(()=>{mockState.blackout=true;apply(structuredClone(mockState));});
