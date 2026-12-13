@@ -48,15 +48,16 @@ shutil.copyfile(root / 'data/manual-images/overview.jpg',out / 'assets/live-pads
 (out / '.nojekyll').touch()
 firmware = out / 'firmware' / version
 firmware.mkdir(parents=True)
+application_name = 'application-' + hashlib.sha256((build / 'firmware.bin').read_bytes()).hexdigest()[:16] + '.bin'
 files = {'bootloader.bin': build / 'bootloader.bin', 'partitions.bin': build / 'partitions.bin',
          'boot_app0.bin': root / '.pio-core/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin',
-         'application.bin': build / 'firmware.bin'}
+         application_name: build / 'firmware.bin'}
 for name, source in files.items():
     shutil.copyfile(source, firmware / name)
 base = {'name': 'DMX Light Studio', 'version': version, 'new_install_improv_wait_time': 0,
         'funding_url': 'https://ko-fi.com/petorian'}
 parts = [{'path': f'firmware/{version}/' + name, 'offset': offset} for name, offset in
-         [('bootloader.bin', 0), ('partitions.bin', 0x8000), ('boot_app0.bin', 0xE000), ('application.bin', 0x10000)]]
+         [('bootloader.bin', 0), ('partitions.bin', 0x8000), ('boot_app0.bin', 0xE000), (application_name, 0x10000)]]
 for route in ('install', 'update'):
     manifest = dict(base)
     manifest['new_install_prompt_erase'] = route == 'update'
@@ -64,6 +65,12 @@ for route in ('install', 'update'):
     payload=json.dumps(manifest, indent=2) + '\n'
     (out / f'manifest-{route}-{version}.json').write_text(payload, encoding='utf-8')
     (out / f'manifest-{route}.json').write_text(payload, encoding='utf-8')
+    # A browser must never reuse a previous binary when a preview build is
+    # rebuilt under the same displayed version. Fingerprint both fetch URLs.
+    unique_manifest = f'manifest-{route}-{version}-{application_name[12:-4]}.json'
+    (out / unique_manifest).write_text(payload, encoding='utf-8')
+    page = out / 'flash.html'
+    page.write_text(page.read_text(encoding='utf-8').replace(f'manifest-{route}-{version}.json', unique_manifest), encoding='utf-8')
 (out / 'manuals').mkdir()
 (out / 'profiles').mkdir()
 for name in ('Ayra-Q-Par-6-4CH.json','Ayra-Q-Par-6-7CH.json','Generic-6-Arm-Super-Bee-Eye-Donkey-Kong-26CH.json'):
