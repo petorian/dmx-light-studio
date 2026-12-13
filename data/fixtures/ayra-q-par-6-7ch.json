@@ -1,0 +1,86 @@
+{
+  "id": "ayra-q-par-6-7ch",
+  "manufacturer": "Ayra",
+  "model": "Q-Par 6",
+  "mode": "7CH RGBW + effects",
+  "verified": true,
+  "channelCount": 7,
+  "channels": [
+    {
+      "name": "Dimmer",
+      "function": "dimmer",
+      "min": 0,
+      "max": 255,
+      "default": 255
+    },
+    {
+      "name": "Strobe",
+      "function": "strobe",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Red",
+      "function": "red",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Green",
+      "function": "green",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Blue",
+      "function": "blue",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "White",
+      "function": "white",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Program mode",
+      "function": "mode",
+      "min": 0,
+      "max": 255,
+      "default": 0,
+      "ranges": [
+        {
+          "min": 0,
+          "max": 4,
+          "name": "Manual RGBW"
+        },
+        {
+          "min": 5,
+          "max": 80,
+          "name": "Color macro (1–63)"
+        },
+        {
+          "min": 81,
+          "max": 150,
+          "name": "Color jump (slow–fast)"
+        },
+        {
+          "min": 151,
+          "max": 220,
+          "name": "Color fade (slow–fast)"
+        },
+        {
+          "min": 221,
+          "max": 255,
+          "name": "Sound (sensitivity low–high)"
+        }
+      ]
+    }
+  ]
+}

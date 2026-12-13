@@ -1,0 +1,2150 @@
+{
+  "chapter.1.title": {
+    "source": "Scenes, chases, Movements en Shows",
+    "en": "Scenes, chases, Movements and Shows"
+  },
+  "chapter.1.block.0": {
+    "source": "DMX Light Studio kan lampen direct bedienen, losse effecten via Live-pads starten en een complete Show afspelen. Een Show kan handmatig beginnen of op een gepland tijdstip. Je bouwt die bediening op uit de onderdelen hieronder.",
+    "en": "DMX Light Studio can control fixtures directly, launch individual effects from Live pads and play a complete Show. A Show can start manually or at a scheduled time. The building blocks below make up these controls."
+  },
+  "chapter.1.block.1.0.0": {
+    "source": "Onderdeel",
+    "en": "Item"
+  },
+  "chapter.1.block.1.0.1": {
+    "source": "Functie",
+    "en": "Purpose"
+  },
+  "chapter.1.block.1.1.0.0": {
+    "source": "Fixture en profiel",
+    "en": "Fixture and profile"
+  },
+  "chapter.1.block.1.1.0.1": {
+    "source": "Een fixture is een fysieke lamp in je opstelling. Het profiel beschrijft wat haar DMX-kanalen doen.",
+    "en": "A fixture is a physical lighting device in your rig. Its profile describes what its DMX channels do."
+  },
+  "chapter.1.block.1.1.1.0": {
+    "source": "Scene",
+    "en": "Scene"
+  },
+  "chapter.1.block.1.1.1.1": {
+    "source": "Opgeslagen waarden van gekozen kanalen. Bijvoorbeeld blauw met een bepaalde helderheid, of zes vaste armposities.",
+    "en": "Stored values for selected channels. For example, blue at a particular brightness, or six fixed arm positions."
+  },
+  "chapter.1.block.1.1.2.0": {
+    "source": "Chase",
+    "en": "Chase"
+  },
+  "chapter.1.block.1.1.2.1": {
+    "source": "Een reeks scenes met Fade- en Hold-tijden. Bijvoorbeeld afwisselend blauw en amber.",
+    "en": "A sequence of scenes with Fade and Hold times. For example, alternating blue and amber."
+  },
+  "chapter.1.block.1.1.3.0": {
+    "source": "Movement",
+    "en": "Movement"
+  },
+  "chapter.1.block.1.1.3.1": {
+    "source": "Een berekende, doorlopende beweging op gekozen positiekanalen. Hiervoor hoef je geen reeks scenes te maken.",
+    "en": "A continuous movement calculated for selected position channels. You do not need to create a sequence of scenes."
+  },
+  "chapter.1.block.1.1.4.0": {
+    "source": "Show",
+    "en": "Show"
+  },
+  "chapter.1.block.1.1.4.1": {
+    "source": "Een tijdlijn met stappen. Binnen één stap kunnen scenes, chases en Movements tegelijk spelen, voor dezelfde stapduur.",
+    "en": "A timeline of steps. Within a step, scenes, chases and Movements can play together for the same step duration."
+  },
+  "chapter.1.block.1.1.5.0": {
+    "source": "Live-pad",
+    "en": "Live pad"
+  },
+  "chapter.1.block.1.1.5.1": {
+    "source": "Een start/stopknop voor een scene, chase, Movement of complete Show.",
+    "en": "A start/stop button for a scene, chase, Movement or complete Show."
+  },
+  "chapter.1.block.1.1.6.0": {
+    "source": "Schedule",
+    "en": "Schedule"
+  },
+  "chapter.1.block.1.1.6.1": {
+    "source": "Een kalenderstart voor een opgeslagen Show of chase. Bepaalt wanneer de playback begint.",
+    "en": "A calendar start for a saved Show or chase. Determines when playback begins."
+  },
+  "chapter.1.block.1.1.7.0": {
+    "source": "Kleurpreset",
+    "en": "Color preset"
+  },
+  "chapter.1.block.1.1.7.1": {
+    "source": "Een snelle kleurkeuze voor de gekozen fixturegroep in Operate. Dit is geen scene of tijdlijn.",
+    "en": "A quick color choice for the selected fixture group in Operate. This is not a scene or timeline."
+  },
+  "chapter.1.block.2": {
+    "source": "Hoe de onderdelen samenwerken",
+    "en": "How the parts work together"
+  },
+  "chapter.1.block.4": {
+    "source": "Een chase gebruikt scenes. Een Movement berekent zijn posities zelf. Een Show kan scenes, chases en Movements combineren. Live-pads starten elk van deze vier onderdelen rechtstreeks; een Show is daarvoor niet nodig. Schedule start een chase of Show op een ingestelde datum en tijd.",
+    "en": "A chase uses scenes. A Movement calculates its own positions. A Show can combine scenes, chases and Movements. Live pads can launch any of these four items directly; a Show is not required. Schedule starts a chase or Show at a specified date and time."
+  },
+  "chapter.1.block.5": {
+    "source": "Een volledige Show als voorbeeld",
+    "en": "A complete Show example"
+  },
+  "chapter.1.block.6.0.0": {
+    "source": "Stap",
+    "en": "Step"
+  },
+  "chapter.1.block.6.0.1": {
+    "source": "Gelijktijdige acties",
+    "en": "Simultaneous actions"
+  },
+  "chapter.1.block.6.0.2": {
+    "source": "Duur",
+    "en": "Duration"
+  },
+  "chapter.1.block.6.1.0.0": {
+    "source": "1",
+    "en": "1"
+  },
+  "chapter.1.block.6.1.0.1": {
+    "source": "Color cycle + Slow move: twee chases",
+    "en": "Color cycle + Slow move: two chases"
+  },
+  "chapter.1.block.6.1.0.2": {
+    "source": "2 minuten",
+    "en": "2 minutes"
+  },
+  "chapter.1.block.6.1.1.0": {
+    "source": "2",
+    "en": "2"
+  },
+  "chapter.1.block.6.1.1.1": {
+    "source": "Blue: een scene + New wave: een Movement",
+    "en": "Blue: a scene + New wave: a Movement"
+  },
+  "chapter.1.block.6.1.1.2": {
+    "source": "1 minuut",
+    "en": "1 minute"
+  },
+  "chapter.1.block.6.1.2.0": {
+    "source": "3",
+    "en": "3"
+  },
+  "chapter.1.block.6.1.2.1": {
+    "source": "Een vaste eindscene",
+    "en": "A fixed final scene"
+  },
+  "chapter.1.block.6.1.2.2": {
+    "source": "1 minuut",
+    "en": "1 minute"
+  },
+  "chapter.1.block.7": {
+    "source": "Deze Show duurt vier minuten. Kleur en beweging gebruiken eigen kanalen, zodat ze elkaar niet overschrijven. Na de laatste stap gaat de output naar nul. Je kunt deze Show aan een Live-pad koppelen of met Schedule laten beginnen.",
+    "en": "This Show lasts four minutes. Color and movement use separate channels so they do not overwrite each other. After the last step, output goes to zero. You can assign this Show to a Live pad or start it with Schedule."
+  },
+  "chapter.1.block.8": {
+    "source": "Deze handleiding volgt die opbouw: aansluiten, fixtures instellen, licht handmatig controleren, scenes/chases/Movements maken en daarmee een Show samenstellen. Daarna volgen Live, Schedule en het beheer van bestanden en instellingen.",
+    "en": "This guide follows that workflow: connect the controller, set up fixtures, check lights manually, create scenes/chases/Movements and build a Show from them. Live, Schedule, file management and settings follow."
+  },
+  "chapter.2.title": {
+    "source": "Aansluiten en inloggen",
+    "en": "Connecting and signing in"
+  },
+  "chapter.2.block.0.0": {
+    "source": "Verbind de controller met voeding en sluit de DMX-uitgang aan op de eerste lamp. Verbind DMX OUT van die lamp met DMX IN van de volgende. Gebruik een afsluitweerstand aan het einde van een langere DMX-lijn.",
+    "en": "Connect the controller to power and its DMX output to the first fixture. Connect DMX OUT on that fixture to DMX IN on the next. Use a terminator at the end of a longer DMX line."
+  },
+  "chapter.2.block.0.1": {
+    "source": "Kies op iedere lamp de juiste DMX-kanaalmodus en het startadres. Gebruik voor de eerste controle de kanaaltabel van de lamp.",
+    "en": "Set the correct DMX channel mode and start address on each fixture. Use the fixture's channel chart for the initial check."
+  },
+  "chapter.2.block.0.2": {
+    "source": "Verbind je telefoon of computer met hetzelfde wifi-netwerk als de controller, of rechtstreeks met diens hotspot.",
+    "en": "Connect your phone or computer to the same Wi-Fi network as the controller, or directly to its hotspot."
+  },
+  "chapter.2.block.0.3": {
+    "source": "Open het IP-adres van de controller in de browser. Bij de eigen hotspot is dat http://192.168.4.1. Blijf verbonden als je apparaat meldt dat dit netwerk geen internet heeft.",
+    "en": "Open the controller IP address in your browser. On its own hotspot, this is http://192.168.4.1. Stay connected if your device reports that the network has no internet access."
+  },
+  "chapter.2.block.1": {
+    "source": "Eerste aanmelding",
+    "en": "First sign-in"
+  },
+  "chapter.2.block.2": {
+    "source": "Bij een nieuwe of geresette controller is DMX-Light-Studio-xxxxxx eerst een open hotspot. Kies op http://192.168.4.1 een wachtwoord van 8–63 tekens en bevestig met Save password and restart. Verbind na de herstart opnieuw met dezelfde hotspot, nu met dat wachtwoord. Open de pagina opnieuw en log in als admin. Bij deze eerste setup krijgen admin en hotspot hetzelfde wachtwoord. Een latere wijziging van het adminwachtwoord verandert het hotspotwachtwoord niet.",
+    "en": "On a new or reset controller, DMX-Light-Studio-xxxxxx initially runs as an open hotspot. At http://192.168.4.1, choose a password of 8–63 characters and confirm with Save password and restart. After the restart, reconnect to the same hotspot using that password. Open the page again and sign in as admin. During this first setup, admin and the hotspot receive the same password. Changing the admin password later does not change the hotspot password."
+  },
+  "chapter.2.block.3": {
+    "source": "Bestaand netwerk of eigen hotspot",
+    "en": "Existing network or standalone hotspot"
+  },
+  "chapter.2.block.4": {
+    "source": "De controller probeert bij inschakelen het opgeslagen wifi-netwerk maximaal dertig seconden. Hij vergelijkt alle gevonden accesspoints met die naam en probeert bij tijdelijke fouten automatisch opnieuw. Zonder verbinding of DHCP-adres start hij de eigen hotspot DMX-Light-Studio-xxxxxx. Hij blijft daar totdat je opnieuw verbinden kiest of de controller herstart. Gebruik het hotspotwachtwoord van jouw controller.",
+    "en": "At power-on, the controller tries the saved Wi-Fi network for up to thirty seconds. It compares all discovered access points with that name and automatically retries transient failures. Without a connection or DHCP address, it starts its own DMX-Light-Studio-xxxxxx hotspot. It stays there until you request a reconnection or restart the controller. Use the hotspot password set on your controller."
+  },
+  "chapter.2.block.5": {
+    "source": "De app en lokale playback werken ook zonder internet. Voor Schedule kun je de klok dan met de browser synchroniseren. Netwerk wisselen, wachtwoorden en de boord-led worden uitgelegd onder Netwerk en systeembeheer.",
+    "en": "The app and local playback work without internet access. For Schedule, you can synchronize the clock from your browser. Network switching, passwords and the onboard LED are explained under Network and system management."
+  },
+  "chapter.2.block.6": {
+    "source": "Controle vóór bediening",
+    "en": "Check before operating"
+  },
+  "chapter.2.block.7": {
+    "source": "Controleer de verbindingsstatus, Control source en de blackoutknop. Neem bewust Manual over voordat je handmatig gaat instellen. Een aanmelding in de browser betekent niet dat de fixturepatch al overeenkomt met de aangesloten lampen.",
+    "en": "Check the connection status, Control source and blackout button. Deliberately take Manual control before adjusting values. Signing into the browser does not mean the fixture patch already matches the connected lights."
+  },
+  "chapter.3.title": {
+    "source": "De app en de basisbediening",
+    "en": "The app and basic controls"
+  },
+  "chapter.3.block.0.0.0": {
+    "source": "Hoofdtab",
+    "en": "Main tab"
+  },
+  "chapter.3.block.0.0.1": {
+    "source": "Waarvoor gebruik je hem?",
+    "en": "What is it for?"
+  },
+  "chapter.3.block.0.1.0.0": {
+    "source": "Live",
+    "en": "Live"
+  },
+  "chapter.3.block.0.1.0.1": {
+    "source": "Tijdens het gebruik: start en stop pads of een complete Show, pauzeer playback of stop alle output.",
+    "en": "During use: start and stop pads or a complete Show, pause playback or stop all output."
+  },
+  "chapter.3.block.0.1.1.0": {
+    "source": "Operate",
+    "en": "Operate"
+  },
+  "chapter.3.block.0.1.1.1": {
+    "source": "Kies een fixture en stel haar kleuren en kanalen handmatig in.",
+    "en": "Select a fixture and adjust its colors and channels manually."
+  },
+  "chapter.3.block.0.1.2.0": {
+    "source": "Program",
+    "en": "Program"
+  },
+  "chapter.3.block.0.1.2.1": {
+    "source": "Maak scenes, chases, Movements en Shows. Stel pads in of plan een start met Schedule.",
+    "en": "Create scenes, chases, Movements and Shows. Assign pads or plan a start with Schedule."
+  },
+  "chapter.3.block.0.1.3.0": {
+    "source": "Setup",
+    "en": "Setup"
+  },
+  "chapter.3.block.0.1.3.1": {
+    "source": "Beheer fixtures/profielen, Network, System en Backup.",
+    "en": "Manage fixtures/profiles, Network, System and Backup."
+  },
+  "chapter.3.block.2": {
+    "source": "De bovenbalk blijft zichtbaar en heeft in Live, Operate, Program en Setup dezelfde compacte afmetingen. Een andere tab openen verandert de outputbron niet en stopt geen lopende Show.",
+    "en": "The top bar stays visible and has the same compact dimensions in Live, Operate, Program and Setup. Opening another tab does not change the output source or stop a running Show."
+  },
+  "chapter.3.block.3": {
+    "source": "Control source: wie stuurt de lampen aan?",
+    "en": "Control source: what controls the lights?"
+  },
+  "chapter.3.block.4.0.0": {
+    "source": "Bron",
+    "en": "Source"
+  },
+  "chapter.3.block.4.0.1": {
+    "source": "Werking",
+    "en": "Behavior"
+  },
+  "chapter.3.block.4.1.0.0": {
+    "source": "Manual",
+    "en": "Manual"
+  },
+  "chapter.3.block.4.1.0.1": {
+    "source": "De app stuurt de handmatige waarden en losse scene-pads.",
+    "en": "The app outputs manual values and individual scene pads."
+  },
+  "chapter.3.block.4.1.1.0": {
+    "source": "Art-Net",
+    "en": "Art-Net"
+  },
+  "chapter.3.block.4.1.1.1": {
+    "source": "De controller stuurt de ontvangen netwerkwaarden door.",
+    "en": "The controller forwards the values received over the network."
+  },
+  "chapter.3.block.4.1.2.0": {
+    "source": "Live playback / Live · … active",
+    "en": "Live playback / Live · … active"
+  },
+  "chapter.3.block.4.1.2.1": {
+    "source": "Een actieve chase, Movement of Show verzorgt de playback.",
+    "en": "An active chase, Movement or Show provides playback."
+  },
+  "chapter.3.block.4.1.3.0": {
+    "source": "Scheduled show",
+    "en": "Scheduled show"
+  },
+  "chapter.3.block.4.1.3.1": {
+    "source": "Schedule houdt de uitgang in afwachting of speelt de gekozen chase/Show af.",
+    "en": "Schedule holds the output while waiting, or plays the selected chase/Show."
+  },
+  "chapter.3.block.4.1.4.0": {
+    "source": "RGBW test",
+    "en": "RGBW test"
+  },
+  "chapter.3.block.4.1.4.1": {
+    "source": "Een eenvoudige testcyclus op een geschikte RGBW-fixture.",
+    "en": "A simple test cycle on a compatible RGBW fixture."
+  },
+  "chapter.3.block.5": {
+    "source": "Take manual control staat in alle vier secties rechts in dezelfde rij onder de hoofdnavigatie. De knop neemt de output over en stopt een actieve playback of planning. Handmatige kleurwaarden kunnen daarbij op nul beginnen. Een bronwissel is dus iets anders dan tussen de hoofdtabbladen navigeren.",
+    "en": "Take manual control sits on the right of the same row below the main navigation in all four sections. It takes over the output and stops active playback or scheduling. Manual color values may start at zero. Switching sources is therefore different from navigating between the main tabs."
+  },
+  "chapter.3.block.6": {
+    "source": "Blackout en outputpreview",
+    "en": "Blackout and output preview"
+  },
+  "chapter.3.block.7": {
+    "source": "BLACKOUT ACTIVE betekent dat alle uitgaande DMX-kanalen nul zijn. BLACKOUT OFF betekent dat blackout uit staat. Druk op dezelfde knop om te wisselen. Tijdens blackout blijft de tijd van een chase, Movement of Show doorlopen.",
+    "en": "BLACKOUT ACTIVE means all outgoing DMX channels are zero. BLACKOUT OFF means blackout is disabled. Press the same button to toggle it. During blackout, the clock of a chase, Movement or Show continues to run."
+  },
+  "chapter.3.block.9": {
+    "source": "De outputpreview toont de verzonden waarden van de gekozen fixture, na dimmen en blackout. Het is geen terugmelding van de fysieke lamp. Klik op de preview voor details.",
+    "en": "The output preview shows the values sent to the selected fixture, after dimming and blackout. It is not feedback from the physical light. Click the preview for details."
+  },
+  "chapter.3.block.10": {
+    "source": "Wijzigen en bewaren",
+    "en": "Applying and saving changes"
+  },
+  "chapter.3.block.11": {
+    "source": "Add of Update past een editorformulier toe in het geheugen. Save library rechts naast de paginatitel bewaart alle toegepaste bibliotheekwijzigingen na herstart. Discard draft verwerpt alleen de nog niet toegepaste invoer. Dit werkt hetzelfde voor scenes, chases, Movements, Shows en pads.",
+    "en": "Add or Update applies an editor form in memory. Save library, to the right of the page title, keeps all applied library changes after a restart. Discard draft discards only input that has not yet been applied. This works the same way for scenes, chases, Movements, Shows and pads."
+  },
+  "chapter.3.block.12": {
+    "source": "De informatieknop naast een titel opent uitleg bij die pagina. Close of Escape sluit de uitleg.",
+    "en": "The information button beside a title opens help for that page. Close or Escape dismisses it."
+  },
+  "chapter.4.title": {
+    "source": "Fixtures en profielen instellen",
+    "en": "Setting up fixtures and profiles"
+  },
+  "chapter.4.block.0": {
+    "source": "De app moet weten welke lampen op welke DMX-kanalen zitten. Dat vastleggen heet patchen. Een profiel beschrijft de kanalen van een type lamp; een fixture koppelt dat profiel aan een naam en startadres. Een DMX-universe heeft 512 kanalen met waarden van 0 tot 255. Een lamp gebruikt meerdere kanalen, bijvoorbeeld voor dimmer, rood en een motorpositie. Het startadres bepaalt waar haar kanaalbereik begint.",
+    "en": "The app needs to know which lights use which DMX channels. Recording that assignment is called patching. A profile describes the channels of a lighting model; a fixture links that profile to a name and start address. A DMX universe has 512 channels with values from 0 to 255. A light uses several channels, for example for dimmer, red and a motor position. The start address determines where its channel range begins."
+  },
+  "chapter.4.block.1": {
+    "source": "Een fixture toevoegen",
+    "en": "Adding a fixture"
+  },
+  "chapter.4.block.2.0": {
+    "source": "Open Setup → Fixtures → Fixture patch. Kies een vrij Fixture slot en geef de lamp een herkenbare naam.",
+    "en": "Open Setup → Fixtures → Fixture patch. Choose an empty Fixture slot and give the light a recognizable name."
+  },
+  "chapter.4.block.2.1": {
+    "source": "Kies het profiel én de kanaalmodus die op de fysieke lamp zijn ingesteld. Een 4CH-profiel past niet bij dezelfde lamp in 7CH.",
+    "en": "Choose the profile and channel mode set on the physical light. A 4CH profile does not match the same light running in 7CH."
+  },
+  "chapter.4.block.2.2": {
+    "source": "Vul Start address in. Controleer of het volledige kanaalbereik vrij is.",
+    "en": "Enter Start address. Check that the entire channel range is free."
+  },
+  "chapter.4.block.2.3": {
+    "source": "Kies Update fixture en daarna Save library. Patchwijzigingen schakelen blackout in; controleer de opstelling voordat je die weer vrijgeeft.",
+    "en": "Choose Update fixture, then Save library. Patch changes enable blackout; check the rig before releasing it."
+  },
+  "chapter.4.block.4.0.0": {
+    "source": "Voorbeeld",
+    "en": "Example"
+  },
+  "chapter.4.block.4.0.1": {
+    "source": "Modus en startadres",
+    "en": "Mode and start address"
+  },
+  "chapter.4.block.4.0.2": {
+    "source": "Gebruikte kanalen",
+    "en": "Channels used"
+  },
+  "chapter.4.block.4.1.0.0": {
+    "source": "PAR",
+    "en": "PAR"
+  },
+  "chapter.4.block.4.1.0.1": {
+    "source": "7CH op adres 1",
+    "en": "7CH at address 1"
+  },
+  "chapter.4.block.4.1.0.2": {
+    "source": "1–7",
+    "en": "1–7"
+  },
+  "chapter.4.block.4.1.1.0": {
+    "source": "Donkey Kong 1",
+    "en": "Donkey Kong 1"
+  },
+  "chapter.4.block.4.1.1.1": {
+    "source": "26CH op adres 8",
+    "en": "26CH at address 8"
+  },
+  "chapter.4.block.4.1.1.2": {
+    "source": "8–33",
+    "en": "8–33"
+  },
+  "chapter.4.block.4.1.2.0": {
+    "source": "Donkey Kong 2, onafhankelijk",
+    "en": "Donkey Kong 2, independent"
+  },
+  "chapter.4.block.4.1.2.1": {
+    "source": "26CH op adres 34",
+    "en": "26CH at address 34"
+  },
+  "chapter.4.block.4.1.2.2": {
+    "source": "34–59",
+    "en": "34–59"
+  },
+  "chapter.4.block.5": {
+    "source": "Twee identieke Donkey Kongs die altijd synchroon moeten reageren kun je beide fysiek op 26CH en adres 8 zetten. In de app volstaat één fixture: beide lampen ontvangen dezelfde waarden. Wil je ze onafhankelijk bedienen, gebruik dan aparte adresbereiken en twee fixtures. De app accepteert geen overlappende fixturepatches.",
+    "en": "Two identical Donkey Kongs that should always respond together can both be physically set to 26CH and address 8. One fixture entry in the app is enough: both lights receive the same values. To control them independently, use separate address ranges and two fixture entries. The app does not accept overlapping fixture patches."
+  },
+  "chapter.4.block.6": {
+    "source": "Een profiel maken, kopiëren of importeren",
+    "en": "Creating, copying or importing a profile"
+  },
+  "chapter.4.block.7.0": {
+    "source": "Kies Profiles binnen Setup → Fixtures. Create profile begint leeg; Create copy maakt een bewerkbare kopie. Edit profile opent een eigen profiel. Ingebouwde profielen blijven alleen-lezen.",
+    "en": "Choose Profiles within Setup → Fixtures. Create profile starts empty; Create copy makes an editable copy. Edit profile opens a custom profile. Built-in profiles remain read-only."
+  },
+  "chapter.4.block.7.1": {
+    "source": "Importeer eventueel een profiel-JSON of QLC+ .qxf-bestand. Kies bij QLC+ exact de kanaalmodus en gebruik Review selected mode. Dit vult eerst alleen de editor.",
+    "en": "Optionally import a profile JSON or QLC+ .qxf file. For QLC+, choose the exact channel mode and use Review selected mode. This initially fills only the editor."
+  },
+  "chapter.4.block.7.2": {
+    "source": "Controleer kanaalvolgorde, functies, defaults en waardebereiken met de apparaathandleiding. Position bevat eindpunten en eventueel een fine-kanaal; RGB/W-groepen houden verschillende kleursecties gescheiden.",
+    "en": "Check channel order, functions, defaults and value ranges against the device manual. Position contains endpoints and an optional fine channel; RGB/W groups keep separate color sections apart."
+  },
+  "chapter.4.block.7.3": {
+    "source": "Vink de reviewbevestiging pas na controle aan. Add profile of Update profile past toe. Save library bewaart. Met Add a fixture with this profile maak je daarna de fysieke fixture aan.",
+    "en": "Tick the review confirmation only after checking. Add profile or Update profile applies the profile. Save library saves it. Then use Add a fixture with this profile to add the physical fixture."
+  },
+  "chapter.4.block.9": {
+    "source": "Er zijn acht fixtureposities en vier eigen profielposities, met maximaal 32 kanalen per eigen profiel. Ondersteunde Pan/Tilt-fineparen kunnen uit QLC+ worden overgenomen. Conditionele Alias en ActsOn-afhankelijkheden zijn niet ondersteund. Een profielimport start geen lichtoutput.",
+    "en": "There are eight fixture slots and four custom profile slots, with up to 32 channels per custom profile. Supported Pan/Tilt fine pairs can be imported from QLC+. Conditional Alias and ActsOn dependencies are not supported. Importing a profile does not start light output."
+  },
+  "chapter.5.title": {
+    "source": "Kleuren en kanalen bedienen",
+    "en": "Controlling colors and channels"
+  },
+  "chapter.5.block.0.0": {
+    "source": "Open Operate en kies Take manual control wanneer een andere bron actief is.",
+    "en": "Open Operate and choose Take manual control if another source is active."
+  },
+  "chapter.5.block.0.1": {
+    "source": "Kies de fixture die je wilt controleren. Zet de fysieke lamp in dezelfde DMX-modus als het gekozen profiel.",
+    "en": "Choose the fixture you want to check. Set the physical light to the same DMX mode as the selected profile."
+  },
+  "chapter.5.block.0.2": {
+    "source": "Kies bij een lamp met meerdere kleursecties de gewenste RGB/RGBW-groep. All color groups wijzigt die groepen samen.",
+    "en": "For a light with multiple color sections, choose the RGB/RGBW group you want. All color groups changes those groups together."
+  },
+  "chapter.5.block.0.3": {
+    "source": "Stel een kleur in met de picker, kleurknoppen of faders. Geef blackout vrij om de output te bekijken.",
+    "en": "Set a color using the picker, color buttons or faders. Release blackout to see the output."
+  },
+  "chapter.5.block.3": {
+    "source": "Kleur, helderheid en andere functies",
+    "en": "Color, intensity and other functions"
+  },
+  "chapter.5.block.4": {
+    "source": "De kleurpicker verandert de beschikbare kleurkanalen van de gekozen groep. Wit is bij RGBW een apart kanaal. Manual intensity schaalt geschikte dimmer- of kleurkanalen van gepatchte fixtures in Manual; het is geen universele grand master voor Art-Net of playback.",
+    "en": "The color picker changes the available color channels of the selected group. White is a separate channel on RGBW fixtures. Manual intensity scales compatible dimmer or color channels of patched fixtures in Manual; it is not a universal grand master for Art-Net or playback."
+  },
+  "chapter.5.block.7": {
+    "source": "De betekenis van 0–255 hangt af van de functie. Nul kan een kleur uitschakelen, maar bij een motor een bepaalde positie betekenen. Kijk bij macro’s en effecten naar de waardebereiken in het profiel.",
+    "en": "The meaning of 0–255 depends on the function. Zero may turn a color off, but represent a particular position for a motor. For macros and effects, check the value ranges in the profile."
+  },
+  "chapter.5.block.8": {
+    "source": "Andere functies bedien je met de benoemde kanalen van de fixture. Een rookmachine kan bijvoorbeeld één kanaal voor de hoeveelheid rook hebben. Dit kanaal is geen RGB-kleur of dimmer.",
+    "en": "Control other functions through the named fixture channels. A fog machine, for example, may have one channel for fog output. That channel is not an RGB color or dimmer."
+  },
+  "chapter.5.block.10": {
+    "source": "Kleurpresets bewaren",
+    "en": "Saving color presets"
+  },
+  "chapter.5.block.11.0": {
+    "source": "Open Program → Color presets en kies een presetpositie.",
+    "en": "Open Program → Color presets and choose a preset slot."
+  },
+  "chapter.5.block.11.1": {
+    "source": "Voer een naam en RGBW-waarden in, of kopieer de huidige kleur met Use current faders.",
+    "en": "Enter a name and RGBW values, or copy the current color with Use current faders."
+  },
+  "chapter.5.block.11.2": {
+    "source": "Kies Update preset en Save library. De presetknop in Operate gebruikt daarna deze naam en kleur.",
+    "en": "Choose Update preset and Save library. The preset button in Operate then uses that name and color."
+  },
+  "chapter.5.block.14": {
+    "source": "Een preset is een snelle handmatige kleurkeuze voor de gekozen fixturegroep. Wil je die kleur als onderdeel van een chase of Show gebruiken, neem hem dan op in een scene.",
+    "en": "A preset is a quick manual color choice for the selected fixture group. To use that color in a chase or Show, record it in a scene."
+  },
+  "chapter.5.block.15": {
+    "source": "Ayra in 7CH",
+    "en": "Ayra in 7CH"
+  },
+  "chapter.5.block.16": {
+    "source": "Fixture dimmer regelt de lamphelderheid. Strobe en interne programma’s kunnen de losse RGBW-waarden beïnvloeden. Controleer hun standen als je gekozen kleur niet zichtbaar is. Gebruik de 4CH/7CH-conversie bij de Ayra-instellingen in Setup alleen wanneer de fysieke lampmodus overeenkomt.",
+    "en": "Fixture dimmer controls the light intensity. Strobe and internal programs can affect the individual RGBW values. Check their settings if your selected color is not visible. Use the 4CH/7CH conversion in the Ayra settings under Setup only when the physical channel mode matches."
+  },
+  "chapter.6.title": {
+    "source": "Scenes opnemen en kanalen kiezen",
+    "en": "Recording scenes and selecting channels"
+  },
+  "chapter.6.block.0": {
+    "source": "Een scene bewaart waarden van de kanalen die je aanvinkt. De selectie is even belangrijk als de waarde: ook een opgenomen nulwaarde bestuurt dat kanaal. Ongekozen kanalen blijven bij een losse scene ongemoeid.",
+    "en": "A scene stores values for the channels you tick. The selection matters as much as the value: a recorded zero also controls that channel. Unselected channels remain untouched when you play an individual scene."
+  },
+  "chapter.6.block.1": {
+    "source": "Een vaste scene opnemen",
+    "en": "Recording a fixed scene"
+  },
+  "chapter.6.block.2.0": {
+    "source": "Stel de gewenste waarden in Operate in. Gebruik Manual en geef blackout vrij voordat je de scene opneemt.",
+    "en": "Set the desired values in Operate. Use Manual and release blackout before recording the scene."
+  },
+  "chapter.6.block.2.1": {
+    "source": "Open Program → Scenes, kies een leeg Scene slot en voer een naam in.",
+    "en": "Open Program → Scenes, choose an empty Scene slot and enter a name."
+  },
+  "chapter.6.block.2.2": {
+    "source": "Kies bij Record channels welke kanalen bij deze scene horen. All channels maakt een complete scene; None maakt de selectie leeg. Een lege selectie kun je niet opnemen.",
+    "en": "Under Record channels, choose which channels belong to this scene. All channels creates a complete scene; None clears the selection. You cannot record an empty selection."
+  },
+  "chapter.6.block.2.3": {
+    "source": "Kies Add scene. Bij een bestaand slot heet de knop Update scene en neemt die de huidige output opnieuw op voor de gekozen kanalen.",
+    "en": "Choose Add scene. For an existing slot, the button is called Update scene and records the current output again for the selected channels."
+  },
+  "chapter.6.block.2.4": {
+    "source": "Kies Save library om de scene na herstart te behouden.",
+    "en": "Choose Save library to keep the scene after a restart."
+  },
+  "chapter.6.block.5": {
+    "source": "Wat bewaar je samen?",
+    "en": "What do you store together?"
+  },
+  "chapter.6.block.7": {
+    "source": "In deze twee complete scenes zijn beide lampen opgenomen. Links rood bewaart links rood en rechts uit; Rechts blauw bewaart links uit en rechts blauw. Voor de volgende voorbeelden gaan we juist kleur en beweging apart opnemen.",
+    "en": "Both lights are included in these two complete scenes. Links rood stores left red and right off; Rechts blauw stores left off and right blue. For the next examples, we will record color and movement separately."
+  },
+  "chapter.6.block.8": {
+    "source": "Een opgeslagen scene controleren of wijzigen",
+    "en": "Checking or changing a saved scene"
+  },
+  "chapter.6.block.9": {
+    "source": "Selecteer de scene: Saved toont de opgeslagen waarden, Live de huidige output. Send scene speelt de opname af. Update scene neemt opnieuw op; Discard draft verwerpt je invoer. Wijzigingen werken door in gekoppelde chases en Shows. De app weigert wijzigingen die een chase ongelijksoortige kanaalselecties geven of acties in een Show laten overlappen. Maak dan een nieuwe scene in een vrij slot en pas eerst de gekoppelde chase of Show aan.",
+    "en": "Select the scene: Saved shows the stored values; Live shows the current output. Send scene plays the recording. Update scene records again; Discard draft discards your input. Changes affect linked chases and Shows. The app rejects changes that give a chase inconsistent channel selections or cause actions in a Show to overlap. In that case, create a new scene in an empty slot and first update the linked chase or Show."
+  },
+  "chapter.6.block.10": {
+    "source": "Kleur, beweging en strobe scheiden",
+    "en": "Separating color, movement and strobe"
+  },
+  "chapter.6.block.11.0.0": {
+    "source": "Scene voor",
+    "en": "Scene for"
+  },
+  "chapter.6.block.11.0.1": {
+    "source": "Neem op",
+    "en": "Record"
+  },
+  "chapter.6.block.11.0.2": {
+    "source": "Laat buiten de selectie",
+    "en": "Leave unselected"
+  },
+  "chapter.6.block.11.1.0.0": {
+    "source": "Kleur",
+    "en": "Color"
+  },
+  "chapter.6.block.11.1.0.1": {
+    "source": "RGB/RGBW + fixture-dimmer",
+    "en": "RGB/RGBW + fixture dimmer"
+  },
+  "chapter.6.block.11.1.0.2": {
+    "source": "Posities; strobe",
+    "en": "Positions; strobe"
+  },
+  "chapter.6.block.11.1.1.0": {
+    "source": "Beweging",
+    "en": "Movement"
+  },
+  "chapter.6.block.11.1.1.1": {
+    "source": "Posities + fine-kanalen",
+    "en": "Positions + fine channels"
+  },
+  "chapter.6.block.11.1.1.2": {
+    "source": "Kleur; dimmer; strobe; macro",
+    "en": "Color; dimmer; strobe; macro"
+  },
+  "chapter.6.block.11.1.2.0": {
+    "source": "Strobe",
+    "en": "Strobe"
+  },
+  "chapter.6.block.11.1.2.1": {
+    "source": "Strobekanalen",
+    "en": "Strobe channels"
+  },
+  "chapter.6.block.11.1.2.2": {
+    "source": "Kleur; dimmer; posities",
+    "en": "Color; dimmer; positions"
+  },
+  "chapter.6.block.12": {
+    "source": "Gebruik Color, Movement of Strobe als begin en controleer de vinkjes per fixture. Snelheid en continue rotatie zijn geen vaste posities. All channels overlapt iedere andere Show-actie.",
+    "en": "Use Color, Movement or Strobe as a starting point and check the selections for each fixture. Speed and continuous rotation are not fixed positions. All channels overlaps every other Show action."
+  },
+  "chapter.7.title": {
+    "source": "Chases samenstellen",
+    "en": "Building chases"
+  },
+  "chapter.7.block.0": {
+    "source": "Een chase speelt scenes achter elkaar met Fade en Hold. Maak eerst de scenes die je wilt afwisselen. Alle stappen van één chase moeten dezelfde kanalen bevatten; anders is niet duidelijk wat een overgang moet besturen.",
+    "en": "A chase plays scenes in sequence with Fade and Hold. Create the scenes you want to alternate first. Every step in one chase must include the same channels; otherwise a transition would have no consistent set of channels to control."
+  },
+  "chapter.7.block.1": {
+    "source": "Een kleur-chase maken",
+    "en": "Creating a color chase"
+  },
+  "chapter.7.block.2.0": {
+    "source": "Maak bijvoorbeeld een blauwe en een amberkleurige scene. Neem in beide exact dezelfde kleur- en dimmerkanalen op.",
+    "en": "Create a blue and an amber scene, for example. Record exactly the same color and dimmer channels in both."
+  },
+  "chapter.7.block.2.1": {
+    "source": "Open Program → Chases. Kies een leeg Chase slot en geef een naam, bijvoorbeeld Color cycle.",
+    "en": "Open Program → Chases. Choose an empty Chase slot and enter a name, such as Color cycle."
+  },
+  "chapter.7.block.2.2": {
+    "source": "Kies + Add scene onder de laatste stap. Selecteer de eerste scene en vul Fade en Hold in. Voeg daarna de volgende scene toe.",
+    "en": "Choose + Add scene below the last step. Select the first scene and enter Fade and Hold. Then add the next scene."
+  },
+  "chapter.7.block.2.3": {
+    "source": "Stel Loops in. 0 herhaalt onbeperkt; een positief aantal speelt zoveel rondes.",
+    "en": "Set Loops. 0 repeats indefinitely; a positive number plays that many rounds."
+  },
+  "chapter.7.block.2.4": {
+    "source": "Kies Update chase en Save library. Start chase speelt de toegepaste versie af vanuit Manual.",
+    "en": "Choose Update chase and Save library. Start chase plays the applied version from Manual."
+  },
+  "chapter.7.block.4.0.0": {
+    "source": "Instelling",
+    "en": "Setting"
+  },
+  "chapter.7.block.4.0.1": {
+    "source": "Betekenis",
+    "en": "Meaning"
+  },
+  "chapter.7.block.4.1.0.0": {
+    "source": "Fade",
+    "en": "Fade"
+  },
+  "chapter.7.block.4.1.0.1": {
+    "source": "Overgang naar de scene van deze stap. Kleur- en dimmerkanalen met Fade ingeschakeld in het profiel worden geïnterpoleerd. Andere kanalen schakelen aan het einde van de fade.",
+    "en": "Transition to the scene in this step. Color and dimmer channels with Fade enabled in the profile are interpolated. Other channels switch at the end of the fade."
+  },
+  "chapter.7.block.4.1.1.0": {
+    "source": "Hold",
+    "en": "Hold"
+  },
+  "chapter.7.block.4.1.1.1": {
+    "source": "Tijd dat de scene daarna blijft staan.",
+    "en": "How long the scene stays after the transition."
+  },
+  "chapter.7.block.4.1.2.0": {
+    "source": "Loops",
+    "en": "Loops"
+  },
+  "chapter.7.block.4.1.2.1": {
+    "source": "Aantal rondes; 0 betekent onbeperkt. Binnen een Show herhaalt de chase gedurende de hele stapduur, ongeacht deze instelling.",
+    "en": "Number of rounds; 0 means unlimited. Within a Show, the chase repeats for the entire step duration regardless of this setting."
+  },
+  "chapter.7.block.5": {
+    "source": "Hier besturen beide stappen alleen de gekozen kleur- en dimmerkanalen. De positiekanalen blijven vrij voor een bewegingschase of Movement naast deze kleur-chase in een Show.",
+    "en": "Here, both steps control only the selected color and dimmer channels. Position channels remain free for a movement chase or Movement alongside this color chase in a Show."
+  },
+  "chapter.7.block.6": {
+    "source": "Posities en een Movement",
+    "en": "Positions and a Movement"
+  },
+  "chapter.7.block.7": {
+    "source": "Een bewegingschase gebruikt scenes met dezelfde positiekanalen, bijvoorbeeld zes armposities omhoog en een waaierstand. Positiekanalen krijgen niet automatisch een vloeiende chase-fade. Gebruik voor een doorlopende golf of een gelijkmatige heen-en-weerbeweging de Movement-generator uit het volgende hoofdstuk.",
+    "en": "A movement chase uses scenes with the same position channels, for example six arm positions pointing up and a fan position. Position channels do not automatically receive a smooth chase fade. For a continuous wave or an even back-and-forth motion, use the Movement generator in the next chapter."
+  },
+  "chapter.7.block.8": {
+    "source": "Afspelen en opnemen in een Show",
+    "en": "Playback and use in a Show"
+  },
+  "chapter.7.block.9": {
+    "source": "Pause en Resume bevriezen en hervatten de chase-tijd. Een gewone chase die klaar is houdt zijn laatste scene vast tot hij wordt gestopt. Een Show bepaalt zelf hoelang die chase in een stap speelt en beëindigt hem bij de volgende stap.",
+    "en": "Pause and Resume freeze and resume the chase clock. A normal chase that has finished holds its last scene until stopped. A Show determines how long that chase plays within a step and ends it at the next step."
+  },
+  "chapter.7.block.11": {
+    "source": "Je kunt Color cycle rechtstreeks aan een Live-pad toewijzen, of hem straks als kleuractie in een Show kiezen. De Show verwijst naar de chase; hij maakt geen aparte kopie.",
+    "en": "You can assign Color cycle directly to a Live pad, or select it later as a color action in a Show. The Show refers to the chase; it does not create a separate copy."
+  },
+  "chapter.8.title": {
+    "source": "Movements instellen",
+    "en": "Setting up Movements"
+  },
+  "chapter.8.block.0": {
+    "source": "Een Movement berekent doorlopende beweging op de positiekanalen van een fixture. Je hoeft daarvoor niet voor ieder tussenpunt een scene te maken. Het profiel bepaalt welke kanalen positie zijn en welke fine-kanalen eraan gekoppeld zijn.",
+    "en": "A Movement calculates continuous motion on the position channels of a fixture. You do not need a scene for every intermediate point. The profile determines which channels represent position and which fine channels are linked to them."
+  },
+  "chapter.8.block.1.0": {
+    "source": "Open Program → Movement. Kies een slot, naam en een fixture met een gecontroleerd profiel en positiekanalen. Ontbreken de kanalen, controleer dan Position en de reviewbevestiging onder Setup → Fixtures → Profiles.",
+    "en": "Open Program → Movement. Choose a slot, name and fixture with a reviewed profile and position channels. If channels are missing, check Position and the review confirmation under Setup → Fixtures → Profiles."
+  },
+  "chapter.8.block.1.1": {
+    "source": "Kies Wave, Together of Alternating. Wave gebruikt de gekozen kanaalvolgorde; Together beweegt gelijk; Alternating zet om en om een halve cyclus verschil.",
+    "en": "Choose Wave, Together or Alternating. Wave uses the selected channel order; Together moves all channels in phase; Alternating offsets every other channel by half a cycle."
+  },
+  "chapter.8.block.1.2": {
+    "source": "Stel From en To in binnen het positiebereik uit het profiel. Cycle time is de tijd voor heen én terug, van 0,5 tot 120 seconden. De preview op het scherm stuurt geen DMX.",
+    "en": "Set From and To within the position range defined by the profile. Cycle time is the time for a complete trip there and back, from 0.5 to 120 seconds. The screen preview sends no DMX."
+  },
+  "chapter.8.block.1.3": {
+    "source": "Onder Channels & advanced kies en orden je kanalen. Met Own endpoints krijgt een as eigen eindpunten of een omgekeerde richting.",
+    "en": "Under Channels & advanced, select and order channels. Own endpoints gives an axis its own endpoints or a reversed direction."
+  },
+  "chapter.8.block.1.4": {
+    "source": "Preview on lights draait de draft tien seconden en houdt daarna de laatste positie. Add/Update movement past toe; Save library bewaart. Assign to pad opent dezelfde pad-editor als elders.",
+    "en": "Preview on lights runs the draft for ten seconds and then holds the last position. Add/Update movement applies it; Save library saves it. Assign to pad opens the same pad editor used elsewhere."
+  },
+  "chapter.8.block.2": {
+    "source": "Bij de Donkey Kong-armen in deze opstelling is 127 verticaal en zijn 0 en 255 horizontaal aan verschillende kanten. Met bijvoorbeeld 40 tot 127 beweeg je maar aan één kant. Voor andere apparaten kunnen de fysieke hoeken anders zijn; gebruik hun kanaaltabel.",
+    "en": "For the Donkey Kong arms in this rig, 127 is upright and 0 and 255 are horizontal on opposite sides. Using 40 to 127, for example, moves on only one side. Physical angles may differ on other devices; use their channel chart."
+  },
+  "chapter.8.block.4": {
+    "source": "Een Movement-pad houdt bij uitschakelen de laatste posities. Stop output en blackout zetten wel alle kanalen nul. Bewegingschases zijn gewone chases met opgenomen posities; een Movement is een berekend effect. Beide kunnen in een Show worden gecombineerd met kleur.",
+    "en": "A Movement pad holds its last positions when turned off. Stop output and blackout do set all channels to zero. Movement chases are ordinary chases with recorded positions; a Movement is a calculated effect. Both can be combined with color in a Show."
+  },
+  "chapter.9.title": {
+    "source": "Shows samenstellen",
+    "en": "Building Shows"
+  },
+  "chapter.9.block.0": {
+    "source": "In het overzicht aan het begin staat een Show van vier minuten. Nu de losse scenes, chases en Movements klaar zijn, bouw je die tijdlijn. Gebruik Color cycle voor kleur en Slow move voor opgenomen beweging, of New wave voor berekende beweging.",
+    "en": "The opening overview describes a four-minute Show. Once the individual scenes, chases and Movements are ready, build that timeline. Use Color cycle for color and Slow move for recorded movement, or New wave for calculated movement."
+  },
+  "chapter.9.block.1": {
+    "source": "Een Show bestaat uit opeenvolgende stappen. Binnen één stap kunnen maximaal vier acties tegelijk lopen: Scenes, Chases of Movements. De speelduur hoort bij de stap, niet bij iedere actie afzonderlijk.",
+    "en": "A Show consists of consecutive steps. Up to four actions can run together within a step: Scenes, Chases or Movements. Playback duration belongs to the step, not to each individual action."
+  },
+  "chapter.9.block.2.0": {
+    "source": "Open Program → Shows. Kies een leeg Show-slot, geef een naam en kies + Add step. Vul de duur in minuten en seconden in.",
+    "en": "Open Program → Shows. Choose an empty Show slot, enter a name and choose + Add step. Enter the duration in minutes and seconds."
+  },
+  "chapter.9.block.2.1": {
+    "source": "Kies de eerste actie, bijvoorbeeld Chase → Color cycle. Klik + Add action binnen dezelfde stap en kies Chase → Slow move of Movement → New wave.",
+    "en": "Choose the first action, for example Chase → Color cycle. Click + Add action within the same step and choose Chase → Slow move or Movement → New wave."
+  },
+  "chapter.9.block.4": {
+    "source": "Beide acties beginnen tegelijk en lopen gedurende de hele stap. Je kunt daarnaast een dimmer- of stroboscene toevoegen zolang die eigen kanalen gebruikt. Zero-waarden horen ook bij de selectie: een complete scene met alle kanalen overlapt dus elke andere actie.",
+    "en": "Both actions start together and run for the whole step. You can also add a dimmer or strobe scene as long as it uses separate channels. Zero values are part of the selection too: a complete scene covering all channels therefore overlaps every other action."
+  },
+  "chapter.9.block.5": {
+    "source": "Overlappende kanalen oplossen",
+    "en": "Resolving overlapping channels"
+  },
+  "chapter.9.block.6": {
+    "source": "De melding onder de stap noemt de acties en DMX-kanalen die overlappen. Add/Update show blijft dan uitgeschakeld. Gebruik acties met verschillende kanaalselecties. Maak zo nodig in een vrij slot een nieuwe scene, chase of Movement met de juiste kanalen en kies die hier. Rechtstreeks wijzigen van een gebruikte selectie kan worden geweigerd als daardoor een gekoppelde chase of Show ongeldig wordt. Een actie verwijderen kan met × naast die actie; × bovenaan verwijdert de hele stap.",
+    "en": "The message below the step lists the overlapping actions and DMX channels. Add/Update show remains disabled. Use actions with different channel selections. If necessary, create a new scene, chase or Movement with the right channels in an empty slot and select it here. Directly changing a selection already in use may be rejected if it makes a linked chase or Show invalid. Remove an action with × beside it; × at the top removes the whole step."
+  },
+  "chapter.9.block.8": {
+    "source": "Volgende stappen en bewaren",
+    "en": "Adding steps and saving"
+  },
+  "chapter.9.block.9.0": {
+    "source": "Voeg met + Add step onder de laatste stap een volgend deel toe. Bijvoorbeeld twee minuten Color cycle + Slow move, daarna één minuut Blue + Wave, en ten slotte één minuut een vaste eindscene. De totale duur is vier minuten.",
+    "en": "Use + Add step below the last step to add the next section. For example, two minutes of Color cycle + Slow move, then one minute of Blue + Wave, and finally one minute of a fixed final scene. The total duration is four minutes."
+  },
+  "chapter.9.block.9.1": {
+    "source": "Met de pijlen verplaats je een hele stap inclusief zijn acties. Er zijn vier Shows, maximaal zestien stappen per Show en vier acties per stap. Een stap duurt één seconde tot zestig minuten.",
+    "en": "The arrows move a whole step including its actions. There are four Shows, with up to sixteen steps per Show and four actions per step. A step lasts from one second to sixty minutes."
+  },
+  "chapter.9.block.9.2": {
+    "source": "Add show of Update show past toe. Save library rechts naast de titel bewaart na herstart. Discard draft verwerpt alleen het nog niet toegepaste formulier.",
+    "en": "Add show or Update show applies the changes. Save library, to the right of the title, keeps them after a restart. Discard draft discards only the form that has not yet been applied."
+  },
+  "chapter.9.block.10": {
+    "source": "Stappen wisselen direct, zonder overgang tussen de stappen. Iedere nieuwe stap start zijn acties opnieuw. Chases herhalen op 100% snelheid tot de stap eindigt, ook wanneer hun eigen Loops op 1 staat. Movements gebruiken hun eigen cyclustijd. Kanalen die in de nieuwe stap ontbreken gaan naar nul. Aan het einde van de Show gaat alle output naar nul. De Show herhaalt niet automatisch.",
+    "en": "Steps switch directly, with no transition between steps. Each new step starts its actions again. Chases repeat at 100% speed until the step ends, even if their own Loops is set to 1. Movements use their own cycle time. Channels not included in the new step go to zero. At the end of the Show, all output goes to zero. The Show does not repeat automatically."
+  },
+  "chapter.9.block.11": {
+    "source": "De Show starten",
+    "en": "Starting the Show"
+  },
+  "chapter.9.block.12": {
+    "source": "Start show neemt alle output over en vervangt actieve Live-pads. Pause/Resume bevriest de gezamenlijke tijd; effecten in de lamp zelf kunnen fysiek blijven bewegen. Stop output zet alles op nul. De volgende hoofdstukken behandelen starten via een pad en met Schedule.",
+    "en": "Start show takes over all output and replaces active Live pads. Pause/Resume freezes the shared clock; effects generated inside a light may keep moving physically. Stop output sets everything to zero. The following chapters cover starting from a pad and with Schedule."
+  },
+  "chapter.10.title": {
+    "source": "Live-pads instellen en gebruiken",
+    "en": "Setting up and using Live pads"
+  },
+  "chapter.10.block.0": {
+    "source": "Live is het scherm voor tijdens het gebruik. Een pad kan een scene, chase, Movement of hele Show starten. Je programmeert de toewijzing onder Program → Pads; daarna bedien je vooral de matrix.",
+    "en": "Live is the screen for operating during use. A pad can launch a scene, chase, Movement or whole Show. Set up assignments under Program → Pads; afterwards, you mainly use the matrix."
+  },
+  "chapter.10.block.1": {
+    "source": "Een pad toewijzen",
+    "en": "Assigning a pad"
+  },
+  "chapter.10.block.2.0": {
+    "source": "Gebruik Assign to pad bij de scene, chase, Movement of Show. Je kunt ook Program → Pads openen en zelf een pad kiezen.",
+    "en": "Use Assign to pad beside the scene, chase, Movement or Show. You can also open Program → Pads and choose a pad yourself."
+  },
+  "chapter.10.block.2.1": {
+    "source": "Kies bij Action het type en bij de itemkeuze het gewenste onderdeel, bijvoorbeeld Show → Birthday. Pad name mag leeg blijven om de naam van dat onderdeel te volgen.",
+    "en": "Under Action, choose the type, then select the item, for example Show → Birthday. Leave Pad name empty to follow the name of that item."
+  },
+  "chapter.10.block.2.2": {
+    "source": "Kies een herkenbare Pad color, klik Update pad en daarna Save library. Bij volle pads vraagt Assign to pad eerst welke toewijzing je wilt vervangen.",
+    "en": "Choose a recognizable Pad color, click Update pad, then Save library. If all pads are assigned, Assign to pad first asks which assignment you want to replace."
+  },
+  "chapter.10.block.4": {
+    "source": "De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de opgeslagen lichtkleur berekend.",
+    "en": "The pad color is an identification color you choose. It is not automatically calculated from the stored lighting color."
+  },
+  "chapter.10.block.5": {
+    "source": "Controleren vóór gebruik",
+    "en": "Checking before use"
+  },
+  "chapter.10.block.6.0": {
+    "source": "Test iedere fixture apart en controleer kanaalmodus en adres.",
+    "en": "Test each fixture separately and check its channel mode and address."
+  },
+  "chapter.10.block.6.1": {
+    "source": "Test de belangrijkste scenes, chases, Movements en de volledige Show, inclusief een volgende stap en het einde op nul.",
+    "en": "Test the main scenes, chases, Movements and the complete Show, including a step change and the ending at zero."
+  },
+  "chapter.10.block.6.2": {
+    "source": "Werk drafts bij of verwerp ze, kies Save library en download een actuele backup.",
+    "en": "Apply or discard drafts, choose Save library and download a current backup."
+  },
+  "chapter.10.block.6.3": {
+    "source": "Controleer de bron, verbinding, blackoutstatus en stopbediening. Voor een kalenderstart controleer je ook klok, starttijd en Armed.",
+    "en": "Check the source, connection, blackout status and stop controls. For a calendar start, also check the clock, start time and Armed."
+  },
+  "chapter.10.block.7": {
+    "source": "Een pad aan en uit zetten",
+    "en": "Turning a pad on and off"
+  },
+  "chapter.10.block.8.0": {
+    "source": "Open Live. Neem bewust Manual over als Art-Net of een andere bron nog de uitgang bestuurt.",
+    "en": "Open Live. Deliberately take Manual control if Art-Net or another source still controls the output."
+  },
+  "chapter.10.block.8.1": {
+    "source": "Druk eenmaal op een pad om te starten. Een gevulde pad met ON is actief. Druk opnieuw op dezelfde pad om hem uit te zetten.",
+    "en": "Press a pad once to start. A filled pad marked ON is active. Press the same pad again to turn it off."
+  },
+  "chapter.10.block.11.0.0": {
+    "source": "Status",
+    "en": "Status"
+  },
+  "chapter.10.block.11.0.1": {
+    "source": "Betekenis",
+    "en": "Meaning"
+  },
+  "chapter.10.block.11.1.0.0": {
+    "source": "OFF",
+    "en": "OFF"
+  },
+  "chapter.10.block.11.1.0.1": {
+    "source": "De pad is toegewezen, maar niet actief.",
+    "en": "The pad is assigned but inactive."
+  },
+  "chapter.10.block.11.1.1.0": {
+    "source": "ON / PLAYING",
+    "en": "ON / PLAYING"
+  },
+  "chapter.10.block.11.1.1.1": {
+    "source": "De playback speelt. Een actieve Show-pad toont SHOW.",
+    "en": "Playback is running. An active Show pad displays SHOW."
+  },
+  "chapter.10.block.11.1.2.0": {
+    "source": "ON / PAUSED",
+    "en": "ON / PAUSED"
+  },
+  "chapter.10.block.11.1.2.1": {
+    "source": "De playbacktijd staat stil.",
+    "en": "The playback clock is frozen."
+  },
+  "chapter.10.block.11.1.3.0": {
+    "source": "ON / HOLDING",
+    "en": "ON / HOLDING"
+  },
+  "chapter.10.block.11.1.3.1": {
+    "source": "Een gewone chase is klaar en houdt zijn laatste scene vast.",
+    "en": "An ordinary chase has finished and is holding its last scene."
+  },
+  "chapter.10.block.11.1.4.0": {
+    "source": "ON met BLACKOUT",
+    "en": "ON with BLACKOUT"
+  },
+  "chapter.10.block.11.1.4.1": {
+    "source": "De playback is actief, maar alle DMX-output is nul.",
+    "en": "Playback is active, but all DMX output is zero."
+  },
+  "chapter.10.block.12": {
+    "source": "Losse pads combineren of een Show starten",
+    "en": "Combining individual pads or starting a Show"
+  },
+  "chapter.10.block.13": {
+    "source": "Maximaal vier losse scene-, chase- of Movement-pads kunnen samen spelen als hun kanalen niet overlappen. Een nieuwe pad stopt elke playback waarmee hij ook maar één kanaal deelt; andere playbacks lopen door. Hij schrijft alleen zijn eigen kanalen. Overige kanalen van een vervangen playback houden hun laatste waarde. Stop output wist ook die achtergebleven waarden. Druk bijvoorbeeld opnieuw op de strobepad om alleen strobe uit te zetten.",
+    "en": "Up to four individual scene, chase or Movement pads can play together if their channels do not overlap. A new pad stops every playback with which it shares even one channel; other playbacks continue. It writes only its own channels. Remaining channels of a replaced playback hold their last value. Stop output clears those leftover values too. For example, press the strobe pad again to turn off only strobe."
+  },
+  "chapter.10.block.15": {
+    "source": "Een Show-pad neemt alle output over en gebruikt de acties van zijn eigen stappen. Andere scene-/chase-/Movement-pads zijn tijdens de Show uitgeschakeld. Een andere Show-pad vervangt de huidige Show.",
+    "en": "A Show pad takes over all output and uses the actions in its own steps. Other scene/chase/Movement pads are disabled during the Show. Another Show pad replaces the current Show."
+  },
+  "chapter.10.block.16": {
+    "source": "Pauzeren, stoppen en blackout",
+    "en": "Pause, stop and blackout"
+  },
+  "chapter.10.block.18.0.0": {
+    "source": "Bediening",
+    "en": "Control"
+  },
+  "chapter.10.block.18.0.1": {
+    "source": "Werking",
+    "en": "Behavior"
+  },
+  "chapter.10.block.18.1.0.0": {
+    "source": "Pause all / Resume all",
+    "en": "Pause all / Resume all"
+  },
+  "chapter.10.block.18.1.0.1": {
+    "source": "Bevriest/hervat de tijd van lopende chases, Movements of de Show.",
+    "en": "Freezes/resumes the clock of running chases, Movements or the Show."
+  },
+  "chapter.10.block.18.1.1.0": {
+    "source": "Restart all",
+    "en": "Restart all"
+  },
+  "chapter.10.block.18.1.1.1": {
+    "source": "Begint actieve playbacks opnieuw. Een Show begint bij stap 1.",
+    "en": "Starts active playbacks again. A Show begins at step 1."
+  },
+  "chapter.10.block.18.1.2.0": {
+    "source": "Stop output",
+    "en": "Stop output"
+  },
+  "chapter.10.block.18.1.2.1": {
+    "source": "Stopt playback en zet alle 512 DMX-kanalen op nul.",
+    "en": "Stops playback and sets all 512 DMX channels to zero."
+  },
+  "chapter.10.block.18.1.3.0": {
+    "source": "Blackout",
+    "en": "Blackout"
+  },
+  "chapter.10.block.18.1.3.1": {
+    "source": "Houdt output op nul zonder de playbacktijd stil te zetten.",
+    "en": "Holds output at zero without freezing the playback clock."
+  },
+  "chapter.10.block.19": {
+    "source": "Een losse scene of chase uitzetten maakt haar kanalen nul; eerdere waarden keren niet terug. Een losse Movement houdt bij uitzetten de laatste posities vast. Apparaten met interne rotatie of programma’s kunnen tijdens Pause fysiek blijven bewegen.",
+    "en": "Turning off an individual scene or chase zeros its channels; previous values do not return. An individual Movement holds its last positions when turned off. Devices with internal rotation or programs may keep moving physically during Pause."
+  },
+  "chapter.10.block.20": {
+    "source": "Alle pads leegmaken",
+    "en": "Clearing all pads"
+  },
+  "chapter.10.block.21": {
+    "source": "Open Program → Pads en kies Clear all pads naast de kaarttitel. Stop eerst playback en werk drafts bij of verwerp ze. Bevestig het wissen en kies Save library. Alleen de toewijzingen verdwijnen; scenes, chases, Movements en Shows blijven bestaan.",
+    "en": "Open Program → Pads and choose Clear all pads beside the card title. Stop playback first and apply or discard drafts. Confirm the clear action and choose Save library. Only assignments are removed; scenes, chases, Movements and Shows remain."
+  },
+  "chapter.10.block.23": {
+    "source": "Disconnected zegt dat de browser geen actuele status heeft, niet dat de controller is gestopt. Lokale playback kan doorlopen. Een browser sluiten of van tab wisselen is geen stopcommando.",
+    "en": "Disconnected means the browser has no current status, not that the controller has stopped. Local playback may continue. Closing the browser or switching tabs is not a stop command."
+  },
+  "chapter.11.title": {
+    "source": "Schedule: automatisch starten",
+    "en": "Schedule: automatic starts"
+  },
+  "chapter.11.block.0": {
+    "source": "Schedule start een opgeslagen chase of Show op een datum en tijd. Een chase speelt voor de ingevulde duur. Een Show volgt de duur van zijn eigen stappen. De browser mag na instellen worden gesloten.",
+    "en": "Schedule starts a saved chase or Show at a date and time. A chase plays for the entered duration. A Show follows the duration of its own steps. You may close the browser after configuration."
+  },
+  "chapter.11.block.1": {
+    "source": "De klok instellen",
+    "en": "Setting the clock"
+  },
+  "chapter.11.block.2.0": {
+    "source": "Controleer de klok van je telefoon of computer. Open Setup → System of Program → Schedule.",
+    "en": "Check the clock on your phone or computer. Open Setup → System or Program → Schedule."
+  },
+  "chapter.11.block.2.1": {
+    "source": "Druk op Sync time with this device. Dit werkt ook via de hotspot zonder internet. Controleer de lokale tijd en Synced from browser.",
+    "en": "Press Sync time with this device. This also works through the hotspot without internet access. Check the local time and Synced from browser."
+  },
+  "chapter.11.block.4": {
+    "source": "Bij een clientverbinding kan NTP de tijd leveren. Synced via NTP betekent dat een antwoord is ontvangen; de knop Sync via NTP vraagt een nieuwe poging aan. De tijdzone is Europe/Amsterdam, inclusief zomer- en wintertijd.",
+    "en": "In client mode, NTP can supply the time. Synced via NTP means a reply has been received; Sync via NTP requests another attempt. The time zone is Europe/Amsterdam, including daylight saving time."
+  },
+  "chapter.11.block.5": {
+    "source": "Na een herstart is een nieuwe synchronisatie nodig. Een synchronisatie blijft maximaal zes uur geldig voor een kalenderstart. Een gestarte show gebruikt een monotone duur en loopt daarna door bij netwerkverlies. Handmatig synchroniseren is geblokkeerd tijdens playback of Armed.",
+    "en": "After a restart, synchronization is required again. A synchronization remains valid for a calendar start for up to six hours. Once started, a show uses a monotonic duration clock and continues if the network is lost. Manual synchronization is blocked during playback or while Armed."
+  },
+  "chapter.11.block.6": {
+    "source": "Een start plannen",
+    "en": "Planning a start"
+  },
+  "chapter.11.block.7.0": {
+    "source": "Bewaar de chase of Show met Save library. Kies bij Chase / Show wat moet beginnen.",
+    "en": "Save the chase or Show with Save library. Under Chase / Show, select what should start."
+  },
+  "chapter.11.block.7.1": {
+    "source": "Kies Start date and time. Bij een chase vul je Show duration (seconds) in; bij een Show wordt die duur automatisch berekend.",
+    "en": "Choose Start date and time. For a chase, enter Show duration (seconds); for a Show, this duration is calculated automatically."
+  },
+  "chapter.11.block.7.2": {
+    "source": "Save schedule bewaart zonder te starten. Arm schakelt de kalenderstart in en houdt de uitgang op nul tot de start. Release blackout voor het startmoment.",
+    "en": "Save schedule saves without starting. Arm enables the calendar start and holds output at zero until it starts. Release blackout before the start time."
+  },
+  "chapter.11.block.7.3": {
+    "source": "Controleer Armed, het item en de countdown. De bibliotheek is nu vergrendeld. Disarm schakelt de kalenderstart uit.",
+    "en": "Check Armed, the selected item and the countdown. The library is now locked. Disarm disables the calendar start."
+  },
+  "chapter.11.block.9": {
+    "source": "Een chase plannen",
+    "en": "Scheduling a chase"
+  },
+  "chapter.11.block.10": {
+    "source": "Kies je een chase bij Chase / Show, dan bepaal je de duur zelf met Show duration (seconds), van 1 tot 3600 seconden. Een Show volgt altijd zijn eigen totale stapduur. Bij een geplande chase gelden ook zijn eigen Loops: als hij eerder klaar is, blijft zijn laatste scene staan tot de geplande duur voorbij is.",
+    "en": "If you choose a chase under Chase / Show, set its duration yourself with Show duration (seconds), from 1 to 3600 seconds. A Show always follows its own total step duration. A scheduled chase also respects its own Loops: if it finishes early, its last scene holds until the scheduled duration ends."
+  },
+  "chapter.11.block.12": {
+    "source": "Testen en stoppen",
+    "en": "Testing and stopping"
+  },
+  "chapter.11.block.13": {
+    "source": "Start now begint meteen; Test in 5 seconds voegt een aftelling toe. Hiervoor moet de planning Disarmed zijn. Beide gebruiken dezelfde gekozen chase of Show. Stop timed show stopt op nul. Een bronwissel stopt en disarmt eveneens.",
+    "en": "Start now begins immediately; Test in 5 seconds adds a countdown. The schedule must be Disarmed for these actions. Both use the same selected chase or Show. Stop timed show stops at zero. Switching sources also stops playback and disarms the schedule."
+  },
+  "chapter.11.block.14": {
+    "source": "Herstart en gemiste start",
+    "en": "Restarts and missed starts"
+  },
+  "chapter.11.block.15": {
+    "source": "Een kalenderstart wordt eenmaal uitgevoerd. Een verbruikte of gemiste start wordt niet ingehaald; een actieve show hervat niet na reboot. Staat de planning na herstart nog Armed, kies dan Disarm, synchroniseer de klok en kies opnieuw Arm met een toekomstige tijd. Actieve blackout op het startmoment slaat de start over.",
+    "en": "A calendar start runs once. A consumed or missed start is not caught up later; an active show does not resume after reboot. If the schedule is still Armed after a restart, choose Disarm, synchronize the clock and choose Arm again with a future time. Blackout active at the start time causes that start to be skipped."
+  },
+  "chapter.12.title": {
+    "source": "Bestanden importeren en delen",
+    "en": "Importing and sharing files"
+  },
+  "chapter.12.block.0": {
+    "source": "Een fixtureprofiel, een Show-export, een AI-showpakket en een volledige backup zijn verschillende bestanden. Kijk eerst wat je wilt overzetten.",
+    "en": "A fixture profile, a Show export, an AI show package and a full backup are different files. First decide what you want to transfer."
+  },
+  "chapter.12.block.1.0.0": {
+    "source": "Bestand",
+    "en": "File"
+  },
+  "chapter.12.block.1.0.1": {
+    "source": "Inhoud en gebruik",
+    "en": "Contents and use"
+  },
+  "chapter.12.block.1.1.0.0": {
+    "source": "Profiel-JSON of QLC+ .qxf",
+    "en": "Profile JSON or QLC+ .qxf"
+  },
+  "chapter.12.block.1.1.0.1": {
+    "source": "Kanaalbeschrijving van een lamp. Importeer bij Setup → Fixtures → Profiles en maak daarna een fixture aan.",
+    "en": "A description of a light's channels. Import under Setup → Fixtures → Profiles, then add a fixture."
+  },
+  "chapter.12.block.1.1.1.0": {
+    "source": "Losse Show-export",
+    "en": "Individual Show export"
+  },
+  "chapter.12.block.1.1.1.1": {
+    "source": "Stappen met verwijzingen naar bestaande scene-/chase-/Movement-slots. Export/import in de Shows-editor.",
+    "en": "Steps referencing existing scene/chase/Movement slots. Export/import in the Shows editor."
+  },
+  "chapter.12.block.1.1.2.0": {
+    "source": "Light Studio-showpakket (.show.json)",
+    "en": "Light Studio show package (.show.json)"
+  },
+  "chapter.12.block.1.1.2.1": {
+    "source": "Scenes, chases en padtoewijzingen toevoegen aan lege posities via Program → Import show. Dit is geen Show-tijdlijn.",
+    "en": "Adds scenes, chases and pad assignments to empty slots through Program → Import show. This is not a Show timeline."
+  },
+  "chapter.12.block.1.1.3.0": {
+    "source": "Volledige configuratiebackup",
+    "en": "Full configuration backup"
+  },
+  "chapter.12.block.1.1.3.1": {
+    "source": "De hele opstelling met onderdelen en hun verwijzingen. Herstellen vervangt de huidige configuratie.",
+    "en": "The entire setup with its items and references. Restoring replaces the current configuration."
+  },
+  "chapter.12.block.2": {
+    "source": "Een geïmporteerd showpakket levert dus de onderdelen en startknoppen. Daarvan kun je daarna een tijdlijn maken onder Program → Shows. Gebruik een volledige backup als je een bestaande Show met al zijn onderdelen naar een andere controller wilt overzetten.",
+    "en": "An imported show package provides the building blocks and launch buttons. You can then create a timeline from them under Program → Shows. Use a full backup to transfer an existing Show and all its components to another controller."
+  },
+  "chapter.12.block.3": {
+    "source": "Bestand kiezen en controleren",
+    "en": "Choosing and checking a file"
+  },
+  "chapter.12.block.4.0": {
+    "source": "Bewaar het .show.json-bestand op de telefoon of computer waarmee je de app opent. Stop actieve playbacks met Stop output, zet Schedule op Disarmed en werk drafts bij of verwerp ze.",
+    "en": "Save the .show.json file on the phone or computer you use to open the app. Stop active playbacks with Stop output, set Schedule to Disarmed and apply or discard drafts."
+  },
+  "chapter.12.block.4.1": {
+    "source": "Open Program → Import show. Kies het bestand bij Show file. Dit is niet de Import-knop voor een losse scene of chase.",
+    "en": "Open Program → Import show. Choose the file under Show file. This is not the Import button for an individual scene or chase."
+  },
+  "chapter.12.block.4.2": {
+    "source": "Klik Check show. De controller controleert het formaat, de fixturepatch en profielen, kanaalwaarden, verwijzingen en beschikbare slots. Tot hier wordt niets toegevoegd.",
+    "en": "Click Check show. The controller checks the format, fixture patch and profiles, channel values, references and available slots. Nothing is added at this point."
+  },
+  "chapter.12.block.6": {
+    "source": "Bekijk de samenvatting met de namen van de scenes, chases en pads. Een melding over een andere patch of onvoldoende lege slots blokkeert de import; er worden geen bestaande items overschreven.",
+    "en": "Review the summary of scene, chase and pad names. A different patch or insufficient empty slots blocks import; existing items are not overwritten."
+  },
+  "chapter.12.block.8.0": {
+    "source": "Klik Import show. Wacht op Show imported. Kies daarna Save library om dit na herstart te behouden. Open daarna Live.",
+    "en": "Click Import show. Wait for Show imported. Then choose Save library to keep this after a restart. Open Live afterwards."
+  },
+  "chapter.12.block.9": {
+    "source": "Na verbindingsverlies tijdens Import show: controleer eerst de bibliotheek. De import kan al toegepast zijn. Klik niet blind opnieuw op Import. Als iemand de bibliotheek na Check show wijzigt, moet je het bestand opnieuw controleren.",
+    "en": "If the connection drops during Import show, check the library first. The import may already have been applied. Do not blindly click Import again. If someone changes the library after Check show, you must check the file again."
+  },
+  "chapter.12.block.10": {
+    "source": "Voorbeeld: Donkey Kong Live Starter",
+    "en": "Example: Donkey Kong Live Starter"
+  },
+  "chapter.12.block.11": {
+    "source": "Het meegeleverde bestand Donkey-Kong-Live-Starter.show.json is gemaakt voor een PAR in 7CH op adres 1 en Donkey Kong in 26CH op adres 8. Twee fysieke Donkey Kongs op hetzelfde startadres krijgen identieke DMX-waarden. Dit bestand heeft zes lege scene-slots, twee lege chase-slots en acht lege pad-slots nodig.",
+    "en": "The included Donkey-Kong-Live-Starter.show.json file is made for a PAR in 7CH at address 1 and a Donkey Kong in 26CH at address 8. Two physical Donkey Kongs at the same start address receive identical DMX values. This file needs six empty scene slots, two empty chase slots and eight empty pad slots."
+  },
+  "chapter.12.block.12.0.0": {
+    "source": "Pad",
+    "en": "Pad"
+  },
+  "chapter.12.block.12.0.1": {
+    "source": "Wat doet hij?",
+    "en": "What does it do?"
+  },
+  "chapter.12.block.12.1.0.0": {
+    "source": "DK Blue / DK Amber / DK Magenta",
+    "en": "DK Blue / DK Amber / DK Magenta"
+  },
+  "chapter.12.block.12.1.0.1": {
+    "source": "Kleur en dimmer voor Bee Eye, zijarmen en PAR.",
+    "en": "Color and dimmer for Bee Eye, side arms and PAR."
+  },
+  "chapter.12.block.12.1.1.0": {
+    "source": "DK Slow Move",
+    "en": "DK Slow Move"
+  },
+  "chapter.12.block.12.1.1.1": {
+    "source": "Up en Fan wisselen elke vijf seconden; rustige Bee Eye-rotatie.",
+    "en": "Up and Fan alternate every five seconds; slow Bee Eye rotation."
+  },
+  "chapter.12.block.12.1.2.0": {
+    "source": "DK Color Cycle",
+    "en": "DK Color Cycle"
+  },
+  "chapter.12.block.12.1.2.1": {
+    "source": "Blue → Amber → Magenta; één seconde fade en drie seconden hold.",
+    "en": "Blue → Amber → Magenta; one-second fade and three-second hold."
+  },
+  "chapter.12.block.12.1.3.0": {
+    "source": "DK Strobe",
+    "en": "DK Strobe"
+  },
+  "chapter.12.block.12.1.3.1": {
+    "source": "Bee Eye/Beam-strobe als apart accent. Witte/gouden strobe en PAR-strobe blijven uit.",
+    "en": "Bee Eye/Beam strobe as a separate accent. White/gold strobe and PAR strobe stay off."
+  },
+  "chapter.12.block.12.1.4.0": {
+    "source": "DK Move Up / DK Move Fan",
+    "en": "DK Move Up / DK Move Fan"
+  },
+  "chapter.12.block.12.1.4.1": {
+    "source": "Losse bewegingsinstellingen met rustige Bee Eye-rotatie.",
+    "en": "Individual movement settings with slow Bee Eye rotation."
+  },
+  "chapter.12.block.13": {
+    "source": "De geïmporteerde pads gebruiken",
+    "en": "Using the imported pads"
+  },
+  "chapter.12.block.14.0": {
+    "source": "Open Live, kies zo nodig Take manual control en druk eerst op Stop output. Daarmee zet je ook achtergebleven laser- en macrowaarden op nul.",
+    "en": "Open Live, choose Take manual control if needed, and press Stop output first. This also zeros leftover laser and macro values."
+  },
+  "chapter.12.block.14.1": {
+    "source": "Zet blackout uit wanneer je wilt beginnen. Start DK Blue en daarna DK Slow Move. Beide pads tonen ON.",
+    "en": "Release blackout when ready to begin. Start DK Blue, then DK Slow Move. Both pads show ON."
+  },
+  "chapter.12.block.14.2": {
+    "source": "Kies DK Amber, DK Magenta of DK Color Cycle. De nieuwe kleur vervangt de vorige kleurplayback; DK Slow Move blijft lopen.",
+    "en": "Choose DK Amber, DK Magenta or DK Color Cycle. The new color replaces the previous color playback; DK Slow Move keeps running."
+  },
+  "chapter.12.block.14.3": {
+    "source": "Druk op DK Strobe om strobe toe te voegen. Druk opnieuw op DK Strobe om alleen de strobe uit te zetten.",
+    "en": "Press DK Strobe to add strobe. Press DK Strobe again to turn off only strobe."
+  },
+  "chapter.12.block.16": {
+    "source": "Dit pakket gebruikt gescheiden selecties voor kleur, beweging en strobe. Oude complete scenes bevatten alle kanalen en vervangen daarom deze combinatie als je ze start. Lasers, LED-stripmacro’s, automatische programma’s en resetcommando’s zitten niet in dit pakket.",
+    "en": "This package uses separate selections for color, movement and strobe. Older complete scenes contain all channels and therefore replace this combination when started. Lasers, LED strip macros, automatic programs and reset commands are not included in this package."
+  },
+  "chapter.12.block.17": {
+    "source": "Dezelfde DMX-waarden zijn geen terugmelding van de fysieke lamp. Een continue motorfunctie kan op twee lampen een andere beginfase hebben. Controleer de bewegingsrichtingen en standen bij laag licht voordat je de show gebruikt.",
+    "en": "Identical DMX values are not feedback from the physical light. A continuous motor function may start at a different phase on two lights. Check movement directions and positions at low intensity before using the show."
+  },
+  "chapter.12.block.18": {
+    "source": "Een volgend bestand laten maken",
+    "en": "Having another file created"
+  },
+  "chapter.12.block.19": {
+    "source": "Geef een AI de fixtureprofielen, kanaalmodi, adressen en vrije posities mee. Laat effecten, macro’s en resetwaarden op nul tenzij je ze bewust wilt gebruiken. De import kan maximaal 4 KiB aan compacte inhoud verwerken; de browser meldt een te groot bestand. Gebruik een backup voor een complete bestaande opstelling.",
+    "en": "Give an AI the fixture profiles, channel modes, addresses and empty slots. Keep effects, macros and reset values at zero unless you deliberately want to use them. Import accepts up to 4 KiB of compacted content; the browser reports an oversized file. Use a backup for a complete existing setup."
+  },
+  "chapter.13.title": {
+    "source": "Opslaan, exporteren en backups",
+    "en": "Saving, exporting and backups"
+  },
+  "chapter.13.block.0.0.0": {
+    "source": "Actie",
+    "en": "Action"
+  },
+  "chapter.13.block.0.0.1": {
+    "source": "Wat gebeurt er?",
+    "en": "What happens?"
+  },
+  "chapter.13.block.0.1.0.0": {
+    "source": "Add / Update scene, chase, movement of show",
+    "en": "Add / Update scene, chase, movement or show"
+  },
+  "chapter.13.block.0.1.0.1": {
+    "source": "Past het editorformulier toe in geheugen.",
+    "en": "Applies the editor form in memory."
+  },
+  "chapter.13.block.0.1.1.0": {
+    "source": "Discard draft",
+    "en": "Discard draft"
+  },
+  "chapter.13.block.0.1.1.1": {
+    "source": "Zet het formulier terug naar de laatst toegepaste versie.",
+    "en": "Returns the form to the last applied version."
+  },
+  "chapter.13.block.0.1.2.0": {
+    "source": "Save library",
+    "en": "Save library"
+  },
+  "chapter.13.block.0.1.2.1": {
+    "source": "Bewaart fixtures, profielen, presets, scenes, chases, Movements, Shows en pads na herstart.",
+    "en": "Keeps fixtures, profiles, presets, scenes, chases, Movements, Shows and pads after a restart."
+  },
+  "chapter.13.block.0.1.3.0": {
+    "source": "Import show onder Program",
+    "en": "Import show under Program"
+  },
+  "chapter.13.block.0.1.3.1": {
+    "source": "Voegt gecontroleerde scenes, chases en pads toe aan vrije posities. Daarna Save library.",
+    "en": "Adds checked scenes, chases and pads to empty slots. Then use Save library."
+  },
+  "chapter.13.block.0.1.4.0": {
+    "source": "Save schedule / Arm",
+    "en": "Save schedule / Arm"
+  },
+  "chapter.13.block.0.1.4.1": {
+    "source": "Bewaart de planning en de activeringsstatus.",
+    "en": "Saves the schedule and its armed state."
+  },
+  "chapter.13.block.0.1.5.0": {
+    "source": "Save and restart",
+    "en": "Save and restart"
+  },
+  "chapter.13.block.0.1.5.1": {
+    "source": "Bewaart het netwerk en herstart de controller.",
+    "en": "Saves the network settings and restarts the controller."
+  },
+  "chapter.13.block.1": {
+    "source": "Save library staat rechts naast de paginatitel en bewaart dezelfde bibliotheek vanuit elke editor. Werk alle drafts eerst bij of verwerp ze. Library saved betekent dat de toegepaste inhoud is bewaard. Handmatige faderwaarden en afspeelposities worden niet hervat na herstart.",
+    "en": "Save library is to the right of the page title and saves the same library from every editor. Apply or discard all drafts first. Library saved means the applied content has been saved. Manual fader values and playback positions are not resumed after a restart."
+  },
+  "chapter.13.block.2": {
+    "source": "Volledige backup",
+    "en": "Full backup"
+  },
+  "chapter.13.block.3.0": {
+    "source": "Open Setup → Backup en download de configuratie. De backup bevat netwerk, patch, profielen, presets, scenes, chases, Movements, Shows, pads en planning. Ook toegepaste maar nog niet opgeslagen bibliotheekwijzigingen staan erin.",
+    "en": "Open Setup → Backup and download the configuration. The backup includes network settings, patch, profiles, presets, scenes, chases, Movements, Shows, pads and schedule. Applied library changes that have not yet been saved are included too."
+  },
+  "chapter.13.block.3.1": {
+    "source": "Voor terugzetten: kies een backupbestand en Check backup. Controleer de samenvatting. Tot dit moment verandert er niets.",
+    "en": "To restore: choose a backup file and Check backup. Review the summary. Nothing changes at this point."
+  },
+  "chapter.13.block.3.2": {
+    "source": "Download eerst een actuele backup. Bevestig Restore and restart. Het netwerkadres kan veranderen. Na herstart blijft blackout aan en staat de planning Disarmed.",
+    "en": "Download a current backup first. Confirm Restore and restart. The network address may change. After the restart, blackout remains on and the schedule is Disarmed."
+  },
+  "chapter.13.block.4": {
+    "source": "Een backup bevat het wachtwoord van het bestaande wifi-netwerk. Bewaar dit bestand privé. Admin- en hotspotwachtwoord worden niet geëxporteerd en blijven bij restore behouden.",
+    "en": "A backup contains the password of the existing Wi-Fi network. Keep this file private. Admin and hotspot passwords are not exported and are preserved during restore."
+  },
+  "chapter.13.block.5": {
+    "source": "Een losse Show-export bevat stapverwijzingen naar bestaande scene-/chase-/Movement-slots. De inhoud van die slots moet op de doelcontroller kloppen. Gebruik een volledige backup om de complete opbouw over te dragen. Oude backups blijven importeerbaar; schema 9 met gecombineerde Show-acties vraagt firmware 0.25.0 of nieuwer.",
+    "en": "An individual Show export contains step references to existing scene/chase/Movement slots. The contents of those slots must be correct on the destination controller. Use a full backup to transfer the complete setup. Older backups remain importable; schema 9 with combined Show actions requires firmware 0.25.0 or later."
+  },
+  "chapter.14.title": {
+    "source": "Art-Net gebruiken",
+    "en": "Using Art-Net"
+  },
+  "chapter.14.block.0": {
+    "source": "Een Art-Net-zender, bijvoorbeeld QLC+ op je computer, bestuurt de show. Light Studio ontvangt Art-Net en zet dat om naar fysieke DMX. De fixturepatches in QLC+ en in deze app zijn afzonderlijk: netwerk-DMX kent alleen kanaalwaarden. Een QLC+-workspace (.qxw) importeren wordt niet ondersteund. De eigen Light Studio-showbestanden (.show.json) uit het hoofdstuk Bestanden importeren en delen zijn een ander formaat.",
+    "en": "An Art-Net sender, such as QLC+ on your computer, controls the show. Light Studio receives Art-Net and converts it to physical DMX. Fixture patches in QLC+ and this app are separate: network DMX carries only channel values. Importing a QLC+ workspace (.qxw) is not supported. The Light Studio show files (.show.json) in Importing and sharing files use a different format."
+  },
+  "chapter.14.block.1.0": {
+    "source": "Verbind computer en controller met hetzelfde netwerk. Controleer het actuele IP-adres en de Art-Net universe in Setup → Network.",
+    "en": "Connect the computer and controller to the same network. Check the current IP address and Art-Net universe under Setup → Network."
+  },
+  "chapter.14.block.1.1": {
+    "source": "Open Invoer/Uitvoer in QLC+. Koppel een output-universe aan de Art-Net-interface van de netwerkadapter die werkelijk op dit netwerk zit; kies geen loopback- of ongebruikte virtuele adapter.",
+    "en": "Open Inputs/Outputs in QLC+. Assign an output universe to the Art-Net interface of the network adapter actually connected to this network; do not choose a loopback or unused virtual adapter."
+  },
+  "chapter.14.block.1.2": {
+    "source": "Controleer de Art-Net universe/port-adressering in de plugininstellingen. De eerste Art-Net universe is 0; de zichtbare naam Universe 1 in QLC+ is niet automatisch dezelfde numerieke instelling.",
+    "en": "Check Art-Net universe/port addressing in the plugin settings. The first Art-Net universe is 0; the visible name Universe 1 in QLC+ is not automatically the same numeric setting."
+  },
+  "chapter.14.block.1.3": {
+    "source": "Zet Light Studio op Art-Net en geef blackout vrij. Kies in QLC+ een kleur voor één lamp en controleer Art-Net receiving plus de DMX-outputwaarden.",
+    "en": "Set Light Studio to Art-Net and release blackout. Choose a color for one fixture in QLC+ and check Art-Net receiving plus the DMX output values."
+  },
+  "chapter.14.block.1.4": {
+    "source": "Stem fixturemodus, startadres en profiel aan beide kanten af. Begin in de op de lamp bevestigde kanaalmodus, bijvoorbeeld Ayra 4CH.",
+    "en": "Match fixture mode, start address and profile on both sides. Begin in the channel mode confirmed on the physical light, for example Ayra 4CH."
+  },
+  "chapter.14.block.2": {
+    "source": "Uitvalgedrag en bronfilter",
+    "en": "Signal loss and source filtering"
+  },
+  "chapter.14.block.3": {
+    "source": "Bij geen nieuwe geldige data gebruikt de controller de ingestelde signaalverliesactie: Blackout of Hold last look. Dit is een andere toestand dan de handmatige blackoutknop. Controleer de gekozen timeout en failsafe onder Setup → Network.",
+    "en": "When no new valid data arrives, the controller uses the configured signal-loss action: Blackout or Hold last look. This is separate from the manual blackout button. Check the timeout and failsafe under Setup → Network."
+  },
+  "chapter.14.block.4": {
+    "source": "Allowed Art-Net source IP kan één zender toelaten. Vul het computeradres in, niet het controlleradres. Leeg laat alle zenders toe. Het filter geldt voor ArtDMX, zowel unicast als broadcast; discovery blijft beschikbaar. Geblokkeerde pakketten verversen de timeout niet.",
+    "en": "Allowed Art-Net source IP can restrict input to one sender. Enter the computer address, not the controller address. Leaving it empty allows all senders. The filter applies to ArtDMX, both unicast and broadcast; discovery remains available. Blocked packets do not refresh the timeout."
+  },
+  "chapter.14.block.5": {
+    "source": "QLC+ kan een stilstaand beeld met tussenpozen opnieuw versturen. Kies een signal timeout die daar voldoende ruimte voor laat. Een korte timeout kan bij één verloren pakket al een korte verduistering geven. Dit verandert niet hoe snel nieuwe ontvangen kleur- of bewegingswaarden worden doorgestuurd.",
+    "en": "QLC+ may resend a static look at intervals. Choose a signal timeout that allows enough time for this. A short timeout may cause a brief blackout after a single lost packet. This does not affect how quickly newly received color or movement values are forwarded."
+  },
+  "chapter.14.block.6": {
+    "source": "Manual-overname wist de handmatige kleurwaarden; binnenkomende Art-Net-data wordt daarna niet met Manual gemengd. Terugschakelen naar Art-Net geeft de netwerkbron weer controle.",
+    "en": "Taking Manual control clears manual color values; incoming Art-Net data is then not mixed with Manual. Switching back to Art-Net returns control to the network source."
+  },
+  "chapter.15.title": {
+    "source": "Netwerk en systeembeheer",
+    "en": "Network and system management"
+  },
+  "chapter.15.block.0": {
+    "source": "Client of hotspot",
+    "en": "Client or hotspot"
+  },
+  "chapter.15.block.1": {
+    "source": "De status bovenaan toont Wi-Fi client of Hotspot. Bij inschakelen probeert de controller het opgeslagen netwerk maximaal dertig seconden. Hij kiest het sterkste gevonden accesspoint met die netwerknaam en probeert automatisch opnieuw bij tijdelijke verbindingsfouten. Zonder verbinding of DHCP-adres start de eigen hotspot. Hij blijft daar; er wordt niet voortdurend verder gezocht.",
+    "en": "The status at the top shows Wi-Fi client or Hotspot. At power-on, the controller tries the saved network for up to thirty seconds. It selects the strongest discovered access point with that network name and automatically retries transient connection failures. Without a connection or DHCP address, it starts its own hotspot. It stays there rather than continuously searching."
+  },
+  "chapter.15.block.2": {
+    "source": "Een blauwe boord-led betekent clientverbinding, knipperend blauw betekent verbinden, amber betekent hotspot. Een korte groene flits duidt Art-Net-ontvangst aan; rood knipperen duidt een fout aan. Houd FRONT tijdens normaal gebruik drie seconden vast: van client naar hotspot, of van hotspot naar opnieuw proberen van opgeslagen wifi. Laat de knop los vóór een volgende actie.",
+    "en": "A blue onboard LED indicates a client connection, flashing blue means connecting, and amber means hotspot. A short green flash indicates Art-Net reception; flashing red indicates an error. Hold FRONT for three seconds during normal operation: this switches from client to hotspot, or from hotspot to retrying saved Wi-Fi. Release the button before the next action."
+  },
+  "chapter.15.block.3": {
+    "source": "Zonder bestaand wifi-netwerk: de hotspot",
+    "en": "Without an existing Wi-Fi network: the hotspot"
+  },
+  "chapter.15.block.4.0": {
+    "source": "Verbind je telefoon of laptop met DMX-Light-Studio-xxxxxx. Gebruik het hotspotwachtwoord dat bij jouw controller is ingesteld.",
+    "en": "Connect your phone or laptop to DMX-Light-Studio-xxxxxx. Use the hotspot password set on your controller."
+  },
+  "chapter.15.block.4.1": {
+    "source": "Open http://192.168.4.1. Kies bij de melding Geen internet om verbonden te blijven. DHCP deelt een adres uit.",
+    "en": "Open http://192.168.4.1. If shown a No internet warning, choose to stay connected. DHCP assigns an address."
+  },
+  "chapter.15.block.4.2": {
+    "source": "Live, Operate, Program en lokale playback werken gewoon. Synchroniseer de klok via de browser als je Schedule wilt gebruiken.",
+    "en": "Live, Operate, Program and local playback work normally. Synchronize the clock from your browser if you want to use Schedule."
+  },
+  "chapter.15.block.5": {
+    "source": "Een bestaand netwerk kiezen",
+    "en": "Choosing an existing network"
+  },
+  "chapter.15.block.6.0": {
+    "source": "Open Setup → Network. Kies Find networks en selecteer de gewenste SSID, of voer een verborgen SSID zelf in.",
+    "en": "Open Setup → Network. Choose Find networks and select the SSID you want, or enter a hidden SSID manually."
+  },
+  "chapter.15.block.6.1": {
+    "source": "Saved password will be used gebruikt het eerder opgeslagen wachtwoord voor dezelfde SSID. Vink Change Wi-Fi password aan om dit te vervangen. Een nieuwe SSID vraagt een nieuw wachtwoord. Gebruik een 2,4GHz-netwerk met een wachtwoord van 8–63 tekens; open netwerken worden niet ondersteund.",
+    "en": "Saved password will be used means the stored password for the same SSID is reused. Tick Change Wi-Fi password to replace it. A new SSID requires a new password. Use a 2.4 GHz network with an 8–63-character password; open networks are not supported."
+  },
+  "chapter.15.block.6.2": {
+    "source": "Automatic (DHCP) verbergt de vaste IP-velden. Kies alleen Fixed IP address als je zelf IP, masker, gateway en DNS wilt instellen.",
+    "en": "Automatic (DHCP) hides the fixed IP fields. Choose Fixed IP address only if you want to enter IP, subnet mask, gateway and DNS yourself."
+  },
+  "chapter.15.block.6.3": {
+    "source": "Save and restart past het netwerk toe. Verbind daarna op het nieuwe netwerk of wacht op de hotspot als verbinden mislukt.",
+    "en": "Save and restart applies the network settings. Reconnect on the new network, or wait for the hotspot if the connection fails."
+  },
+  "chapter.15.block.8": {
+    "source": "Dezelfde netwerkovergang kan met de knoppen in Setup → Network. Dit kan de browserverbinding verbreken; lokale playback loopt door. Scan alleen tijdens opbouw: zoeken gebruikt kort de gedeelde radio en is tijdens playback/Armed/actieve Art-Net geblokkeerd.",
+    "en": "The same network switch is available through the buttons under Setup → Network. This may disconnect the browser; local playback continues. Scan only during setup: searching briefly shares the radio and is blocked during playback, Armed or active Art-Net reception."
+  },
+  "chapter.15.block.9": {
+    "source": "Adminwachtwoord wijzigen",
+    "en": "Changing the admin password"
+  },
+  "chapter.15.block.10": {
+    "source": "Open Setup → System → Admin account. Vul het huidige en het nieuwe wachtwoord in en bevestig het nieuwe wachtwoord. Change admin password meldt alle browsers af. Het setup-wifiwachtwoord verandert hiermee niet.",
+    "en": "Open Setup → System → Admin account. Enter the current and new passwords, then confirm the new password. Change admin password signs out all browsers. The setup Wi-Fi password does not change."
+  },
+  "chapter.15.block.12": {
+    "source": "Wachtwoord vergeten: fysieke factory reset",
+    "en": "Forgotten password: physical factory reset"
+  },
+  "chapter.15.block.13.0": {
+    "source": "Haal de USB-voeding los. Houd de FRONT-knop op GPIO41 ingedrukt terwijl je weer voeding aansluit; gebruik niet de hardware-reset/downloadknop.",
+    "en": "Disconnect USB power. Hold the FRONT button on GPIO41 while reconnecting power; do not use the hardware reset/download button."
+  },
+  "chapter.15.block.13.1": {
+    "source": "Blijf minstens tien seconden na startup vasthouden tot de status-LED paars wordt.",
+    "en": "Keep holding for at least ten seconds after startup until the status LED turns purple."
+  },
+  "chapter.15.block.13.2": {
+    "source": "Laat los. De LED knippert wit. Druk binnen tien seconden opnieuw op FRONT en houd twee volle seconden vast. Rood bevestigt de reset.",
+    "en": "Release it. The LED flashes white. Within ten seconds, press FRONT again and hold for two full seconds. Red confirms the reset."
+  },
+  "chapter.15.block.13.3": {
+    "source": "De controller wist de opgeslagen gegevens en start met eerste setup. Verbind zonder wifiwachtwoord met DMX-Light-Studio-xxxxxx en open http://192.168.4.1. Kies een nieuw wachtwoord en verbind na de herstart opnieuw met dezelfde hotspot, nu met dat wachtwoord. Log daarna in als admin.",
+    "en": "The controller clears its saved data and begins first setup. Connect to DMX-Light-Studio-xxxxxx without a Wi-Fi password and open http://192.168.4.1. Choose a new password and, after the restart, reconnect to the same hotspot using that password. Then sign in as admin."
+  },
+  "chapter.15.block.14": {
+    "source": "Factory reset wist netwerk- en admingegevens, fixtures, profielen, presets, scenes, chases, Movements, Shows, pads, kanaalnamen/groepen en planning. De firmware blijft staan. Annuleren kan door vóór paars los te laten of tijdens wit niet te bevestigen.",
+    "en": "Factory reset erases network and admin settings, fixtures, profiles, presets, scenes, chases, Movements, Shows, pads, channel names/groups and schedule. The firmware remains installed. Cancel by releasing before purple, or by not confirming during white."
+  },
+  "chapter.15.block.15": {
+    "source": "USB Serial is niet nodig voor normaal wachtwoordbeheer of herstel. De procedure is specifiek voor de ATOM S3 Lite en zijn FRONT-knop.",
+    "en": "USB Serial is not needed for normal password management or recovery. This procedure is specific to the ATOM S3 Lite and its FRONT button."
+  },
+  "chapter.15.block.16": {
+    "source": "Kanaalmonitor",
+    "en": "Channel monitor"
+  },
+  "chapter.15.block.17": {
+    "source": "Onder Setup → System → Open 512-channel monitor vind je de ruwe universe-bediening. De faders tonen handmatige waarden; Out toont de daadwerkelijk verzonden DMX-waarde. Wijzigen werkt alleen in Manual. Clear all values wist alle handmatige kanalen, ook dimmers en andere apparaatfuncties.",
+    "en": "Under Setup → System → Open 512-channel monitor, you will find the raw universe controls. Faders show manual values; Out shows the DMX value actually sent. Changes work only in Manual. Clear all values clears every manual channel, including dimmers and other device functions."
+  },
+  "chapter.15.block.19": {
+    "source": "Namen en groepen",
+    "en": "Names and groups"
+  },
+  "chapter.15.block.20": {
+    "source": "Geef kanalen een naam op de kanaalkaart. Names & groups maakt maximaal acht bereikfilters. Save layout bewaart namen en groepen. Dit verandert geen fixturepatch, scene of outputbron. De pijlen bladeren door de kanalen; Group beperkt het zichtbare bereik.",
+    "en": "Name channels on their channel cards. Names & groups creates up to eight range filters. Save layout saves names and groups. This does not change the fixture patch, a scene or the output source. The arrows page through channels; Group restricts the visible range."
+  },
+  "chapter.15.block.21": {
+    "source": "RGBW-test",
+    "en": "RGBW test"
+  },
+  "chapter.15.block.22": {
+    "source": "Setup → Fixtures → RGBW test start de eenvoudige RGBW-kleurcyclus op de geselecteerde Ayra. Start RGBW test neemt de uitgang over. De cyclus loopt rood, groen, blauw, wit en donker; de tijd per kleur is instelbaar in Operate. Stop test · Manual at zero stopt de cyclus en kiest Manual.",
+    "en": "Setup → Fixtures → RGBW test starts the simple RGBW color cycle on the selected Ayra. Start RGBW test takes over output. The cycle runs red, green, blue, white and dark; time per color is adjustable in Operate. Stop test · Manual at zero stops the cycle and selects Manual."
+  },
+  "chapter.15.block.23": {
+    "source": "Controller status & diagnostics",
+    "en": "Controller status & diagnostics"
+  },
+  "chapter.15.block.24.0.0": {
+    "source": "Meting",
+    "en": "Reading"
+  },
+  "chapter.15.block.24.0.1": {
+    "source": "Betekenis",
+    "en": "Meaning"
+  },
+  "chapter.15.block.24.1.0.0": {
+    "source": "Network / Wi-Fi",
+    "en": "Network / Wi-Fi"
+  },
+  "chapter.15.block.24.1.0.1": {
+    "source": "IP, hostname en signaalsterkte van de controller.",
+    "en": "Controller IP, hostname and signal strength."
+  },
+  "chapter.15.block.24.1.1.0": {
+    "source": "DMX output / Hz",
+    "en": "DMX output / Hz"
+  },
+  "chapter.15.block.24.1.1.1": {
+    "source": "Het zendritme van de DMX-driver, niet de gemeten fysieke lampwerking.",
+    "en": "The DMX driver transmission rate, not measured physical light behavior."
+  },
+  "chapter.15.block.24.1.2.0": {
+    "source": "Art-Net",
+    "en": "Art-Net"
+  },
+  "chapter.15.block.24.1.2.1": {
+    "source": "Ontvangststatus en aantal ontvangen pakketten.",
+    "en": "Reception status and number of packets received."
+  },
+  "chapter.15.block.24.1.3.0": {
+    "source": "IP-filtered / invalid",
+    "en": "IP-filtered / invalid"
+  },
+  "chapter.15.block.24.1.3.1": {
+    "source": "Door bronfilter geweigerde of ongeldig ontvangen pakketten.",
+    "en": "Packets rejected by the source filter or received in an invalid format."
+  },
+  "chapter.15.block.24.1.4.0": {
+    "source": "Free memory / uptime",
+    "en": "Free memory / uptime"
+  },
+  "chapter.15.block.24.1.4.1": {
+    "source": "Beschikbaar geheugen en tijd sinds herstart.",
+    "en": "Available memory and time since restart."
+  },
+  "chapter.15.block.25": {
+    "source": "Een DMX-driverfout blijft ook buiten Setup zichtbaar. Een normale status bewijst geen correcte kabel, RS485-polariteit of lampmodus. De kleurpreview is evenmin een fysieke terugmelding van het apparaat.",
+    "en": "A DMX driver error stays visible outside Setup too. A normal status does not prove that the cable, RS485 polarity or light mode is correct. The color preview is not physical feedback from the device either."
+  },
+  "chapter.16.title": {
+    "source": "Problemen oplossen",
+    "en": "Troubleshooting"
+  },
+  "chapter.16.block.0": {
+    "source": "Begin bij de fout die je ziet en controleer de genoemde instellingen. Controleer bron en blackout voordat je scenes, adressen of profielen gaat veranderen.",
+    "en": "Start with the problem you see and check the listed settings. Check the source and blackout before changing scenes, addresses or profiles."
+  },
+  "chapter.16.block.1.0.0": {
+    "source": "Probleem",
+    "en": "Problem"
+  },
+  "chapter.16.block.1.0.1": {
+    "source": "Controleer in deze volgorde",
+    "en": "Check in this order"
+  },
+  "chapter.16.block.1.1.0.0": {
+    "source": "Update show is uitgeschakeld",
+    "en": "Update show is disabled"
+  },
+  "chapter.16.block.1.1.0.1": {
+    "source": "Controleer naam, duur, gekozen acties, kanaaloverlap en of playback/Armed de editor vergrendelt.",
+    "en": "Check name, duration, selected actions, channel overlap and whether playback/Armed locks the editor."
+  },
+  "chapter.16.block.1.1.1.0": {
+    "source": "Show-stap heeft beweging maar geen licht",
+    "en": "Show step has movement but no light"
+  },
+  "chapter.16.block.1.1.1.1": {
+    "source": "Die stap mist benodigde kleur- of dimmerwaarden. Niet gekozen kanalen zijn nul.",
+    "en": "The step lacks required color or dimmer values. Unselected channels are zero."
+  },
+  "chapter.16.block.1.1.2.0": {
+    "source": "Show houdt de eindscene niet vast",
+    "en": "Show does not hold its final scene"
+  },
+  "chapter.16.block.1.1.2.1": {
+    "source": "Een Show eindigt op nul. Een gewone chase kan na voltooiing wel zijn laatste scene vasthouden.",
+    "en": "A Show ends at zero. An ordinary chase can hold its last scene after completion."
+  },
+  "chapter.16.block.1.1.3.0": {
+    "source": "Lamp blijft donker",
+    "en": "Light stays dark"
+  },
+  "chapter.16.block.1.1.3.1": {
+    "source": "BLACKOUT OFF? Juiste bron? Manual intensity en eventuele fixture-dimmer boven nul? Modus en adres op lamp gelijk aan patch? Kabel en DMX-aansluiting?",
+    "en": "BLACKOUT OFF? Correct source? Manual intensity and any fixture dimmer above zero? Mode and address on the light match the patch? Cable and DMX connection?"
+  },
+  "chapter.16.block.1.1.4.0": {
+    "source": "Verkeerde kleuren/effecten",
+    "en": "Wrong colors/effects"
+  },
+  "chapter.16.block.1.1.4.1": {
+    "source": "Controleer 4CH tegenover 7CH, startadres, profiel en intern programma. In 7CH staan dimmer/strobe vóór RGBW.",
+    "en": "Check 4CH versus 7CH, start address, profile and internal program. In 7CH, dimmer/strobe precede RGBW."
+  },
+  "chapter.16.block.1.1.5.0": {
+    "source": "Faders of presets grijs",
+    "en": "Faders or presets are disabled"
+  },
+  "chapter.16.block.1.1.5.1": {
+    "source": "Manual actief, browser verbonden en juiste fixture geselecteerd? Ayra-presets zijn niet beschikbaar voor een rookmachine.",
+    "en": "Manual active, browser connected and correct fixture selected? Ayra presets are not available for a fog machine."
+  },
+  "chapter.16.block.1.1.6.0": {
+    "source": "Preview klopt, apparaat niet",
+    "en": "Preview is correct, device is not"
+  },
+  "chapter.16.block.1.1.6.1": {
+    "source": "De monitor toont verzonden waarden. Controleer daarna pas fysieke aansluiting, modus en echte kanaaltabel.",
+    "en": "The monitor shows transmitted values. Next check physical connection, mode and the actual channel chart."
+  },
+  "chapter.16.block.1.1.7.0": {
+    "source": "Art-Net selected, geen data",
+    "en": "Art-Net selected, no data"
+  },
+  "chapter.16.block.1.1.7.1": {
+    "source": "Juiste netwerkadapter/universe van de zender, zender-IP-filter en netwerk? Kijk naar receiving, invalid en IP-filtered.",
+    "en": "Correct sender network adapter/universe, sender IP filter and network? Check receiving, invalid and IP-filtered."
+  },
+  "chapter.16.block.1.1.8.0": {
+    "source": "Chase start niet",
+    "en": "Chase will not start"
+  },
+  "chapter.16.block.1.1.8.1": {
+    "source": "Manual actief? Chase opgeslagen? Draft met Update chase toegepast? Gebruiken alle stappen dezelfde aangevinkte kanalen?",
+    "en": "Manual active? Chase saved? Draft applied with Update chase? Do all steps use the same checked channels?"
+  },
+  "chapter.16.block.1.1.9.0": {
+    "source": "Schedule armt niet",
+    "en": "Schedule will not arm"
+  },
+  "chapter.16.block.1.1.9.1": {
+    "source": "Verse kloksynchronisatie, saved library, geldige toekomstige datum, ongebruikt tijdstip en beschikbare chase of Show?",
+    "en": "Fresh clock synchronization, saved library, valid future date, unused start time and available chase or Show?"
+  },
+  "chapter.16.block.1.1.10.0": {
+    "source": "Na blackout staat chase verder",
+    "en": "Chase has advanced after blackout"
+  },
+  "chapter.16.block.1.1.10.1": {
+    "source": "Dat is normaal: blackout pauzeert de tijd niet. Gebruik Pause voor een echte pauze.",
+    "en": "This is normal: blackout does not pause the clock. Use Pause to freeze it."
+  },
+  "chapter.16.block.1.1.11.0": {
+    "source": "Wijziging weg na herstart",
+    "en": "Change lost after restart"
+  },
+  "chapter.16.block.1.1.11.1": {
+    "source": "Draft eerst updaten, daarna Save library. Layout en schedule hebben eigen saveknoppen.",
+    "en": "Update the draft first, then Save library. Layout and schedule have their own save buttons."
+  },
+  "chapter.16.block.1.1.12.0": {
+    "source": "Herhaald inloggen",
+    "en": "Repeated sign-in prompts"
+  },
+  "chapter.16.block.1.1.12.1": {
+    "source": "Gebruik dezelfde hostnaam of hetzelfde IP. Na herstart, verlopen sessie of wachtwoordwijziging is opnieuw aanmelden normaal.",
+    "en": "Use the same hostname or IP address. Signing in again after a restart, session expiry or password change is normal."
+  },
+  "chapter.16.block.1.1.13.0": {
+    "source": "Pad is ON maar lamp blijft donker",
+    "en": "Pad is ON but light stays dark"
+  },
+  "chapter.16.block.1.1.13.1": {
+    "source": "Staat BLACKOUT ACTIVE aan? Bevat de scene ook dimmer en kleurwaarden? Een ON-pad betekent actief, niet dat de lamp terugmelding geeft.",
+    "en": "Is BLACKOUT ACTIVE enabled? Does the scene include dimmer and color values? An ON pad means active, not that the light has reported back."
+  },
+  "chapter.16.block.1.1.14.0": {
+    "source": "Pad schakelt andere pads uit",
+    "en": "Pad turns other pads off"
+  },
+  "chapter.16.block.1.1.14.1": {
+    "source": "De kanaalselecties overlappen. Oude complete scenes bevatten alle 512 kanalen. Gebruik losse selecties uit het hoofdstuk Scenes opnemen en kanalen kiezen.",
+    "en": "Channel selections overlap. Older complete scenes include all 512 channels. Use separate selections as explained in Recording scenes and selecting channels."
+  },
+  "chapter.16.block.1.1.15.0": {
+    "source": "Showbestand wordt geweigerd",
+    "en": "Show file is rejected"
+  },
+  "chapter.16.block.1.1.15.1": {
+    "source": "Past de patch en profieldefinitie? Zijn er voldoende lege scene-, chase- en padslots? Lees de melding na Check show. De import overschrijft niets.",
+    "en": "Do patch and profile definitions match? Are there enough empty scene, chase and pad slots? Read the message after Check show. Import does not overwrite existing items."
+  },
+  "chapter.16.block.2": {
+    "source": "Bij Driver error open je Controller status & diagnostics onder Setup. Bij Controller disconnected zijn getoonde waarden last known; concludeer daaruit geen actuele outputtoestand. Maak bij twijfel eerst een backup voordat je patch of profielen wijzigt.",
+    "en": "For Driver error, open Controller status & diagnostics under Setup. With Controller disconnected, displayed values are last known; do not infer the current output state from them. If in doubt, make a backup before changing the patch or profiles."
+  },
+  "chapter.16.block.3": {
+    "source": "Capaciteit",
+    "en": "Capacity"
+  },
+  "chapter.16.block.4.0.0": {
+    "source": "Onderdeel",
+    "en": "Item"
+  },
+  "chapter.16.block.4.0.1": {
+    "source": "Maximum",
+    "en": "Maximum"
+  },
+  "chapter.16.block.4.1.0.0": {
+    "source": "DMX",
+    "en": "DMX"
+  },
+  "chapter.16.block.4.1.0.1": {
+    "source": "Eén universe met 512 kanalen.",
+    "en": "One universe with 512 channels."
+  },
+  "chapter.16.block.4.1.1.0": {
+    "source": "Fixtures / eigen profielen",
+    "en": "Fixtures / custom profiles"
+  },
+  "chapter.16.block.4.1.1.1": {
+    "source": "8 fixtures; 4 eigen profielen van maximaal 32 kanalen.",
+    "en": "8 fixtures; 4 custom profiles with up to 32 channels each."
+  },
+  "chapter.16.block.4.1.2.0": {
+    "source": "Scenes / chases",
+    "en": "Scenes / chases"
+  },
+  "chapter.16.block.4.1.2.1": {
+    "source": "32 scenes; 8 chases met maximaal 16 stappen.",
+    "en": "32 scenes; 8 chases with up to 16 steps."
+  },
+  "chapter.16.block.4.1.3.0": {
+    "source": "Movements",
+    "en": "Movements"
+  },
+  "chapter.16.block.4.1.3.1": {
+    "source": "4 effecten, maximaal 16 positiekanalen per effect.",
+    "en": "4 effects, up to 16 position channels per effect."
+  },
+  "chapter.16.block.4.1.4.0": {
+    "source": "Shows",
+    "en": "Shows"
+  },
+  "chapter.16.block.4.1.4.1": {
+    "source": "4 Shows; 16 stappen per Show en 4 gelijktijdige acties per stap.",
+    "en": "4 Shows; 16 steps per Show and 4 simultaneous actions per step."
+  },
+  "chapter.16.block.4.1.5.0": {
+    "source": "Live-pads",
+    "en": "Live pads"
+  },
+  "chapter.16.block.4.1.5.1": {
+    "source": "16 toewijzingen; 4 losse playbacks tegelijk. Een Show is exclusief.",
+    "en": "16 assignments; 4 individual playbacks at once. A Show is exclusive."
+  },
+  "chapter.16.block.4.1.6.0": {
+    "source": "Show-stap",
+    "en": "Show step"
+  },
+  "chapter.16.block.4.1.6.1": {
+    "source": "1 seconde tot 60 minuten; maximaal 16 uur totale Showduur.",
+    "en": "1 second to 60 minutes; up to 16 hours total Show duration."
+  },
+  "shot.fixture-choice.title": {
+    "source": "Een lamp kiezen",
+    "en": "Choosing a light"
+  },
+  "shot.fixture-choice.caption": {
+    "source": "Bij Fixture kies je welke lamp je met de schuiven bedient.",
+    "en": "Under Fixture, choose which light the faders control."
+  },
+  "shot.color-buttons.title": {
+    "source": "Een kleur kiezen",
+    "en": "Choosing a color"
+  },
+  "shot.color-buttons.caption": {
+    "source": "Deze knoppen staan in Operate. Klik Red om de gekozen lamp rood in te stellen.",
+    "en": "These buttons are in Operate. Click Red to set the selected light to red."
+  },
+  "shot.blackout-control.title": {
+    "source": "Blackout is ingeschakeld",
+    "en": "Blackout is enabled"
+  },
+  "shot.blackout-control.caption": {
+    "source": "BLACKOUT ACTIVE betekent dat de controller alle kanalen nul stuurt. Klik op dezelfde knop om blackout uit te schakelen.",
+    "en": "BLACKOUT ACTIVE means the controller sends zero on every channel. Click the same button to release blackout."
+  },
+  "shot.rgbw.title": {
+    "source": "De kleurkanalen en helderheid",
+    "en": "Color channels and intensity"
+  },
+  "shot.rgbw.caption": {
+    "source": "Met deze vier schuiven stel je de kleur van de gekozen lamp in.",
+    "en": "Use these four faders to set the color of the selected light."
+  },
+  "shot.tabs-presets.title": {
+    "source": "Program: Color presets",
+    "en": "Program: Color presets"
+  },
+  "shot.tabs-presets.caption": {
+    "source": "Klik Program en kies Color presets om namen en kleuren aan te passen.",
+    "en": "Click Program and choose Color presets to edit names and colors."
+  },
+  "shot.presets.title": {
+    "source": "Een kleurpreset aanpassen",
+    "en": "Editing a color preset"
+  },
+  "shot.presets.caption": {
+    "source": "Update preset maakt je wijziging bruikbaar. Save library bewaart die wijziging voor na uit- en aanzetten.",
+    "en": "Update preset makes your change available. Save library keeps it after switching off and on again."
+  },
+  "shot.tabs-scenes.title": {
+    "source": "Program: Scenes",
+    "en": "Program: Scenes"
+  },
+  "shot.tabs-scenes.caption": {
+    "source": "Scenes staat onder Program.",
+    "en": "Scenes is under Program."
+  },
+  "shot.scenes.title": {
+    "source": "De instellingen van beide lampen opnemen",
+    "en": "Recording both lights"
+  },
+  "shot.scenes.caption": {
+    "source": "Hier is de scene Links rood opgenomen. Gebruik een ander leeg slot voor Rechts blauw. Save library bewaart beide scenes voor na uit- en aanzetten.",
+    "en": "The scene Links rood is recorded here. Use another empty slot for Rechts blauw. Save library keeps both scenes after switching off and on again."
+  },
+  "shot.chase.title": {
+    "source": "De kleur-chase Color cycle",
+    "en": "The Color cycle color chase"
+  },
+  "shot.chase.caption": {
+    "source": "Twee kleur-scenes gebruiken dezelfde kanalen. Fade 1 maakt een overgang van één seconde; Hold 2 houdt de kleur daarna twee seconden vast.",
+    "en": "Two color scenes use the same channels. Fade 1 makes a one-second transition; Hold 2 holds the color for another two seconds."
+  },
+  "shot.playbacks.title": {
+    "source": "Chase-transport in Program",
+    "en": "Chase transport in Program"
+  },
+  "shot.playbacks.caption": {
+    "source": "De transportknoppen staan onder de chase-editor: Pause, Resume en Stop.",
+    "en": "The transport buttons are below the chase editor: Pause, Resume and Stop."
+  },
+  "shot.schedule.title": {
+    "source": "De geplande start instellen",
+    "en": "Setting a scheduled start"
+  },
+  "shot.schedule.caption": {
+    "source": "Save schedule bewaart de planning. Arm schakelt de automatische start in.",
+    "en": "Save schedule saves the schedule. Arm enables the automatic start."
+  },
+  "shot.fixtures.title": {
+    "source": "De twee lampen in de patch",
+    "en": "Two lights in the patch"
+  },
+  "shot.fixtures.caption": {
+    "source": "Links gebruikt in dit voorbeeld 4CH op adres 1. Rechts gebruikt 4CH op adres 5.",
+    "en": "In this example, Links uses 4CH at address 1. Rechts uses 4CH at address 5."
+  },
+  "shot.fixtures-import.title": {
+    "source": "De kanalen van een eigen apparaat",
+    "en": "Channels of a custom device"
+  },
+  "shot.fixtures-import.caption": {
+    "source": "Controleer de kanaalnamen en functies met de handleiding van het apparaat voordat je het profiel opslaat.",
+    "en": "Check channel names and functions against the device manual before saving the profile."
+  },
+  "shot.fog.title": {
+    "source": "Een rookmachine kiezen in Operate",
+    "en": "Selecting a fog machine in Operate"
+  },
+  "shot.fog.caption": {
+    "source": "Dit is een voorbeeldprofiel met één kanaal. Het is geen kanaaltabel van een bepaald merk rookmachine.",
+    "en": "This is an example profile with one channel. It is not a channel chart for a particular brand of fog machine."
+  },
+  "shot.channels.title": {
+    "source": "Handmatige kanaalwaarden en Out",
+    "en": "Manual channel values and Out"
+  },
+  "shot.channels.caption": {
+    "source": "De schuif bewaart de handmatige waarde; Out toont de verzonden waarde.",
+    "en": "The fader stores the manual value; Out shows the transmitted value."
+  },
+  "shot.effects7.title": {
+    "source": "Instellingen voor de Ayra in 7CH",
+    "en": "Ayra settings in 7CH"
+  },
+  "shot.effects7.caption": {
+    "source": "Fixture dimmer regelt de lamphelderheid. Open Strobe & internal programs voor de overige functies van deze modus.",
+    "en": "Fixture dimmer controls brightness. Open Strobe & internal programs for the other functions of this mode."
+  },
+  "shot.manual-intensity.title": {
+    "source": "De gezamenlijke helderheid",
+    "en": "Overall manual intensity"
+  },
+  "shot.manual-intensity.caption": {
+    "source": "Manual intensity werkt op alle geschikte gepatchte lampen, niet alleen op de geselecteerde lamp.",
+    "en": "Manual intensity affects all compatible patched lights, not just the selected light."
+  },
+  "shot.live-pad-editor.title": {
+    "source": "Een pad voor de Show Birthday",
+    "en": "A pad for the Birthday Show"
+  },
+  "shot.live-pad-editor.caption": {
+    "source": "Kies Show en Birthday. Update pad past de toewijzing toe; Save library bewaart haar na herstart.",
+    "en": "Choose Show and Birthday. Update pad applies the assignment; Save library keeps it after a restart."
+  },
+  "shot.live-pad-grid.title": {
+    "source": "Een actieve Show in Live",
+    "en": "An active Show in Live"
+  },
+  "shot.live-pad-grid.caption": {
+    "source": "Birthday toont SHOW en ON. De Show bestuurt alle output; losse scene-, chase- en Movement-pads zijn tijdelijk uitgeschakeld.",
+    "en": "Birthday shows SHOW and ON. The Show controls all output; individual scene, chase and Movement pads are temporarily disabled."
+  },
+  "shot.live-transport.title": {
+    "source": "De algemene transportknoppen",
+    "en": "Global transport controls"
+  },
+  "shot.live-transport.caption": {
+    "source": "Pause all verandert in Resume all wanneer alle lopende chases, Movements of de Show gepauzeerd zijn. Restart all en Stop output gelden voor alle playbacks.",
+    "en": "Pause all changes to Resume all when all running chases, Movements or the Show are paused. Restart all and Stop output apply to all playbacks."
+  },
+  "shot.layers-selection.title": {
+    "source": "Aangevinkte kanalen en opgeslagen waarden",
+    "en": "Checked channels and saved values"
+  },
+  "shot.layers-selection.caption": {
+    "source": "Een kleur-scene met een eigen selectie. Saved toont de opgenomen waarde; Live toont de actuele uitgang.",
+    "en": "A color scene with its own selection. Saved shows the recorded value; Live shows the current output."
+  },
+  "shot.layers-live.title": {
+    "source": "Drie playbacks tegelijk",
+    "en": "Three playbacks together"
+  },
+  "shot.layers-live.caption": {
+    "source": "Kleur, beweging en strobe tonen tegelijk ON. Druk opnieuw op de strobepad om alleen de strobe uit te zetten.",
+    "en": "Color, movement and strobe all show ON. Press the strobe pad again to turn off only strobe."
+  },
+  "shot.live-header.title": {
+    "source": "De compacte vaste balk",
+    "en": "The compact fixed bar"
+  },
+  "shot.live-header.caption": {
+    "source": "In alle vier secties staan bronkeuze, kleine outputpreview en blackout compact boven de navigatie. Klik op de outputpreview voor de kanaaldetails. Take manual control staat in alle secties op dezelfde plek onder de hoofdnavigatie.",
+    "en": "In all four sections, source selection, the small output preview and blackout sit compactly above navigation. Click the output preview for channel details. Take manual control has the same position below the main navigation in every section."
+  },
+  "shot.live-toggle.title": {
+    "source": "ON tegenover OFF",
+    "en": "ON versus OFF"
+  },
+  "shot.live-toggle.caption": {
+    "source": "Een gevulde pad met ON is actief. Druk opnieuw op dezelfde pad om die playback uit te zetten. Andere pads met verschillende kanalen blijven actief.",
+    "en": "A filled pad marked ON is active. Press the same pad again to turn that playback off. Other pads with different channels remain active."
+  },
+  "shot.show-import-file.title": {
+    "source": "Een showbestand kiezen",
+    "en": "Choosing a show file"
+  },
+  "shot.show-import-file.caption": {
+    "source": "Program → Import show: kies een .show.json-bestand en klik Check show.",
+    "en": "Program → Import show: choose a .show.json file and click Check show."
+  },
+  "shot.show-import-review.title": {
+    "source": "De gecontroleerde inhoud",
+    "en": "Checked contents"
+  },
+  "shot.show-import-review.caption": {
+    "source": "Uitsnede van de controle: scene- en chasenamen. Daaronder volgt in de app de lijst met padtoewijzingen.",
+    "en": "An extract from the review: scene and chase names. The list of pad assignments follows below in the app."
+  },
+  "shot.show-starter-pads.title": {
+    "source": "De Starter-pads in Live",
+    "en": "Starter pads in Live"
+  },
+  "shot.show-starter-pads.caption": {
+    "source": "DK Blue, DK Slow Move en DK Strobe zijn tegelijk actief. Hun kleur-, bewegings- en strobekanalen overlappen niet.",
+    "en": "DK Blue, DK Slow Move and DK Strobe are active together. Their color, movement and strobe channels do not overlap."
+  },
+  "shot.browser-clock.title": {
+    "source": "Tijd via de browser",
+    "en": "Time from the browser"
+  },
+  "shot.browser-clock.caption": {
+    "source": "Sync time with this device werkt ook via de hotspot. Controleer de lokale tijd en Synced from browser.",
+    "en": "Sync time with this device also works through the hotspot. Check the local time and Synced from browser."
+  },
+  "shot.system-account.title": {
+    "source": "Account onder System",
+    "en": "Account under System"
+  },
+  "shot.system-account.caption": {
+    "source": "Het adminaccount en de klok staan onder Setup → System. Het hotspotwachtwoord verandert niet mee met het adminwachtwoord.",
+    "en": "The admin account and clock are under Setup → System. The hotspot password does not change with the admin password."
+  },
+  "shot.network-settings.title": {
+    "source": "Netwerk kiezen",
+    "en": "Choosing a network"
+  },
+  "shot.network-settings.caption": {
+    "source": "Kies een gevonden netwerk of voer de SSID zelf in. DHCP verbergt de vaste IP-velden.",
+    "en": "Select a discovered network or enter its SSID manually. DHCP hides the fixed IP fields."
+  },
+  "shot.clear-pads.title": {
+    "source": "Alle toewijzingen wissen",
+    "en": "Clearing all assignments"
+  },
+  "shot.clear-pads.caption": {
+    "source": "Clear all pads staat naast Pad assignments. Save library bewaart het wissen.",
+    "en": "Clear all pads is beside Pad assignments. Save library saves the clear action."
+  },
+  "shot.movement-settings.title": {
+    "source": "Movement en eindpunten",
+    "en": "Movement and endpoints"
+  },
+  "shot.movement-settings.caption": {
+    "source": "Een generieke Movement op zes positiekanalen, met eigen eindpunten en cyclustijd.",
+    "en": "A generic Movement on six position channels, with its own endpoints and cycle time."
+  },
+  "shot.shows-step.title": {
+    "source": "Twee acties binnen één stap",
+    "en": "Two actions within one step"
+  },
+  "shot.shows-step.caption": {
+    "source": "Color cycle en Slow move starten tegelijk en spelen twee minuten. De duur geldt voor beide acties samen.",
+    "en": "Color cycle and Slow move start together and play for two minutes. The duration applies to both actions together."
+  },
+  "shot.shows-overlap.title": {
+    "source": "Kanaaloverlap",
+    "en": "Channel overlap"
+  },
+  "shot.shows-overlap.caption": {
+    "source": "De editor toont welke kanalen door twee acties worden gebruikt. Update show is geblokkeerd tot dit is opgelost.",
+    "en": "The editor shows which channels are used by two actions. Update show is blocked until this is resolved."
+  },
+  "shot.shows-schedule.title": {
+    "source": "Een Show plannen",
+    "en": "Scheduling a Show"
+  },
+  "shot.shows-schedule.caption": {
+    "source": "Schedule neemt de duur van de Show over. Synchroniseer de klok voordat je Arm gebruikt.",
+    "en": "Schedule uses the duration of the Show. Synchronize the clock before using Arm."
+  },
+  "part.1": {
+    "source": "Starten",
+    "en": "Getting started"
+  },
+  "part.6": {
+    "source": "Programmeren",
+    "en": "Programming"
+  },
+  "part.10": {
+    "source": "Afspelen",
+    "en": "Playback"
+  },
+  "part.12": {
+    "source": "Bestanden en beheer",
+    "en": "Files and management"
+  },
+  "edition": {
+    "source": "13 december 2026",
+    "en": "13 December 2026"
+  },
+  "ui.Handleiding": {
+    "source": "Handleiding",
+    "en": "User guide"
+  },
+  "ui.Inhoud": {
+    "source": "Inhoud",
+    "en": "Contents"
+  },
+  "ui.Naar de inhoud": {
+    "source": "Naar de inhoud",
+    "en": "Go to contents"
+  },
+  "ui.Terug naar bediening": {
+    "source": "Terug naar bediening",
+    "en": "Back to controls"
+  },
+  "ui.Versie": {
+    "source": "Versie",
+    "en": "Version"
+  },
+  "ui.HANDLEIDING  /  BEDIENEN EN PROGRAMMEREN": {
+    "source": "HANDLEIDING  /  BEDIENEN EN PROGRAMMEREN",
+    "en": "USER GUIDE  /  OPERATION AND PROGRAMMING"
+  },
+  "ui.Samenstellen": {
+    "source": "Samenstellen",
+    "en": "Building"
+  },
+  "ui.Starten": {
+    "source": "Starten",
+    "en": "Starting"
+  },
+  "ui.gekozen kanaalwaarden": {
+    "source": "gekozen kanaalwaarden",
+    "en": "selected channel values"
+  },
+  "ui.reeks scenes": {
+    "source": "reeks scenes",
+    "en": "sequence of scenes"
+  },
+  "ui.berekende posities": {
+    "source": "berekende posities",
+    "en": "calculated positions"
+  },
+  "ui.stappen met gelijktijdige acties": {
+    "source": "stappen met gelijktijdige acties",
+    "en": "steps with simultaneous actions"
+  },
+  "ui.Live-pad": {
+    "source": "Live-pad",
+    "en": "Live pad"
+  },
+  "ui.Scene, Chase, Movement of Show": {
+    "source": "Scene, Chase, Movement of Show",
+    "en": "Scene, Chase, Movement or Show"
+  },
+  "ui.handmatig aan/uit": {
+    "source": "handmatig aan/uit",
+    "en": "manual on/off"
+  },
+  "ui.Chase of Show": {
+    "source": "Chase of Show",
+    "en": "Chase or Show"
+  },
+  "ui.op datum en tijd": {
+    "source": "op datum en tijd",
+    "en": "at a date and time"
+  },
+  "ui.Samenstellen: scenes vormen chases; scenes, chases en Movements kunnen samen in een Show. Starten: een Live-pad start rechtstreeks een Scene, Chase, Movement of Show. Schedule start een Chase of Show op datum en tijd.": {
+    "source": "Samenstellen: scenes vormen chases; scenes, chases en Movements kunnen samen in een Show. Starten: een Live-pad start rechtstreeks een Scene, Chase, Movement of Show. Schedule start een Chase of Show op datum en tijd.",
+    "en": "Building: scenes form chases; scenes, chases and Movements can be combined in a Show. Starting: a Live pad directly starts a Scene, Chase, Movement or Show. Schedule starts a Chase or Show at a date and time."
+  },
+  "ui.Live-pads starten losse onderdelen of een complete Show. Schedule start een chase of Show.": {
+    "source": "Live-pads starten losse onderdelen of een complete Show. Schedule start een chase of Show.",
+    "en": "Live pads start individual items or a complete Show. Schedule starts a chase or Show."
+  },
+  "ui.Links": {
+    "source": "Links",
+    "en": "Left"
+  },
+  "ui.Rechts": {
+    "source": "Rechts",
+    "en": "Right"
+  },
+  "ui.rood": {
+    "source": "rood",
+    "en": "red"
+  },
+  "ui.blauw": {
+    "source": "blauw",
+    "en": "blue"
+  },
+  "ui.uit": {
+    "source": "uit",
+    "en": "off"
+  },
+  "ui.Scene Links rood: links rood en rechts uit. Scene Rechts blauw: links uit en rechts blauw.": {
+    "source": "Scene Links rood: links rood en rechts uit. Scene Rechts blauw: links uit en rechts blauw.",
+    "en": "Scene Links rood: left red and right off. Scene Rechts blauw: left off and right blue."
+  },
+  "ui.Elke scene bewaart de instellingen van beide lampen.": {
+    "source": "Elke scene bewaart de instellingen van beide lampen.",
+    "en": "Each scene stores the settings of both lights."
+  },
+  "ui.3 seconden": {
+    "source": "3 seconden",
+    "en": "3 seconds"
+  },
+  "ui.Opnieuw": {
+    "source": "Opnieuw",
+    "en": "Repeat"
+  },
+  "ui.vanaf Links rood": {
+    "source": "vanaf Links rood",
+    "en": "from Links rood"
+  },
+  "ui.De chase Afwisselen herhaalt deze volgorde.": {
+    "source": "De chase Afwisselen herhaalt deze volgorde.",
+    "en": "The chase Afwisselen repeats this sequence."
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator><Name>Software test</Name><Version>1.0</Version><Author>Local test</Author></Creator>
+  <Manufacturer>Test only</Manufacturer><Model>Example dimmer and output</Model><Type>Other</Type>
+  <Channel Name="Intensity" Preset="IntensityDimmer" Default="0"><Group Byte="0">Intensity</Group></Channel>
+  <Channel Name="Example output" Default="0"><Group Byte="0">Effect</Group><Capability Min="0" Max="9">Off</Capability><Capability Min="10" Max="255">Example output</Capability></Channel>
+  <Mode Name="1CH intensity"><Channel Number="0">Intensity</Channel></Mode>
+  <Mode Name="2CH example"><Channel Number="1">Example output</Channel><Channel Number="0">Intensity</Channel></Mode>
+</FixtureDefinition>

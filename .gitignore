@@ -1,0 +1,14 @@
+.pio/
+.pio-core/
+.venv/
+.vscode/
+tmp/
+__pycache__/
+/include/generated_web.h
+.env
+.env.*
+*.local
+*.backup.json
+*wifi*.xml
+secrets.*
+backups/

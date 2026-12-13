@@ -1,0 +1,16 @@
+DMX Light Studio
+Copyright 2026 petorian
+
+Original project code and documentation: PolyForm Noncommercial License 1.0.0.
+Noncommercial use, modification and distribution are permitted under LICENSE.
+For commercial permission, contact the project maintainer through GitHub.
+
+Third-party components retain their own licenses. The noncommercial restriction
+applies to original project material, not to third-party libraries or their source.
+See THIRD_PARTY_NOTICES.md and third-party-licenses/.
+
+Nothing in the project license restricts rights granted by a third-party license.
+In particular, modification of LGPL-covered library portions and reverse
+engineering for debugging those modifications remain permitted as required by
+the applicable LGPL. Source and pinned build instructions are provided so users
+can rebuild the firmware with modified versions of those libraries.

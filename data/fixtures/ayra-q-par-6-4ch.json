@@ -1,0 +1,38 @@
+{
+  "id": "ayra-q-par-6-4ch",
+  "manufacturer": "Ayra",
+  "model": "Q-Par 6",
+  "mode": "4CH RGBW",
+  "verified": true,
+  "channelCount": 4,
+  "channels": [
+    {
+      "name": "Red",
+      "function": "red",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Green",
+      "function": "green",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Blue",
+      "function": "blue",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "White",
+      "function": "white",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    }
+  ]
+}

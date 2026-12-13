@@ -1,0 +1,171 @@
+{
+  "id": "generic-23ch",
+  "manufacturer": "Unknown",
+  "model": "Six Arm Bee Eye 150W",
+  "mode": "23CH unknown",
+  "verified": false,
+  "channelCount": 23,
+  "channels": [
+    {
+      "name": "Channel 1",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 2",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 3",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 4",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 5",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 6",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 7",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 8",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 9",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 10",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 11",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 12",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 13",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 14",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 15",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 16",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 17",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 18",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 19",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 20",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 21",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 22",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    },
+    {
+      "name": "Channel 23",
+      "function": "unknown",
+      "min": 0,
+      "max": 255,
+      "default": 0
+    }
+  ]
+}

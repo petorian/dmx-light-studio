@@ -1,0 +1,86 @@
+# DMX Light Studio
+
+A standalone, browser-controlled DMX controller for the M5Stack ATOM S3 Lite.
+Program and run lighting without keeping a computer connected. Art-Net input
+also lets a computer or lighting console control the same DMX output.
+
+**0.25.2 — pre-1.0 preview.** The app is usable, but setup, recovery and release
+installation still need broader hardware testing before a 1.0 stability promise.
+
+![Live pads](data/manual-images/overview.jpg)
+
+## Features
+
+- One DMX universe, 512 channels, with an independent 40 Hz light engine.
+- Manual fixture controls, RGB/RGBW groups, presets and a channel monitor.
+- Scenes with explicit channel selections; chases and generated Movements.
+- Up to four simultaneous Live pad playbacks on separate channels; toggle pads.
+- Shows with timed steps and up to four simultaneous actions in each step.
+- Scheduled starts with browser clock synchronization or NTP.
+- Custom fixture profiles and fixture definition (.qxf) import.
+- Art-Net input with source filtering and signal-loss behavior.
+- Wi-Fi client operation or a standalone hotspot, backups and physical recovery.
+
+## Hardware
+
+The supported target is **M5Stack ATOM S3 Lite**, with an external RS485/DMX
+transceiver. The firmware does not make the USB connector a DMX interface.
+See [hardware and wiring](docs/hardware.md) before connecting lights.
+Do not assume other ESP32-S3 boards use the same pins or peripherals.
+
+## Build and flash
+
+Install Python and [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/index.html), then run:
+
+```sh
+pio run -e atoms3-lite
+pio run -e atoms3-lite -t upload --upload-port YOUR_SERIAL_PORT
+```
+
+This uploads firmware without formatting the configuration filesystem. Download
+an application backup before updating an existing controller. The first boot of
+a new or reset controller starts an open `DMX-Light-Studio-xxxxxx` hotspot.
+Open `http://192.168.4.1`, choose a password and reconnect using that password.
+You can then use the hotspot or configure an existing 2.4 GHz Wi-Fi network.
+
+A browser installer is planned, but **is not included as a verified installation
+method in this preview**. A factory installation and an update preserving data
+need separate, hardware-tested packages. Do not treat a merged factory image as
+a settings-preserving update.
+
+## Manuals
+
+The two guides cover the same chapters, procedures and screenshots:
+
+| Language | PDF | Standalone offline HTML |
+| --- | --- | --- |
+| Nederlands | [Handleiding](output/pdf/DMX-Light-Studio-Handleiding-NL-v0.25.2.pdf) | [HTML](output/html/DMX-Light-Studio-Handleiding-NL-v0.25.2.html) |
+| English | [User guide](output/pdf/DMX-Light-Studio-User-Guide-EN-v0.25.2.pdf) | [HTML](output/html/DMX-Light-Studio-User-Guide-EN-v0.25.2.html) |
+
+## Development and checks
+
+Firmware dependencies are pinned in `platformio.ini`. Install `ziglang` to run
+`tools/test-host.ps1` on Windows, or compile the same host test program with a
+C++17 compiler using `include` and `.pio/libdeps/atoms3-lite/ArduinoJson/src` as
+include directories after the PlatformIO build. Run `node tools/test-fixture-codec.js`
+for the fixture codec checks. None of these host checks prove physical wiring or
+an evening-long show on hardware.
+
+`tools/build-manual.py --pdf` builds both language editions together. English
+translations include their Dutch source; missing or stale translations block
+building. See AGENTS.md for paired maintenance instructions.
+
+## Before calling this 1.0
+
+- Repeated first setup, client/hotspot fallback and recovery on supported hardware.
+- A longer run combining Art-Net or local playback with the web interface.
+- A verified release installer and an update retaining the full configuration.
+- Backup/restore and documented compatibility across supported release versions.
+
+## License
+
+**Source available for noncommercial use**, under
+[PolyForm Noncommercial 1.0.0](LICENSE). You may use, modify and share the original
+project material for permitted noncommercial purposes. Commercial use requires
+separate permission from the maintainer. This is not an OSI open-source license.
+Third-party components keep their own terms; see [notices](THIRD_PARTY_NOTICES.md).

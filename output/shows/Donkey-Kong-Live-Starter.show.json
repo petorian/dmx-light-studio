@@ -1,0 +1,200 @@
+{
+  "format": "dmx-light-show",
+  "schema": 1,
+  "name": "Donkey Kong Live Starter",
+  "patch": "2:1;3:8;3195768708;",
+  "description": "Three colors with matching PAR, two movement looks, a slow movement chase, a color chase and a separate Bee Eye/Beam strobe. Start in Manual with Stop output, then combine DK Blue with DK Slow Move. Tap DK Strobe again to turn it off.",
+  "scenes": [
+    {
+      "id": "blue",
+      "name": "DK Color Blue",
+      "channels": {
+        "1": 170,
+        "3": 0,
+        "4": 40,
+        "5": 255,
+        "6": 0,
+        "17": 150,
+        "19": 0,
+        "20": 30,
+        "21": 255,
+        "22": 0,
+        "23": 0,
+        "24": 100,
+        "25": 255,
+        "26": 0
+      }
+    },
+    {
+      "id": "amber",
+      "name": "DK Color Amber",
+      "channels": {
+        "1": 170,
+        "3": 255,
+        "4": 85,
+        "5": 0,
+        "6": 15,
+        "17": 150,
+        "19": 255,
+        "20": 60,
+        "21": 0,
+        "22": 10,
+        "23": 255,
+        "24": 110,
+        "25": 0,
+        "26": 0
+      }
+    },
+    {
+      "id": "magenta",
+      "name": "DK Color Magenta",
+      "channels": {
+        "1": 170,
+        "3": 180,
+        "4": 0,
+        "5": 255,
+        "6": 0,
+        "17": 150,
+        "19": 255,
+        "20": 0,
+        "21": 160,
+        "22": 0,
+        "23": 150,
+        "24": 0,
+        "25": 255,
+        "26": 0
+      }
+    },
+    {
+      "id": "up",
+      "name": "DK Move Up",
+      "channels": {
+        "8": 112,
+        "9": 200,
+        "10": 140,
+        "11": 127,
+        "12": 127,
+        "13": 127,
+        "14": 127,
+        "15": 127,
+        "16": 127
+      }
+    },
+    {
+      "id": "fan",
+      "name": "DK Move Fan",
+      "channels": {
+        "8": 144,
+        "9": 200,
+        "10": 140,
+        "11": 96,
+        "12": 112,
+        "13": 128,
+        "14": 160,
+        "15": 144,
+        "16": 128
+      }
+    },
+    {
+      "id": "strobe",
+      "name": "DK Strobe",
+      "channels": {
+        "2": 0,
+        "18": 40,
+        "29": 0,
+        "30": 0
+      }
+    }
+  ],
+  "chases": [
+    {
+      "id": "move",
+      "name": "DK Slow Move",
+      "loops": 0,
+      "steps": [
+        {
+          "scene": "up",
+          "fade": 0,
+          "hold": 5000
+        },
+        {
+          "scene": "fan",
+          "fade": 0,
+          "hold": 5000
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "name": "DK Color Cycle",
+      "loops": 0,
+      "steps": [
+        {
+          "scene": "blue",
+          "fade": 1000,
+          "hold": 3000
+        },
+        {
+          "scene": "amber",
+          "fade": 1000,
+          "hold": 3000
+        },
+        {
+          "scene": "magenta",
+          "fade": 1000,
+          "hold": 3000
+        }
+      ]
+    }
+  ],
+  "pads": [
+    {
+      "name": "DK Blue",
+      "kind": "scene",
+      "target": "blue",
+      "color": 5
+    },
+    {
+      "name": "DK Amber",
+      "kind": "scene",
+      "target": "amber",
+      "color": 1
+    },
+    {
+      "name": "DK Magenta",
+      "kind": "scene",
+      "target": "magenta",
+      "color": 7
+    },
+    {
+      "name": "DK Slow Move",
+      "kind": "chase",
+      "target": "move",
+      "color": 4
+    },
+    {
+      "name": "DK Color Cycle",
+      "kind": "chase",
+      "target": "colors",
+      "color": 6
+    },
+    {
+      "name": "DK Strobe",
+      "kind": "scene",
+      "target": "strobe",
+      "color": 0
+    },
+    {
+      "name": "DK Move Up",
+      "kind": "scene",
+      "target": "up",
+      "color": 3
+    },
+    {
+      "name": "DK Move Fan",
+      "kind": "scene",
+      "target": "fan",
+      "color": 4
+    }
+  ]
+}

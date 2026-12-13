@@ -1,0 +1,19 @@
+"""Check production main-page references and JavaScript syntax without a device."""
+from collections import Counter
+from pathlib import Path
+import re
+import subprocess
+
+root=Path(__file__).resolve().parents[1]
+markup=(root/'data/index.html').read_text(encoding='utf-8')
+ids=re.findall(r'\bid="([^"]+)"',markup)
+assert not [key for key,count in Counter(ids).items() if count>1]
+references=set()
+for name in ['app.js','studio.js','schedule.js','ux.js','pads.js','scene-channels.js','show-files.js','movement.js']:
+    source=(root/'data'/name).read_text(encoding='utf-8')
+    references.update(re.findall(r"\$\('([^']+)'\)",source))
+    subprocess.run(['node','--check',str(root/'data'/name)],check=True)
+assert not references-set(ids)-{f'num{i}' for i in range(4)},sorted(references-set(ids))
+for filename in ['shell.js','settings.js','fixtures.js','backup.js','setup.js','system.js','editor-actions.js']:
+    subprocess.run(['node','--check',str(root/'data'/filename)],check=True)
+print('PASS: unique IDs, literal UI references, JavaScript syntax')

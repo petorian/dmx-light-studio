@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator>
+    <Name>DMX Light Studio</Name>
+    <Version>1.0</Version>
+    <Author>Custom profile from owner channel table</Author>
+  </Creator>
+  <Manufacturer>Generic</Manufacturer>
+  <Model>6-Arm Super Bee Eye Donkey Kong</Model>
+  <Type>Moving Head</Type>
+  <Channel Name="Pan (X-axis)" Default="0" Preset="PositionPan">
+    <Group Byte="0">Pan</Group>
+    <Capability Min="0" Max="255">Pan 0-540 degrees</Capability>
+  </Channel>
+  <Channel Name="Pan speed (fast-slow)" Default="0" Preset="SpeedPanFastSlow">
+    <Group Byte="0">Speed</Group>
+    <Capability Min="0" Max="255">Movement fast to slow</Capability>
+  </Channel>
+  <Channel Name="Bee Eye rotation" Default="0">
+    <Group Byte="0">Prism</Group>
+    <Capability Min="0" Max="127">Position 0-180 deg</Capability>
+    <Capability Min="128" Max="191">Forward slow-fast</Capability>
+    <Capability Min="192" Max="255">Reverse slow-fast</Capability>
+  </Channel>
+  <Channel Name="Beam 1 rotation" Default="0">
+    <Group Byte="0">Beam</Group>
+    <Capability Min="0" Max="255">Position 0-180 degrees</Capability>
+  </Channel>
+  <Channel Name="Beam 2 rotation" Default="0">
+    <Group Byte="0">Beam</Group>
+    <Capability Min="0" Max="255">Position 0-180 degrees</Capability>
+  </Channel>
+  <Channel Name="Beam 3 rotation" Default="0">
+    <Group Byte="0">Beam</Group>
+    <Capability Min="0" Max="255">Position 0-180 degrees</Capability>
+  </Channel>
+  <Channel Name="Beam 4 rotation" Default="0">
+    <Group Byte="0">Beam</Group>
+    <Capability Min="0" Max="255">Position 0-180 degrees</Capability>
+  </Channel>
+  <Channel Name="Beam 5 rotation" Default="0">
+    <Group Byte="0">Beam</Group>
+    <Capability Min="0" Max="255">Position 0-180 degrees</Capability>
+  </Channel>
+  <Channel Name="Beam 6 rotation" Default="0">
+    <Group Byte="0">Beam</Group>
+    <Capability Min="0" Max="255">Position 0-180 degrees</Capability>
+  </Channel>
+  <Channel Name="Master dimmer" Default="0" Preset="IntensityMasterDimmer">
+    <Group Byte="0">Intensity</Group>
+    <Capability Min="0" Max="255">Master dimmer 0-100%</Capability>
+  </Channel>
+  <Channel Name="Bee Eye + Beam strobe" Default="0" Preset="ShutterStrobeSlowFast">
+    <Group Byte="0">Shutter</Group>
+    <Capability Min="0" Max="9">No function</Capability>
+    <Capability Min="10" Max="255">Strobe slow-fast</Capability>
+  </Channel>
+  <Channel Name="Bee Eye Red" Default="0" Preset="IntensityRed">
+    <Group Byte="0">Intensity</Group>
+    <Colour>Red</Colour>
+    <Capability Min="0" Max="255">Red 0-100%</Capability>
+  </Channel>
+  <Channel Name="Bee Eye Green" Default="0" Preset="IntensityGreen">
+    <Group Byte="0">Intensity</Group>
+    <Colour>Green</Colour>
+    <Capability Min="0" Max="255">Green 0-100%</Capability>
+  </Channel>
+  <Channel Name="Bee Eye Blue" Default="0" Preset="IntensityBlue">
+    <Group Byte="0">Intensity</Group>
+    <Colour>Blue</Colour>
+    <Capability Min="0" Max="255">Blue 0-100%</Capability>
+  </Channel>
+  <Channel Name="Bee Eye White" Default="0" Preset="IntensityWhite">
+    <Group Byte="0">Intensity</Group>
+    <Colour>White</Colour>
+    <Capability Min="0" Max="255">White 0-100%</Capability>
+  </Channel>
+  <Channel Name="Beam Red" Default="0" Preset="IntensityRed">
+    <Group Byte="0">Intensity</Group>
+    <Colour>Red</Colour>
+    <Capability Min="0" Max="255">Red 0-100%</Capability>
+  </Channel>
+  <Channel Name="Beam Green" Default="0" Preset="IntensityGreen">
+    <Group Byte="0">Intensity</Group>
+    <Colour>Green</Colour>
+    <Capability Min="0" Max="255">Green 0-100%</Capability>
+  </Channel>
+  <Channel Name="Beam Blue" Default="0" Preset="IntensityBlue">
+    <Group Byte="0">Intensity</Group>
+    <Colour>Blue</Colour>
+    <Capability Min="0" Max="255">Blue 0-100%</Capability>
+  </Channel>
+  <Channel Name="Beam White" Default="0" Preset="IntensityWhite">
+    <Group Byte="0">Intensity</Group>
+    <Colour>White</Colour>
+    <Capability Min="0" Max="255">White 0-100%</Capability>
+  </Channel>
+  <Channel Name="Red laser" Default="0">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Red laser 0-100%</Capability>
+  </Channel>
+  <Channel Name="Green laser" Default="0">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Green laser 0-100%</Capability>
+  </Channel>
+  <Channel Name="White light strobe" Default="0" Preset="ShutterStrobeSlowFast">
+    <Group Byte="0">Shutter</Group>
+    <Capability Min="0" Max="255">White strobe slow-fast; off range not specified</Capability>
+  </Channel>
+  <Channel Name="Golden light flashes" Default="0" Preset="ShutterStrobeSlowFast">
+    <Group Byte="0">Shutter</Group>
+    <Capability Min="0" Max="255">Golden strobe slow-fast; off range not specified</Capability>
+  </Channel>
+  <Channel Name="Light strip macro" Default="0" Preset="ColorMacro">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="12">No function</Capability>
+    <Capability Min="13" Max="21">Red</Capability>
+    <Capability Min="22" Max="30">Green</Capability>
+    <Capability Min="31" Max="39">Blue</Capability>
+    <Capability Min="40" Max="48">Yellow</Capability>
+    <Capability Min="49" Max="57">Purple</Capability>
+    <Capability Min="58" Max="66">Blue (table *)</Capability>
+    <Capability Min="67" Max="75">White</Capability>
+    <Capability Min="76" Max="255">31 running effects</Capability>
+  </Channel>
+  <Channel Name="Light strip speed" Default="0">
+    <Group Byte="0">Speed</Group>
+    <Capability Min="0" Max="255">Strip effects slow to fast</Capability>
+  </Channel>
+  <Channel Name="Auto / sound / RESET" Default="0">
+    <Group Byte="0">Maintenance</Group>
+    <Capability Min="0" Max="50">No function</Capability>
+    <Capability Min="51" Max="150">Random auto</Capability>
+    <Capability Min="151" Max="250">Sound auto</Capability>
+    <Capability Min="251" Max="255" Preset="ResetAll">RESET - hold 3 seconds</Capability>
+  </Channel>
+  <Mode Name="26CH">
+    <Channel Number="0">Pan (X-axis)</Channel>
+    <Channel Number="1">Pan speed (fast-slow)</Channel>
+    <Channel Number="2">Bee Eye rotation</Channel>
+    <Channel Number="3">Beam 1 rotation</Channel>
+    <Channel Number="4">Beam 2 rotation</Channel>
+    <Channel Number="5">Beam 3 rotation</Channel>
+    <Channel Number="6">Beam 4 rotation</Channel>
+    <Channel Number="7">Beam 5 rotation</Channel>
+    <Channel Number="8">Beam 6 rotation</Channel>
+    <Channel Number="9">Master dimmer</Channel>
+    <Channel Number="10">Bee Eye + Beam strobe</Channel>
+    <Channel Number="11">Bee Eye Red</Channel>
+    <Channel Number="12">Bee Eye Green</Channel>
+    <Channel Number="13">Bee Eye Blue</Channel>
+    <Channel Number="14">Bee Eye White</Channel>
+    <Channel Number="15">Beam Red</Channel>
+    <Channel Number="16">Beam Green</Channel>
+    <Channel Number="17">Beam Blue</Channel>
+    <Channel Number="18">Beam White</Channel>
+    <Channel Number="19">Red laser</Channel>
+    <Channel Number="20">Green laser</Channel>
+    <Channel Number="21">White light strobe</Channel>
+    <Channel Number="22">Golden light flashes</Channel>
+    <Channel Number="23">Light strip macro</Channel>
+    <Channel Number="24">Light strip speed</Channel>
+    <Channel Number="25">Auto / sound / RESET</Channel>
+    <Head>
+      <Channel>11</Channel>
+      <Channel>12</Channel>
+      <Channel>13</Channel>
+      <Channel>14</Channel>
+    </Head>
+    <Head>
+      <Channel>15</Channel>
+      <Channel>16</Channel>
+      <Channel>17</Channel>
+      <Channel>18</Channel>
+    </Head>
+  </Mode>
+</FixtureDefinition>
