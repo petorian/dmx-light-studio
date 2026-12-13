@@ -9,7 +9,7 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "firmware/0.26.0/application-33a1794dbf9a1a7a.bin",
+          "path": "firmware/0.26.0/application-5d812f606311c81e.bin",
           "offset": 65536
         }
       ]
