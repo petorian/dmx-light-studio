@@ -137,6 +137,12 @@ void http() {
   const std::string get="GET / HTTP/1.1\r\nHost: 192.168.4.1\r\nAuthorization: Basic abc\r\n\r\n";
   for (size_t i=0;i<get.size();++i) check(portal::parse(get.data(),i,r)==portal::State::Pending);
   check(portal::parse(get.data(),get.size(),r)==portal::State::Complete && r.authorization=="Basic abc");
+  check(!r.acceptsGzip);
+  for(const char* encoding:{"gzip","gzip, deflate, br","br, GZip;q=0.5"}) {
+    const auto request="GET /studio.js HTTP/1.1\r\nAccept-Encoding: "+std::string(encoding)+"\r\n\r\n";
+    check(portal::parse(request.data(),request.size(),r)==portal::State::Complete&&r.acceptsGzip);
+  }
+  for(const char* encoding:{"","br","gzip;q=0","gzip;q=0.00","xgzip"})check(!portal::acceptsGzip(encoding));
   const std::string browserPost="POST /api/control HTTP/1.1\r\nContent-Type: application/x-www-form-urlencoded;charset=UTF-8\r\nContent-Length: 3\r\n\r\na=b";
   check(portal::parse(browserPost.data(),browserPost.size(),r)==portal::State::Complete);
   const std::string showPost="POST /api/show HTTP/1.1\r\nContent-Type: application/json\r\nContent-Length: 2\r\n\r\n{}";

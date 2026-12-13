@@ -9,7 +9,7 @@ constexpr size_t maxRequest = 6144, maxHeaders = 1536, maxBody = 4096;
 enum class State { Pending, Complete, Invalid };
 struct Request {
   std::string method, path, authorization, contentType, host, origin, wsKey, wsVersion, cookies, csrf;
-  bool upgrade = false, connectionUpgrade = false;
+  bool upgrade = false, connectionUpgrade = false, acceptsGzip = false;
   size_t bodyOffset = 0, bodySize = 0;
 };
 inline std::string lower(std::string v) {
@@ -20,6 +20,21 @@ inline std::string trim(std::string v) {
   while (!v.empty() && (v.back() == ' ' || v.back() == '\t')) v.pop_back();
   const size_t p = v.find_first_not_of(" \t");
   return p == std::string::npos ? "" : v.substr(p);
+}
+inline bool acceptsGzip(const std::string& header) {
+  const auto value=lower(header);size_t pos=0;
+  while(pos<value.size()) {
+    const auto end=value.find(',',pos),stop=end==std::string::npos?value.size():end;
+    const auto item=trim(value.substr(pos,stop-pos));const auto semicolon=item.find(';');
+    if(trim(item.substr(0,semicolon))=="gzip") {
+      const auto q=item.find("q=",semicolon==std::string::npos?item.size():semicolon);
+      if(q==std::string::npos)return true;
+      const auto quality=trim(item.substr(q+2));
+      return !quality.empty()&&quality.find_first_not_of("0.")!=std::string::npos;
+    }
+    pos=stop+1;
+  }
+  return false;
 }
 inline State parse(const char* bytes, size_t n, Request& r) {
   if (!bytes || n > maxRequest) return State::Invalid;
@@ -58,6 +73,7 @@ inline State parse(const char* bytes, size_t n, Request& r) {
     } else if (key == "sec-websocket-key") { if (!r.wsKey.empty()) return State::Invalid; r.wsKey=value;
     } else if (key == "sec-websocket-version") { r.wsVersion=value;
     } else if (key == "cookie") { if (!r.cookies.empty()) return State::Invalid; r.cookies=value;
+    } else if (key == "accept-encoding") { r.acceptsGzip=acceptsGzip(value);
     } else if (key == "x-csrf-token") { if (!r.csrf.empty()) return State::Invalid; r.csrf=value;
     }
     pos = stop+2;

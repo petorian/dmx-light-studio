@@ -29,7 +29,7 @@ struct Client {
   char input[portal::maxRequest+1]{};
   size_t used=0, sent=0;
   uint32_t opened=0, lastRx=0, lastPing=0, lastTx=0;
-  bool ws=false, upgrading=false, closing=false, authWaiting=false;
+  bool ws=false, upgrading=false, closing=false, authWaiting=false, acceptsGzip=false;
   uint32_t authTicket=0;
   std::string response;File file;
   const unsigned char* asset=nullptr;
@@ -48,10 +48,10 @@ void closeClient(Client& c) {
   c.fd=-1; c.used=c.sent=0; std::string{}.swap(c.response); c.ws=c.upgrading=c.closing=false;
   std::memset(c.input,0,sizeof(c.input));
   if(c.file){c.file.close();LittleFS.remove("/backup-export.tmp");}
-  c.asset=nullptr; c.assetSize=0;
+  c.asset=nullptr; c.assetSize=0;c.acceptsGzip=false;
   c.sessionToken.clear(); c.setCookie.clear();
 }
-void respond(Client& c,int code, const char* reason, const std::string& body, bool authenticate = false,const char* type="text/html; charset=utf-8",const unsigned char* asset=nullptr,size_t assetSize=0,size_t fileSize=0) {
+void respond(Client& c,int code, const char* reason, const std::string& body, bool authenticate = false,const char* type="text/html; charset=utf-8",const unsigned char* asset=nullptr,size_t assetSize=0,size_t fileSize=0,bool gzip=false) {
   const size_t length=fileSize?fileSize:asset?assetSize:body.size();
   if (length>131072) { closeClient(c); return; }
   c.asset=asset; c.assetSize=fileSize?fileSize:asset?assetSize:0;
@@ -59,6 +59,7 @@ void respond(Client& c,int code, const char* reason, const std::string& body, bo
     "Connection: close\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n"
     "Referrer-Policy: no-referrer\r\nContent-Security-Policy: default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ws:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'\r\n";
   if (authenticate) c.response += "WWW-Authenticate: Basic realm=\"DMX setup\"\r\n";
+  if(gzip)c.response+="Content-Encoding: gzip\r\nVary: Accept-Encoding\r\n";
   c.response+=c.setCookie;
   c.response += "Content-Length: " + std::to_string(length) + "\r\n\r\n";
   if (!asset) { c.response.reserve(c.response.size()+body.size());c.response+=body; }
@@ -67,6 +68,7 @@ void respond(Client& c,int code, const char* reason, const std::string& body, bo
 // Static text lives in mapped flash, just like screenshots. Never copy a page
 // into both a temporary std::string and a growing response buffer.
 void serveText(Client& c,const char* text,const char* type="text/html; charset=utf-8") {
+  if(c.acceptsGzip)for(const auto& asset:webassets::compressed)if(asset.text==text){respond(c,200,"OK","",false,type,asset.bytes,asset.size,0,true);return;}
   respond(c,200,"OK","",false,type,reinterpret_cast<const unsigned char*>(text),std::strlen(text));
 }
 
@@ -107,6 +109,7 @@ std::string page(const char* passwordError="",bool system=false) {
 }
 
 void handle(Client& c,const portal::Request& r) {
+  c.acceptsGzip=r.acceptsGzip;
   const uint32_t now=millis();
   const auto access=onboarding::access(network::initialSetup(),adminauth::enrolled(),r.method,r.path);
   if (access==onboarding::Access::Recovery) { respond(c,200,"OK",recoveryPage()); return; }

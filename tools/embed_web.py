@@ -1,5 +1,6 @@
 """Embed local web files in firmware, so assets and firmware update atomically."""
 from pathlib import Path
+import gzip
 
 Import("env")
 root = Path(env["PROJECT_DIR"])
@@ -13,6 +14,17 @@ for name, filename in (("sequencesjs", "sequences.js"), ("editoractionsjs", "edi
     assert ')DMXASSET"' not in content
     parts.append(f'const char {name}[] PROGMEM = R"DMXASSET({content})DMXASSET";\n')
 parts.append("}\n")
+# Compress at build time. The ESP only streams flash bytes; it performs no
+# compression and allocates no asset-sized buffers while serving a browser.
+import re
+names=re.findall(r'const char (\w+)\[\] PROGMEM =', ''.join(parts))
+parts.append('namespace webassets {\nstruct CompressedAsset { const char* text; const unsigned char* bytes; size_t size; };\n')
+for name in names:
+    raw=re.search(r'const char '+name+r'\[\] PROGMEM = R"DMXASSET\((.*?)\)DMXASSET";', ''.join(parts), re.S)[1].encode('utf-8')
+    packed=gzip.compress(raw,compresslevel=9,mtime=0)
+    assert gzip.decompress(packed)==raw
+    parts.append('const unsigned char '+name+'Gzip[] PROGMEM = {'+','.join(str(b) for b in packed)+'};\n')
+parts.append('const CompressedAsset compressed[] = {'+','.join('{'+name+','+name+'Gzip,sizeof('+name+'Gzip)}' for name in names)+'};\n}\n')
 import json
 profiles=[json.loads((root/"data"/"fixtures"/(name+".json")).read_text(encoding="utf-8")) for name in ('ayra-q-par-6-4ch','generic-23ch','ayra-q-par-6-7ch')]
 for p in profiles:
