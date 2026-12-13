@@ -19,6 +19,16 @@
     document.querySelectorAll('.inline-info').forEach((b,i)=>{b.click();check($('helpDialog').open&&$('helpText').textContent.length>20,'Context explanation opens: '+(i+1));$('helpDialog').close();});
     openWorkspace('program','chases');change('showName','Unsaved chase','input');openWorkspace('operate');openWorkspace('program','chases');
     check($('showName').value==='Unsaved chase'&&draftDirty,'Chase draft survives workspace navigation');
+    openWorkspace('program','presets');change('presetName','Keep this preset draft','input');
+    openWorkspace('program','chases');$('applyShow').click();await until(()=>!studioBusy&&!draftDirty);
+    check(state.studio.dirty&&studioData.shows[0].name==='Unsaved chase','Update chase applies its changes to the library');
+    check(!$('setupSaveLibrary').disabled,'An unrelated preset draft does not block saving an updated chase');
+    check($('setupLibraryState').textContent.includes('Color presets'),'Save status identifies the unapplied editor draft');
+    $('setupSaveLibrary').click();await until(()=>!studioBusy&&!state.studio.dirty);
+    check(presetDraft&&$('presetName').value==='Keep this preset draft','Saving the library retains the unrelated preset draft');
+    check(studioData.shows[0].name==='Unsaved chase'&&studioData.presets[0].name==='Red','Save stores applied chase changes without applying a preset draft');
+    check($('setupSaveLibrary').disabled,'Save is unavailable when all applied changes are already saved');
+    $('discardPreset').click();
     showFields();openWorkspace('program','presets');change('presetName','Edited red','input');renderStudio();
     check($('presetName').value==='Edited red'&&presetDraft,'Preset draft survives library rendering');
     $('applyPreset').click();await until(()=>!studioBusy&&!presetDraft);

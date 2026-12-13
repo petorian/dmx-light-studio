@@ -26,6 +26,26 @@ const pw=require(process.argv[2]||'playwright'),root=path.resolve(__dirname,'..'
    assert(list.find(o=>o.id==='2').label.startsWith('PAR RGBW 7CH'));assert(list.some(o=>o.id==='3'));
   }
   if(legacy)assert.equal(result.selected,'1');assert.equal(result.commands,0);assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({legacy,choices:result.patch,outputCommands:0}));await page.close();
+  // Setup retains its own forms while the Program editors share the save button.
+  await page.evaluate(()=>{
+   const r=setupViews.get('fixtures').host.shadowRoot,input=r.querySelector('#name');input.value='Keep fixture draft';input.dispatchEvent(new Event('input',{bubbles:true}));
+   r.querySelector('[data-tab=profiles]').click();r.querySelector('#loadProfile').value='3';r.querySelector('#load').click();
+   const manufacturer=r.querySelector('#manufacturer');manufacturer.value='Keep profile draft';manufacturer.dispatchEvent(new Event('input',{bubbles:true}));
+   openWorkspace('program','chases');$('showName').value='Updated chase';$('showName').dispatchEvent(new Event('input',{bubbles:true}));$('applyShow').click();
+  });
+  await page.waitForFunction(()=>!studioBusy&&!draftDirty&&state.studio.dirty);
+  assert(await page.locator('#setupSaveLibrary').isEnabled());assert((await page.locator('#setupLibraryState').textContent()).includes('Setup → Fixtures'));
+  await page.locator('#setupSaveLibrary').click();await page.waitForFunction(()=>!studioBusy&&!state.studio.dirty);
+  await page.evaluate(()=>openWorkspace('setup','fixtures'));
+  await page.waitForFunction(()=>setupViews.get('fixtures').host.shadowRoot.querySelector('#profileCapacity').textContent.length>0);
+  assert(await page.evaluate(()=>{const r=setupViews.get('fixtures').host.shadowRoot;return r.querySelector('#name').value==='Keep fixture draft'&&r.querySelector('#manufacturer').value==='Keep profile draft';}));
+  // Save from Fixtures also persists applied changes without discarding either draft.
+  await page.evaluate(async()=>{await studioCommand({action:'preset',index:0,item:{name:'Applied preset',values:[20,0,0,0]}});});
+  await page.waitForFunction(()=>$('setupSaveLibrary').disabled===false);
+  await page.locator('#setupSaveLibrary').click();await page.waitForFunction(()=>mockState.studio.dirty===false);
+  await page.waitForFunction(()=>$('setupSaveLibrary').disabled===true);
+  assert(await page.evaluate(()=>{const r=setupViews.get('fixtures').host.shadowRoot;return r.querySelector('#name').value==='Keep fixture draft'&&r.querySelector('#manufacturer').value==='Keep profile draft'&&libraryHasDrafts();}));
+  assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({legacy,choices:result.patch,fixtureAndProfileDraftsRetained:true,saveFromProgram:true,saveFromFixtures:true}));await page.close();
  }}finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

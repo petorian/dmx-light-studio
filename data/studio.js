@@ -4,13 +4,24 @@ let ayraModeDraft=false, showDraftIndex=0;
 let presetDraft=false;
 let sceneNameDirty=false,sceneEditIndex=0;
 let studioRetryAt=0;
-function libraryHasDrafts(){return (typeof sequenceDirty!=='undefined'&&sequenceDirty)||draftDirty||presetDraft||sceneNameDirty||(typeof pendingPadAssignment!=='undefined'&&!!pendingPadAssignment)||(typeof padDraft!=='undefined'&&padDraft)||(typeof movementDirty!=='undefined'&&movementDirty)||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)||(typeof setupViews!=='undefined'&&typeof setupViews.get==='function'&&!!setupViews.get('fixtures')?.context?.hasLocalDrafts?.());}
-function librarySaveState(){
-  if(!state?.studio)return;const dirty=state.studio.dirty,draft=libraryHasDrafts();
-  if(typeof workspace!=='undefined'&&workspace==='program'){ $('setupSaveLibrary').disabled=!online||studioBusy||sending||pending.size>0||draft||!dirty;$('setupSaveLibrary').textContent=dirty?'Save library *':'Library saved';}
-  for(const id of ['saveStudio','savePresets','savePads','saveMovements','saveShowLibrary'])if($(id)){ $(id).disabled=!online||studioBusy||sending||pending.size>0||draft||!dirty;$(id).textContent=dirty?'Save library *':'Library saved';}
+function libraryDraftNames(){
+  return [
+    ['Scenes',sceneNameDirty||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)],
+    ['Chases',draftDirty],['Shows',typeof sequenceDirty!=='undefined'&&sequenceDirty],
+    ['Movement',typeof movementDirty!=='undefined'&&movementDirty],
+    ['Pads',(typeof pendingPadAssignment!=='undefined'&&!!pendingPadAssignment)||(typeof padDraft!=='undefined'&&padDraft)],
+    ['Color presets',presetDraft],
+    ['Setup → Fixtures',typeof setupViews!=='undefined'&&!!setupViews.get('fixtures')?.context?.hasLocalDrafts?.()]
+  ].filter(([,dirty])=>dirty).map(([name])=>name);
 }
-async function saveLibrary(){if(libraryHasDrafts())return toast('Update or discard your draft before saving the library.',true);if(await studioCommand({action:'save'},false))toast('Library saved');}
+function libraryHasDrafts(){return libraryDraftNames().length>0;}
+function libraryStatusText(dirty){const drafts=libraryDraftNames();return (dirty?'Library changes not saved.':'Library saved.')+(drafts.length?' Unapplied drafts: '+drafts.join(', ')+'.':'');}
+function librarySaveState(){
+  if(!state?.studio)return;const dirty=state.studio.dirty;
+  if(typeof workspace!=='undefined'&&workspace==='program'){ $('setupSaveLibrary').disabled=!online||studioBusy||sending||pending.size>0||!dirty;$('setupSaveLibrary').textContent=dirty?'Save library *':'Library saved';$('setupLibraryState').textContent=libraryStatusText(dirty);}
+  for(const id of ['saveStudio','savePresets','savePads','saveMovements','saveShowLibrary'])if($(id)){ $(id).disabled=!online||studioBusy||sending||pending.size>0||!dirty;$(id).textContent=dirty?'Save library *':'Library saved';}
+}
+async function saveLibrary(){if(await studioCommand({action:'save'},false))toast(libraryStatusText(false));}
 function studioSlot(id,count) { for (let i=0;i<count;i++) $(id).append(new Option(`Slot ${i+1} · empty`,i)); }
 studioSlot('sceneSlot',32); studioSlot('showSlot',8);
 studioSlot('presetSlot',8);

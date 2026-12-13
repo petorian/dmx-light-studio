@@ -1,5 +1,5 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.25.5'
+VERSION = '0.25.6'
 EDITION = '13 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
@@ -124,10 +124,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'Het is geen terugmelding van de fysieke lamp. Klik op de preview voor details.'],
    ['h', 'Wijzigen en bewaren'],
    ['p',
-    'Add of Update past een editorformulier toe in het geheugen. Save library rechts naast de '
-    'paginatitel bewaart alle toegepaste bibliotheekwijzigingen na herstart. Discard draft '
-    'verwerpt alleen de nog niet toegepaste invoer. Dit werkt hetzelfde voor scenes, chases, '
-    'Movements, Shows en pads.'],
+    'Add of Update past een editorformulier toe in het geheugen. Save library rechts naast de paginatitel bewaart alle toegepaste bibliotheekwijzigingen na herstart. Openstaande drafts blijven behouden en blokkeren het opslaan niet. De melding naast de knop noemt welke editors nog niet toegepaste invoer hebben. Discard draft verwerpt alleen de invoer in die editor. Dit werkt hetzelfde voor scenes, chases, Movements, Shows en pads.'],
    ['p',
     'De informatieknop naast een titel opent uitleg bij die pagina. Close of Escape sluit de '
     'uitleg.']]],
@@ -597,10 +594,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
       ['Save schedule / Arm', 'Bewaart de planning en de activeringsstatus.'],
       ['Save and restart', 'Bewaart het netwerk en herstart de controller.']]]],
    ['p',
-    'Save library staat rechts naast de paginatitel en bewaart dezelfde bibliotheek vanuit elke '
-    'editor. Werk alle drafts eerst bij of verwerp ze. Library saved betekent dat de toegepaste '
-    'inhoud is bewaard. Handmatige faderwaarden en afspeelposities worden niet hervat na '
-    'herstart.'],
+    'Save library staat rechts naast de paginatitel en bewaart dezelfde bibliotheek vanuit elke editor. Openstaande drafts blijven behouden, maar worden niet meegenomen. De melding Unapplied drafts noemt de editors waar je nog Add of Update moet kiezen om die invoer ook op te slaan. Library saved betekent dat alle toegepaste inhoud is bewaard. Handmatige faderwaarden en afspeelposities worden niet hervat na herstart.'],
    ['h', 'Volledige backup'],
    ['steps',
     ['Open Setup → Backup en download de configuratie. De backup bevat netwerk, patch, profielen, '

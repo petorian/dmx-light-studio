@@ -54,6 +54,7 @@ uxHelp.system=['System','Change the admin password here. Diagnostics shows firmw
 uxHelp.backup=['Backup','Download the current controller configuration, including unapplied-to-storage library changes. A backup contains the saved Wi-Fi network password; keep it private. Restore checks the file before you confirm replacement and restart.'];
 uxHelp.showfiles=['Import show','Choose a show file, check its contents, then import it into empty library slots. The fixture patch must match. Import does not start playback. Save library keeps the imported scenes, chases and pads after restart.'];
 uxHelp.operate=['Operate','Select a fixture to change its colors and channels in Manual mode. Live values are sent immediately; they are not saved as a scene until recorded under Program. Other control sources display their received or generated output.'];
+for(const key of ['scenes','chase','movement','sequences','pads','presetEditing','patch'])if(uxHelp[key])uxHelp[key][1]+='\n\nSave library stores applied changes only. Unapplied editor drafts remain open and are listed next to Save library; use Add/Update in their editor to include them.';
 let pageHelpKey='patch';
 $('pageHelp').onclick=()=>showHelp(pageHelpKey);
 $('setupSaveLibrary').onclick=()=>workspace==='setup'?setupViews.get('fixtures')?.context?.save?.():saveLibrary();
@@ -63,7 +64,7 @@ function renderPageHeading(){
   $('setupPageHeading').hidden=workspace==='live';$('setupTitle').textContent=programming?{scenes:'Scenes',chases:'Chases',sequences:'Shows',movement:'Movement',pads:'Pads',showfiles:'Import show',presets:'Color presets',schedule:'Schedule'}[programPage]:setup?{fixtures:'Fixtures',network:'Network',system:'System',backup:'Backup'}[setupPage]:'Operate';
   pageHelpKey=programming?{scenes:'scenes',chases:'chase',sequences:'sequences',movement:'movement',pads:'pads',showfiles:'showfiles',presets:'presetEditing',schedule:'schedule'}[programPage]:setup?{fixtures:'patch',network:'network',system:'system',backup:'backup'}[setupPage]:'operate';$('pageHelp').setAttribute('aria-label','About '+$('setupTitle').textContent);
   $('setupSaveLibrary').hidden=!library;$('setupLibraryState').hidden=!library;$('saveSchedule').hidden=!programming||programPage!=='schedule';$('pageNetworkSave').hidden=!setup||setupPage!=='network';
-  if(programming&&state?.studio){$('setupLibraryState').textContent=libraryHasDrafts()?'Unapplied draft · update or discard before saving the library.':state.studio.dirty?'Library changes not saved.':'Library saved.';librarySaveState();}
+  if(programming&&state?.studio)librarySaveState();
 }
 // Convert explanatory paragraphs into accessible, tappable information buttons.
 let helpSerial=0;

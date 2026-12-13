@@ -38,6 +38,7 @@ window.fetch=async(path,options={})=>{
     }else if(path==='/api/studio'){
       if(c.action==='preset'){mockCatalog.presets[c.index]=c.item;mockState.studio.dirty=true;mockState.studio.revision++;}
       if(c.action==='save')mockState.studio.dirty=false;
+      if(c.action==='show'){mockCatalog.shows[c.index]=structuredClone(c.item);mockState.studio.dirty=true;mockState.studio.revision++;}
       if(c.action==='sequence'){mockCatalog.sequences[c.index]={...c.item,duration:c.item.steps.reduce((n,c)=>n+c.seconds,0),channels:512};mockState.studio.dirty=true;mockState.studio.revision++;}
       if(c.action==='deleteSequence'){mockCatalog.sequences[c.index]=null;mockState.studio.dirty=true;mockState.studio.revision++;}
       if(c.action==='playSequence'){mockState.mode='show';mockState.studio.playbacks=[{kind:'sequence',target:c.index,slot:0,instance:100,pad:-1,channels:512,running:true,paused:false,step:0,remainingMs:240000}];}

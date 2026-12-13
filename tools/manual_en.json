@@ -316,8 +316,8 @@
     "en": "Applying and saving changes"
   },
   "chapter.3.block.11": {
-    "source": "Add of Update past een editorformulier toe in het geheugen. Save library rechts naast de paginatitel bewaart alle toegepaste bibliotheekwijzigingen na herstart. Discard draft verwerpt alleen de nog niet toegepaste invoer. Dit werkt hetzelfde voor scenes, chases, Movements, Shows en pads.",
-    "en": "Add or Update applies an editor form in memory. Save library, to the right of the page title, keeps all applied library changes after a restart. Discard draft discards only input that has not yet been applied. This works the same way for scenes, chases, Movements, Shows and pads."
+    "source": "Add of Update past een editorformulier toe in het geheugen. Save library rechts naast de paginatitel bewaart alle toegepaste bibliotheekwijzigingen na herstart. Openstaande drafts blijven behouden en blokkeren het opslaan niet. De melding naast de knop noemt welke editors nog niet toegepaste invoer hebben. Discard draft verwerpt alleen de invoer in die editor. Dit werkt hetzelfde voor scenes, chases, Movements, Shows en pads.",
+    "en": "Add or Update applies an editor form in memory. Save library, to the right of the page title, keeps all applied library changes after a restart. Open drafts are retained and do not block saving. The status beside the button names editors with unapplied input. Discard draft discards only the input in that editor. This works the same way for scenes, chases, Movements, Shows and pads."
   },
   "chapter.3.block.12": {
     "source": "De informatieknop naast een titel opent uitleg bij die pagina. Close of Escape sluit de uitleg.",
@@ -1264,8 +1264,8 @@
     "en": "Saves the network settings and restarts the controller."
   },
   "chapter.13.block.1": {
-    "source": "Save library staat rechts naast de paginatitel en bewaart dezelfde bibliotheek vanuit elke editor. Werk alle drafts eerst bij of verwerp ze. Library saved betekent dat de toegepaste inhoud is bewaard. Handmatige faderwaarden en afspeelposities worden niet hervat na herstart.",
-    "en": "Save library is to the right of the page title and saves the same library from every editor. Apply or discard all drafts first. Library saved means the applied content has been saved. Manual fader values and playback positions are not resumed after a restart."
+    "source": "Save library staat rechts naast de paginatitel en bewaart dezelfde bibliotheek vanuit elke editor. Openstaande drafts blijven behouden, maar worden niet meegenomen. De melding Unapplied drafts noemt de editors waar je nog Add of Update moet kiezen om die invoer ook op te slaan. Library saved betekent dat alle toegepaste inhoud is bewaard. Handmatige faderwaarden en afspeelposities worden niet hervat na herstart.",
+    "en": "Save library is to the right of the page title and saves the same library from every editor. Open drafts are retained but are not included. Unapplied drafts lists the editors where you still need to choose Add or Update to include that input in a save. Library saved means all applied content has been saved. Manual fader values and playback positions are not resumed after a restart."
   },
   "chapter.13.block.2": {
     "source": "Volledige backup",
