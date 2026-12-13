@@ -2,7 +2,7 @@
 #include <cstdint>
 
 namespace config {
-constexpr char version[] = "0.25.3-web-startup";
+constexpr char version[] = "0.25.4-web-catalog";
 constexpr int txPin = 1;
 constexpr int ledPin = 35; // AtomS3 Lite, not the LCD AtomS3 LED_BUILTIN.
 constexpr int buttonPin = 41;

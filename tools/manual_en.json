@@ -2178,5 +2178,9 @@
   "chapter.2.block.12": {
     "source": "Als Connecting blijft staan, probeert de app mislukte opstartverzoeken automatisch opnieuw. Wacht enkele seconden. Blijft de verbinding uit, laad dan de pagina opnieuw met Ctrl+F5 en controleer of je het huidige IP-adres via http:// opent. Een factory reset is hiervoor niet nodig.",
     "en": "If Connecting remains visible, the app automatically retries failed startup requests. Wait a few seconds. If it still cannot connect, reload the page with Ctrl+F5 and check that you are opening the current IP address using http://. A factory reset is not needed for this."
+  },
+  "chapter.15.block.26": {
+    "source": "Onder Setup → System staat DMX Light Studio on GitHub. Deze link opent de projectpagina met broncode, releases en de mogelijkheid om problemen te melden. Voor de normale bediening heeft de controller geen internet nodig.",
+    "en": "Setup → System includes DMX Light Studio on GitHub. This link opens the project page with source code, releases and issue reporting. The controller does not need internet access for normal operation."
   }
 }

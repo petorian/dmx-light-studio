@@ -4,7 +4,7 @@ A standalone, browser-controlled DMX controller for the M5Stack ATOM S3 Lite.
 Program and run lighting without keeping a computer connected. Art-Net input
 also lets a computer or lighting console control the same DMX output.
 
-**0.25.3 — pre-1.0 preview.** The app is usable, but setup, recovery and release
+**0.25.4 — pre-1.0 preview.** The app is usable, but setup, recovery and release
 installation still need broader hardware testing before a 1.0 stability promise.
 
 ![Live pads](data/manual-images/overview.jpg)
@@ -65,8 +65,8 @@ The two guides cover the same chapters, procedures and screenshots:
 
 | Language | PDF | Standalone offline HTML |
 | --- | --- | --- |
-| Nederlands | [Handleiding](output/pdf/DMX-Light-Studio-Handleiding-NL-v0.25.3.pdf) | [HTML](output/html/DMX-Light-Studio-Handleiding-NL-v0.25.3.html) |
-| English | [User guide](output/pdf/DMX-Light-Studio-User-Guide-EN-v0.25.3.pdf) | [HTML](output/html/DMX-Light-Studio-User-Guide-EN-v0.25.3.html) |
+| Nederlands | [Handleiding](output/pdf/DMX-Light-Studio-Handleiding-NL-v0.25.4.pdf) | [HTML](output/html/DMX-Light-Studio-Handleiding-NL-v0.25.4.html) |
+| English | [User guide](output/pdf/DMX-Light-Studio-User-Guide-EN-v0.25.4.pdf) | [HTML](output/html/DMX-Light-Studio-User-Guide-EN-v0.25.4.html) |
 
 ## Development and checks
 

@@ -21,6 +21,7 @@
 #include "network_policy_tests.h"
 #include "wifi_scan_model.h"
 #include "show_package_tests.h"
+#include "catalog_tests.h"
 #include <cassert>
 #include <iostream>
 #include <vector>
@@ -344,6 +345,7 @@ void onboardingTests() {
 }
 }
 int main() {
+  catalogTests(checked);
   wifiscan::Results networks;
   networks.add("",-10,0,true);networks.add("bad\nlabel",-10,0,true);check(networks.count==0);
   networks.add("Router",-80,1,false);networks.add("Router",-90,3,true);check(networks.count==1&&networks.items[0].supported);

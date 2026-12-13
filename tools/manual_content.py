@@ -1,5 +1,5 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.25.3'
+VERSION = '0.25.4'
 EDITION = '13 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
@@ -980,3 +980,5 @@ CHAPTERS[1][1].extend([
 ])
 
 CHAPTERS[1][1].append(['p', 'Als Connecting blijft staan, probeert de app mislukte opstartverzoeken automatisch opnieuw. Wacht enkele seconden. Blijft de verbinding uit, laad dan de pagina opnieuw met Ctrl+F5 en controleer of je het huidige IP-adres via http:// opent. Een factory reset is hiervoor niet nodig.'])
+
+CHAPTERS[14][1].append(['p', 'Onder Setup → System staat DMX Light Studio on GitHub. Deze link opent de projectpagina met broncode, releases en de mogelijkheid om problemen te melden. Voor de normale bediening heeft de controller geen internet nodig.'])

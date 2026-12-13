@@ -1,6 +1,7 @@
 #include "studio.h"
 #include "studio_library_json.h"
 #include "studio_library_stream.h"
+#include "studio_catalog_json.h"
 #include "show_package.h"
 #include "live_pads.h"
 #include "control.h"
@@ -152,22 +153,7 @@ std::string status() {
   if(sequence.active){layers.clear();auto v=layers.createNestedObject();v["slot"]=0;v["instance"]=sequence.instance;v["pad"]=sequence.pad;v["kind"]="sequence";v["target"]=sequence.index;v["channels"]=512;v["running"]=true;v["paused"]=sequence.paused;v["speed"]=100;uint64_t t=sequence.time(millis());unsigned cue=0;for(;cue<store.sequences[sequence.index].count;++cue){auto d=uint64_t(store.sequences[sequence.index].cues[cue].seconds)*1000;if(t<d)break;t-=d;}v["step"]=cue;const uint64_t length=uint64_t(sequenceSeconds(store.sequences[sequence.index]))*1000,elapsed=sequence.time(millis());v["remainingMs"]=elapsed>=length?0:length-elapsed;o["activePad"]=sequence.pad;o["running"]=true;o["paused"]=sequence.paused;}
   std::string out;serializeJson(doc,out);return out;
 }
-std::string catalog() {
-  DynamicJsonDocument doc(49152); auto root=doc.to<JsonObject>(); root["schema"]=1;
-  auto sequences=root.createNestedArray("sequences");for(const auto& s:store.sequences){if(!s.used)sequences.add(nullptr);else{auto o=sequences.createNestedObject();writeSequence(o,s);o["duration"]=sequenceSeconds(s);o["channels"]=512;}}
-  auto pads=root.createNestedArray("pads");for(const auto& p:store.pads)writePad(pads.createNestedObject(),p);
-  writePresets(root.createNestedArray("presets"),store.presets);
-  auto movements=root.createNestedArray("movements");for(const auto& m:store.movements){if(!m.used)movements.add(nullptr);else {auto o=movements.createNestedObject();writeMovement(o,m);o["channels"]=m.count;}}
-  auto fixtures=root.createNestedArray("fixtures");
-  for (const auto& f:store.fixtures) {
-    if (!f.used) { fixtures.add(nullptr); continue; }
-    auto o=fixtures.createNestedObject(); o["name"]=f.name; o["address"]=f.address; o["profile"]=f.profile;
-  }
-  auto scenes=root.createNestedArray("scenes"); for (const auto& s:store.scenes) { if (!s.used) scenes.add(nullptr); else { auto o=scenes.createNestedObject(); o["name"]=s.name;o["maskHex"]=maskHex(s.mask);o["channels"]=s.mask.count(); } }
-  auto shows=root.createNestedArray("shows"); for (const auto& s:store.shows) { if (!s.used) shows.add(nullptr); else {auto o=shows.createNestedObject();writeShow(o,s);o["maskHex"]=maskHex(store.scenes[s.steps[0].scene].mask);o["channels"]=store.scenes[s.steps[0].scene].mask.count();} }
-  if(doc.overflowed())return {};
-  std::string out; serializeJson(doc,out); return out;
-}
+std::string catalog() { return catalogJson(store); }
 std::string exportItem(const std::string& kind,unsigned index) {
   DynamicJsonDocument doc(20000); auto root=doc.to<JsonObject>(); root["schema"]=kind=="scene"?2:1; root["kind"]=kind;
   root["patch"]=patchKey(store);
