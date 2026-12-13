@@ -25,7 +25,9 @@ installation still need broader hardware testing before a 1.0 stability promise.
 
 The supported target is **M5Stack ATOM S3 Lite**, with an external RS485/DMX
 transceiver. The firmware does not make the USB connector a DMX interface.
-See [hardware and wiring](docs/hardware.md) before connecting lights.
+The project uses a MAX13487E AutoDirection module (TTL485 V2.0). See the
+[illustrated wiring guide](https://petorian.github.io/dmx-light-studio/hardware.html)
+and [technical notes](docs/hardware.md) before connecting lights.
 Do not assume other ESP32-S3 boards use the same pins or peripherals.
 
 ## Build and flash

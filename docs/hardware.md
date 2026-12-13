@@ -1,64 +1,81 @@
-# Hardwarecontrole
+# Hardware and wiring
 
-## Officiële bronnen (geraadpleegd 8 december 2026)
+[Illustrated hardware guide](https://petorian.github.io/dmx-light-studio/hardware.html)
 
-- [M5Stack AtomS3-Lite](https://docs.m5stack.com/en/core/AtomS3-Lite):
-  ESP32-S3FN8, 8MB; Grove GND/5V/G2/G1; USB-downloadprocedure.
-- [M5Unified officiële pin-tabellen](https://github.com/m5stack/M5Unified/blob/master/src/M5Unified.inl):
-  Lite RGB-led GPIO35. De frontknop is GPIO41; deze wordt in fase 1 niet gebruikt.
-- [PlatformIO AtomS3 board](https://docs.platformio.org/en/latest/boards/espressif32/m5stack-atoms3.html):
-  board-ID `m5stack-atoms3`, ESP32-S3, 8MB. De Lite heeft geen LCD;
-  er wordt geen M5-schermlibrary gebruikt.
-- [MAX13487E/MAX13488E datasheet, Rev 3](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX13487E-MAX13488E.pdf):
-  pinbeschrijving en AutoDirection, pagina 11-12; elektrische grenzen pagina 2-3.
-- [Ayra Q-Par 4/6 officiële handleiding via Bax](https://www.bax-shop.nl/downloads/products/9000-0031-9641/ayra_q-par_4_6_led_spot_user_manual_en.pdf):
-  pagina 7 menukeuze en pagina 10 de 4CH RGBW-tabel, alle waarden 0..255.
-- [esp_dmx 4.1.0 documentatie](https://github.com/someweisguy/esp_dmx/tree/v4.1.0):
-  UART/interrupts/timers, vaste 8N2, pinselectie en BREAK/MAB-configuratie.
+The project setup uses **M5Stack ATOM S3 Lite** with a **MAX13487E
+AutoDirection module**, the red board marked **TTL485 V2.0**, and a female XLR
+DMX output. TTL485 V2.0 is a board marking, not a unique manufacturer model;
+check the fitted chip and the module's actual input pin.
 
-## TTL485-opdruk is nog niet fysiek bevestigd
+## Connections
 
-TTL485 V2.0 is geen uniek, herleidbaar fabrikantmodel. Er zijn varianten en
-tegenstrijdige TXD/RXD-benamingen. Een
-[leverancierspagina](https://www.nznelectronics.co.nz/products/max13487-ttl-rs485-autodirection-module)
-noemt TXD als ingang, maar vormt geen bewijs voor jouw exemplaar.
-De code gebruikt jouw opgegeven GPIO1 naar de **functionele TTL-ingang**.
+Disconnect USB power before wiring.
 
-Controleer spanningsloos de verbinding van de aangesloten modulepin naar
-**DI, pin 4** van een daadwerkelijk als MAX13487E gemarkeerde chip.
-**RO, pin 1**, is de ontvangstuitgang en moet los blijven. Wissel TXD/RXD
-niet op goed geluk: RO kan 5 V leveren aan de niet-5V-tolerante ESP32.
-Verifieer ook eventuele tussencomponenten en de chipmarkering.
-Een foto/schema van jouw exacte module ontbreekt; de opdruk is dus onbevestigd.
+| ATOM S3 Lite | MAX13487E module |
+| --- | --- |
+| 5V | VCC |
+| GND | GND |
+| G1 / GPIO1 | TTL data input, connected to DI (chip pin 4) |
+| G2 / GPIO2 | Leave disconnected |
 
-Bij de MAX13487E is **A (pin 6) niet-inverterend**, **B (pin 7) inverterend**.
-Daarmee past A naar XLR3/Data+ en B naar XLR2/Data-. Controleer of de
-modulelabels inderdaad op die chippinnen uitkomen. Andere transceivers kunnen
-een andere A/B-benamingsconventie gebruiken.
+| Module screw terminal | Female XLR output |
+| --- | --- |
+| GND | Pin 1, signal common |
+| D− / B | Pin 2, Data− |
+| D+ / A | Pin 3, Data+ |
 
-## AutoDirection en DMX
+The supplied wiring example labels the input TXD. Similar modules and supplier
+instructions also use RXD. Identify the **functional input to DI, chip pin 4**;
+do not assume either printed name is universal. Check the module schematic or
+trace the connection with power disconnected. Do not swap data pins while powered.
 
-De MAX13487E ondersteunt 500 kbit/s en is qua datasnelheid geschikt voor
-250 kbit/s. DI laag houdt de bus actief laag, dus een lange BREAK wordt niet
-door een eenvoudige zendtijdtimeout afgebroken. Na een stijgende DI-flank
-geeft de driver de bus vrij zodra de differentiële spanning de interne
-drempel passeert. Externe bias houdt vervolgens de mark vast.
+Leave the receive output **RO, chip pin 1**, disconnected. It can output 5V
+logic and must not be connected directly to an ESP32 input. The MAX13487E DI
+input accepts 3.3V logic while its supply is 5V. This firmware uses transmit only,
+with no separate direction-control GPIO and no RDM receive implementation.
 
-Dit betreft zowel MAB, stopbits als de pauze tussen frames. Correcte DMX
-met deze module is daarom **voorwaardelijk**, niet gegarandeerd door alleen
-de baudrate. Meet met de werkelijke kabel, lamp en 120-ohm eindafsluiting
-of de mark stabiel positief blijft. Bias moet A-B boven +200 mV houden,
-met praktische marge en voldoende snelle flanken. Slechte bias kan een
-perfecte TTL-golfvorm op de RS485-zijde onbruikbaar maken.
+Use the connector's moulded pin numbers. Viewed with the key at the top, the
+female contact side has pin 2 on the left, 1 on the right, and 3 below. Its
+solder side is mirrored. The shell terminal is not pin 1. For a 5-pin connector,
+use the same pins 1–3; pins 4 and 5 are unused in this setup.
 
-Een globale berekening is Vdiff = 5V * Rt / (Rpullup + Rt + Rpulldown),
-zonder ontvangerbelasting en toleranties. Twee parallelle terminators
-maken Rt ongeveer 60 ohm en verlagen deze spanning verder.
-De biaswaarden en een mogelijk ingeschakelde moduleterminator zijn onbekend.
-Pas componenten pas aan na identificatie/meting; geen vaste weerstandwaarde
-is hier als bewezen oplossing opgegeven.
+## DMX output and the bus
 
-Deze adapter is niet als DMX-zender gecertificeerd en heeft geen aangetoonde
-galvanische isolatie. Bij instabiele mark/busniveaus is een geschikte
-DMX-transceiver met expliciete enable een mogelijke hardwarevervolgstap.
-Deze fase test alleen de Ayra LED-PAR. De moving head en lasers blijven los.
+The firmware selects GPIO1 in `include/config.h` and sends 250 kbit/s DMX with
+176 µs BREAK, 16 µs MAB and a nominal 40 Hz frame rate. A separate output task
+runs independently of HTTP requests. These software counters do not measure
+RS485 signal quality at the connector.
+
+Use DMX cable, daisy-chain DMX OUT to the next DMX IN, and put a 120 Ω
+terminator between pins 2 and 3 at the last fixture. Check any fitted module
+termination bridge before adding resistors.
+
+The MAX13487E's AutoDirection operation releases the driver during the mark
+state. Reliable DMX therefore also depends on bus bias, loading, termination
+and the resulting electrical waveform. A matching baud rate alone does not
+validate a module. Check with the actual cable, lights and terminator if output
+is unreliable; do not choose replacement bias resistors without identifying
+the existing circuit.
+
+This simple module shares ground with the ATOM and does not provide galvanic
+isolation. Use suitable isolated DMX hardware or an opto-splitter when the
+installation requires isolation. Project use is not a DMX compliance certification.
+
+## First test
+
+1. Check power, input identity, A/B polarity and XLR pin numbers while unpowered.
+2. Start with one light and its terminator.
+3. Set the same channel mode and DMX start address on the lamp and in Setup → Fixtures.
+4. Open Operate, take manual control, switch blackout off, raise the fixture
+   dimmer if present and test one color.
+5. Add the remaining lights after that test passes.
+
+## References
+
+- [M5Stack ATOM S3 Lite: pin map and download procedure](https://docs.m5stack.com/en/core/AtomS3-Lite)
+- [MAX13487E/MAX13488E datasheet: electrical limits and DI/A/B pin functions](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX13487E-MAX13488E.pdf)
+- [Elation DMX connection reference: XLR signals and termination](https://www.elationlighting.eu/mwdownloads/download/link/id/4218)
+- [esp_dmx 4.1.0](https://github.com/someweisguy/esp_dmx/tree/v4.1.0)
+
+For this board, the RGB LED is GPIO35 and the FRONT button is GPIO41. The
+ATOM S3 Lite has no LCD; do not substitute another ATOM variant's pin map.

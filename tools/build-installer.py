@@ -34,6 +34,8 @@ out.mkdir(parents=True)
 header=(root / 'installer/_header.html').read_text(encoding='utf-8')
 footer=(root / 'installer/_footer.html').read_text(encoding='utf-8')
 for source in (root / 'installer').iterdir():
+    if source.is_dir() and source.name=='assets':
+        shutil.copytree(source,out / source.name)
     if source.is_file() and not source.name.startswith('_'):
         if source.suffix=='.html':
             navigation=header.replace(f'data-page="{source.name}"','aria-current="page"')
@@ -41,7 +43,7 @@ for source in (root / 'installer').iterdir():
             markup=source.read_text(encoding='utf-8').replace('<!--SITE_HEADER-->',navigation).replace('<!--SITE_FOOTER-->',footer).replace('{{VERSION}}',version)
             (out / source.name).write_text(markup,encoding='utf-8')
         else:shutil.copyfile(source,out / source.name)
-(out / 'assets').mkdir()
+(out / 'assets').mkdir(exist_ok=True)
 shutil.copyfile(root / 'data/manual-images/overview.jpg',out / 'assets/live-pads.jpg')
 (out / '.nojekyll').touch()
 firmware = out / 'firmware' / version
