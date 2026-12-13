@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://petorian.github.io/dmx-light-studio/</loc>
+  </url>
+  <url>
+    <loc>https://petorian.github.io/dmx-light-studio/hardware.html</loc>
+  </url>
+  <url>
+    <loc>https://petorian.github.io/dmx-light-studio/flash.html</loc>
+  </url>
+  <url>
+    <loc>https://petorian.github.io/dmx-light-studio/docs.html</loc>
+  </url>
+  <url>
+    <loc>https://petorian.github.io/dmx-light-studio/help.html</loc>
+  </url>
+  <url>
+    <loc>https://petorian.github.io/dmx-light-studio/manuals/guide-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://petorian.github.io/dmx-light-studio/manuals/guide-en.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://petorian.github.io/dmx-light-studio/manuals/guide-nl.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://petorian.github.io/dmx-light-studio/manuals/guide-en.html" />
+  </url>
+  <url>
+    <loc>https://petorian.github.io/dmx-light-studio/manuals/guide-nl.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://petorian.github.io/dmx-light-studio/manuals/guide-en.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://petorian.github.io/dmx-light-studio/manuals/guide-nl.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://petorian.github.io/dmx-light-studio/manuals/guide-en.html" />
+  </url>
+  <url>
+    <loc>https://petorian.github.io/dmx-light-studio/manuals/guide-en.pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://petorian.github.io/dmx-light-studio/manuals/guide-en.pdf" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://petorian.github.io/dmx-light-studio/manuals/guide-nl.pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://petorian.github.io/dmx-light-studio/manuals/guide-en.pdf" />
+  </url>
+  <url>
+    <loc>https://petorian.github.io/dmx-light-studio/manuals/guide-nl.pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://petorian.github.io/dmx-light-studio/manuals/guide-en.pdf" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://petorian.github.io/dmx-light-studio/manuals/guide-nl.pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://petorian.github.io/dmx-light-studio/manuals/guide-en.pdf" />
+  </url>
+</urlset>
