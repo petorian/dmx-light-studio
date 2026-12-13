@@ -110,7 +110,8 @@ updates depend on available spare time; there is no support SLA.
 
 ## Manuals
 
-The two guides cover the same chapters, procedures and screenshots:
+The two guides cover the same chapters and procedures, with 39 current screenshots
+of the Stage interface, including phone layout, output feedback and saving the library:
 
 | Language | PDF | Standalone offline HTML |
 | --- | --- | --- |

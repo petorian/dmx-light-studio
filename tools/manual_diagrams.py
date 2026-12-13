@@ -14,16 +14,16 @@ STRUCTURE_ALT='Samenstellen: scenes vormen chases; scenes, chases en Movements k
 def _html_diagram(name):
     if name=='show-structure':
         from html import escape
-        parts=['<figure class="show-structure"><svg viewBox="0 0 480 230" role="img" aria-label="'+escape(STRUCTURE_ALT)+'" style="display:block;width:100%;height:auto"><defs><marker id="show-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#547194"/></marker></defs>']
+        parts=['<figure class="show-structure"><svg viewBox="0 0 480 230" role="img" aria-label="'+escape(STRUCTURE_ALT)+'" style="display:block;width:100%;height:auto"><defs><marker id="show-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#66715b"/></marker></defs>']
         for points in STRUCTURE_PATHS:
             path='M '+' L '.join(f'{x} {y}' for x,y in points)
-            parts.append(f'<path d="{path}" fill="none" stroke="#547194" stroke-width="1.5" marker-end="url(#show-arrow)"/>')
+            parts.append(f'<path d="{path}" fill="none" stroke="#66715b" stroke-width="1.5" marker-end="url(#show-arrow)"/>')
         for y,title in [(10,'Samenstellen'),(153,'Starten')]:
-            parts.append(f'<text x="0" y="{y}" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#007d7d">{title}</text>')
+            parts.append(f'<text x="0" y="{y}" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#56652e">{title}</text>')
         for x,y,w,h,title,sub,extra in STRUCTURE_BOXES:
-            parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" fill="#eef3f7" stroke="#dce4ec"/>')
+            parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" fill="#f1f3eb" stroke="#d5d9d4"/>')
             for dy,value,size,bold in [(17,title,14,True),(33,sub,10,False),(51,extra,10,False)]:
-                if value:parts.append(f'<text x="{x+w/2}" y="{y+dy}" text-anchor="middle" font-family="Arial,sans-serif" font-size="{size}" font-weight="{"bold" if bold else "normal"}" fill="#19334a">{escape(value)}</text>')
+                if value:parts.append(f'<text x="{x+w/2}" y="{y+dy}" text-anchor="middle" font-family="Arial,sans-serif" font-size="{size}" font-weight="{"bold" if bold else "normal"}" fill="#152239">{escape(value)}</text>')
         return ''.join(parts)+'</svg><figcaption>Live-pads starten losse onderdelen of een complete Show. Schedule start een chase of Show.</figcaption></figure>'
     if name=='two-scenes':
         cards=[]
@@ -42,19 +42,19 @@ def html_diagram(name,tr=lambda s:s):
 def pdf_diagram(name,tr=lambda s:s):
     from reportlab.graphics.shapes import Drawing,Rect,Circle,Line,String,Polygon
     from reportlab.lib import colors
-    navy=colors.HexColor('#19334a');muted=colors.HexColor('#667789');soft=colors.HexColor('#eef3f7')
+    navy=colors.HexColor('#152239');muted=colors.HexColor('#667789');soft=colors.HexColor('#f1f3eb')
     if name=='show-structure':
         d=Drawing(480,230)
-        link=colors.HexColor('#547194')
+        link=colors.HexColor('#66715b')
         def arrow(points):
             for (x1,y1),(x2,y2) in zip(points,points[1:]):d.add(Line(x1,y1,x2,y2,strokeColor=link,strokeWidth=1.5))
             x,y=points[-1];x0,y0=points[-2]
             if y<y0:d.add(Polygon([x,y,x-3,y+6,x+3,y+6],fillColor=link,strokeColor=None))
             else:d.add(Polygon([x,y,x-6,y-3,x-6,y+3],fillColor=link,strokeColor=None))
         for points in STRUCTURE_PATHS:arrow([(x,230-y) for x,y in points])
-        for y,title in [(10,'Samenstellen'),(153,'Starten')]:d.add(String(0,230-y,tr(title),fontName='GuideBold',fontSize=10,fillColor=colors.HexColor('#007d7d')))
+        for y,title in [(10,'Samenstellen'),(153,'Starten')]:d.add(String(0,230-y,tr(title),fontName='GuideBold',fontSize=10,fillColor=colors.HexColor('#56652e')))
         for x,y,w,h,title,sub,extra in STRUCTURE_BOXES:
-            d.add(Rect(x,230-y-h,w,h,rx=7,ry=7,fillColor=soft,strokeColor=colors.HexColor('#dce4ec')))
+            d.add(Rect(x,230-y-h,w,h,rx=7,ry=7,fillColor=soft,strokeColor=colors.HexColor('#d5d9d4')))
             for dy,value,size,bold in [(17,title,14,True),(33,sub,10,False),(51,extra,10,False)]:
                 if value:d.add(String(x+w/2,230-y-dy,tr(value),fontName='GuideBold' if bold else 'Guide',fontSize=size,textAnchor='middle',fillColor=navy))
         return d

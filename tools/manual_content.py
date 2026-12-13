@@ -125,7 +125,9 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ['figure', 'live-header'],
    ['p',
     'De bovenbalk blijft zichtbaar en heeft in Live, Operate, Program en Setup dezelfde compacte '
-    'afmetingen. Een andere tab openen verandert de outputbron niet en stopt geen lopende Show.'],
+    'afmetingen. De geselecteerde tab en het geselecteerde submenu hebben een lichtgroene '
+    'onderstreping. Program en Setup gebruiken dezelfde menustijl; alleen de inhoud eronder '
+    'wisselt. Een andere tab openen verandert de outputbron niet en stopt geen lopende Show.'],
    ['h', 'Control source: wie stuurt de lampen aan?'],
    ['table',
     [['Bron', 'Werking'],
@@ -151,7 +153,9 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'kanalen gaan naar nul.'],
    ['figure', 'blackout-control'],
    ['p',
-    'De outputpreview toont de verzonden waarden van de gekozen fixture, na dimmen en blackout. '
+    'Het kleine kleurvierkantje in de bovenbalk is de outputpreview. Het blijft in alle vier '
+    'secties zichtbaar, ook op een telefoon. Het toont de verzonden waarden van de gekozen '
+    'fixture, na dimmen en blackout. '
     'Het is geen terugmelding van de fysieke lamp. Klik op de preview voor details.'],
    ['h', 'Wijzigen en bewaren'],
    ['p',
@@ -460,7 +464,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
      'Assign to pad eerst welke toewijzing je wilt vervangen.']),
    ('figure', 'live-pad-editor'),
    ('p',
-    'De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en het type SCENE, CHASE, MOVEMENT of SHOW rechtsboven. Een gevulde, oplichtende tegel is actief. Live-tegels hebben geen extra statusregel. Langere namen gebruiken maximaal twee regels.'),
+    'De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en het type SCENE, CHASE, MOVEMENT of SHOW rechtsboven. Een gevulde, oplichtende tegel is actief. Live-tegels hebben geen extra statusregel. Langere namen gebruiken maximaal twee regels. Het raster past zich aan de schermbreedte aan: vier pads naast elkaar op een groot scherm, drie op een bredere telefoon en twee op een smal scherm.'),
    ('h', 'Controleren vóór gebruik'),
    ('steps',
     ['Test iedere fixture apart en controleer kanaalmodus en adres.',
@@ -1045,13 +1049,15 @@ SHOTS = [(5,
   'Keep output updating laat dit snelheidskanaal doorlopen. Lichtkanalen gebruiken hun ingestelde '
   'uitwaarde.')]
 
-CHAPTERS[1][1].extend([
- ['h', 'Firmware installeren via USB'],
- ['p', 'Open https://petorian.github.io/dmx-light-studio/ in Chrome of Edge op een computer en kies Webflasher. Gebruik een USB-datakabel en bevestig dat je een M5Stack ATOM S3 Lite gebruikt. De installer is een preview. De update is op ATOM S3 Lite getest met behoud van de opgeslagen configuratie; een eerste installatie op een lege controller is nog niet gevalideerd.'],
- ['steps', ['Kies First installation voor een nieuwe controller of herstel. Deze route wist de bestaande instellingen en shows. Maak vooraf een backup als er al gegevens op staan.', 'Kies Update firmware alleen voor een bestaande DMX Light Studio-controller met de huidige 8 MB-partitie-indeling. Download eerst een backup via Setup. Laat Erase device uitgevinkt in het installatievenster.', 'Selecteer de USB-poort, bevestig de installatie en wacht tot de controller opnieuw is gestart. Sluit andere programma’s die de USB-poort gebruiken eerst af.', 'Na een eerste installatie verbind je met DMX-Light-Studio-xxxxxx en open je http://192.168.4.1 om een wachtwoord te kiezen. Na een update gebruik je het bestaande netwerk en account.']],
- ['note', 'Verschijnt geen USB-poort? Gebruik een andere datakabel. Houd zo nodig RESET ongeveer twee seconden ingedrukt tot de interne groene led brandt en laat los om de downloadmodus te starten. USB-installatie is geen update via wifi.']
-])
-
-CHAPTERS[1][1].append(['p', 'Als Connecting blijft staan, probeert de app mislukte opstartverzoeken automatisch opnieuw. Wacht enkele seconden. Blijft de verbinding uit, laad dan de pagina opnieuw met Ctrl+F5 en controleer of je het huidige IP-adres via http:// opent. Een factory reset is hiervoor niet nodig.'])
-
 CHAPTERS[14][1].append(['p', 'Onder Setup → System staat DMX Light Studio on GitHub. Deze link opent de projectpagina met broncode, releases en de mogelijkheid om problemen te melden. Voor de normale bediening heeft de controller geen internet nodig.'])
+
+# Browser-only demo of the real app; shared by both guide languages.
+CHAPTERS[1][1].append(['note','Via App preview op https://petorian.github.io/dmx-light-studio/ kun je de interface eerst met voorbeeldgegevens uitproberen. Dit stuurt geen DMX, maakt geen verbinding met een echte controller en bewaart geen wijzigingen na het herladen. Open preview in a full tab geeft de app de volledige schermbreedte.'])
+
+# Common save actions and phone layout shown where they are explained.
+CHAPTERS[2][1].insert(12,['figure','editor-save'])
+CHAPTERS[9][1].insert(5,['figure','live-phone'])
+SHOTS.extend([(3,'editor-save','Bijwerken en de library bewaren','Save library staat rechts naast de paginatitel. Het sterretje betekent dat toegepaste wijzigingen nog niet zijn bewaard.'),(10,'live-phone','Live op een telefoon','De bovenbalk en de eerste twee rijen op een telefoon. Het outputkleur-vierkantje blijft zichtbaar; de pads hebben dezelfde bediening als op een groot scherm.')])
+
+# Keep the information-button explanation beside the common header.
+CHAPTERS[2][1].insert(3,CHAPTERS[2][1].pop(13))

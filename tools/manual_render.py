@@ -6,6 +6,7 @@ from manual_locales import content, basename
 from manual_diagrams import html_diagram, pdf_diagram
 
 ROOT=Path(__file__).resolve().parents[1]
+BRAND_MARK='<svg class="guide-logo" viewBox="0 0 100 100" role="img" aria-label="DMX Light Studio"><g fill="currentColor"><path d="M0 10H27L42 79H29Z M37 0H63L57 79H44Z M73 10H100L71 79H59Z M28 89H72V97H28Z"/></g></svg>'
 def configure(language='nl'):
     global VERSION,EDITION,CHAPTERS,SHOTS,PARTS,FIGURES,BASENAME,LANGUAGE,tr
     guide=content(language)
@@ -52,6 +53,16 @@ def build_html():
 body{{font:16px/1.65 Segoe UI,system-ui,sans-serif;color:#21324a;background:#f3f6fa;margin:0}}main{{max-width:920px;margin:auto;padding:24px}}a{{color:#214f9e}}main>header,main>section,main>nav{{background:#fff;padding:28px;border-radius:12px;margin:20px 0}}h1{{line-height:1.13;font-size:2.6rem;letter-spacing:-1px}}h2,h3{{line-height:1.35;color:#193e72}}section{{scroll-margin-top:220px}}li{{margin:10px 0}}.note{{padding:14px 18px;background:#eef4fc;border-left:3px solid #4778bd}}table{{border-collapse:collapse;width:100%;font-size:.92em}}th,td{{padding:10px;text-align:left;border-bottom:1px solid #d6deea;vertical-align:top}}th{{background:#e8eff8}}.table-wrap{{overflow-x:auto}}.eyebrow{{letter-spacing:.13em;font-size:.8rem;color:#547194}}img{{display:block;max-width:100%;height:auto;border-radius:8px}}figure{{margin:16px 0}}figcaption{{font-size:.9em;color:#547194;margin-top:12px}}summary{{cursor:pointer;color:#214f9e;padding:12px 0}}details{{border-top:1px solid #d6deea;margin-top:20px}}.concept-flow{{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}}.concept-flow>div{{background:#e8eff8;border-top:3px solid #4778bd;padding:12px}}.concept-flow strong,.concept-flow span{{display:block}}.concept-flow span{{font-size:.8em}}@media(max-width:600px){{main{{padding:12px}}main>header,main>section,main>nav{{padding:18px}}h1{{font-size:2rem}}.concept-flow{{grid-template-columns:1fr 1fr}}}}@media print{{body{{background:#fff;font-size:11pt}}main{{max-width:none;padding:0}}main>section{{break-before:page}}details{{display:block}}}}
 </style><style>.example-scenes{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}.example-scene{{padding:18px;background:#eef3f7;border-radius:8px}}.example-scene h3{{margin:6px 0 18px}}.example-lamps{{display:flex;justify-content:space-around;gap:20px}}.example-lamp{{display:flex;flex-direction:column;align-items:center;gap:7px}}.example-bulb{{display:block;width:52px;height:52px;border-radius:50%;border:1px solid #667789}}.sequence{{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;background:#eef3f7}}.sequence span{{text-align:center}}figure{{margin:18px 0 24px}}figcaption{{font-size:.9em;color:#52677d}}@media(max-width:600px){{.example-scenes{{grid-template-columns:1fr}}.sequence{{flex-direction:column}}.sequence>span[aria-hidden]{{transform:rotate(90deg)}}}}</style><link rel="stylesheet" href="/shell.css"><script defer src="/shell.js"></script></head><body><main><a href="/">← Terug naar bediening</a><header><p class="eyebrow">DMX LIGHT STUDIO / {VERSION}</p><h1>{tr('Handleiding')}</h1><p>{EDITION}</p></header><nav aria-label="Inhoud"><h2>{tr('Inhoud')}</h2>{toc}</nav>{''.join(contents)}<footer><p>Light Studio {VERSION} · {EDITION}</p></footer></main></body></html>'''
     page=page.replace('← Terug naar bediening','← '+tr('Terug naar bediening')).replace('aria-label="Inhoud"','aria-label="'+tr('Inhoud')+'"')
+    # Shared Stage identity; retain light pages and existing readable print sizing.
+    page=page.replace('<header>','<header>'+BRAND_MARK,1).replace('</head>','''<style>
+body{background:#eeece3;color:#26384a;font-family:Arial,system-ui,sans-serif}
+main>header,main>section,main>nav{border-radius:3px}main>header{background:#0b1528;color:#e8e4d7}
+main>header .eyebrow{color:#c1ce81}main>header h1{color:#e8e4d7}.guide-logo{float:right;width:60px;height:60px;color:#c1ce81;margin:0 0 16px 20px}
+h2,h3{color:#152239}.eyebrow{font-family:Consolas,'Courier New',monospace;color:#56652e}
+a,summary{color:#56652e}.note{background:#f1f3eb;border-left-color:#667746}th{background:#f1f3eb}th,td{border-bottom-color:#d5d9d4}
+figcaption{color:#5f6b6c}img,.example-scene{border-radius:3px}.concept-flow>div{background:#f1f3eb;border-top-color:#667746}
+@media print{body{background:#fff}main>header{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>''')
     # Documentation stays offline: do not regenerate or embed controller Help.
     offline=page.replace('<link rel="stylesheet" href="/shell.css"><script defer src="/shell.js"></script>','')
     offline=offline.replace('<body>','<body id="top">').replace('<a href="/">← '+tr('Terug naar bediening')+'</a>','<a href="#inhoud">'+tr('Naar de inhoud')+'</a>').replace('<nav aria-label="'+tr('Inhoud')+'">','<nav id="inhoud" aria-label="'+tr('Inhoud')+'">')
@@ -73,8 +84,9 @@ def build_pdf():
     import json
     for name,file in [('Guide','arial.ttf'),('GuideBold','arialbd.ttf')]:
         pdfmetrics.registerFont(TTFont(name,str(Path('C:/Windows/Fonts')/file)))
+    pdfmetrics.registerFont(TTFont('GuideMono',str(Path('C:/Windows/Fonts')/'consola.ttf')))
     pdfmetrics.registerFontFamily('Guide',normal='Guide',bold='GuideBold')
-    navy=colors.HexColor('#12253b');teal=colors.HexColor('#167563');ink=colors.HexColor('#26384a');muted=colors.HexColor('#65778a');line=colors.HexColor('#dce4ec');soft=colors.HexColor('#eef4f7')
+    navy=colors.HexColor('#0b1528');teal=colors.HexColor('#56652e');ink=colors.HexColor('#26384a');muted=colors.HexColor('#5f6b6c');line=colors.HexColor('#d5d9d4');soft=colors.HexColor('#f1f3eb')
     body=ParagraphStyle('Body',fontName='Guide',fontSize=10.2,leading=15.3,textColor=ink,spaceAfter=9,allowWidows=0,allowOrphans=0)
     small=ParagraphStyle('Small',parent=body,fontSize=8.5,leading=12,textColor=muted,spaceAfter=7)
     title=ParagraphStyle('Title',parent=body,fontName='GuideBold',fontSize=34,leading=40,textColor=colors.white,spaceAfter=19)
@@ -84,7 +96,7 @@ def build_pdf():
     note=ParagraphStyle('Note',parent=body,fontSize=9.4,leading=14,backColor=soft,borderColor=teal,borderWidth=.4,borderPadding=10,spaceBefore=8,spaceAfter=17)
     cell=ParagraphStyle('Cell',parent=body,fontSize=9.1,leading=13.2,spaceAfter=0)
     cellhead=ParagraphStyle('CellHead',parent=cell,fontName='GuideBold',textColor=navy)
-    label=ParagraphStyle('Label',parent=small,fontName='GuideBold',textColor=teal,spaceAfter=8)
+    label=ParagraphStyle('Label',parent=small,fontName='GuideMono',textColor=teal,spaceAfter=8)
     tocstyle=ParagraphStyle('TOC',parent=body,fontSize=10,leading=14,spaceAfter=0)
     target=ROOT/f'output/pdf/{BASENAME}.pdf';target.parent.mkdir(parents=True,exist_ok=True)
     P=lambda text,style=body:Paragraph(html.escape(text),style)
@@ -103,16 +115,22 @@ def build_pdf():
         widths=widths or ([width*.29,width*.71] if len(heads)==2 else [width/len(heads)]*len(heads))
         t=Table([[P(c,cellhead) for c in heads]]+[[P(c,cell) for c in row] for row in rows],colWidths=widths,repeatRows=1,hAlign='LEFT')
         t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),soft),('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),9),('RIGHTPADDING',(0,0),(-1,-1),9),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6),('LINEBELOW',(0,0),(-1,-1),.35,line)]))
-        return KeepTogether([t]) if len(rows)<=6 else t
+        return t
     def footer(canvas,doc):
         if doc.page==1:
             canvas.setFillColor(navy);canvas.rect(0,0,210*mm,297*mm,fill=1,stroke=0)
-            canvas.setFillColor(teal);canvas.rect(20*mm,269*mm,22*mm,2*mm,fill=1,stroke=0)
+            canvas.setFillColor(colors.HexColor('#c1ce81'))
+            x,y,size=154*mm,242*mm,34*mm
+            for vertices in [[(0,10),(27,10),(42,79),(29,79)],[(37,0),(63,0),(57,79),(44,79)],[(73,10),(100,10),(71,79),(59,79)],[(28,89),(72,89),(72,97),(28,97)]]:
+                path=canvas.beginPath()
+                for n,(px,py) in enumerate(vertices):
+                    (path.moveTo if n==0 else path.lineTo)(x+px*size/100,y+(100-py)*size/100)
+                path.close();canvas.drawPath(path,stroke=0,fill=1)
             canvas.setFont('Guide',9);canvas.setFillColor(colors.HexColor('#b8cbdc'));canvas.drawString(20*mm,17*mm,'M5STACK ATOM S3 LITE')
             return
         canvas.setStrokeColor(line);canvas.setLineWidth(.5);canvas.line(20*mm,19*mm,190*mm,19*mm)
         canvas.setFont('Guide',8);canvas.setFillColor(muted);canvas.drawString(20*mm,12*mm,'DMX LIGHT STUDIO  /  '+VERSION);canvas.drawRightString(190*mm,12*mm,f'{doc.page:02d}')
-        canvas.setFont('GuideBold',8);canvas.setFillColor(teal);canvas.drawString(20*mm,284*mm,tr('HANDLEIDING  /  BEDIENEN EN PROGRAMMEREN'))
+        canvas.setFont('GuideMono',8);canvas.setFillColor(teal);canvas.drawString(20*mm,284*mm,tr('HANDLEIDING  /  BEDIENEN EN PROGRAMMEREN'))
     chapter_label=ParagraphStyle('ChapterLabel',parent=label,keepWithNext=True)
     def story(known):
         out=[Spacer(1,13*mm),P('DMX LIGHT STUDIO',ParagraphStyle('CoverLabel',parent=deck,fontSize=15,leading=20,spaceAfter=18)),P(tr('Handleiding'),title),P(tr('Versie')+' '+VERSION+'  |  '+EDITION,deck),Spacer(1,12*mm)]
@@ -149,7 +167,13 @@ def build_pdf():
                 elif kind=='diagram':
                     out.append(pdf_diagram(value,tr))
                     if block_index+1<len(blocks):out.append(Spacer(1,12))
-                elif kind=='table':out.extend([table(*value),Spacer(1,10)])
+                elif kind=='table':
+                    grid=table(*value)
+                    if out and getattr(out[-1],'guide_subheading',False) and len(value[1])<=9:
+                        subheading=out.pop();subheading.keepWithNext=False
+                        out.append(KeepTogether([subheading,grid]))
+                    else:out.append(KeepTogether([grid]) if len(value[1])<=6 else grid)
+                    out.append(Spacer(1,10))
                 elif kind=='flow':
                     cells=[Paragraph(f'<b>{html.escape(a)}</b><br/>{html.escape(b)}',cell) for a,b in value]
                     t=Table([cells],colWidths=[width/4]*4);t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),soft),('VALIGN',(0,0),(-1,-1),'TOP'),('TOPPADDING',(0,0),(-1,-1),12),('BOTTOMPADDING',(0,0),(-1,-1),12),('LEFTPADDING',(0,0),(-1,-1),8),('RIGHTPADDING',(0,0),(-1,-1),8)]));out.extend([t,Spacer(1,12)])

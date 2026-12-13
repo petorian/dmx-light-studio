@@ -47,10 +47,14 @@ explanation page has normal SEO metadata and is included in the sitemap.
   39.92 Hz DMX, minimum heap 120,224 bytes, no restarts/errors/disconnections and
   configuration unchanged.
 
-## Manuals intentionally deferred
+## Matching user guides
 
-The owner explicitly requested trying the new style before updating either manual.
-The Dutch and English manual source, figures, HTML and PDFs therefore remain
-unchanged together. Update both after the interface review. This visual trial
-keeps the existing 0.26.1 version; webflasher application/manifest filenames contain
-the binary fingerprint so the new application cannot reuse a cached older image.
+After interface review, both guides were updated together for 0.26.1. All 37
+existing screenshots were recaptured from the production app with synthetic data;
+two detail figures show the common library-save action and the phone layout.
+Both PDF and offline HTML editions include the beam identity and the same 39
+figures. Shared procedures explain the always-visible output swatch, responsive
+pad grid and isolated website preview. Duplicate USB instructions were removed.
+
+The firmware version remains 0.26.1. Webflasher application/manifest filenames
+contain the binary fingerprint so the new application cannot reuse a cached image.

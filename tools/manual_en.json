@@ -240,86 +240,86 @@
     "en": "Manage fixtures/profiles, Network, System and Backup."
   },
   "chapter.3.block.2": {
-    "source": "De bovenbalk blijft zichtbaar en heeft in Live, Operate, Program en Setup dezelfde compacte afmetingen. Een andere tab openen verandert de outputbron niet en stopt geen lopende Show.",
-    "en": "The top bar stays visible and has the same compact dimensions in Live, Operate, Program and Setup. Opening another tab does not change the output source or stop a running Show."
+    "source": "De bovenbalk blijft zichtbaar en heeft in Live, Operate, Program en Setup dezelfde compacte afmetingen. De geselecteerde tab en het geselecteerde submenu hebben een lichtgroene onderstreping. Program en Setup gebruiken dezelfde menustijl; alleen de inhoud eronder wisselt. Een andere tab openen verandert de outputbron niet en stopt geen lopende Show.",
+    "en": "The top bar stays visible and has the same compact dimensions in Live, Operate, Program and Setup. The selected tab and submenu have a light-green underline. Program and Setup use the same menu style; only the content below changes. Opening another tab does not change the output source or stop a running Show."
   },
-  "chapter.3.block.3": {
+  "chapter.3.block.4": {
     "source": "Control source: wie stuurt de lampen aan?",
     "en": "Control source: what controls the lights?"
   },
-  "chapter.3.block.4.0.0": {
+  "chapter.3.block.5.0.0": {
     "source": "Bron",
     "en": "Source"
   },
-  "chapter.3.block.4.0.1": {
+  "chapter.3.block.5.0.1": {
     "source": "Werking",
     "en": "Behavior"
   },
-  "chapter.3.block.4.1.0.0": {
+  "chapter.3.block.5.1.0.0": {
     "source": "Manual",
     "en": "Manual"
   },
-  "chapter.3.block.4.1.0.1": {
+  "chapter.3.block.5.1.0.1": {
     "source": "De app stuurt de handmatige waarden en losse scene-pads.",
     "en": "The app outputs manual values and individual scene pads."
   },
-  "chapter.3.block.4.1.1.0": {
+  "chapter.3.block.5.1.1.0": {
     "source": "Art-Net",
     "en": "Art-Net"
   },
-  "chapter.3.block.4.1.1.1": {
+  "chapter.3.block.5.1.1.1": {
     "source": "De controller stuurt de ontvangen netwerkwaarden door.",
     "en": "The controller forwards the values received over the network."
   },
-  "chapter.3.block.4.1.2.0": {
+  "chapter.3.block.5.1.2.0": {
     "source": "Live playback / Live · … active",
     "en": "Live playback / Live · … active"
   },
-  "chapter.3.block.4.1.2.1": {
+  "chapter.3.block.5.1.2.1": {
     "source": "Een actieve chase, Movement of Show verzorgt de playback.",
     "en": "An active chase, Movement or Show provides playback."
   },
-  "chapter.3.block.4.1.3.0": {
+  "chapter.3.block.5.1.3.0": {
     "source": "Scheduled show",
     "en": "Scheduled show"
   },
-  "chapter.3.block.4.1.3.1": {
+  "chapter.3.block.5.1.3.1": {
     "source": "Schedule houdt de uitgang in afwachting of speelt de gekozen chase/Show af.",
     "en": "Schedule holds the output while waiting, or plays the selected chase/Show."
   },
-  "chapter.3.block.4.1.4.0": {
+  "chapter.3.block.5.1.4.0": {
     "source": "RGBW test",
     "en": "RGBW test"
   },
-  "chapter.3.block.4.1.4.1": {
+  "chapter.3.block.5.1.4.1": {
     "source": "Een eenvoudige testcyclus op een geschikte RGBW-fixture.",
     "en": "A simple test cycle on a compatible RGBW fixture."
   },
-  "chapter.3.block.5": {
+  "chapter.3.block.6": {
     "source": "Take manual control staat in alle vier secties rechts in dezelfde rij onder de hoofdnavigatie. De knop neemt de output over en stopt een actieve playback of planning. Handmatige kleurwaarden kunnen daarbij op nul beginnen. Een bronwissel is dus iets anders dan tussen de hoofdtabbladen navigeren.",
     "en": "Take manual control sits on the right of the same row below the main navigation in all four sections. It takes over the output and stops active playback or scheduling. Manual color values may start at zero. Switching sources is therefore different from navigating between the main tabs."
   },
-  "chapter.3.block.6": {
+  "chapter.3.block.7": {
     "source": "Blackout en outputpreview",
     "en": "Blackout and output preview"
   },
-  "chapter.3.block.7": {
+  "chapter.3.block.8": {
     "source": "BLACKOUT ACTIVE onderdrukt het licht volgens de fixtureprofielen. Positiekanalen en gekoppelde fine-kanalen blijven doorlopen; de klok van scenes, chases, Movements en Shows pauzeert niet. Blackout = Off geeft de actuele bron weer vrij. Een gloed pulseert rond de actieve knop, behalve bij verminderde beweging. Andere bewegingskanalen, zoals snelheid of continue rotatie, kun je in het profiel op Keep output updating zetten. Niet-gepatchte kanalen gaan naar nul.",
     "en": "BLACKOUT ACTIVE suppresses light according to the fixture profiles. Position channels and linked fine channels keep updating; scene, chase, Movement and Show timing does not pause. Blackout = Off releases the current source output. A glow pulses around the active button, except with reduced motion. Other movement channels, such as speed or continuous rotation, can use Keep output updating in the profile. Unpatched channels are zeroed."
   },
-  "chapter.3.block.9": {
-    "source": "De outputpreview toont de verzonden waarden van de gekozen fixture, na dimmen en blackout. Het is geen terugmelding van de fysieke lamp. Klik op de preview voor details.",
-    "en": "The output preview shows the values sent to the selected fixture, after dimming and blackout. It is not feedback from the physical light. Click the preview for details."
-  },
   "chapter.3.block.10": {
+    "source": "Het kleine kleurvierkantje in de bovenbalk is de outputpreview. Het blijft in alle vier secties zichtbaar, ook op een telefoon. Het toont de verzonden waarden van de gekozen fixture, na dimmen en blackout. Het is geen terugmelding van de fysieke lamp. Klik op de preview voor details.",
+    "en": "The small color square in the top bar is the output preview. It remains visible in all four sections, including on a phone. It shows the transmitted values of the selected fixture, after dimming and blackout. It is not feedback from the physical light. Click the preview for details."
+  },
+  "chapter.3.block.11": {
     "source": "Wijzigen en bewaren",
     "en": "Applying and saving changes"
   },
-  "chapter.3.block.11": {
+  "chapter.3.block.12": {
     "source": "Add of Update past een editorformulier toe in het geheugen. Save library rechts naast de paginatitel bewaart alle toegepaste bibliotheekwijzigingen na herstart. Openstaande drafts blijven behouden en blokkeren het opslaan niet. De melding naast de knop noemt welke editors nog niet toegepaste invoer hebben. Discard draft verwerpt alleen de invoer in die editor. Dit werkt hetzelfde voor scenes, chases, Movements, Shows en pads.",
     "en": "Add or Update applies an editor form in memory. Save library, to the right of the page title, keeps all applied library changes after a restart. Open drafts are retained and do not block saving. The status beside the button names editors with unapplied input. Discard draft discards only the input in that editor. This works the same way for scenes, chases, Movements, Shows and pads."
   },
-  "chapter.3.block.12": {
+  "chapter.3.block.3": {
     "source": "De informatieknop naast een titel opent uitleg bij die pagina. Close of Escape sluit de uitleg.",
     "en": "The information button beside a title opens help for that page. Close or Escape dismisses it."
   },
@@ -804,158 +804,158 @@
     "en": "Choose a recognizable Pad color, click Update pad, then Save library. If all pads are assigned, Assign to pad first asks which assignment you want to replace."
   },
   "chapter.10.block.4": {
-    "source": "De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en het type SCENE, CHASE, MOVEMENT of SHOW rechtsboven. Een gevulde, oplichtende tegel is actief. Live-tegels hebben geen extra statusregel. Langere namen gebruiken maximaal twee regels.",
-    "en": "The pad color is an identification color you choose. It is not automatically calculated from the saved light color. The name is centered, with the number at the top left and the type SCENE, CHASE, MOVEMENT or SHOW at the top right. A filled, lit tile is active. Live tiles have no extra status line. Longer names use up to two lines."
+    "source": "De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en het type SCENE, CHASE, MOVEMENT of SHOW rechtsboven. Een gevulde, oplichtende tegel is actief. Live-tegels hebben geen extra statusregel. Langere namen gebruiken maximaal twee regels. Het raster past zich aan de schermbreedte aan: vier pads naast elkaar op een groot scherm, drie op een bredere telefoon en twee op een smal scherm.",
+    "en": "The pad color is an identification color you choose. It is not calculated automatically from the stored lighting color. The name is centered on the pad, with its number at the top left and its type SCENE, CHASE, MOVEMENT or SHOW at the top right. A filled, illuminated tile is active. Live tiles have no extra status line. Longer names use up to two lines. The grid adapts to the screen width: four pads across on a large screen, three on a wider phone and two on a narrow screen."
   },
-  "chapter.10.block.5": {
+  "chapter.10.block.6": {
     "source": "Controleren vóór gebruik",
     "en": "Checking before use"
   },
-  "chapter.10.block.6.0": {
+  "chapter.10.block.7.0": {
     "source": "Test iedere fixture apart en controleer kanaalmodus en adres.",
     "en": "Test each fixture separately and check its channel mode and address."
   },
-  "chapter.10.block.6.1": {
+  "chapter.10.block.7.1": {
     "source": "Test de belangrijkste scenes, chases, Movements en de volledige Show, inclusief een volgende stap en het einde op nul.",
     "en": "Test the main scenes, chases, Movements and the complete Show, including a step change and the ending at zero."
   },
-  "chapter.10.block.6.2": {
+  "chapter.10.block.7.2": {
     "source": "Werk drafts bij of verwerp ze, kies Save library en download een actuele backup.",
     "en": "Apply or discard drafts, choose Save library and download a current backup."
   },
-  "chapter.10.block.6.3": {
+  "chapter.10.block.7.3": {
     "source": "Controleer de bron, verbinding, blackoutstatus en stopbediening. Voor een kalenderstart controleer je ook klok, starttijd en Armed.",
     "en": "Check the source, connection, blackout status and stop controls. For a calendar start, also check the clock, start time and Armed."
   },
-  "chapter.10.block.7": {
+  "chapter.10.block.8": {
     "source": "Een pad aan en uit zetten",
     "en": "Turning a pad on and off"
   },
-  "chapter.10.block.8.0": {
+  "chapter.10.block.9.0": {
     "source": "Open Live. Neem bewust Manual over als Art-Net of een andere bron nog de uitgang bestuurt.",
     "en": "Open Live. Deliberately take Manual control if Art-Net or another source still controls the output."
   },
-  "chapter.10.block.8.1": {
+  "chapter.10.block.9.1": {
     "source": "Druk eenmaal op een pad om te starten. Een gevulde, oplichtende pad is actief. Druk opnieuw op dezelfde pad om hem uit te zetten.",
     "en": "Tap a pad once to start it. A filled, lit pad is active. Tap the same pad again to turn it off."
   },
-  "chapter.10.block.11.0.0": {
+  "chapter.10.block.12.0.0": {
     "source": "Status",
     "en": "Status"
   },
-  "chapter.10.block.11.0.1": {
+  "chapter.10.block.12.0.1": {
     "source": "Betekenis",
     "en": "Meaning"
   },
-  "chapter.10.block.11.1.0.0": {
+  "chapter.10.block.12.1.0.0": {
     "source": "Omlijnde pad",
     "en": "Outlined pad"
   },
-  "chapter.10.block.11.1.0.1": {
+  "chapter.10.block.12.1.0.1": {
     "source": "De pad is toegewezen, maar niet actief.",
     "en": "The pad is assigned but inactive."
   },
-  "chapter.10.block.11.1.1.0": {
+  "chapter.10.block.12.1.1.0": {
     "source": "Gevulde pad",
     "en": "Filled pad"
   },
-  "chapter.10.block.11.1.1.1": {
+  "chapter.10.block.12.1.1.1": {
     "source": "De playback is actief. Het type rechtsboven blijft SCENE, CHASE, MOVEMENT of SHOW.",
     "en": "The playback is active. The type at the top right remains SCENE, CHASE, MOVEMENT or SHOW."
   },
-  "chapter.10.block.11.1.2.0": {
+  "chapter.10.block.12.1.2.0": {
     "source": "Pause all",
     "en": "Pause all"
   },
-  "chapter.10.block.11.1.2.1": {
+  "chapter.10.block.12.1.2.1": {
     "source": "De playbacktijd staat stil; de actieve tegels blijven gevuld. Resume all hervat de playback.",
     "en": "Playback timing is paused; active tiles remain filled. Resume all resumes playback."
   },
-  "chapter.10.block.11.1.3.0": {
+  "chapter.10.block.12.1.3.0": {
     "source": "Chase afgelopen",
     "en": "Chase finished"
   },
-  "chapter.10.block.11.1.3.1": {
+  "chapter.10.block.12.1.3.1": {
     "source": "Een gewone chase is klaar en houdt zijn laatste scene vast.",
     "en": "An ordinary chase has finished and is holding its last scene."
   },
-  "chapter.10.block.11.1.4.0": {
+  "chapter.10.block.12.1.4.0": {
     "source": "BLACKOUT ACTIVE",
     "en": "BLACKOUT ACTIVE"
   },
-  "chapter.10.block.11.1.4.1": {
+  "chapter.10.block.12.1.4.1": {
     "source": "De playback blijft actief en de tegel blijft gevuld. Het licht wordt onderdrukt volgens het profiel; positiekanalen blijven doorlopen. De blackoutstatus staat bovenaan, niet op de tegels.",
     "en": "Playback stays active and the tile remains filled. Light is suppressed according to the profile; position channels keep updating. Blackout status is shown in the header, not on the tiles."
   },
-  "chapter.10.block.12": {
+  "chapter.10.block.13": {
     "source": "Losse pads combineren of een Show starten",
     "en": "Combining individual pads or starting a Show"
   },
-  "chapter.10.block.13": {
+  "chapter.10.block.14": {
     "source": "Maximaal vier losse scene-, chase- of Movement-pads kunnen samen spelen als hun kanalen niet overlappen. Een nieuwe pad stopt elke playback waarmee hij ook maar één kanaal deelt; andere playbacks lopen door. De nieuwe pad neemt zijn eigen kanalen over. De overige kanalen van een vervangen playback gaan naar hun uitstand: standaard nul, of de expliciete uitwaarde uit het profiel. Posities en gekoppelde fine-kanalen blijven op hun huidige stand, zodat armen niet plots verspringen. Er blijft dus geen oude strobe actief op kanalen die de nieuwe pad niet gebruikt. Druk opnieuw op een actieve strobepad om die playback uit te zetten.",
     "en": "Up to four individual scene, chase or Movement pads can play together if their channels do not overlap. A new pad stops every playback with which it shares even one channel; other playbacks continue. The new pad takes over its own channels. Remaining channels of a replaced playback go to their off value: zero by default, or the explicit off value from the profile. Positions and linked fine channels hold their current values so arms do not jump. An old strobe therefore does not remain active on channels the new pad does not use. Tap an active strobe pad again to stop that playback."
   },
-  "chapter.10.block.15": {
+  "chapter.10.block.16": {
     "source": "Een Show-pad neemt alle output over en gebruikt de acties van zijn eigen stappen. Andere scene-/chase-/Movement-pads zijn tijdens de Show uitgeschakeld. Een andere Show-pad vervangt de huidige Show.",
     "en": "A Show pad takes over all output and uses the actions in its own steps. Other scene/chase/Movement pads are disabled during the Show. Another Show pad replaces the current Show."
   },
-  "chapter.10.block.16": {
+  "chapter.10.block.17": {
     "source": "Pauzeren, stoppen en blackout",
     "en": "Pause, stop and blackout"
   },
-  "chapter.10.block.18.0.0": {
+  "chapter.10.block.19.0.0": {
     "source": "Bediening",
     "en": "Control"
   },
-  "chapter.10.block.18.0.1": {
+  "chapter.10.block.19.0.1": {
     "source": "Werking",
     "en": "Behavior"
   },
-  "chapter.10.block.18.1.0.0": {
+  "chapter.10.block.19.1.0.0": {
     "source": "Pause all / Resume all",
     "en": "Pause all / Resume all"
   },
-  "chapter.10.block.18.1.0.1": {
+  "chapter.10.block.19.1.0.1": {
     "source": "Bevriest/hervat de tijd van lopende chases, Movements of de Show.",
     "en": "Freezes/resumes the clock of running chases, Movements or the Show."
   },
-  "chapter.10.block.18.1.1.0": {
+  "chapter.10.block.19.1.1.0": {
     "source": "Restart all",
     "en": "Restart all"
   },
-  "chapter.10.block.18.1.1.1": {
+  "chapter.10.block.19.1.1.1": {
     "source": "Begint actieve playbacks opnieuw. Een Show begint bij stap 1.",
     "en": "Starts active playbacks again. A Show begins at step 1."
   },
-  "chapter.10.block.18.1.2.0": {
+  "chapter.10.block.19.1.2.0": {
     "source": "Stop output",
     "en": "Stop output"
   },
-  "chapter.10.block.18.1.2.1": {
+  "chapter.10.block.19.1.2.1": {
     "source": "Stopt playback en zet alle 512 DMX-kanalen op nul.",
     "en": "Stops playback and sets all 512 DMX channels to zero."
   },
-  "chapter.10.block.18.1.3.0": {
+  "chapter.10.block.19.1.3.0": {
     "source": "Blackout",
     "en": "Blackout"
   },
-  "chapter.10.block.18.1.3.1": {
+  "chapter.10.block.19.1.3.1": {
     "source": "Onderdrukt licht volgens het profiel; beweging en playbacktijd lopen door.",
     "en": "Suppresses light according to the profile; movement and playback time continue."
   },
-  "chapter.10.block.19": {
+  "chapter.10.block.20": {
     "source": "Een losse scene of chase uitzetten maakt haar kanalen nul; eerdere waarden keren niet terug. Een losse Movement houdt bij uitzetten de laatste posities vast. Apparaten met interne rotatie of programma’s kunnen tijdens Pause fysiek blijven bewegen.",
     "en": "Turning off an individual scene or chase zeros its channels; previous values do not return. An individual Movement holds its last positions when turned off. Devices with internal rotation or programs may keep moving physically during Pause."
   },
-  "chapter.10.block.20": {
+  "chapter.10.block.21": {
     "source": "Alle pads leegmaken",
     "en": "Clearing all pads"
   },
-  "chapter.10.block.21": {
+  "chapter.10.block.22": {
     "source": "Open Program → Pads en kies Clear all pads naast de kaarttitel. Stop eerst playback en werk drafts bij of verwerp ze. Bevestig het wissen en kies Save library. Alleen de toewijzingen verdwijnen; scenes, chases, Movements en Shows blijven bestaan.",
     "en": "Open Program → Pads and choose Clear all pads beside the card title. Stop playback first and apply or discard drafts. Confirm the clear action and choose Save library. Only assignments are removed; scenes, chases, Movements and Shows remain."
   },
-  "chapter.10.block.23": {
+  "chapter.10.block.24": {
     "source": "Disconnected zegt dat de browser geen actuele status heeft, niet dat de controller is gestopt. Lokale playback kan doorlopen. Een browser sluiten of van tab wisselen is geen stopcommando.",
     "en": "Disconnected means the browser has no current status, not that the controller has stopped. Local playback may continue. Closing the browser or switching tabs is not a stop command."
   },
@@ -2219,40 +2219,28 @@
     "source": "Keep output updating laat dit snelheidskanaal doorlopen. Lichtkanalen gebruiken hun ingestelde uitwaarde.",
     "en": "Keep output updating lets this speed channel continue. Light channels use their configured off values."
   },
-  "chapter.2.block.13": {
-    "source": "Firmware installeren via USB",
-    "en": "Install firmware over USB"
-  },
-  "chapter.2.block.14": {
-    "source": "Open https://petorian.github.io/dmx-light-studio/ in Chrome of Edge op een computer en kies Webflasher. Gebruik een USB-datakabel en bevestig dat je een M5Stack ATOM S3 Lite gebruikt. De installer is een preview. De update is op ATOM S3 Lite getest met behoud van de opgeslagen configuratie; een eerste installatie op een lege controller is nog niet gevalideerd.",
-    "en": "Open https://petorian.github.io/dmx-light-studio/ in Chrome or Edge on a computer and choose Webflasher. Use a USB data cable and confirm that you are using an M5Stack ATOM S3 Lite. The installer is a preview. The update was tested on ATOM S3 Lite with the saved configuration preserved; a first installation on an empty controller has not yet been validated."
-  },
-  "chapter.2.block.15.0": {
-    "source": "Kies First installation voor een nieuwe controller of herstel. Deze route wist de bestaande instellingen en shows. Maak vooraf een backup als er al gegevens op staan.",
-    "en": "Choose First installation for a new controller or recovery. This route erases existing settings and shows. Make a backup first if the controller already contains data."
-  },
-  "chapter.2.block.15.1": {
-    "source": "Kies Update firmware alleen voor een bestaande DMX Light Studio-controller met de huidige 8 MB-partitie-indeling. Download eerst een backup via Setup. Laat Erase device uitgevinkt in het installatievenster.",
-    "en": "Choose Update firmware only for an existing DMX Light Studio controller with the current 8 MB partition layout. First download a backup through Setup. Leave Erase device unchecked in the installation dialog."
-  },
-  "chapter.2.block.15.2": {
-    "source": "Selecteer de USB-poort, bevestig de installatie en wacht tot de controller opnieuw is gestart. Sluit andere programma’s die de USB-poort gebruiken eerst af.",
-    "en": "Select the USB port, confirm installation and wait for the controller to restart. Close other programs using the USB port first."
-  },
-  "chapter.2.block.15.3": {
-    "source": "Na een eerste installatie verbind je met DMX-Light-Studio-xxxxxx en open je http://192.168.4.1 om een wachtwoord te kiezen. Na een update gebruik je het bestaande netwerk en account.",
-    "en": "After a first installation, connect to DMX-Light-Studio-xxxxxx and open http://192.168.4.1 to choose a password. After an update, use the existing network and account."
-  },
-  "chapter.2.block.16": {
-    "source": "Verschijnt geen USB-poort? Gebruik een andere datakabel. Houd zo nodig RESET ongeveer twee seconden ingedrukt tot de interne groene led brandt en laat los om de downloadmodus te starten. USB-installatie is geen update via wifi.",
-    "en": "No USB port appears? Try another data cable. If necessary, hold RESET for about two seconds until the internal green LED lights up, then release to enter download mode. USB installation is not an update over Wi-Fi."
-  },
-  "chapter.2.block.17": {
-    "source": "Als Connecting blijft staan, probeert de app mislukte opstartverzoeken automatisch opnieuw. Wacht enkele seconden. Blijft de verbinding uit, laad dan de pagina opnieuw met Ctrl+F5 en controleer of je het huidige IP-adres via http:// opent. Een factory reset is hiervoor niet nodig.",
-    "en": "If Connecting remains visible, the app automatically retries failed startup requests. Wait a few seconds. If it still cannot connect, reload the page with Ctrl+F5 and check that you are opening the current IP address using http://. A factory reset is not needed for this."
-  },
   "chapter.15.block.27": {
     "source": "Onder Setup → System staat DMX Light Studio on GitHub. Deze link opent de projectpagina met broncode, releases en de mogelijkheid om problemen te melden. Voor de normale bediening heeft de controller geen internet nodig.",
     "en": "Setup → System includes DMX Light Studio on GitHub. This link opens the project page with source code, releases and issue reporting. The controller does not need internet access for normal operation."
+  },
+  "chapter.2.block.13": {
+    "source": "Via App preview op https://petorian.github.io/dmx-light-studio/ kun je de interface eerst met voorbeeldgegevens uitproberen. Dit stuurt geen DMX, maakt geen verbinding met een echte controller en bewaart geen wijzigingen na het herladen. Open preview in a full tab geeft de app de volledige schermbreedte.",
+    "en": "Use App preview at https://petorian.github.io/dmx-light-studio/ to try the interface with example data first. It sends no DMX, does not connect to a real controller and does not keep changes after reloading. Open preview in a full tab gives the app the full screen width."
+  },
+  "shot.editor-save.title": {
+    "source": "Bijwerken en de library bewaren",
+    "en": "Updating items and saving the library"
+  },
+  "shot.editor-save.caption": {
+    "source": "Save library staat rechts naast de paginatitel. Het sterretje betekent dat toegepaste wijzigingen nog niet zijn bewaard.",
+    "en": "Save library is to the right of the page title. The asterisk means applied changes have not been saved yet."
+  },
+  "shot.live-phone.title": {
+    "source": "Live op een telefoon",
+    "en": "Live on a phone"
+  },
+  "shot.live-phone.caption": {
+    "source": "De bovenbalk en de eerste twee rijen op een telefoon. Het outputkleur-vierkantje blijft zichtbaar; de pads hebben dezelfde bediening als op een groot scherm.",
+    "en": "The top bar and the first two rows on a phone. The output color square stays visible; the pads work the same way as on a large screen."
   }
 }

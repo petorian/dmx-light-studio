@@ -19,6 +19,9 @@ def check(language):
     assert offline.count('<img loading="lazy" src="data:image/jpeg;base64,')==len(SHOTS)
     for i in range(1,len(CHAPTERS)+1):assert f'id="chapter-{i}"' in offline
     assert reader.outline and len(reader.outline)==1+len(CHAPTERS)
+    startup_headings=[value for kind,value in CHAPTERS[1][1] if kind=='h']
+    assert len(startup_headings)==len(set(startup_headings)), 'Duplicate startup procedure headings'
+    assert 'guide-logo' in offline, 'Missing current beam identity on the HTML cover'
     # Ordered-list numbering is derived from content, resetting at each subheading.
     for chapter,(_,blocks) in enumerate(CHAPTERS,1):
         expected=[];number=0
