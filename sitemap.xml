@@ -28,6 +28,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://petorian.github.io/dmx-light-studio/manuals/guide-en.html" />
   </url>
   <url>
+    <loc>https://petorian.github.io/dmx-light-studio/preview.html</loc>
+  </url>
+  <url>
     <loc>https://petorian.github.io/dmx-light-studio/manuals/guide-en.pdf</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://petorian.github.io/dmx-light-studio/manuals/guide-en.pdf" />
     <xhtml:link rel="alternate" hreflang="nl" href="https://petorian.github.io/dmx-light-studio/manuals/guide-nl.pdf" />
