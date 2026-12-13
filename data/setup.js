@@ -13,7 +13,7 @@ async function setupText(url){const response=await fetch(url,{cache:'no-store',c
 async function mountSetup(key,entry){
   const html=await setupText('/api/ui/'+key),parsed=new DOMParser().parseFromString(html,'text/html');
   const main=parsed.querySelector('main');if(!main)throw Error('Setup content is unavailable. Refresh the app.');
-  const styles=await Promise.all([...parsed.querySelectorAll('head style,head link[rel=stylesheet]')].filter(el=>el.tagName==='STYLE'||!['/shell.css','/navigation.css'].includes(el.getAttribute('href'))).map(el=>el.tagName==='STYLE'?el.textContent:setupText(el.getAttribute('href'))));
+  const styles=await Promise.all([...parsed.querySelectorAll('head style,head link[rel=stylesheet]')].filter(el=>el.tagName==='STYLE'||!['/shell.css','/navigation.css','/interface.css'].includes(el.getAttribute('href'))).map(el=>el.tagName==='STYLE'?el.textContent:setupText(el.getAttribute('href'))));
   setupTheme??=setupText('/interface.css').catch(error=>{setupTheme=null;throw error;});const theme=await setupTheme;await setupScript(key);
   const root=entry.host.shadowRoot||entry.host.attachShadow({mode:'open'}),style=document.createElement('style');
   style.textContent=styles.join('\n').replace(/:root|\bbody\b/g,':host')+'\n'+theme+'\n:host{display:block;background:transparent;font:inherit;color:inherit}main{max-width:none!important;margin:0!important;padding:0!important}h1{display:none}section[id],article[id]{scroll-margin-top:var(--app-header-height,240px)}';

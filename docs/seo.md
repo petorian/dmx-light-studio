@@ -16,6 +16,12 @@ The builder copies the already-built firmware and paired manuals, then calls
 `tools/site_seo.py`. It does not rebuild or flash firmware. SEO configuration is
 in `installer/_site.json`:
 
+It also generates an isolated browser demo from the real app assets through
+`tools/build_preview.py`. Edit `data/` to change the app appearance; do not keep a
+second copy of the interface. `installer/preview-receiver.js` supplies synthetic
+example data and intercepts device actions for the website only. The demo is not
+embedded in the ESP32 and does not change manual screenshots.
+
 - `base_url` includes the GitHub Pages project subdirectory and trailing slash.
 - `pages` defines the unique title, description and language for each page.
 - `google_site_verification` and `bing_site_verification` accept an optional

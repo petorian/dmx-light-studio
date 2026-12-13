@@ -1,5 +1,7 @@
 # DMX Light Studio — Standalone ESP32 DMX Controller
 
+[Try the interactive app preview](https://petorian.github.io/dmx-light-studio/preview.html) — explore the actual interface with example data, without hardware.
+
 Free DMX lighting software for personal projects, running on **M5Stack ATOM S3 Lite**.
 Create scenes, chases, generated movements and light shows with browser-based lighting
 control. Run your saved show without a computer, or use the controller as a WiFi
@@ -19,7 +21,7 @@ The [PolyForm Noncommercial license](LICENSE) is source-available, not an OSI op
 **0.26.1 — pre-1.0 preview.** The app is usable, but setup, recovery and release
 installation still need broader hardware testing before a 1.0 stability promise.
 
-![DMX Light Studio browser interface with separate blue color, movement chase and strobe Live pads active together](data/manual-images/overview.jpg)
+![Deep-blue DMX Light Studio app with its beam logo, centered toggle pads and separate color and movement playbacks](installer/assets/app-overview.jpg)
 
 Live pads combine independent effects on one DMX universe. The controller runs playback locally; the browser is the control surface.
 

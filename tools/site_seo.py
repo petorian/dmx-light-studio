@@ -89,13 +89,14 @@ def metadata(markup, name, config, version, application_path):
 def prepare_images(root, out):
     # Pillow is already used by the paired manual build. No new runtime dependency.
     from PIL import Image, ImageDraw, ImageFont
-    source = Image.open(root / 'data/manual-images/overview.jpg').convert('RGB')
+    screenshot = root / 'installer/assets/app-overview.jpg'
+    source = Image.open(screenshot if screenshot.exists() else root / 'data/manual-images/overview.jpg').convert('RGB')
     assets = out / 'assets'
     for width in (480, 760, 1000):
         resized = source.resize((width, round(source.height*width/source.width)), Image.Resampling.LANCZOS)
         resized.save(assets / f'live-pads-{width}.webp', quality=82, method=6)
     source.save(assets / 'live-pads.jpg', quality=84, optimize=True)
-    preview = Image.new('RGB', (1200, 630), '#0b1020')
+    preview = Image.new('RGB', (1200, 630), '#0b1528')
     shot = source.copy()
     shot.thumbnail((565, 550), Image.Resampling.LANCZOS)
     preview.paste(shot, (615, (630-shot.height)//2))
@@ -103,13 +104,14 @@ def prepare_images(root, out):
     # Pillow's built-in font keeps this reproducible without font downloads.
     regular = lambda size: ImageFont.load_default(size=size)
     bold = regular
-    draw.rounded_rectangle((45, 54, 117, 126), radius=15, fill='#445ec2', outline='#849eff', width=2)
-    draw.text((57, 57), 'D·', font=bold(43), fill='#ffffff')
+    for polygon in [[(45,61),(65,61),(76,111),(66,111)],[(72,54),(91,54),(87,111),(78,111)],[(98,61),(117,61),(96,111),(88,111)]]:
+        draw.polygon(polygon,fill='#c1ce81')
+    draw.rectangle((66,118,97,124),fill='#c1ce81')
     draw.text((45, 173), 'DMX Light Studio', font=bold(48), fill='#f0f4ff')
     draw.text((45, 259), 'Standalone ESP32', font=regular(32), fill='#c1cfff')
     draw.text((45, 304), 'DMX controller', font=regular(32), fill='#c1cfff')
     draw.text((45, 413), 'Scenes · Chases · Live pads', font=regular(23), fill='#acbcd3')
-    draw.text((45, 461), 'Free for personal use', font=regular(24), fill='#ffdf91')
+    draw.text((45, 461), 'Free for personal use', font=regular(24), fill='#c1ce81')
     preview.save(assets/'social-preview.jpg', quality=87, optimize=True)
     return source.size
 

@@ -7,6 +7,7 @@ import re
 import shutil
 import struct
 from site_seo import finish as finish_site
+from build_preview import build_preview
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
@@ -44,7 +45,8 @@ for source in (root / 'installer').iterdir():
         elif source.suffix=='.html':
             navigation=header.replace(f'data-page="{source.name}"','aria-current="page"')
             navigation=re.sub(r' data-page="[^"]+"','',navigation)
-            markup=source.read_text(encoding='utf-8').replace('<!--SITE_HEADER-->',navigation).replace('<!--SITE_FOOTER-->',footer).replace('{{VERSION}}',version)
+            markup=source.read_text(encoding='utf-8').replace('<!--SITE_HEADER-->',navigation).replace('<!--SITE_FOOTER-->',footer).replace('<!--STAGE_HERO-->',(root/'installer/_hero.html').read_text(encoding='utf-8')).replace('{{VERSION}}',version)
+            markup=markup.replace('</head>','<link rel="stylesheet" href="stage.css"></head>')
             (out / source.name).write_text(markup,encoding='utf-8')
         else:shutil.copyfile(source,out / source.name)
 (out / 'assets').mkdir(exist_ok=True)
@@ -89,5 +91,6 @@ for name in ('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'):
 shutil.copytree(license_root / 'third-party-licenses', out / 'third-party-licenses')
 hashes = [hashlib.sha256((firmware / name).read_bytes()).hexdigest() + f'  firmware/{version}/' + name for name in sorted(files)]
 (out / 'SHA256SUMS.txt').write_text('\n'.join(hashes) + '\n', encoding='utf-8')
+build_preview(root,out)
 finish_site(out,root,version,parts[-1]['path'])
 print(json.dumps({'version': version, 'site': str(out), 'partitions': partitions}, indent=2))

@@ -54,6 +54,11 @@
       "title": "DMX Light Studio Handleiding: Fixtures, Scenes en Shows",
       "description": "De volledige Nederlandse handleiding voor DMX Light Studio: hardware, wifi, fixtureprofielen, scenes, chases, movements, Live-pads, shows en Art-Net.",
       "language": "nl"
+    },
+    "preview.html": {
+      "title": "Try the ESP32 DMX Controller App | DMX Light Studio",
+      "description": "Explore DMX Light Studio in your browser with sample fixtures, scenes and Live pads. No ESP32 required. Try the interface before building your controller.",
+      "language": "en"
     }
   }
 }

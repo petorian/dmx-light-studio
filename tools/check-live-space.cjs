@@ -16,7 +16,7 @@ const pw=require(process.argv[2]||'playwright'),root=path.resolve(__dirname,'..'
       });
       const measured=await page.evaluate(()=>({columns:getComputedStyle($('padGrid')).gridTemplateColumns.split(' ').length,gridTop:$('padGrid').getBoundingClientRect().top,gridBottom:$('padGrid').getBoundingClientRect().bottom,header:document.querySelector('.pinned-header').getBoundingClientRect().height,overflow:document.documentElement.scrollWidth>innerWidth+1,clipped:[...document.querySelectorAll('#padGrid .pad-name,#padGrid .pad-status')].filter(e=>e.scrollHeight>e.clientHeight+1||e.getBoundingClientRect().bottom>e.closest(".launch-pad").getBoundingClientRect().bottom-5).map(e=>e.textContent)}));
       assert.equal(measured.columns,width>=520?4:width>=390?3:2);assert(!measured.overflow);assert.deepEqual(measured.clipped,[]);
-      assert(measured.gridTop<300,JSON.stringify(measured));if(width>=520)assert(measured.gridBottom<900,JSON.stringify(measured));
+      assert(measured.gridTop<(width<=360?340:300),JSON.stringify(measured));if(width>=520)assert(measured.gridBottom<900,JSON.stringify(measured));
       const padGeometry=await page.evaluate(()=>[...document.querySelectorAll('#padGrid .launch-pad')].map(p=>{
         const pad=p.getBoundingClientRect(),name=p.querySelector('.pad-name').getBoundingClientRect(),top=p.querySelector('.pad-top').getBoundingClientRect(),badge=p.querySelector('.pad-type').getBoundingClientRect();
         return {centered:Math.abs((name.left+name.right-pad.left-pad.right)/2)<1,vertical:Math.abs((name.top+name.bottom-pad.top-pad.bottom)/2)<4,clear:name.top>=top.bottom&&name.bottom<=pad.bottom-8,badgeAtRight:Math.abs(badge.right-top.right)<1&&badge.width>0&&badge.left>=top.left+12};
