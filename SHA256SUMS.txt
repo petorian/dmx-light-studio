@@ -1,4 +1,4 @@
-e0fc96cdff0912f3e9f0aab55ce705aca1a1b05381db29e9f0da0be1deb9f4b0  firmware/0.25.5/application.bin
-f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0  firmware/0.25.5/boot_app0.bin
-1776e4dd896a69d0a5c2e79957b0e2a88aa4129b1381d6478683515a1f6af343  firmware/0.25.5/bootloader.bin
-1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c  firmware/0.25.5/partitions.bin
+ef6f888095af3bf2bda81678f42bcb31b808aacc9f3fdb62c377f37efb42bf4c  firmware/0.25.6/application.bin
+f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0  firmware/0.25.6/boot_app0.bin
+1776e4dd896a69d0a5c2e79957b0e2a88aa4129b1381d6478683515a1f6af343  firmware/0.25.6/bootloader.bin
+1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c  firmware/0.25.6/partitions.bin
