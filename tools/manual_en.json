@@ -2152,8 +2152,8 @@
     "en": "Install firmware over USB"
   },
   "chapter.2.block.9": {
-    "source": "Open https://petorian.github.io/dmx-light-studio/ in Chrome of Edge op een computer. Gebruik een USB-datakabel en bevestig dat je een M5Stack ATOM S3 Lite gebruikt. De installer is een preview; de volledige browserroute is nog niet op hardware gevalideerd.",
-    "en": "Open https://petorian.github.io/dmx-light-studio/ in Chrome or Edge on a computer. Use a USB data cable and confirm that you are using an M5Stack ATOM S3 Lite. The installer is a preview; the complete browser installation route has not yet been validated on hardware."
+    "source": "Open https://petorian.github.io/dmx-light-studio/ in Chrome of Edge op een computer. Gebruik een USB-datakabel en bevestig dat je een M5Stack ATOM S3 Lite gebruikt. De installer is een preview. De update is op ATOM S3 Lite getest met behoud van de opgeslagen configuratie; een eerste installatie op een lege controller is nog niet gevalideerd.",
+    "en": "Open https://petorian.github.io/dmx-light-studio/ in Chrome or Edge on a computer. Use a USB data cable and confirm that you are using an M5Stack ATOM S3 Lite. The installer is a preview. The update was tested on ATOM S3 Lite with the saved configuration preserved; a first installation on an empty controller has not yet been validated."
   },
   "chapter.2.block.10.0": {
     "source": "Kies First installation voor een nieuwe controller of herstel. Deze route wist de bestaande instellingen en shows. Maak vooraf een backup als er al gegevens op staan.",

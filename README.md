@@ -50,7 +50,10 @@ You can then use the hotspot or configure an existing 2.4 GHz Wi-Fi network.
 Use desktop Chrome or Edge and a USB data cable. The page offers a first
 installation (erases existing data) and an update for the current 8 MB layout.
 Make a backup before updating and leave **Erase device** unchecked.
-The browser route is a preview pending complete hardware validation.
+The 0.25.3 → 0.25.4 update was tested through the online installer on ATOM S3
+Lite: saved configuration preserved, all workspaces loaded, two simultaneous
+cold page loads passed and DMX remained near 40 Hz with zero errors. First
+installation on an empty board remains unvalidated; this is still a preview.
 
 ## Support development
 
