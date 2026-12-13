@@ -11,7 +11,7 @@ function libraryDraftNames(){
     ['Movement',typeof movementDirty!=='undefined'&&movementDirty],
     ['Pads',(typeof pendingPadAssignment!=='undefined'&&!!pendingPadAssignment)||(typeof padDraft!=='undefined'&&padDraft)],
     ['Color presets',presetDraft],
-    ['Setup → Fixtures',typeof setupViews!=='undefined'&&!!setupViews.get('fixtures')?.context?.hasLocalDrafts?.()]
+    ['Setup → Fixtures',typeof setupViews!=='undefined'&&typeof setupViews.get==='function'&&!!setupViews.get('fixtures')?.context?.hasLocalDrafts?.()]
   ].filter(([,dirty])=>dirty).map(([name])=>name);
 }
 function libraryHasDrafts(){return libraryDraftNames().length>0;}
