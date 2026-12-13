@@ -56,8 +56,12 @@ The 0.25.3 → 0.25.4 update was tested through the online installer on ATOM S3
 Lite: saved configuration preserved, all workspaces loaded, two simultaneous
 cold page loads passed and DMX remained near 40 Hz with zero errors. First
 installation on an empty board remains unvalidated; this is still a preview.
-Version 0.26.0 adds profile-based blackout with continuing movement and generic fixture help; its browser checks and firmware build
-passed, but this exact version has not yet been flashed in a hardware update test.
+Version 0.26.0 adds profile-based blackout with continuing movement and generic fixture help.
+This build was reinstalled through the online updater on ATOM S3 Lite: the complete saved
+configuration was identical afterwards, and every app section loaded at desktop and mobile
+widths without JavaScript errors. Static web assets are compressed at build time to reduce
+Wi-Fi transfer size; manifests and firmware URLs are fingerprinted to prevent stale updates.
+The 0.26.0 test was a reinstall of the same version, not a cross-version web upgrade.
 
 ## Support development
 
