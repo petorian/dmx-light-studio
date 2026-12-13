@@ -1,0 +1,31 @@
+/* Exercise example choices and legacy compatibility using synthetic fixtures. */
+const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
+const pw=require(process.argv[2]||'playwright'),root=path.resolve(__dirname,'..');
+(async()=>{
+ const preview=await fs.readFile(path.join(root,'tmp/ux-regression.html'),'utf8'),mock=preview.match(/<head><script>([\s\S]*?)<\/script>/)[1];
+ const browser=await pw.chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
+ try{for(const legacy of [false,true]){
+  const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.route('**/*',async route=>{
+   const url=new URL(route.request().url());assert.equal(url.origin,'http://profiles.test');
+   const file=({'/':'index.html','/api/ui/fixtures':'fixtures.html'})[url.pathname]||url.pathname.slice(1);
+   let body=await fs.readFile(path.join(root,'data',file));
+   if(file==='index.html')body=body.toString().replace('<head>','<head><script>const assetFetch=fetch.bind(window);'+mock+`;${legacy?"mockCatalog.fixtures[2]={name:'Existing legacy',profile:1,address:100};":''}const apiFetch=fetch;window.fetch=(url,options)=>url.startsWith('/api/ui/')||url.endsWith('.css')?assetFetch(url,options):apiFetch(url,options);</script>`);
+   await route.fulfill({body,contentType:file.endsWith('.js')?'application/javascript':file.endsWith('.css')?'text/css':'text/html'});
+  });
+  await page.goto('http://profiles.test/');await page.waitForFunction(()=>online&&studioData&&!studioLoading);
+  await page.evaluate(()=>openWorkspace('setup','fixtures'));
+  await page.waitForFunction(()=>setupViews.get('fixtures')?.ready&&setupViews.get('fixtures').host.shadowRoot.querySelector('#profile option[value="3"]'));
+  const result=await page.evaluate(legacy=>{
+   const r=setupViews.get('fixtures').host.shadowRoot,choices=id=>[...r.querySelector(id).options].map(o=>({id:o.value,label:o.textContent}));
+   r.querySelector('#slot').value=legacy?'2':'3';r.querySelector('#slot').dispatchEvent(new Event('change'));
+   return {patch:choices('#profile'),templates:choices('#loadProfile'),selected:r.querySelector('#profile').value,commands:mockCommands.length};
+  },legacy);
+  for(const list of [result.patch,result.templates]){
+   assert.equal(list.some(o=>o.id==='1'),legacy);assert(list.find(o=>o.id==='0').label.startsWith('PAR RGBW 4CH'));
+   assert(list.find(o=>o.id==='2').label.startsWith('PAR RGBW 7CH'));assert(list.some(o=>o.id==='3'));
+  }
+  if(legacy)assert.equal(result.selected,'1');assert.equal(result.commands,0);assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({legacy,choices:result.patch,outputCommands:0}));await page.close();
+ }}finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -17,7 +17,7 @@ window.SetupViews.fixtures=(root,context)=>{
   function profileActions(){
     const index=Number($('loadProfile').value),selected=profiles[index],free=profiles.filter((p,i)=>i>=3&&!p).length,used=catalog?.fixtures.filter(f=>f?.profile===index).length||0;
     $('load').disabled=busy||!online||index<3||!selected;$('copyProfile').disabled=busy||!online||!selected||!free;$('new').disabled=busy||!online||!free;$('import').disabled=busy||!online||!free;
-    $('profileChoiceHint').textContent=!selected?'Choose a profile.':index<3?'Built-in profile · read-only. Choose Create copy to customize it.':used?'Custom profile · used by '+used+' fixture'+(used===1?'':'s')+'. Create a copy for a different channel layout.':'Custom profile · choose Edit profile to change it, or Create copy for a separate version.';
+    $('profileChoiceHint').textContent=!selected?'Choose a profile.':index<3?index===1?'Legacy profile · retained for an existing fixture. Create or import a matching profile for new lamps.':'Example profile · Ayra Q-Par 6 channel layout. Check your lamp’s channel table before use. Choose Create copy to customize it.':used?'Custom profile · used by '+used+' fixture'+(used===1?'':'s')+'. Create a copy for a different channel layout.':'Custom profile · choose Edit profile to change it, or Create copy for a separate version.';
     $('profileCapacity').textContent=free+' of 4 custom profiles available'+(!free?' · remove an unused profile to create or import another.':'.');
     $('applyProfile').textContent=profileKind==='edit'?'Update profile':'Add profile';$('applyProfile').disabled=busy||!online||profileKind==='idle'||(profileKind==='edit'&&!profileDirty());$('deleteProfile').hidden=profileKind!=='edit';
   }
@@ -34,14 +34,16 @@ window.SetupViews.fixtures=(root,context)=>{
     openProfile(item,copy?'copy':'edit',slot,copy);
   }catch(e){status(e.message,true);}}
   const profileName=p=>`${p.manufacturer} ${p.model} · ${p.mode}`;
+  // Keep stored profile IDs stable: slot 1 is a legacy definition, not a new-fixture template.
+  const profileChoices=()=>profiles.flatMap((p,i)=>!p||(i===1&&!catalog.fixtures.some(f=>f?.profile===1))?[]:[[i===0?'PAR RGBW 4CH · example (Ayra Q-Par 6)':i===2?'PAR RGBW 7CH · example (Ayra Q-Par 6)':i===1?'Legacy · '+profileName(p):profileName(p),i]]);
   function options(el,items,selected){el.replaceChildren();items.forEach(([label,value])=>el.append(new Option(label,value)));el.value=String(selected);if(el.selectedIndex<0)el.selectedIndex=0;}
   function fillPatch(){$('profileAssignHint').hidden=true;const f=catalog?.fixtures[Number($('slot').value)];$('name').value=f?.name||'';$('profile').value=f?.profile??$('profile').options[0]?.value;$('address').value=f?.address||1;patchHint();patchBase=patchValue();}
   function patchHint(){const p=profiles[Number($('profile').value)];$('patchHint').textContent=p?`${p.channels.length} channels · ${p.reviewed||p.verified?'Available for scenes/chases':'Manual channels only until this custom profile is reviewed'}. Set the same channel mode and address on the device.`:'Choose a profile.';}
   function renderCatalog(){
     const slot=$('slot').value,profile=$('profile').value,load=$('loadProfile').value;
     options($('slot'),catalog.fixtures.map((f,i)=>[`Slot ${i+1} · ${f?.name||'empty'}`,i]),slot);
-    options($('profile'),profiles.flatMap((p,i)=>p?[[profileName(p),i]]:[]),profile);
-    options($('loadProfile'),profiles.flatMap((p,i)=>p?[[`${i<3?'Built-in':'Custom '+(i-2)} · ${profileName(p)}`,i]]:[]),load);
+    options($('profile'),profileChoices(),profile);
+    options($('loadProfile'),profileChoices().map(([label,i])=>[i<3?label:`Custom ${i-2} · ${label}`,i]),load);
     const customSlot=$('profileSlot').value;options($('profileSlot'),Array.from({length:4},(_,i)=>[`Custom ${i+1} · ${profiles[i+3]?profileName(profiles[i+3]):'empty'}`,i]),customSlot);
     $('patchList').replaceChildren();catalog.fixtures.forEach((f,i)=>{if(!f)return;const card=document.createElement('div');card.className='card';const title=document.createElement('strong');title.textContent=f.name;const info=document.createElement('small');info.textContent=`${String(f.address).padStart(3,'0')}–${String(f.address+profiles[f.profile].channels.length-1).padStart(3,'0')} · ${profiles[f.profile].mode}`;const button=document.createElement('button');button.className='secondary';button.textContent='Select';button.onclick=()=>{if(patchDirty()&&!confirm('Discard this fixture draft?'))return;$('slot').value=i;fillPatch();$('controlFixture').value=i;controlIndex=i;renderChannels();};card.append(title,info,button);$('patchList').append(card);});
     options($('controlFixture'),catalog.fixtures.flatMap((f,i)=>f?[[f.name,i]]:[]),controlIndex);controlIndex=Number($('controlFixture').value);renderChannels();if(!patchDirty())fillPatch();

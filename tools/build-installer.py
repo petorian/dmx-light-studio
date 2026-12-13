@@ -31,11 +31,18 @@ assert partitions['app1'] == (0x340000, 0x330000)
 assert partitions['spiffs'] == (0x670000, 0x180000)
 assert (build / 'firmware.bin').stat().st_size <= partitions['app0'][1]
 out.mkdir(parents=True)
+header=(root / 'installer/_header.html').read_text(encoding='utf-8')
+footer=(root / 'installer/_footer.html').read_text(encoding='utf-8')
 for source in (root / 'installer').iterdir():
-    if source.is_file():
-        shutil.copyfile(source, out / source.name)
-page = out / 'index.html'
-page.write_text(page.read_text(encoding='utf-8').replace('{{VERSION}}', version), encoding='utf-8')
+    if source.is_file() and not source.name.startswith('_'):
+        if source.suffix=='.html':
+            navigation=header.replace(f'data-page="{source.name}"','aria-current="page"')
+            navigation=re.sub(r' data-page="[^"]+"','',navigation)
+            markup=source.read_text(encoding='utf-8').replace('<!--SITE_HEADER-->',navigation).replace('<!--SITE_FOOTER-->',footer).replace('{{VERSION}}',version)
+            (out / source.name).write_text(markup,encoding='utf-8')
+        else:shutil.copyfile(source,out / source.name)
+(out / 'assets').mkdir()
+shutil.copyfile(root / 'data/manual-images/overview.jpg',out / 'assets/live-pads.jpg')
 (out / '.nojekyll').touch()
 firmware = out / 'firmware' / version
 firmware.mkdir(parents=True)

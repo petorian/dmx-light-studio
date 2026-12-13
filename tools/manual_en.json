@@ -408,8 +408,8 @@
     "en": "Creating, copying or importing a profile"
   },
   "chapter.4.block.7.0": {
-    "source": "Kies Profiles binnen Setup → Fixtures. Create profile begint leeg; Create copy maakt een bewerkbare kopie. Edit profile opent een eigen profiel. Ingebouwde profielen blijven alleen-lezen.",
-    "en": "Choose Profiles within Setup → Fixtures. Create profile starts empty; Create copy makes an editable copy. Edit profile opens a custom profile. Built-in profiles remain read-only."
+    "source": "Kies Profiles binnen Setup → Fixtures. PAR RGBW 4CH en 7CH zijn alleen-lezen voorbeelden met de kanaalindeling van de Ayra Q-Par 6. Controleer die indeling in de handleiding van je lamp. Create profile begint leeg; Create copy maakt een bewerkbare kopie. Edit profile opent een eigen profiel. Het oude 23CH-profiel verschijnt alleen als een bestaande fixture het gebruikt.",
+    "en": "Choose Profiles within Setup → Fixtures. PAR RGBW 4CH and 7CH are read-only examples using the Ayra Q-Par 6 channel layout. Check this layout against your lamp’s manual. Create profile starts empty; Create copy makes an editable copy. Edit profile opens a custom profile. The old 23CH profile appears only when an existing fixture uses it."
   },
   "chapter.4.block.7.1": {
     "source": "Importeer eventueel een profiel-JSON of QLC+ .qxf-bestand. Kies bij QLC+ exact de kanaalmodus en gebruik Review selected mode. Dit vult eerst alleen de editor.",
@@ -2152,8 +2152,8 @@
     "en": "Install firmware over USB"
   },
   "chapter.2.block.9": {
-    "source": "Open https://petorian.github.io/dmx-light-studio/ in Chrome of Edge op een computer. Gebruik een USB-datakabel en bevestig dat je een M5Stack ATOM S3 Lite gebruikt. De installer is een preview. De update is op ATOM S3 Lite getest met behoud van de opgeslagen configuratie; een eerste installatie op een lege controller is nog niet gevalideerd.",
-    "en": "Open https://petorian.github.io/dmx-light-studio/ in Chrome or Edge on a computer. Use a USB data cable and confirm that you are using an M5Stack ATOM S3 Lite. The installer is a preview. The update was tested on ATOM S3 Lite with the saved configuration preserved; a first installation on an empty controller has not yet been validated."
+    "source": "Open https://petorian.github.io/dmx-light-studio/ in Chrome of Edge op een computer en kies Webflasher. Gebruik een USB-datakabel en bevestig dat je een M5Stack ATOM S3 Lite gebruikt. De installer is een preview. De update is op ATOM S3 Lite getest met behoud van de opgeslagen configuratie; een eerste installatie op een lege controller is nog niet gevalideerd.",
+    "en": "Open https://petorian.github.io/dmx-light-studio/ in Chrome or Edge on a computer and choose Webflasher. Use a USB data cable and confirm that you are using an M5Stack ATOM S3 Lite. The installer is a preview. The update was tested on ATOM S3 Lite with the saved configuration preserved; a first installation on an empty controller has not yet been validated."
   },
   "chapter.2.block.10.0": {
     "source": "Kies First installation voor een nieuwe controller of herstel. Deze route wist de bestaande instellingen en shows. Maak vooraf een backup als er al gegevens op staan.",

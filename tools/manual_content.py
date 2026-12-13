@@ -1,5 +1,5 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.25.4'
+VERSION = '0.25.5'
 EDITION = '13 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
@@ -160,9 +160,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'accepteert geen overlappende fixturepatches.'],
    ['h', 'Een profiel maken, kopiëren of importeren'],
    ['steps',
-    ['Kies Profiles binnen Setup → Fixtures. Create profile begint leeg; Create copy maakt een '
-     'bewerkbare kopie. Edit profile opent een eigen profiel. Ingebouwde profielen blijven '
-     'alleen-lezen.',
+    ['Kies Profiles binnen Setup → Fixtures. PAR RGBW 4CH en 7CH zijn alleen-lezen voorbeelden met de kanaalindeling van de Ayra Q-Par 6. Controleer die indeling in de handleiding van je lamp. Create profile begint leeg; Create copy maakt een bewerkbare kopie. Edit profile opent een eigen profiel. Het oude 23CH-profiel verschijnt alleen als een bestaande fixture het gebruikt.',
      'Importeer eventueel een profiel-JSON of QLC+ .qxf-bestand. Kies bij QLC+ exact de '
      'kanaalmodus en gebruik Review selected mode. Dit vult eerst alleen de editor.',
      'Controleer kanaalvolgorde, functies, defaults en waardebereiken met de apparaathandleiding. '
@@ -974,7 +972,7 @@ SHOTS = [(5,
 
 CHAPTERS[1][1].extend([
  ['h', 'Firmware installeren via USB'],
- ['p', 'Open https://petorian.github.io/dmx-light-studio/ in Chrome of Edge op een computer. Gebruik een USB-datakabel en bevestig dat je een M5Stack ATOM S3 Lite gebruikt. De installer is een preview. De update is op ATOM S3 Lite getest met behoud van de opgeslagen configuratie; een eerste installatie op een lege controller is nog niet gevalideerd.'],
+ ['p', 'Open https://petorian.github.io/dmx-light-studio/ in Chrome of Edge op een computer en kies Webflasher. Gebruik een USB-datakabel en bevestig dat je een M5Stack ATOM S3 Lite gebruikt. De installer is een preview. De update is op ATOM S3 Lite getest met behoud van de opgeslagen configuratie; een eerste installatie op een lege controller is nog niet gevalideerd.'],
  ['steps', ['Kies First installation voor een nieuwe controller of herstel. Deze route wist de bestaande instellingen en shows. Maak vooraf een backup als er al gegevens op staan.', 'Kies Update firmware alleen voor een bestaande DMX Light Studio-controller met de huidige 8 MB-partitie-indeling. Download eerst een backup via Setup. Laat Erase device uitgevinkt in het installatievenster.', 'Selecteer de USB-poort, bevestig de installatie en wacht tot de controller opnieuw is gestart. Sluit andere programma’s die de USB-poort gebruiken eerst af.', 'Na een eerste installatie verbind je met DMX-Light-Studio-xxxxxx en open je http://192.168.4.1 om een wachtwoord te kiezen. Na een update gebruik je het bestaande netwerk en account.']],
  ['note', 'Verschijnt geen USB-poort? Gebruik een andere datakabel. Houd zo nodig RESET ongeveer twee seconden ingedrukt tot de interne groene led brandt en laat los om de downloadmodus te starten. USB-installatie is geen update via wifi.']
 ])
