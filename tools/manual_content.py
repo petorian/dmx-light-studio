@@ -1,5 +1,5 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.25.7'
+VERSION = '0.26.0'
 EDITION = '13 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
@@ -72,10 +72,11 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'niet.'],
    ['h', 'Bestaand netwerk of eigen hotspot'],
    ['p',
-    'De controller probeert bij inschakelen het opgeslagen wifi-netwerk maximaal dertig seconden. Hij vergelijkt alle gevonden accesspoints met die naam en probeert bij tijdelijke fouten automatisch opnieuw. '
-    'Zonder verbinding of DHCP-adres start hij de eigen hotspot DMX-Light-Studio-xxxxxx. Hij '
-    'blijft daar totdat je opnieuw verbinden kiest of de controller herstart. Gebruik het '
-    'hotspotwachtwoord van jouw controller.'],
+    'De controller probeert bij inschakelen het opgeslagen wifi-netwerk maximaal dertig seconden. '
+    'Hij vergelijkt alle gevonden accesspoints met die naam en probeert bij tijdelijke fouten '
+    'automatisch opnieuw. Zonder verbinding of DHCP-adres start hij de eigen hotspot '
+    'DMX-Light-Studio-xxxxxx. Hij blijft daar totdat je opnieuw verbinden kiest of de controller '
+    'herstart. Gebruik het hotspotwachtwoord van jouw controller.'],
    ['p',
     'De app en lokale playback werken ook zonder internet. Voor Schedule kun je de klok dan met de '
     'browser synchroniseren. Netwerk wisselen, wachtwoorden en de boord-led worden uitgelegd onder '
@@ -84,7 +85,33 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ['p',
     'Controleer de verbindingsstatus, Control source en de blackoutknop. Neem bewust Manual over '
     'voordat je handmatig gaat instellen. Een aanmelding in de browser betekent niet dat de '
-    'fixturepatch al overeenkomt met de aangesloten lampen.']]],
+    'fixturepatch al overeenkomt met de aangesloten lampen.'],
+   ['h', 'Firmware installeren via USB'],
+   ['p',
+    'Open https://petorian.github.io/dmx-light-studio/ in Chrome of Edge op een computer en kies '
+    'Webflasher. Gebruik een USB-datakabel en bevestig dat je een M5Stack ATOM S3 Lite gebruikt. '
+    'De installer is een preview. De update is op ATOM S3 Lite getest met behoud van de opgeslagen '
+    'configuratie; een eerste installatie op een lege controller is nog niet gevalideerd.'],
+   ['steps',
+    ['Kies First installation voor een nieuwe controller of herstel. Deze route wist de bestaande '
+     'instellingen en shows. Maak vooraf een backup als er al gegevens op staan.',
+     'Kies Update firmware alleen voor een bestaande DMX Light Studio-controller met de huidige 8 '
+     'MB-partitie-indeling. Download eerst een backup via Setup. Laat Erase device uitgevinkt in '
+     'het installatievenster.',
+     'Selecteer de USB-poort, bevestig de installatie en wacht tot de controller opnieuw is '
+     'gestart. Sluit andere programma’s die de USB-poort gebruiken eerst af.',
+     'Na een eerste installatie verbind je met DMX-Light-Studio-xxxxxx en open je '
+     'http://192.168.4.1 om een wachtwoord te kiezen. Na een update gebruik je het bestaande '
+     'netwerk en account.']],
+   ['note',
+    'Verschijnt geen USB-poort? Gebruik een andere datakabel. Houd zo nodig RESET ongeveer twee '
+    'seconden ingedrukt tot de interne groene led brandt en laat los om de downloadmodus te '
+    'starten. USB-installatie is geen update via wifi.'],
+   ['p',
+    'Als Connecting blijft staan, probeert de app mislukte opstartverzoeken automatisch opnieuw. '
+    'Wacht enkele seconden. Blijft de verbinding uit, laad dan de pagina opnieuw met Ctrl+F5 en '
+    'controleer of je het huidige IP-adres via http:// opent. Een factory reset is hiervoor niet '
+    'nodig.']]],
  ['De app en de basisbediening',
   [['table',
     [['Hoofdtab', 'Waarvoor gebruik je hem?'],
@@ -97,8 +124,8 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
       ['Setup', 'Beheer fixtures/profielen, Network, System en Backup.']]]],
    ['figure', 'live-header'],
    ['p',
-    'De bovenbalk blijft zichtbaar en heeft in Live, Operate, Program en Setup dezelfde compacte afmetingen. '
-    'Een andere tab openen verandert de outputbron niet en stopt geen lopende Show.'],
+    'De bovenbalk blijft zichtbaar en heeft in Live, Operate, Program en Setup dezelfde compacte '
+    'afmetingen. Een andere tab openen verandert de outputbron niet en stopt geen lopende Show.'],
    ['h', 'Control source: wie stuurt de lampen aan?'],
    ['table',
     [['Bron', 'Werking'],
@@ -110,19 +137,29 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
        'Schedule houdt de uitgang in afwachting of speelt de gekozen chase/Show af.'],
       ['RGBW test', 'Een eenvoudige testcyclus op een geschikte RGBW-fixture.']]]],
    ['p',
-    'Take manual control staat in alle vier secties rechts in dezelfde rij onder de hoofdnavigatie. De knop neemt de output over en stopt een actieve playback of planning. '
+    'Take manual control staat in alle vier secties rechts in dezelfde rij onder de '
+    'hoofdnavigatie. De knop neemt de output over en stopt een actieve playback of planning. '
     'Handmatige kleurwaarden kunnen daarbij op nul beginnen. Een bronwissel is dus iets anders dan '
     'tussen de hoofdtabbladen navigeren.'],
    ['h', 'Blackout en outputpreview'],
    ['p',
-    'BLACKOUT ACTIVE betekent dat alle uitgaande DMX-kanalen nul zijn. Blackout = Off betekent dat blackout uit staat. Druk op dezelfde knop om te wisselen. Tijdens blackout blijft de tijd van een chase, Movement of Show doorlopen. Bij actieve blackout pulseert een gloed rond de knop. Als je telefoon of computer op verminderde beweging staat, blijft de knop rood zonder puls.'],
+    'BLACKOUT ACTIVE onderdrukt het licht volgens de fixtureprofielen. Positiekanalen en '
+    'gekoppelde fine-kanalen blijven doorlopen; de klok van scenes, chases, Movements en Shows '
+    'pauzeert niet. Blackout = Off geeft de actuele bron weer vrij. Een gloed pulseert rond de '
+    'actieve knop, behalve bij verminderde beweging. Andere bewegingskanalen, zoals snelheid of '
+    'continue rotatie, kun je in het profiel op Keep output updating zetten. Niet-gepatchte '
+    'kanalen gaan naar nul.'],
    ['figure', 'blackout-control'],
    ['p',
     'De outputpreview toont de verzonden waarden van de gekozen fixture, na dimmen en blackout. '
     'Het is geen terugmelding van de fysieke lamp. Klik op de preview voor details.'],
    ['h', 'Wijzigen en bewaren'],
    ['p',
-    'Add of Update past een editorformulier toe in het geheugen. Save library rechts naast de paginatitel bewaart alle toegepaste bibliotheekwijzigingen na herstart. Openstaande drafts blijven behouden en blokkeren het opslaan niet. De melding naast de knop noemt welke editors nog niet toegepaste invoer hebben. Discard draft verwerpt alleen de invoer in die editor. Dit werkt hetzelfde voor scenes, chases, Movements, Shows en pads.'],
+    'Add of Update past een editorformulier toe in het geheugen. Save library rechts naast de '
+    'paginatitel bewaart alle toegepaste bibliotheekwijzigingen na herstart. Openstaande drafts '
+    'blijven behouden en blokkeren het opslaan niet. De melding naast de knop noemt welke editors '
+    'nog niet toegepaste invoer hebben. Discard draft verwerpt alleen de invoer in die editor. Dit '
+    'werkt hetzelfde voor scenes, chases, Movements, Shows en pads.'],
    ['p',
     'De informatieknop naast een titel opent uitleg bij die pagina. Close of Escape sluit de '
     'uitleg.']]],
@@ -155,7 +192,13 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'accepteert geen overlappende fixturepatches.'],
    ['h', 'Een profiel maken, kopiëren of importeren'],
    ['steps',
-    ['Kies Profiles binnen Setup → Fixtures. PAR RGBW 4CH en 7CH zijn alleen-lezen voorbeelden met de kanaalindeling van de Ayra Q-Par 6. Controleer die indeling in de handleiding van je lamp. Create profile begint leeg; Create copy maakt een bewerkbare kopie. Edit profile opent een eigen profiel. Het oude 23CH-profiel verschijnt alleen als een bestaande fixture het gebruikt.',
+    ['Kies Profiles binnen Setup → Fixtures. Een nieuwe of geresette controller bevat drie '
+     'bewerkbare voorbeelden: Ayra Q-Par 6 in 4CH en 7CH en Donkey Kong 26CH. Kies Edit profile om '
+     'een profiel te bewerken; Delete profile verwijdert een ongebruikt profiel. Verwijder eerst '
+     'de bijbehorende fixtures als het profiel in gebruik is. Create profile begint leeg; Create '
+     'copy maakt een aparte versie. Controleer altijd de kanaalindeling met je lamp. Bestaande '
+     'installaties worden bij een update niet opnieuw gevuld met voorbeelden. Oudere ingebouwde '
+     'profielen blijven leesbaar zolang ze in gebruik zijn; Create copy maakt ze bewerkbaar.',
      'Importeer eventueel een profiel-JSON of QLC+ .qxf-bestand. Kies bij QLC+ exact de '
      'kanaalmodus en gebruik Review selected mode. Dit vult eerst alleen de editor.',
      'Controleer kanaalvolgorde, functies, defaults en waardebereiken met de apparaathandleiding. '
@@ -166,10 +209,37 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
      'aan.']],
    ['figure', 'fixtures-import'],
    ['p',
-    'Er zijn acht fixtureposities en vier eigen profielposities, met maximaal 32 kanalen per eigen '
-    'profiel. Ondersteunde Pan/Tilt-fineparen kunnen uit QLC+ worden overgenomen. Conditionele '
-    'Alias en ActsOn-afhankelijkheden zijn niet ondersteund. Een profielimport start geen '
-    'lichtoutput.']]],
+    'Er zijn acht fixtureposities en vier bewerkbare profielposities, met maximaal 32 kanalen per '
+    'profiel. De drie voorbeelden gebruiken bij een nieuwe controller drie van die '
+    'profielposities. Verwijder ongebruikte voorbeelden om ruimte te maken. Ondersteunde '
+    'Pan/Tilt-fineparen kunnen uit QLC+ worden overgenomen. Conditionele Alias en '
+    'ActsOn-afhankelijkheden zijn niet ondersteund. Een profielimport start geen lichtoutput.'],
+   ['h', 'Kleurgroepen in het profiel'],
+   ['p',
+    'Open bij Profiles het eigen profiel met Edit profile. Open ieder rood, groen, blauw of wit '
+    'kanaal en vul Color group in. Geef bij elkaar horende RGB/W-kanalen dezelfde groepsnaam, '
+    'bijvoorbeeld Main of Ring. Update profile past toe; Save library bewaart. Alle fixtures die '
+    'dit profiel gebruiken delen deze groepsindeling. In Operate kies je daarna één groep of All '
+    'color groups. Zonder groepsnamen koppelt de app componenten op volgorde en noemt de groepen '
+    'Color 1, Color 2 enzovoort.'],
+   ['figure', 'fixture-color-groups'],
+   ['h', 'Blackout per kanaal instellen'],
+   ['p',
+    'Open een kanaal in Edit profile en kies During blackout. Positiekanalen en hun gekoppelde '
+    'fine-kanalen blijven automatisch doorlopen. Voor andere kanalen betekent Automatic output 0. '
+    'Kies Keep output updating voor bijvoorbeeld bewegingssnelheid of continue rotatie. Met Set '
+    'DMX value geef je de uitstand op voor een dimmer, shutter, laser of lichtmacro; die waarde '
+    'hoeft niet nul te zijn. Dit is een aparte instelling en verandert de gewone Default value '
+    'niet.'],
+   ['figure', 'fixture-blackout'],
+   ['p',
+    'Controleer de uitstanden met de apparaathandleiding en test de fixture. Een onbekend kanaal '
+    'of een niet-gepatcht adres wordt tijdens blackout nul. Een interne macro die licht en '
+    'beweging op hetzelfde kanaal combineert kan niet altijd onafhankelijk worden verduisterd; '
+    'gebruik dan losse licht- en bewegingskanalen. Update profile en Save library bewaren de '
+    'instellingen. De meegeleverde Donkey Kong-voorbeeldfile bewaart snelheid en rotatie en '
+    'schakelt laser- en lichtmacrokanalen uit. Bij een bestaand eigen profiel stel je die '
+    'kanaalkeuzes zelf in.']]],
  ['Kleuren en kanalen bedienen',
   [['steps',
     ['Open Operate en kies Take manual control wanneer een andere bron actief is.',
@@ -210,10 +280,10 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'als onderdeel van een chase of Show gebruiken, neem hem dan op in een scene.'],
    ['h', 'Ayra in 7CH'],
    ['p',
-    'Fixture dimmer regelt de lamphelderheid. Strobe en interne programma’s kunnen de losse '
-    'RGBW-waarden beïnvloeden. Controleer hun standen als je gekozen kleur niet zichtbaar is. '
-    'Gebruik de 4CH/7CH-conversie bij de Ayra-instellingen in Setup alleen wanneer de fysieke '
-    'lampmodus overeenkomt.'],
+    'Fixture dimmer regelt de lamphelderheid. Strobe en interne programma’s kunnen losse '
+    'RGBW-waarden beïnvloeden. Controleer hun standen als je gekozen kleur niet zichtbaar is. Kies '
+    'bij het patchen de juiste kanaalmodus en stel dezelfde modus op de lamp in. De algemene '
+    'fixture-editor zet bestaande scenes niet automatisch om naar een andere kanaalindeling.'],
    ['figure', 'effects7']]],
  ['Scenes opnemen en kanalen kiezen',
   [['p',
@@ -322,9 +392,10 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'apparaten kunnen de fysieke hoeken anders zijn; gebruik hun kanaaltabel.'],
    ['figure', 'movement-settings'],
    ['note',
-    'Een Movement-pad houdt bij uitschakelen de laatste posities. Stop output en blackout zetten '
-    'wel alle kanalen nul. Bewegingschases zijn gewone chases met opgenomen posities; een Movement '
-    'is een berekend effect. Beide kunnen in een Show worden gecombineerd met kleur.']]],
+    'Een Movement-pad houdt bij uitschakelen de laatste posities. Stop output zet alle kanalen '
+    'nul. Blackout sluit het licht volgens het profiel, terwijl positiekanalen en de bewegingsklok '
+    'blijven doorlopen. Bewegingschases zijn gewone chases met opgenomen posities; een Movement is '
+    'een berekend effect. Beide kunnen in een Show worden gecombineerd met kleur.']]],
  ('Shows samenstellen',
   [['p',
     'In het overzicht aan het begin staat een Show van vier minuten. Nu de losse scenes, chases en '
@@ -390,7 +461,8 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ('figure', 'live-pad-editor'),
    ('p',
     'De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de '
-    'opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en ON/OFF rechtsboven. Langere namen gebruiken maximaal twee regels.'),
+    'opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en '
+    'ON/OFF rechtsboven. Langere namen gebruiken maximaal twee regels.'),
    ('h', 'Controleren vóór gebruik'),
    ('steps',
     ['Test iedere fixture apart en controleer kanaalmodus en adres.',
@@ -412,7 +484,9 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
       ['ON / PLAYING', 'De playback speelt. Een actieve Show-pad toont SHOW.'],
       ['ON / PAUSED', 'De playbacktijd staat stil.'],
       ['ON / HOLDING', 'Een gewone chase is klaar en houdt zijn laatste scene vast.'],
-      ['ON met BLACKOUT', 'De playback is actief, maar alle DMX-output is nul.']])),
+      ['ON met BLACKOUT',
+       'De playback blijft actief. Het licht wordt onderdrukt volgens het profiel; positiekanalen '
+       'blijven doorlopen.']])),
    ('h', 'Losse pads combineren of een Show starten'),
    ('p',
     'Maximaal vier losse scene-, chase- of Movement-pads kunnen samen spelen als hun kanalen niet '
@@ -433,7 +507,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
        'Bevriest/hervat de tijd van lopende chases, Movements of de Show.'],
       ['Restart all', 'Begint actieve playbacks opnieuw. Een Show begint bij stap 1.'],
       ['Stop output', 'Stopt playback en zet alle 512 DMX-kanalen op nul.'],
-      ['Blackout', 'Houdt output op nul zonder de playbacktijd stil te zetten.']])),
+      ['Blackout', 'Onderdrukt licht volgens het profiel; beweging en playbacktijd lopen door.']])),
    ('p',
     'Een losse scene of chase uitzetten maakt haar kanalen nul; eerdere waarden keren niet terug. '
     'Een losse Movement houdt bij uitzetten de laatste posities vast. Apparaten met interne '
@@ -592,7 +666,11 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
       ['Save schedule / Arm', 'Bewaart de planning en de activeringsstatus.'],
       ['Save and restart', 'Bewaart het netwerk en herstart de controller.']]]],
    ['p',
-    'Save library staat rechts naast de paginatitel en bewaart dezelfde bibliotheek vanuit elke editor. Openstaande drafts blijven behouden, maar worden niet meegenomen. De melding Unapplied drafts noemt de editors waar je nog Add of Update moet kiezen om die invoer ook op te slaan. Library saved betekent dat alle toegepaste inhoud is bewaard. Handmatige faderwaarden en afspeelposities worden niet hervat na herstart.'],
+    'Save library staat rechts naast de paginatitel en bewaart dezelfde bibliotheek vanuit elke '
+    'editor. Openstaande drafts blijven behouden, maar worden niet meegenomen. De melding '
+    'Unapplied drafts noemt de editors waar je nog Add of Update moet kiezen om die invoer ook op '
+    'te slaan. Library saved betekent dat alle toegepaste inhoud is bewaard. Handmatige '
+    'faderwaarden en afspeelposities worden niet hervat na herstart.'],
    ['h', 'Volledige backup'],
    ['steps',
     ['Open Setup → Backup en download de configuratie. De backup bevat netwerk, patch, profielen, '
@@ -612,11 +690,11 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'gecombineerde Show-acties vraagt firmware 0.25.0 of nieuwer.']]],
  ['Art-Net gebruiken',
   [['p',
-    'Een Art-Net-zender, bijvoorbeeld QLC+ op je computer, bestuurt de show. Light Studio ontvangt Art-Net en zet '
-    'dat om naar fysieke DMX. De fixturepatches in QLC+ en in deze app zijn afzonderlijk: '
-    'netwerk-DMX kent alleen kanaalwaarden. Een QLC+-workspace (.qxw) importeren wordt niet '
-    'ondersteund. De eigen Light Studio-showbestanden (.show.json) uit het hoofdstuk Bestanden '
-    'importeren en delen zijn een ander formaat.'],
+    'Een Art-Net-zender, bijvoorbeeld QLC+ op je computer, bestuurt de show. Light Studio ontvangt '
+    'Art-Net en zet dat om naar fysieke DMX. De fixturepatches in QLC+ en in deze app zijn '
+    'afzonderlijk: netwerk-DMX kent alleen kanaalwaarden. Een QLC+-workspace (.qxw) importeren '
+    'wordt niet ondersteund. De eigen Light Studio-showbestanden (.show.json) uit het hoofdstuk '
+    'Bestanden importeren en delen zijn een ander formaat.'],
    ['steps',
     ['Verbind computer en controller met hetzelfde netwerk. Controleer het actuele IP-adres en de '
      'Art-Net universe in Setup → Network.',
@@ -626,8 +704,8 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
      'Controleer de Art-Net universe/port-adressering in de plugininstellingen. De eerste Art-Net '
      'universe is 0; de zichtbare naam Universe 1 in QLC+ is niet automatisch dezelfde numerieke '
      'instelling.',
-     'Zet Light Studio op Art-Net en geef blackout vrij. Kies in QLC+ een kleur voor één '
-     'lamp en controleer Art-Net receiving plus de DMX-outputwaarden.',
+     'Zet Light Studio op Art-Net en geef blackout vrij. Kies in QLC+ een kleur voor één lamp en '
+     'controleer Art-Net receiving plus de DMX-outputwaarden.',
      'Stem fixturemodus, startadres en profiel aan beide kanten af. Begin in de op de lamp '
      'bevestigde kanaalmodus, bijvoorbeeld Ayra 4CH.']],
    ['h', 'Uitvalgedrag en bronfilter'],
@@ -651,8 +729,10 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
   [['h', 'Client of hotspot'],
    ['p',
     'De status bovenaan toont Wi-Fi client of Hotspot. Bij inschakelen probeert de controller het '
-    'opgeslagen netwerk maximaal dertig seconden. Hij kiest het sterkste gevonden accesspoint met die netwerknaam en probeert automatisch opnieuw bij tijdelijke verbindingsfouten. Zonder verbinding of DHCP-adres start de eigen '
-    'hotspot. Hij blijft daar; er wordt niet voortdurend verder gezocht.'],
+    'opgeslagen netwerk maximaal dertig seconden. Hij kiest het sterkste gevonden accesspoint met '
+    'die netwerknaam en probeert automatisch opnieuw bij tijdelijke verbindingsfouten. Zonder '
+    'verbinding of DHCP-adres start de eigen hotspot. Hij blijft daar; er wordt niet voortdurend '
+    'verder gezocht.'],
    ['p',
     'Een blauwe boord-led betekent clientverbinding, knipperend blauw betekent verbinden, amber '
     'betekent hotspot. Een korte groene flits duidt Art-Net-ontvangst aan; rood knipperen duidt '
@@ -722,10 +802,11 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'De pijlen bladeren door de kanalen; Group beperkt het zichtbare bereik.'],
    ['h', 'RGBW-test'],
    ['p',
-    'Setup → Fixtures → RGBW test start de eenvoudige RGBW-kleurcyclus op de geselecteerde Ayra. '
-    'Start RGBW test neemt de uitgang over. De cyclus loopt rood, groen, blauw, wit en donker; de '
-    'tijd per kleur is instelbaar in Operate. Stop test · Manual at zero stopt de cyclus en kiest '
-    'Manual.'],
+    'Test iedere fixture via Operate. Kies de fixture en de gewenste Color group, neem Manual over '
+    'en test de beschikbare kleurkanalen één voor één. Verhoog een eventuele fixture-dimmer en geef '
+    'blackout vrij om de kleuren te zien. Je kunt ook een kleurpreset gebruiken. Dit werkt met de '
+    'kleurfuncties uit het profiel en is niet gebonden aan een lampmerk. De oude merkspecifieke '
+    'modeconversie en RGBW-testblokken staan niet meer onder Setup → Fixtures.'],
    ['h', 'Controller status & diagnostics'],
    ['table',
     [['Meting', 'Betekenis'],
@@ -737,7 +818,11 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ['note',
     'Een DMX-driverfout blijft ook buiten Setup zichtbaar. Een normale status bewijst geen '
     'correcte kabel, RS485-polariteit of lampmodus. De kleurpreview is evenmin een fysieke '
-    'terugmelding van het apparaat.']]],
+    'terugmelding van het apparaat.'],
+   ['p',
+    'Onder Setup → System staat DMX Light Studio on GitHub. Deze link opent de projectpagina met '
+    'broncode, releases en de mogelijkheid om problemen te melden. Voor de normale bediening heeft '
+    'de controller geen internet nodig.']]],
  ['Problemen oplossen',
   [('p',
     'Begin bij de fout die je ziet en controleer de genoemde instellingen. Controleer bron en '
@@ -765,8 +850,8 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
        'De monitor toont verzonden waarden. Controleer daarna pas fysieke aansluiting, modus en '
        'echte kanaaltabel.'],
       ['Art-Net selected, geen data',
-       'Juiste netwerkadapter/universe van de zender, zender-IP-filter en netwerk? Kijk naar receiving, invalid en '
-       'IP-filtered.'],
+       'Juiste netwerkadapter/universe van de zender, zender-IP-filter en netwerk? Kijk naar '
+       'receiving, invalid en IP-filtered.'],
       ['Chase start niet',
        'Manual actief? Chase opgeslagen? Draft met Update chase toegepast? Gebruiken alle stappen '
        'dezelfde aangevinkte kanalen?'],
@@ -814,8 +899,8 @@ SHOTS = [(5,
  (3,
   'blackout-control',
   'Blackout is ingeschakeld',
-  'BLACKOUT ACTIVE betekent dat de controller alle kanalen nul stuurt. Klik op dezelfde knop om '
-  'blackout uit te schakelen.'),
+  'BLACKOUT ACTIVE onderdrukt licht volgens het profiel. Posities blijven doorlopen. Klik op '
+  'dezelfde knop om blackout uit te schakelen.'),
  (5,
   'rgbw',
   'De kleurkanalen en helderheid',
@@ -904,8 +989,9 @@ SHOTS = [(5,
  (3,
   'live-header',
   'De compacte vaste balk',
-  'In alle vier secties staan bronkeuze, kleine outputpreview en blackout compact boven de navigatie. Klik op '
-  'de outputpreview voor de kanaaldetails. Take manual control staat in alle secties op dezelfde plek onder de hoofdnavigatie.'),
+  'In alle vier secties staan bronkeuze, kleine outputpreview en blackout compact boven de '
+  'navigatie. Klik op de outputpreview voor de kanaaldetails. Take manual control staat in alle '
+  'secties op dezelfde plek onder de hoofdnavigatie.'),
  (10,
   'live-toggle',
   'ON tegenover OFF',
@@ -960,7 +1046,17 @@ SHOTS = [(5,
  (11,
   'shows-schedule',
   'Een Show plannen',
-  'Schedule neemt de duur van de Show over. Synchroniseer de klok voordat je Arm gebruikt.')]
+  'Schedule neemt de duur van de Show over. Synchroniseer de klok voordat je Arm gebruikt.'),
+ (4,
+  'fixture-color-groups',
+  'Kleurgroepen benoemen',
+  'Vul voor bij elkaar horende RGB/W-kanalen dezelfde Color group in. Deze instelling hoort bij '
+  'het profiel, niet bij één fixture.'),
+ (4,
+  'fixture-blackout',
+  'Gedrag tijdens blackout',
+  'Keep output updating laat dit snelheidskanaal doorlopen. Lichtkanalen gebruiken hun ingestelde '
+  'uitwaarde.')]
 
 CHAPTERS[1][1].extend([
  ['h', 'Firmware installeren via USB'],

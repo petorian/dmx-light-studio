@@ -52,4 +52,9 @@ pairMode.children[0].text='Pan fine';rejects(()=>F.convertQxf(pairRoot,0));pairM
 const wheel=E('Channel',{Name:'Color choices',Preset:'ColorWheel'},'',[E('Group',{Byte:'0'},'Colour'),E('Capability',{Min:'0',Max:'30'},'Red')]);
 const wheelRoot=E('FixtureDefinition',{},'',[E('Manufacturer',{},'Test'),E('Model',{},'Wheel'),wheel,E('Mode',{Name:'1CH'},'',[E('Channel',{Number:'0'},'Color choices')])]);ok(F.convertQxf(wheelRoot,0).channels[0].function==='colorwheel');
 wheel.attrs.Preset='';wheel.children.push(E('Colour',{},'Cyan'));wheel.children[0].text='Intensity';ok(F.convertQxf(wheelRoot,0).channels[0].function==='generic');
+ok(F.normalize({...profile,channels:[{...channel,blackout:255}]}).channels[0].blackout===255);
+ok(F.normalize({...profile,channels:[{...channel,blackout:'keep'}]}).channels[0].blackout==='keep');
+for(const blackout of [-1,256,null,false,'wrong'])rejects(()=>F.normalize({...profile,channels:[{...channel,blackout}]}));
+rejects(()=>F.normalize({...generic,channels:generic.channels.map((c,i)=>i===0?{...c,blackout:0}:c)}));
+rejects(()=>F.normalize({...generic,channels:generic.channels.map((c,i)=>i===1?{...c,blackout:0}:c)}));
 console.log(`PASS: ${checks} profile/QLC+ codec checks`);

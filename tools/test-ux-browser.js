@@ -38,6 +38,10 @@
     openWorkspace('operate');change('rgbwFixture','1');
     check($('genericFixtureControls').hidden===false&&$('ayraLiveControls').hidden,'Custom fog fixture is available in Operate');
     check($('fixtureTitle').textContent==='Fog machine','Selected fixture has the correct live title');
+    document.querySelector('[data-info=fixture]').click();
+    check($('helpTitle').textContent==='About Fog machine'&&!$('helpText').textContent.includes('Ayra')&&!$('helpText').textContent.includes('The program value selects'),'Fixture help follows the selected custom fixture');
+    check($('helpText').textContent.includes('Setup → Fixtures → Profiles')&&$('helpText').textContent.includes('Color group'),'Fixture help explains where color groups are defined');$('helpDialog').close();
+    openWorkspace('setup','fixtures');check($('setupFixtureTools').hidden,'Model-specific example tools are not shown in generic fixture setup');openWorkspace('operate');
     change('generic-0','102','input');await until(()=>!pending.size&&!sending&&mockState.web[7]===102);
     check(mockCommands.some(c=>c.action==='channel'&&Number(c.channel)===8&&Number(c.value)===102),'Custom fixture writes its absolute patched channel');
     check(document.querySelector('.preset').disabled,'Ayra presets cannot affect the wrong selected fixture');

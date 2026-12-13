@@ -8,7 +8,7 @@ namespace fixtures {
 constexpr unsigned customCount=4, maxChannels=32, maxProfileBytes=3500, catalogBytes=8192;
 enum class Function : uint8_t { Generic, Dimmer, Red, Green, Blue, White, Strobe, Pan, Tilt, Fog, Control, Position, ColorWheel };
 constexpr const char* functions[]={"generic","dimmer","red","green","blue","white","strobe","pan","tilt","fog","control","position","colorwheel"};
-struct Channel { Function function=Function::Generic; uint8_t initial=0,group=0,minimum=0,maximum=255,fine=0; bool fade=false,position=false; };
+struct Channel { Function function=Function::Generic; uint8_t initial=0,group=0,minimum=0,maximum=255,fine=0; bool fade=false,position=false; int16_t blackout=-2; }; // -2 automatic, -1 keep, 0..255 forced value
 struct Profile { std::string definition; std::array<Channel,maxChannels> channels{}; uint8_t count=0; bool reviewed=false; };
 using Catalog=std::array<Profile,customCount>;
 inline bool integer(JsonVariantConst v,unsigned max,unsigned& out) { if(!v.is<unsigned>() || v.as<unsigned>()>max) return false; out=v.as<unsigned>(); return true; }
@@ -28,6 +28,12 @@ inline bool read(JsonVariantConst item,Profile& out) {
     bool found=false; for(unsigned f=0;f<sizeof(functions)/sizeof(*functions);++f) if(std::strcmp(c["function"],functions[f])==0) { core.function=Function(f);found=true;break; }
     if(!found || (core.fade && !intensity(core.function))) return false;
     core.position=core.function==Function::Pan||core.function==Function::Tilt||core.function==Function::Position;
+    if(c.containsKey("blackout")) {
+      unsigned off=0;
+      if(c["blackout"].is<const char*>()&&std::strcmp(c["blackout"],"keep")==0)core.blackout=-1;
+      else if(integer(c["blackout"],255,off))core.blackout=int16_t(off);
+      else return false;
+    }
     // Compatibility for pre-capability profiles only; new profiles use Position.
     const char* name=c["name"];
     if(!c.containsKey("position") && (core.function==Function::Generic||core.function==Function::Control) && std::strlen(name)==15 && std::strncmp(name,"Beam ",5)==0 && name[5]>='1'&&name[5]<='6' && std::strcmp(name+6," rotation")==0)core.position=true;
@@ -57,6 +63,7 @@ inline bool read(JsonVariantConst item,Profile& out) {
     if(fineUsed[f]||target.position||target.fade||target.group||(target.function!=Function::Generic&&target.function!=Function::Control))return false;
     fineUsed[f]=true;
   }
+  for(unsigned i=0;i<next.count;++i)if((next.channels[i].position||fineUsed[i])&&next.channels[i].blackout>=0)return false;
   if(measureJson(item)>maxProfileBytes) return false;
   // Canonical data only: never let an imported "verified" flag or unknown
   // properties turn into capabilities claimed by the application.
@@ -64,6 +71,7 @@ inline bool read(JsonVariantConst item,Profile& out) {
   root["manufacturer"]=item["manufacturer"]; root["model"]=item["model"]; root["mode"]=item["mode"]; root["reviewed"]=next.reviewed;
   auto output=root.createNestedArray("channels");
   for(auto c:channels) { auto o=output.createNestedObject(); o["name"]=c["name"];o["function"]=c["function"];o["default"]=c["default"];o["fade"]=c["fade"];
+    if(c.containsKey("blackout"))o["blackout"]=c["blackout"];
     if(c.containsKey("group"))o["group"]=c["group"];
     if(c.containsKey("position")){auto p=o.createNestedObject("position");p["min"]=c["position"]["min"];p["max"]=c["position"]["max"];if(c["position"].containsKey("fine"))p["fine"]=c["position"]["fine"];}
     auto ranges=c["ranges"].as<JsonArrayConst>(); if(ranges.size()) { auto a=o.createNestedArray("ranges");for(auto range:ranges) {auto r=a.createNestedObject();r["min"]=range["min"];r["max"]=range["max"];r["name"]=range["name"];} }

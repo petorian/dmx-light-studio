@@ -47,7 +47,7 @@ De handleiding specificeert bij strobe geen apart uit-bereik; de fysieke werking
 van de nulstand en de interne effecten moet op de lamp bevestigd worden.
 
 De eenvoudige RGBW-rondgang gebruikt in 7CH dimmer 255, strobe 0, programma 0
-en de vier kleurkanalen op hun juiste offsets. Blackout zet alle kanalen nul.
+en de vier kleurkanalen op hun juiste offsets. Blackout volgt het profiel: positie- en fine-kanalen blijven doorlopen; lichtkanalen krijgen hun ingestelde uitwaarde.
 Alle webwaarden op nul zet ook de fixture-dimmer nul; zet die daarna zelf weer omhoog.
 
 ## Scènes en bewaren

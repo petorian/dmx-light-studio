@@ -34,6 +34,20 @@ struct SequenceClock {
   void tick(uint32_t now){if(int32_t(now-stamp)>=0){elapsed=time(now);stamp=now;}}
 };
 struct Library { std::array<Sequence,sequenceCount> sequences{}; std::array<Movement,movementCount> movements{}; Fixture fixtures[fixtureCount]{}; Scene scenes[sceneCount]{}; Show shows[showCount]{}; fixtures::Catalog profiles; colors::Presets presets=colors::defaults(); std::array<Pad,padCount> pads{}; };
+inline dmx::Blackout blackoutPolicy(const Library& lib) {
+  dmx::Blackout result;
+  for(const auto& f:lib.fixtures)if(f.used){
+    const unsigned size=fixtures::width(f.profile,lib.profiles);
+    for(unsigned offset=0;offset<size;++offset){
+      const auto c=fixtures::channel(f.profile,offset,lib.profiles);const unsigned address=f.address+offset;
+      if(address>512)continue;
+      if(c.position||c.blackout==-1)result.keep.set(address);
+      else if(c.blackout>=0)result.values[address]=uint8_t(c.blackout);
+      if(c.fine&&f.address+c.fine-1<=512)result.keep.set(f.address+c.fine-1);
+    }
+  }
+  return result;
+}
 inline void migrateLegacy(Library& next,const LegacyLibrary& old) {
   std::copy_n(old.fixtures,fixtureCount,next.fixtures);std::copy_n(old.shows,4,next.shows);
   for(unsigned i=0;i<12;++i) { static_cast<LegacyScene&>(next.scenes[i])=old.scenes[i];next.scenes[i].mask=allChannels(); }

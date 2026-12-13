@@ -1,4 +1,6 @@
 $projectRoot = Split-Path -Parent $PSScriptRoot
+& "$projectRoot\.venv\Scripts\python.exe" "$projectRoot\tools\fixture_examples.py"
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 $env:ZIG_GLOBAL_CACHE_DIR = Join-Path $projectRoot 'tmp\zig-global'
 $env:ZIG_LOCAL_CACHE_DIR = Join-Path $projectRoot 'tmp\zig-local'
 New-Item -ItemType Directory -Force (Join-Path $projectRoot 'tmp') | Out-Null

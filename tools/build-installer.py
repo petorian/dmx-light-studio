@@ -65,6 +65,9 @@ for route in ('install', 'update'):
     (out / f'manifest-{route}-{version}.json').write_text(payload, encoding='utf-8')
     (out / f'manifest-{route}.json').write_text(payload, encoding='utf-8')
 (out / 'manuals').mkdir()
+(out / 'profiles').mkdir()
+for name in ('Ayra-Q-Par-6-4CH.json','Ayra-Q-Par-6-7CH.json','Generic-6-Arm-Super-Bee-Eye-Donkey-Kong-26CH.json'):
+    shutil.copyfile(root / 'output/fixtures' / name,out / 'profiles' / name)
 for locale, title in [('nl', 'Handleiding-NL'), ('en', 'User-Guide-EN')]:
     for extension, folder in [('pdf', 'pdf'), ('html', 'html')]:
         shutil.copyfile(root / f'output/{folder}/DMX-Light-Studio-{title}-v{version}.{extension}', out / f'manuals/guide-{locale}.{extension}')

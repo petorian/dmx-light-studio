@@ -5,6 +5,7 @@
 tmp/
 __pycache__/
 /include/generated_web.h
+/include/generated_fixture_examples.h
 .env
 .env.*
 *.local

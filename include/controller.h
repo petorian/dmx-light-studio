@@ -1,5 +1,6 @@
 #pragma once
 #include "dmx_frame.h"
+#include "blackout_policy.h"
 #include <algorithm>
 #include <cstring>
 
@@ -12,6 +13,7 @@ class Engine {
  public:
   Mode mode = Mode::ArtNet;
   bool blackout = false;
+  dmx::Blackout blackoutPolicy;
   uint8_t master = 64;
   uint16_t address = 1;
   uint8_t rgbOffset=0, fixtureWidth=4;
@@ -61,8 +63,9 @@ class Engine {
   }
   void receive(const dmx::Frame& frame) { external = frame; external[0] = 0; ++revision; }
   dmx::Frame output(uint32_t now) const {
-    if (blackout) return dmx::Frame{};
-    return sourceOutput(now);
+    auto frame=sourceOutput(now);
+    if(blackout)blackoutPolicy.apply(frame);
+    return frame;
   }
   dmx::Frame sourceOutput(uint32_t now) const {
     dmx::Frame frame{};

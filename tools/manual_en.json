@@ -304,8 +304,8 @@
     "en": "Blackout and output preview"
   },
   "chapter.3.block.7": {
-    "source": "BLACKOUT ACTIVE betekent dat alle uitgaande DMX-kanalen nul zijn. Blackout = Off betekent dat blackout uit staat. Druk op dezelfde knop om te wisselen. Tijdens blackout blijft de tijd van een chase, Movement of Show doorlopen. Bij actieve blackout pulseert een gloed rond de knop. Als je telefoon of computer op verminderde beweging staat, blijft de knop rood zonder puls.",
-    "en": "BLACKOUT ACTIVE means all outgoing DMX channels are zero. Blackout = Off means blackout is disabled. Press the same button to toggle it. During blackout, the clock of a chase, Movement or Show continues to run. A glow pulses around the button while blackout is active. If your phone or computer is set to reduced motion, the button stays red without pulsing."
+    "source": "BLACKOUT ACTIVE onderdrukt het licht volgens de fixtureprofielen. Positiekanalen en gekoppelde fine-kanalen blijven doorlopen; de klok van scenes, chases, Movements en Shows pauzeert niet. Blackout = Off geeft de actuele bron weer vrij. Een gloed pulseert rond de actieve knop, behalve bij verminderde beweging. Andere bewegingskanalen, zoals snelheid of continue rotatie, kun je in het profiel op Keep output updating zetten. Niet-gepatchte kanalen gaan naar nul.",
+    "en": "BLACKOUT ACTIVE suppresses light according to the fixture profiles. Position channels and linked fine channels keep updating; scene, chase, Movement and Show timing does not pause. Blackout = Off releases the current source output. A glow pulses around the active button, except with reduced motion. Other movement channels, such as speed or continuous rotation, can use Keep output updating in the profile. Unpatched channels are zeroed."
   },
   "chapter.3.block.9": {
     "source": "De outputpreview toont de verzonden waarden van de gekozen fixture, na dimmen en blackout. Het is geen terugmelding van de fysieke lamp. Klik op de preview voor details.",
@@ -408,8 +408,8 @@
     "en": "Creating, copying or importing a profile"
   },
   "chapter.4.block.7.0": {
-    "source": "Kies Profiles binnen Setup → Fixtures. PAR RGBW 4CH en 7CH zijn alleen-lezen voorbeelden met de kanaalindeling van de Ayra Q-Par 6. Controleer die indeling in de handleiding van je lamp. Create profile begint leeg; Create copy maakt een bewerkbare kopie. Edit profile opent een eigen profiel. Het oude 23CH-profiel verschijnt alleen als een bestaande fixture het gebruikt.",
-    "en": "Choose Profiles within Setup → Fixtures. PAR RGBW 4CH and 7CH are read-only examples using the Ayra Q-Par 6 channel layout. Check this layout against your lamp’s manual. Create profile starts empty; Create copy makes an editable copy. Edit profile opens a custom profile. The old 23CH profile appears only when an existing fixture uses it."
+    "source": "Kies Profiles binnen Setup → Fixtures. Een nieuwe of geresette controller bevat drie bewerkbare voorbeelden: Ayra Q-Par 6 in 4CH en 7CH en Donkey Kong 26CH. Kies Edit profile om een profiel te bewerken; Delete profile verwijdert een ongebruikt profiel. Verwijder eerst de bijbehorende fixtures als het profiel in gebruik is. Create profile begint leeg; Create copy maakt een aparte versie. Controleer altijd de kanaalindeling met je lamp. Bestaande installaties worden bij een update niet opnieuw gevuld met voorbeelden. Oudere ingebouwde profielen blijven leesbaar zolang ze in gebruik zijn; Create copy maakt ze bewerkbaar.",
+    "en": "Choose Profiles within Setup → Fixtures. A new or reset controller contains three editable examples: Ayra Q-Par 6 in 4CH and 7CH and Donkey Kong 26CH. Choose Edit profile to edit a profile; Delete profile removes an unused profile. Remove the associated fixtures first if the profile is in use. Create profile starts empty; Create copy creates a separate version. Always check the channel table against your light. Updating an existing installation does not repopulate its examples. Older built-in profiles remain readable while in use; Create copy makes them editable."
   },
   "chapter.4.block.7.1": {
     "source": "Importeer eventueel een profiel-JSON of QLC+ .qxf-bestand. Kies bij QLC+ exact de kanaalmodus en gebruik Review selected mode. Dit vult eerst alleen de editor.",
@@ -424,8 +424,8 @@
     "en": "Tick the review confirmation only after checking. Add profile or Update profile applies the profile. Save library saves it. Then use Add a fixture with this profile to add the physical fixture."
   },
   "chapter.4.block.9": {
-    "source": "Er zijn acht fixtureposities en vier eigen profielposities, met maximaal 32 kanalen per eigen profiel. Ondersteunde Pan/Tilt-fineparen kunnen uit QLC+ worden overgenomen. Conditionele Alias en ActsOn-afhankelijkheden zijn niet ondersteund. Een profielimport start geen lichtoutput.",
-    "en": "There are eight fixture slots and four custom profile slots, with up to 32 channels per custom profile. Supported Pan/Tilt fine pairs can be imported from QLC+. Conditional Alias and ActsOn dependencies are not supported. Importing a profile does not start light output."
+    "source": "Er zijn acht fixtureposities en vier bewerkbare profielposities, met maximaal 32 kanalen per profiel. De drie voorbeelden gebruiken bij een nieuwe controller drie van die profielposities. Verwijder ongebruikte voorbeelden om ruimte te maken. Ondersteunde Pan/Tilt-fineparen kunnen uit QLC+ worden overgenomen. Conditionele Alias en ActsOn-afhankelijkheden zijn niet ondersteund. Een profielimport start geen lichtoutput.",
+    "en": "There are eight fixture slots and four editable profile slots, with up to 32 channels per profile. On a new controller, the three examples occupy three of those profile slots. Delete unused examples to free space. Supported Pan/Tilt fine pairs can be imported from QLC+. Conditional Alias and ActsOn dependencies are not supported. Importing a profile does not start light output."
   },
   "chapter.5.title": {
     "source": "Kleuren en kanalen bedienen",
@@ -488,8 +488,8 @@
     "en": "Ayra in 7CH"
   },
   "chapter.5.block.16": {
-    "source": "Fixture dimmer regelt de lamphelderheid. Strobe en interne programma’s kunnen de losse RGBW-waarden beïnvloeden. Controleer hun standen als je gekozen kleur niet zichtbaar is. Gebruik de 4CH/7CH-conversie bij de Ayra-instellingen in Setup alleen wanneer de fysieke lampmodus overeenkomt.",
-    "en": "Fixture dimmer controls the light intensity. Strobe and internal programs can affect the individual RGBW values. Check their settings if your selected color is not visible. Use the 4CH/7CH conversion in the Ayra settings under Setup only when the physical channel mode matches."
+    "source": "Fixture dimmer regelt de lamphelderheid. Strobe en interne programma’s kunnen losse RGBW-waarden beïnvloeden. Controleer hun standen als je gekozen kleur niet zichtbaar is. Kies bij het patchen de juiste kanaalmodus en stel dezelfde modus op de lamp in. De algemene fixture-editor zet bestaande scenes niet automatisch om naar een andere kanaalindeling.",
+    "en": "Fixture dimmer controls the light intensity. Strobe and internal programs can affect individual RGBW values. Check their settings if your selected color is not visible. Select the correct channel mode when patching and set the same mode on the light. The general fixture editor does not automatically convert existing scenes to a different channel layout."
   },
   "chapter.6.title": {
     "source": "Scenes opnemen en kanalen kiezen",
@@ -716,8 +716,8 @@
     "en": "For the Donkey Kong arms in this rig, 127 is upright and 0 and 255 are horizontal on opposite sides. Using 40 to 127, for example, moves on only one side. Physical angles may differ on other devices; use their channel chart."
   },
   "chapter.8.block.4": {
-    "source": "Een Movement-pad houdt bij uitschakelen de laatste posities. Stop output en blackout zetten wel alle kanalen nul. Bewegingschases zijn gewone chases met opgenomen posities; een Movement is een berekend effect. Beide kunnen in een Show worden gecombineerd met kleur.",
-    "en": "A Movement pad holds its last positions when turned off. Stop output and blackout do set all channels to zero. Movement chases are ordinary chases with recorded positions; a Movement is a calculated effect. Both can be combined with color in a Show."
+    "source": "Een Movement-pad houdt bij uitschakelen de laatste posities. Stop output zet alle kanalen nul. Blackout sluit het licht volgens het profiel, terwijl positiekanalen en de bewegingsklok blijven doorlopen. Bewegingschases zijn gewone chases met opgenomen posities; een Movement is een berekend effect. Beide kunnen in een Show worden gecombineerd met kleur.",
+    "en": "A Movement pad holds its last positions when turned off. Stop output zeroes every channel. Blackout suppresses light according to the profile while position channels and the movement clock keep updating. Movement chases are ordinary chases with recorded positions; a Movement is a calculated effect. Both can be combined with color in a Show."
   },
   "chapter.9.title": {
     "source": "Shows samenstellen",
@@ -884,8 +884,8 @@
     "en": "ON with BLACKOUT"
   },
   "chapter.10.block.11.1.4.1": {
-    "source": "De playback is actief, maar alle DMX-output is nul.",
-    "en": "Playback is active, but all DMX output is zero."
+    "source": "De playback blijft actief. Het licht wordt onderdrukt volgens het profiel; positiekanalen blijven doorlopen.",
+    "en": "Playback remains active. Light is suppressed according to the profile; position channels keep updating."
   },
   "chapter.10.block.12": {
     "source": "Losse pads combineren of een Show starten",
@@ -940,8 +940,8 @@
     "en": "Blackout"
   },
   "chapter.10.block.18.1.3.1": {
-    "source": "Houdt output op nul zonder de playbacktijd stil te zetten.",
-    "en": "Holds output at zero without freezing the playback clock."
+    "source": "Onderdrukt licht volgens het profiel; beweging en playbacktijd lopen door.",
+    "en": "Suppresses light according to the profile; movement and playback time continue."
   },
   "chapter.10.block.19": {
     "source": "Een losse scene of chase uitzetten maakt haar kanalen nul; eerdere waarden keren niet terug. Een losse Movement houdt bij uitzetten de laatste posities vast. Apparaten met interne rotatie of programma’s kunnen tijdens Pause fysiek blijven bewegen.",
@@ -1452,8 +1452,8 @@
     "en": "RGBW test"
   },
   "chapter.15.block.22": {
-    "source": "Setup → Fixtures → RGBW test start de eenvoudige RGBW-kleurcyclus op de geselecteerde Ayra. Start RGBW test neemt de uitgang over. De cyclus loopt rood, groen, blauw, wit en donker; de tijd per kleur is instelbaar in Operate. Stop test · Manual at zero stopt de cyclus en kiest Manual.",
-    "en": "Setup → Fixtures → RGBW test starts the simple RGBW color cycle on the selected Ayra. Start RGBW test takes over output. The cycle runs red, green, blue, white and dark; time per color is adjustable in Operate. Stop test · Manual at zero stops the cycle and selects Manual."
+    "source": "Test iedere fixture via Operate. Kies de fixture en de gewenste Color group, neem Manual over en test de beschikbare kleurkanalen één voor één. Verhoog een eventuele fixture-dimmer en geef blackout vrij om de kleuren te zien. Je kunt ook een kleurpreset gebruiken. Dit werkt met de kleurfuncties uit het profiel en is niet gebonden aan een lampmerk. De oude merkspecifieke modeconversie en RGBW-testblokken staan niet meer onder Setup → Fixtures.",
+    "en": "Test each fixture through Operate. Choose the fixture and Color group, take Manual control and test the available color channels one by one. Raise any fixture dimmer and release blackout to see the colors. You can also use a color preset. This uses color functions from the profile and is not tied to a light brand. The old brand-specific mode-conversion and RGBW test blocks are no longer shown under Setup → Fixtures."
   },
   "chapter.15.block.23": {
     "source": "Controller status & diagnostics",
@@ -1748,8 +1748,8 @@
     "en": "Blackout is enabled"
   },
   "shot.blackout-control.caption": {
-    "source": "BLACKOUT ACTIVE betekent dat de controller alle kanalen nul stuurt. Klik op dezelfde knop om blackout uit te schakelen.",
-    "en": "BLACKOUT ACTIVE means the controller sends zero on every channel. Click the same button to release blackout."
+    "source": "BLACKOUT ACTIVE onderdrukt licht volgens het profiel. Posities blijven doorlopen. Klik op dezelfde knop om blackout uit te schakelen.",
+    "en": "BLACKOUT ACTIVE suppresses light according to the profile. Positions keep updating. Click the same button to release blackout."
   },
   "shot.rgbw.title": {
     "source": "De kleurkanalen en helderheid",
@@ -2180,6 +2180,78 @@
     "en": "If Connecting remains visible, the app automatically retries failed startup requests. Wait a few seconds. If it still cannot connect, reload the page with Ctrl+F5 and check that you are opening the current IP address using http://. A factory reset is not needed for this."
   },
   "chapter.15.block.26": {
+    "source": "Onder Setup → System staat DMX Light Studio on GitHub. Deze link opent de projectpagina met broncode, releases en de mogelijkheid om problemen te melden. Voor de normale bediening heeft de controller geen internet nodig.",
+    "en": "Setup → System includes DMX Light Studio on GitHub. This link opens the project page with source code, releases and issue reporting. The controller does not need internet access for normal operation."
+  },
+  "chapter.4.block.10": {
+    "source": "Kleurgroepen in het profiel",
+    "en": "Color groups in the profile"
+  },
+  "chapter.4.block.11": {
+    "source": "Open bij Profiles het eigen profiel met Edit profile. Open ieder rood, groen, blauw of wit kanaal en vul Color group in. Geef bij elkaar horende RGB/W-kanalen dezelfde groepsnaam, bijvoorbeeld Main of Ring. Update profile past toe; Save library bewaart. Alle fixtures die dit profiel gebruiken delen deze groepsindeling. In Operate kies je daarna één groep of All color groups. Zonder groepsnamen koppelt de app componenten op volgorde en noemt de groepen Color 1, Color 2 enzovoort.",
+    "en": "Under Profiles, open the custom profile with Edit profile. Open each red, green, blue or white channel and enter Color group. Give matching RGB/W channels the same group name, for example Main or Ring. Update profile applies the change; Save library stores it. All fixtures using this profile share its group definitions. In Operate, choose one group or All color groups. Without names, the app matches components in order and names the groups Color 1, Color 2 and so on."
+  },
+  "chapter.4.block.13": {
+    "source": "Blackout per kanaal instellen",
+    "en": "Configuring blackout per channel"
+  },
+  "chapter.4.block.14": {
+    "source": "Open een kanaal in Edit profile en kies During blackout. Positiekanalen en hun gekoppelde fine-kanalen blijven automatisch doorlopen. Voor andere kanalen betekent Automatic output 0. Kies Keep output updating voor bijvoorbeeld bewegingssnelheid of continue rotatie. Met Set DMX value geef je de uitstand op voor een dimmer, shutter, laser of lichtmacro; die waarde hoeft niet nul te zijn. Dit is een aparte instelling en verandert de gewone Default value niet.",
+    "en": "Open a channel in Edit profile and choose During blackout. Position channels and their linked fine channels keep updating automatically. For other channels, Automatic outputs 0. Choose Keep output updating for movement speed or continuous rotation, for example. Set DMX value specifies the off value for a dimmer, shutter, laser or light macro; that value does not have to be zero. This is separate from the ordinary Default value."
+  },
+  "chapter.4.block.16": {
+    "source": "Controleer de uitstanden met de apparaathandleiding en test de fixture. Een onbekend kanaal of een niet-gepatcht adres wordt tijdens blackout nul. Een interne macro die licht en beweging op hetzelfde kanaal combineert kan niet altijd onafhankelijk worden verduisterd; gebruik dan losse licht- en bewegingskanalen. Update profile en Save library bewaren de instellingen. De meegeleverde Donkey Kong-voorbeeldfile bewaart snelheid en rotatie en schakelt laser- en lichtmacrokanalen uit. Bij een bestaand eigen profiel stel je die kanaalkeuzes zelf in.",
+    "en": "Check off values against the fixture manual and test the light. Unknown channels and unpatched addresses are zeroed during blackout. An internal macro that combines light and motion on one channel cannot always be darkened independently; use separate light and movement channels instead. Update profile and Save library store the settings. The supplied Donkey Kong example file preserves speed and rotation and switches laser and light-macro channels off. Configure those choices yourself for an existing custom profile."
+  },
+  "shot.fixture-color-groups.title": {
+    "source": "Kleurgroepen benoemen",
+    "en": "Naming color groups"
+  },
+  "shot.fixture-color-groups.caption": {
+    "source": "Vul voor bij elkaar horende RGB/W-kanalen dezelfde Color group in. Deze instelling hoort bij het profiel, niet bij één fixture.",
+    "en": "Give matching RGB/W channels the same Color group. This setting belongs to the profile, not to one fixture."
+  },
+  "shot.fixture-blackout.title": {
+    "source": "Gedrag tijdens blackout",
+    "en": "Behavior during blackout"
+  },
+  "shot.fixture-blackout.caption": {
+    "source": "Keep output updating laat dit snelheidskanaal doorlopen. Lichtkanalen gebruiken hun ingestelde uitwaarde.",
+    "en": "Keep output updating lets this speed channel continue. Light channels use their configured off values."
+  },
+  "chapter.2.block.13": {
+    "source": "Firmware installeren via USB",
+    "en": "Install firmware over USB"
+  },
+  "chapter.2.block.14": {
+    "source": "Open https://petorian.github.io/dmx-light-studio/ in Chrome of Edge op een computer en kies Webflasher. Gebruik een USB-datakabel en bevestig dat je een M5Stack ATOM S3 Lite gebruikt. De installer is een preview. De update is op ATOM S3 Lite getest met behoud van de opgeslagen configuratie; een eerste installatie op een lege controller is nog niet gevalideerd.",
+    "en": "Open https://petorian.github.io/dmx-light-studio/ in Chrome or Edge on a computer and choose Webflasher. Use a USB data cable and confirm that you are using an M5Stack ATOM S3 Lite. The installer is a preview. The update was tested on ATOM S3 Lite with the saved configuration preserved; a first installation on an empty controller has not yet been validated."
+  },
+  "chapter.2.block.15.0": {
+    "source": "Kies First installation voor een nieuwe controller of herstel. Deze route wist de bestaande instellingen en shows. Maak vooraf een backup als er al gegevens op staan.",
+    "en": "Choose First installation for a new controller or recovery. This route erases existing settings and shows. Make a backup first if the controller already contains data."
+  },
+  "chapter.2.block.15.1": {
+    "source": "Kies Update firmware alleen voor een bestaande DMX Light Studio-controller met de huidige 8 MB-partitie-indeling. Download eerst een backup via Setup. Laat Erase device uitgevinkt in het installatievenster.",
+    "en": "Choose Update firmware only for an existing DMX Light Studio controller with the current 8 MB partition layout. First download a backup through Setup. Leave Erase device unchecked in the installation dialog."
+  },
+  "chapter.2.block.15.2": {
+    "source": "Selecteer de USB-poort, bevestig de installatie en wacht tot de controller opnieuw is gestart. Sluit andere programma’s die de USB-poort gebruiken eerst af.",
+    "en": "Select the USB port, confirm installation and wait for the controller to restart. Close other programs using the USB port first."
+  },
+  "chapter.2.block.15.3": {
+    "source": "Na een eerste installatie verbind je met DMX-Light-Studio-xxxxxx en open je http://192.168.4.1 om een wachtwoord te kiezen. Na een update gebruik je het bestaande netwerk en account.",
+    "en": "After a first installation, connect to DMX-Light-Studio-xxxxxx and open http://192.168.4.1 to choose a password. After an update, use the existing network and account."
+  },
+  "chapter.2.block.16": {
+    "source": "Verschijnt geen USB-poort? Gebruik een andere datakabel. Houd zo nodig RESET ongeveer twee seconden ingedrukt tot de interne groene led brandt en laat los om de downloadmodus te starten. USB-installatie is geen update via wifi.",
+    "en": "No USB port appears? Try another data cable. If necessary, hold RESET for about two seconds until the internal green LED lights up, then release to enter download mode. USB installation is not an update over Wi-Fi."
+  },
+  "chapter.2.block.17": {
+    "source": "Als Connecting blijft staan, probeert de app mislukte opstartverzoeken automatisch opnieuw. Wacht enkele seconden. Blijft de verbinding uit, laad dan de pagina opnieuw met Ctrl+F5 en controleer of je het huidige IP-adres via http:// opent. Een factory reset is hiervoor niet nodig.",
+    "en": "If Connecting remains visible, the app automatically retries failed startup requests. Wait a few seconds. If it still cannot connect, reload the page with Ctrl+F5 and check that you are opening the current IP address using http://. A factory reset is not needed for this."
+  },
+  "chapter.15.block.27": {
     "source": "Onder Setup → System staat DMX Light Studio on GitHub. Deze link opent de projectpagina met broncode, releases en de mogelijkheid om problemen te melden. Voor de normale bediening heeft de controller geen internet nodig.",
     "en": "Setup → System includes DMX Light Studio on GitHub. This link opens the project page with source code, releases and issue reporting. The controller does not need internet access for normal operation."
   }

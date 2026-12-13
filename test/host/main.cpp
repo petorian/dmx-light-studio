@@ -17,6 +17,7 @@
 #include "layer_tests.h"
 #include "movement_tests.h"
 #include "render_tests.h"
+#include "blackout_tests.h"
 #include "sequence_tests.h"
 #include "network_policy_tests.h"
 #include "wifi_scan_model.h"
@@ -345,6 +346,7 @@ void onboardingTests() {
 }
 }
 int main() {
+  blackoutTests(checked);
   catalogTests(checked);
   wifiscan::Results networks;
   networks.add("",-10,0,true);networks.add("bad\nlabel",-10,0,true);check(networks.count==0);

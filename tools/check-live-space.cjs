@@ -8,7 +8,7 @@ const pw=require(process.argv[2]||'playwright'),root=path.resolve(__dirname,'..'
       const page=await browser.newPage({viewport:{width,height:950}}),errors=[];
       page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());
       await page.goto(pathToFileURL(path.join(root,'tmp/ux-regression.html')).href);await page.waitForFunction(()=>window.uxTestResult);
-      assert((await page.evaluate(()=>window.uxTestResult)).passed);
+      assert((await page.evaluate(()=>window.uxTestResult)).passed);assert(await page.locator('.brandmark').isVisible(),'App logo remains visible at '+width+'px');
       await page.evaluate(()=>{
         const names=['Red','Blue','Flash red','Flash Blue','DK Blue','DK Amber','DK Magenta','DK Slow Move','DK Color Cycle','DK Strobe','Demo rood zacht','Demo blauw zacht','Test','DK Move Up','DK Move Fan','Demo zachte kleuren'];
         mockCatalog.scenes=names.slice(0,12).map(name=>({name,channels:14}));

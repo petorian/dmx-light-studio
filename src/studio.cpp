@@ -2,6 +2,8 @@
 #include "studio_library_json.h"
 #include "studio_library_stream.h"
 #include "studio_catalog_json.h"
+#include "fixture_examples.h"
+#include "generated_fixture_examples.h"
 #include "show_package.h"
 #include "live_pads.h"
 #include "control.h"
@@ -34,6 +36,7 @@ bool writeLibraryFile(const studio::Library& value) {
 }
 void syncPatch() {
   auto& e=control::engine(); e.masterChannels.fill(false);
+  e.blackoutPolicy=studio::blackoutPolicy(store);
   if (!store.fixtures[selected].used || !studio::rgbwProfile(store.fixtures[selected].profile)) {
     selected=0; for(unsigned i=0;i<studio::fixtureCount;++i) if(store.fixtures[i].used && studio::rgbwProfile(store.fixtures[i].profile)) { selected=i;break; }
   }
@@ -67,6 +70,8 @@ void begin() {
   disk=LittleFS.begin(false);
   if (disk) {
     auto file=LittleFS.open("/studio.bin","r");
+    // Only a genuinely new/reset library receives examples. A saved empty library stays empty.
+    if(!file&&loadExampleProfiles(store,fixtureexamples::profiles))f.profile=3;
     std::unique_ptr<Library> next(new Library{});
     if(file && file.peek()!='{' && file.size()==sizeof(LegacyLibrary)+8) {
       uint32_t header[2]{}; auto legacy=std::unique_ptr<LegacyLibrary>(new LegacyLibrary{});
@@ -114,7 +119,7 @@ void update(uint32_t now) {
   player.update(store,now); control::engine().playback=player.frame;
 }
 void prepare(render::Plan& plan) {
-  const auto& e=control::engine();plan=render::Plan{};plan.blackout=e.blackout;
+  const auto& e=control::engine();plan=render::Plan{};plan.blackout=e.blackout;plan.blackoutPolicy=e.blackoutPolicy;
   plan.base=e.sourceOutput(millis());plan.deadline=scheduler::deadline();
   if(e.mode==control::Mode::Automatic){plan.automatic=true;plan.address=e.address;plan.width=e.fixtureWidth;plan.rgbOffset=e.rgbOffset;plan.master=e.master;plan.start=e.programSince;plan.speed=e.stepMs;return;}
   if(sequence.active){plan.base.fill(0);plan.sequenceLibrary=&store;plan.sequence=sequence;plan.sequenceFades=sequenceFades;return;}

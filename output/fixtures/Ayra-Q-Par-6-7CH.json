@@ -1,0 +1,81 @@
+{
+  "format": "dmx-fixture-profile",
+  "schema": 1,
+  "profile": {
+    "manufacturer": "Ayra",
+    "model": "Q-Par 6",
+    "mode": "7CH RGBW + effects",
+    "reviewed": true,
+    "channels": [
+      {
+        "name": "Dimmer",
+        "function": "dimmer",
+        "default": 255,
+        "fade": true
+      },
+      {
+        "name": "Strobe",
+        "function": "strobe",
+        "default": 0,
+        "fade": false
+      },
+      {
+        "name": "Red",
+        "function": "red",
+        "default": 0,
+        "fade": true
+      },
+      {
+        "name": "Green",
+        "function": "green",
+        "default": 0,
+        "fade": true
+      },
+      {
+        "name": "Blue",
+        "function": "blue",
+        "default": 0,
+        "fade": true
+      },
+      {
+        "name": "White",
+        "function": "white",
+        "default": 0,
+        "fade": true
+      },
+      {
+        "name": "Program mode",
+        "function": "control",
+        "default": 0,
+        "fade": false,
+        "ranges": [
+          {
+            "min": 0,
+            "max": 4,
+            "name": "Manual RGBW"
+          },
+          {
+            "min": 5,
+            "max": 80,
+            "name": "Color macro (1–63)"
+          },
+          {
+            "min": 81,
+            "max": 150,
+            "name": "Color jump (slow–fast)"
+          },
+          {
+            "min": 151,
+            "max": 220,
+            "name": "Color fade (slow–fast)"
+          },
+          {
+            "min": 221,
+            "max": 255,
+            "name": "Sound (sensitivity low–high)"
+          }
+        ]
+      }
+    ]
+  }
+}

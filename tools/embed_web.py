@@ -22,3 +22,5 @@ result = "".join(parts)
 target = root / "include" / "generated_web.h"
 if not target.exists() or target.read_text(encoding="utf-8") != result:
     target.write_text(result, encoding="utf-8")
+
+exec((root/'tools/fixture_examples.py').read_text(encoding='utf-8'),{'__file__':str(root/'tools/fixture_examples.py')})

@@ -1,6 +1,7 @@
 /* Check the standalone guide without a server or connected controller. */
 const path=require('node:path'),{pathToFileURL}=require('node:url');
-const pw=require(process.argv[2]||'playwright');
+const pw=require(process.argv[2]||'playwright'),catalog=require('./manual_en.json');
+const expectedFigures=Object.keys(catalog).filter(k=>/^shot\..+\.title$/.test(k)).length,expectedChapters=Object.keys(catalog).filter(k=>/^chapter\.\d+\.title$/.test(k)).length;
 const root=path.resolve(__dirname,'..'),version=require('node:fs').readFileSync(path.join(root,'tools/manual_content.py'),'utf8').match(/^VERSION = '([^']+)'/m)[1];
 (async()=>{
   const browser=await pw.chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
@@ -13,7 +14,7 @@ const root=path.resolve(__dirname,'..'),version=require('node:fs').readFileSync(
     await page.evaluate(()=>document.querySelectorAll('img').forEach(im=>im.loading='eager'));
     await page.waitForFunction(()=>[...document.images].every(im=>im.complete&&im.naturalWidth>0));
     const data=await page.evaluate(()=>({figures:document.images.length,chapters:document.querySelectorAll('section[id^="chapter-"]').length,overflow:document.documentElement.scrollWidth>innerWidth+1}));
-    if(data.figures!==35||data.chapters!==16||data.overflow||external.length)throw Error(JSON.stringify({language,width,...data,external}));
+    if(data.figures!==expectedFigures||data.chapters!==expectedChapters||data.overflow||external.length)throw Error(JSON.stringify({language,width,...data,external}));
     await page.screenshot({path:path.join(root,`tmp/pdfs/manual-${language.toLowerCase()}-html-${width}.png`)});
     console.log(JSON.stringify({language,width,...data,externalRequests:external.length}));await page.close();
   }

@@ -170,3 +170,12 @@ Bij volle profielposities schakelt nieuw/kopiëren/import uit. Een bestaand eige
 profiel blijft bewerkbaar. Gebruikte profielen kunnen niet zomaar van kanaalindeling
 veranderen: gebruik een kopie voor een ander kanaaloverzicht. Een gewijzigd profiel
 uit een andere sessie wordt niet zonder waarschuwing overschreven.
+
+
+## Blackout and editable examples (0.26.0)
+
+Blackout is compiled from the patch into a fixed-size output policy. Position and linked fine channels keep updating. Other channels default to DMX 0; optional channel metadata `"blackout":"keep"` preserves output, or `"blackout":0..255` supplies a fixture-specific off value. Numeric overrides are rejected for position/fine channels. Unpatched channels are zeroed. Use Keep for continuous rotation/speed, and verified off values for lasers, shutters and light macros. Defaults and fades are independent of blackout. Metadata round-trips through profile import/export, libraries and backups.
+
+New/reset libraries contain three ordinary custom profiles: Ayra 4CH, Ayra 7CH and Donkey Kong 26CH. They use three of four editable slots and can be removed when not patched. A saved empty library stays empty. Existing libraries are loaded unchanged; legacy built-in IDs remain valid and appear only while referenced by a fixture. The unknown 23CH definition is never offered as a template.
+
+The generic fixture page no longer shows model-specific conversion/test tools. Color groups are profile properties: give matching RGB/W components the same `group` name. Operate selects one or all groups for the chosen fixture.

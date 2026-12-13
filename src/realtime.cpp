@@ -16,7 +16,7 @@ void task(void*) {
       if(message.freeze){message.plan.count=0;message.plan.sequenceLibrary=nullptr;message.plan.blackout=false;message.plan.automatic=false;message.plan.deadline=0;message.plan.base=latest;xSemaphoreGive(retired);}
 
     }
-    const auto source=render::calculate(message.plan,millis(),false);auto frame=source;if(message.plan.blackout)frame.fill(0);dmx::publish(frame);
+    const auto source=render::calculate(message.plan,millis(),false);auto frame=source;if(message.plan.blackout)message.plan.blackoutPolicy.apply(frame);dmx::publish(frame);
     const uint32_t work=uint32_t(uint64_t(esp_timer_get_time())-start),gap=last?uint32_t(start-last):0;last=start;
     portENTER_CRITICAL(&lock);latest=frame;if(source!=previousSource)++counters.changes;previousSource=source;counters.sequence=message.sequence;++counters.ticks;counters.maxGapUs=std::max(counters.maxGapUs,gap);counters.maxWorkUs=std::max(counters.maxWorkUs,work);if(gap>render::periodMs*1500)++counters.late;portEXIT_CRITICAL(&lock);
     vTaskDelayUntil(&wake,pdMS_TO_TICKS(render::periodMs));

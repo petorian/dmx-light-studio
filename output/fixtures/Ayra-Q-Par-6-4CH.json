@@ -1,0 +1,36 @@
+{
+  "format": "dmx-fixture-profile",
+  "schema": 1,
+  "profile": {
+    "manufacturer": "Ayra",
+    "model": "Q-Par 6",
+    "mode": "4CH RGBW",
+    "reviewed": true,
+    "channels": [
+      {
+        "name": "Red",
+        "function": "red",
+        "default": 0,
+        "fade": true
+      },
+      {
+        "name": "Green",
+        "function": "green",
+        "default": 0,
+        "fade": true
+      },
+      {
+        "name": "Blue",
+        "function": "blue",
+        "default": 0,
+        "fade": true
+      },
+      {
+        "name": "White",
+        "function": "white",
+        "default": 0,
+        "fade": true
+      }
+    ]
+  }
+}

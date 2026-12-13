@@ -296,3 +296,7 @@ gebruikt dezelfde maskers voor uitleg; de backend blijft doorslaggevend.
 Schema 9 schrijft `steps[].actions`; oude `kind`/`target`-stappen migreren naar één
 actie. Catalogue-JSON heeft 48 KiB tijdelijke capaciteit voor maximaal gevulde
 Show-metadata. De bibliotheek groeit statisch met 512 bytes, zonder extra framebuffers.
+
+
+### Profile-based blackout (0.26.0)
+`studio::blackoutPolicy` builds a fixed 513-bit keep mask and 513-byte forced-value frame when the patch/profile changes. Engine fallback, prepared render plans and the pinned light engine use the same policy. Effects render continuously, then blackout filters their output; it does not pause clocks or clear source state. The realtime loop performs no JSON parsing or allocation. Position/fine pairs are always preserved; other motion/control channels require an explicit keep rule. Unpatched/unspecified channels retain the conservative zero fallback.
