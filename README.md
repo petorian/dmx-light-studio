@@ -66,7 +66,9 @@ The 0.26.0 test was a reinstall of the same version, not a cross-version web upg
 Version 0.26.1 keeps Live pads focused on their name and type, with active playback
 shown by the filled tile. Replacing an overlapping pad also releases the outgoing
 playback’s other effect channels, preventing leftover strobe output. Position and
-fine channels hold their current values.
+fine channels hold their current values. The 0.26.0 → 0.26.1 update was verified
+through the online updater with configuration preserved and the real interface
+checked at desktop and mobile widths.
 
 ## Support development
 
