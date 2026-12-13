@@ -1,0 +1,59 @@
+{
+  "base_url": "https://petorian.github.io/dmx-light-studio/",
+  "repository_url": "https://github.com/petorian/dmx-light-studio",
+  "google_site_verification": "",
+  "bing_site_verification": "",
+  "repository_description": "Free standalone ESP32 DMX512 lighting controller for M5Stack ATOM S3 Lite. Browser-based scenes, chases, Live pads and Art-Net / QLC+. Free for personal use; noncommercial license.",
+  "github_topics": [
+    "esp32",
+    "esp32-s3",
+    "dmx512",
+    "dmx-controller",
+    "art-net",
+    "m5stack",
+    "atom-s3-lite",
+    "lighting-control",
+    "stage-lighting",
+    "wifi",
+    "qlcplus",
+    "diy",
+    "standalone"
+  ],
+  "pages": {
+    "index.html": {
+      "title": "DMX Light Studio | Free Standalone ESP32 DMX Controller",
+      "description": "Turn your M5Stack ATOM S3 Lite into a standalone DMX lighting controller. Create scenes, chases and light shows directly from your browser. Free for personal use.",
+      "language": "en"
+    },
+    "hardware.html": {
+      "title": "Build an ESP32 DMX Controller: ATOM S3 Lite Wiring | DMX Light Studio",
+      "description": "Build a DIY DMX512 controller using M5Stack ATOM S3 Lite, a MAX13487E TTL485 V2.0 module and an XLR output. Illustrated wiring and first-test instructions.",
+      "language": "en"
+    },
+    "flash.html": {
+      "title": "Install DMX Light Studio: ESP32 DMX Webflasher",
+      "description": "Install or update DMX Light Studio on M5Stack ATOM S3 Lite from Chrome or Edge over USB. Back up your lighting setup and keep settings when updating.",
+      "language": "en"
+    },
+    "docs.html": {
+      "title": "Standalone DMX Light Shows: Scenes, Chases and Art-Net | DMX Light Studio",
+      "description": "Learn browser-based lighting control: patch fixtures, record scenes, combine Live pads, build timed shows and connect QLC+ through Art-Net. English and Dutch guides.",
+      "language": "en"
+    },
+    "help.html": {
+      "title": "ESP32 DMX Controller Help: WiFi, USB and Art-Net | DMX Light Studio",
+      "description": "Troubleshoot DMX Light Studio installation, WiFi connection, dark fixtures and playback. Find self-service guides, community discussions and bug reporting.",
+      "language": "en"
+    },
+    "manuals/guide-en.html": {
+      "title": "DMX Light Studio User Guide: Fixtures, Scenes and Shows",
+      "description": "The complete English guide to DMX Light Studio: supported hardware, WiFi setup, fixture profiles, scenes, chases, movements, Live pads, timed shows and Art-Net.",
+      "language": "en"
+    },
+    "manuals/guide-nl.html": {
+      "title": "DMX Light Studio Handleiding: Fixtures, Scenes en Shows",
+      "description": "De volledige Nederlandse handleiding voor DMX Light Studio: hardware, wifi, fixtureprofielen, scenes, chases, movements, Live-pads, shows en Art-Net.",
+      "language": "nl"
+    }
+  }
+}

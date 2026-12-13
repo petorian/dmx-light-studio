@@ -1,13 +1,27 @@
-# DMX Light Studio
+# DMX Light Studio — Standalone ESP32 DMX Controller
 
-A standalone, browser-controlled DMX controller for the M5Stack ATOM S3 Lite.
-Program and run lighting without keeping a computer connected. Art-Net input
-also lets a computer or lighting console control the same DMX output.
+Free DMX lighting software for personal projects, running on **M5Stack ATOM S3 Lite**.
+Create scenes, chases, generated movements and light shows with browser-based lighting
+control. Run your saved show without a computer, or use the controller as a WiFi
+Art-Net to DMX512 node with software such as QLC+.
+
+**Free for personal and other permitted noncommercial use.** Hardware is not included.
+The [PolyForm Noncommercial license](LICENSE) is source-available, not an OSI open-source license.
+
+[Official website](https://petorian.github.io/dmx-light-studio/) ·
+[USB webflasher](https://petorian.github.io/dmx-light-studio/flash.html) ·
+[Hardware & wiring](https://petorian.github.io/dmx-light-studio/hardware.html) ·
+[English guide](https://petorian.github.io/dmx-light-studio/manuals/guide-en.html) ·
+[Nederlandse handleiding](https://petorian.github.io/dmx-light-studio/manuals/guide-nl.html) ·
+[Community discussions](https://github.com/petorian/dmx-light-studio/discussions) ·
+[Releases](https://github.com/petorian/dmx-light-studio/releases)
 
 **0.26.1 — pre-1.0 preview.** The app is usable, but setup, recovery and release
 installation still need broader hardware testing before a 1.0 stability promise.
 
-![Live pads](data/manual-images/overview.jpg)
+![DMX Light Studio browser interface with separate blue color, movement chase and strobe Live pads active together](data/manual-images/overview.jpg)
+
+Live pads combine independent effects on one DMX universe. The controller runs playback locally; the browser is the control surface.
 
 ## Features
 
@@ -74,8 +88,23 @@ checked at desktop and mobile widths.
 
 [**☕ Buy me a coffee on Ko-fi**](https://ko-fi.com/petorian)
 
-DMX Light Studio is independently developed. Optional contributions help fund
-development and hardware testing.
+This is a non-commercial hobby project maintained in my spare time. Optional
+donations help with development and hardware testing, but do not buy priority
+support, promised features or a release schedule. Installing and using the app
+does not require a donation or an account.
+
+## Community and feedback
+
+Share your lighting setup, fixture profiles, photos and videos in
+[GitHub Discussions](https://github.com/petorian/dmx-light-studio/discussions).
+Questions and community answers belong there too; use [Issues](https://github.com/petorian/dmx-light-studio/issues)
+for reproducible bugs. Start with the [guides and walkthroughs](https://petorian.github.io/dmx-light-studio/docs.html)
+and [troubleshooting](https://petorian.github.io/dmx-light-studio/help.html).
+
+A star helps other DIY lighting enthusiasts discover the project. Documentation,
+tested fixture profiles and focused code improvements are welcome: see
+[CONTRIBUTING.md](CONTRIBUTING.md) and [SUPPORT.md](SUPPORT.md). Replies and future
+updates depend on available spare time; there is no support SLA.
 
 ## Manuals
 
@@ -98,6 +127,13 @@ an evening-long show on hardware.
 `tools/build-manual.py --pdf` builds both language editions together. English
 translations include their Dutch source; missing or stale translations block
 building. See AGENTS.md for paired maintenance instructions.
+
+## Website and discoverability
+
+The [static website build](docs/seo.md) generates titles, canonical URLs, social
+cards, bilingual guide metadata and sitemap.xml from `installer/_site.json`.
+It also preserves the Google verification file. No analytics, tracking scripts
+or additional website services are required.
 
 ## Before calling this 1.0
 

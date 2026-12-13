@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import struct
+from site_seo import finish as finish_site
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
@@ -37,7 +38,10 @@ for source in (root / 'installer').iterdir():
     if source.is_dir() and source.name=='assets':
         shutil.copytree(source,out / source.name)
     if source.is_file() and not source.name.startswith('_'):
-        if source.suffix=='.html':
+        if re.fullmatch(r'google[a-zA-Z0-9]+\.html', source.name):
+            assert source.read_text(encoding='utf-8-sig').strip() == 'google-site-verification: '+source.name
+            shutil.copyfile(source,out/source.name)
+        elif source.suffix=='.html':
             navigation=header.replace(f'data-page="{source.name}"','aria-current="page"')
             navigation=re.sub(r' data-page="[^"]+"','',navigation)
             markup=source.read_text(encoding='utf-8').replace('<!--SITE_HEADER-->',navigation).replace('<!--SITE_FOOTER-->',footer).replace('{{VERSION}}',version)
@@ -85,4 +89,5 @@ for name in ('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'):
 shutil.copytree(license_root / 'third-party-licenses', out / 'third-party-licenses')
 hashes = [hashlib.sha256((firmware / name).read_bytes()).hexdigest() + f'  firmware/{version}/' + name for name in sorted(files)]
 (out / 'SHA256SUMS.txt').write_text('\n'.join(hashes) + '\n', encoding='utf-8')
+finish_site(out,root,version,parts[-1]['path'])
 print(json.dumps({'version': version, 'site': str(out), 'partitions': partitions}, indent=2))

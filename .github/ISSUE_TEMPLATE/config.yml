@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions, ideas and lighting setups
+    url: https://github.com/petorian/dmx-light-studio/discussions
+    about: Ask the community, help another user, or share fixture profiles, photos and videos.
+  - name: Installation, hardware and troubleshooting guides
+    url: https://petorian.github.io/dmx-light-studio/help.html
+    about: Check the guides first for USB, WiFi, wiring and playback problems.
