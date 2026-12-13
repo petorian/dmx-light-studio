@@ -2174,5 +2174,9 @@
   "chapter.2.block.11": {
     "source": "Verschijnt geen USB-poort? Gebruik een andere datakabel. Houd zo nodig RESET ongeveer twee seconden ingedrukt tot de interne groene led brandt en laat los om de downloadmodus te starten. USB-installatie is geen update via wifi.",
     "en": "No USB port appears? Try another data cable. If necessary, hold RESET for about two seconds until the internal green LED lights up, then release to enter download mode. USB installation is not an update over Wi-Fi."
+  },
+  "chapter.2.block.12": {
+    "source": "Als Connecting blijft staan, probeert de app mislukte opstartverzoeken automatisch opnieuw. Wacht enkele seconden. Blijft de verbinding uit, laad dan de pagina opnieuw met Ctrl+F5 en controleer of je het huidige IP-adres via http:// opent. Een factory reset is hiervoor niet nodig.",
+    "en": "If Connecting remains visible, the app automatically retries failed startup requests. Wait a few seconds. If it still cannot connect, reload the page with Ctrl+F5 and check that you are opening the current IP address using http://. A factory reset is not needed for this."
   }
 }

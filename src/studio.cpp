@@ -165,6 +165,7 @@ std::string catalog() {
   }
   auto scenes=root.createNestedArray("scenes"); for (const auto& s:store.scenes) { if (!s.used) scenes.add(nullptr); else { auto o=scenes.createNestedObject(); o["name"]=s.name;o["maskHex"]=maskHex(s.mask);o["channels"]=s.mask.count(); } }
   auto shows=root.createNestedArray("shows"); for (const auto& s:store.shows) { if (!s.used) shows.add(nullptr); else {auto o=shows.createNestedObject();writeShow(o,s);o["maskHex"]=maskHex(store.scenes[s.steps[0].scene].mask);o["channels"]=store.scenes[s.steps[0].scene].mask.count();} }
+  if(doc.overflowed())return {};
   std::string out; serializeJson(doc,out); return out;
 }
 std::string exportItem(const std::string& kind,unsigned index) {

@@ -1,5 +1,5 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.25.2'
+VERSION = '0.25.3'
 EDITION = '13 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
@@ -978,3 +978,5 @@ CHAPTERS[1][1].extend([
  ['steps', ['Kies First installation voor een nieuwe controller of herstel. Deze route wist de bestaande instellingen en shows. Maak vooraf een backup als er al gegevens op staan.', 'Kies Update firmware alleen voor een bestaande DMX Light Studio-controller met de huidige 8 MB-partitie-indeling. Download eerst een backup via Setup. Laat Erase device uitgevinkt in het installatievenster.', 'Selecteer de USB-poort, bevestig de installatie en wacht tot de controller opnieuw is gestart. Sluit andere programma’s die de USB-poort gebruiken eerst af.', 'Na een eerste installatie verbind je met DMX-Light-Studio-xxxxxx en open je http://192.168.4.1 om een wachtwoord te kiezen. Na een update gebruik je het bestaande netwerk en account.']],
  ['note', 'Verschijnt geen USB-poort? Gebruik een andere datakabel. Houd zo nodig RESET ongeveer twee seconden ingedrukt tot de interne groene led brandt en laat los om de downloadmodus te starten. USB-installatie is geen update via wifi.']
 ])
+
+CHAPTERS[1][1].append(['p', 'Als Connecting blijft staan, probeert de app mislukte opstartverzoeken automatisch opnieuw. Wacht enkele seconden. Blijft de verbinding uit, laad dan de pagina opnieuw met Ctrl+F5 en controleer of je het huidige IP-adres via http:// opent. Een factory reset is hiervoor niet nodig.'])

@@ -10,6 +10,7 @@ catalog=dict(fixtures=[dict(name='Ayra',profile=2,address=1),dict(name='Fog mach
 state=dict(ip='192.0.2.10',hostname='offline-ux-test',wifi=True,rssi=-45,hz=30.3,universe=0,artnetActive=True,packets=5,failed=False,uptime=60,heap=120000,version='0.12.0-preview',dmxErrors=0,invalid=0,filtered=0,mode='manual',blackout=False,master=255,address=1,rgbAddress=3,fixtureWidth=7,speed=2000,web=[255]+[0]*511,output=[255]+[0]*511,conflicts=0,layoutDirty=False,studio=dict(revision=1,dirty=False,selected=0,profile=2,speed=100,running=False,paused=False,finished=False,show=0,step=0,loop=0),schedule=dict(clockSource='ntp',canSyncClock=True,revision=1,armed=False,active=False,trusted=True,synced=True,local='09 Dec 2026 20:00',syncAge=0,show=0,date='2026-12-12T20:00:00',newYearDate='2027-01-01T00:00:00',duration=60,result='idle',utcMs=1796842800000,newYear=1798758000,target=1797102000,waiting=False))
 catalog['scenes'][1]=dict(name='Red wash')
 catalog['sequences']=[None]*4
+catalog['movements']=[None]*8
 catalog['pads']=[dict(kind=0,target=0,name='',color=5) for _ in range(16)]
 catalog['pads'][0]=dict(kind=1,target=0,name='',color=5)
 catalog['pads'][12]=dict(kind=2,target=0,name='',color=6)

@@ -16,6 +16,7 @@
 #include <LittleFS.h>
 #include <WiFi.h>
 #include <lwip/sockets.h>
+#include <lwip/tcp.h>
 #include <fcntl.h>
 #include <mbedtls/base64.h>
 #include <esp_system.h>
@@ -207,7 +208,7 @@ void handle(Client& c,const portal::Request& r) {
     if (r.path=="/studio.js") { serveText(c,webassets::studiojs,"application/javascript; charset=utf-8"); return; }
     if (r.path=="/schedule.js") { serveText(c,webassets::schedulejs,"application/javascript; charset=utf-8"); return; }
     if (r.path=="/api/profiles") { respond(c,200,"OK",studio::profiles(webassets::profiles),false,"application/json"); return; }
-    if (r.path=="/api/studio") { respond(c,200,"OK",studio::catalog(),false,"application/json"); return; }
+    if (r.path=="/api/studio") {const auto body=studio::catalog();respond(c,body.empty()?503:200,body.empty()?"Service Unavailable":"OK",body.empty()?"{\"message\":\"Library temporarily unavailable; retry shortly\"}":body,false,"application/json");return;}
     if (r.path=="/api/color-presets") { respond(c,200,"OK",studio::exportPresets(),false,"application/json"); return; }
     if (r.path.find("/api/export/")==0) {
       const auto rest=r.path.substr(12); const auto slash=rest.find('/'); uint32_t index=0;
@@ -361,7 +362,7 @@ void update(uint32_t now) {
   if (listener < 0) return;
   for (auto& c:clients) if (c.fd<0) {
     c.fd=accept(listener,nullptr,nullptr);
-    if (c.fd>=0) { fcntl(c.fd,F_SETFL,O_NONBLOCK); c.opened=c.lastRx=now; }
+    if (c.fd>=0) { fcntl(c.fd,F_SETFL,O_NONBLOCK);const int one=1;setsockopt(c.fd,IPPROTO_TCP,TCP_NODELAY,&one,sizeof(one));c.opened=c.lastRx=now; }
     break;
   }
   for (auto& c:clients) if (c.fd>=0) process(c,millis());

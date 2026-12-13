@@ -4,6 +4,7 @@ let state = null, layout = {names: Array(512).fill(''), groups: []}, csrf = '', 
 let seen = 0, page = 0, tab = 'fixture', pending = new Map(), recent = new Map(), timer = null, sending = false;
 let lastPoll = 0, retry = 1000, online = false, toastTimer, blackoutBusy=false;
 let socketSeen=0, socketConnecting=false, polling=false;
+let initializing=false,initialized=false;
 const rows = new Map();
 const colors = [ ['Red','r','#ff6b7b'],['Green','g','#61d9aa'],['Blue','b','#739cff'],['White','w','#e5e9f4'] ];
 function toast(message, error=false) {
@@ -175,7 +176,10 @@ function connection() {
   $('connection').className='badge '+(online?'online':'offline'); $('connection').textContent=online?(ws?.readyState===WebSocket.OPEN?'Live connected':'Connected · HTTP'):'Disconnected';
   if (state) renderState();
 }
-function apply(next) { if(next.webEqualsOutput)next.web=[...next.output];state=next; seen=Date.now(); connection();window.dispatchEvent(new CustomEvent('controller-state',{detail:state})); }
+function apply(next) {
+  if(!next||!Array.isArray(next.output)||next.output.length!==512||(!next.webEqualsOutput&&(!Array.isArray(next.web)||next.web.length!==512))||!next.studio||!Number.isFinite(next.hz))throw Error('Incomplete controller state; reconnecting…');
+  if(next.webEqualsOutput)next.web=[...next.output];state=next; seen=Date.now(); connection();window.dispatchEvent(new CustomEvent('controller-state',{detail:state}));
+}
 function connectSocket() {
   const socket=new WebSocket(`ws://${location.host}/ws?csrf=${encodeURIComponent(csrf)}`);
   ws=socket;socketSeen=Date.now();
@@ -192,6 +196,7 @@ async function reconnectSocket() {
   finally { socketConnecting=false; }
 }
 async function refreshConnection() {
+  if(!initialized)return;
   // TCP can remain OPEN after Wi-Fi loss. Recover without waiting for onclose.
   if(ws && ws.readyState<=WebSocket.OPEN && Date.now()-socketSeen>=5000) {
     const stale=ws;ws=null;stale.close();setTimeout(reconnectSocket,1000);
@@ -204,8 +209,18 @@ async function refreshConnection() {
   }
 }
 setInterval(refreshConnection,1000);
-(async()=> {
+async function initializeConnection() {
+  if(initializing||initialized)return;
+  initializing=true;
   try {
-    csrf=(await get('/api/bootstrap')).csrf; layout=await get('/api/layout'); renderLayout(); apply(await get('/api/state')); connectSocket();
-  } catch(error) { toast(error.message,true); $('subtitle').textContent='Refresh the page to reconnect.'; }
-})();
+    csrf=(await get('/api/bootstrap')).csrf;
+    if(typeof csrf!=='string'||!csrf)throw Error('Controller login is not ready yet.');
+    const nextLayout=await get('/api/layout');
+    if(!nextLayout||!Array.isArray(nextLayout.names)||!Array.isArray(nextLayout.groups))throw Error('Channel layout is not ready yet.');
+    layout=nextLayout;renderLayout();apply(await get('/api/state'));initialized=true;connectSocket();
+  } catch(error) { toast(error.message,true); $('subtitle').textContent='Connecting to the controller… Retrying automatically.'; }
+  finally {initializing=false;if(!initialized)setTimeout(initializeConnection,2000);}
+}
+// Let all deferred UI modules finish registering before the first state render.
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initializeConnection,{once:true});
+else void initializeConnection();

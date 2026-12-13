@@ -16,7 +16,7 @@ assert out.is_relative_to(root / 'tmp'), 'Generated site must be inside tmp'
 assert not out.exists(), 'Choose a new output directory; existing output is never removed'
 build = root / '.pio/build/atoms3-lite'
 version = re.search(r"^VERSION = '([^']+)'", (root / 'tools/manual_content.py').read_text(encoding='utf-8'), re.M)[1]
-assert f'{version}-interface'.encode() in (build / 'firmware.bin').read_bytes(), 'Firmware/manual version mismatch'
+assert re.search(rb'(?<![0-9])' + re.escape(version.encode()) + rb'-[a-z][a-z-]+\x00', (build / 'firmware.bin').read_bytes()), 'Firmware/manual version mismatch'
 # Decode the actual compiled partition table rather than trusting filenames.
 partitions = {}
 for offset in range(0, 0xC00, 32):
@@ -37,21 +37,24 @@ for source in (root / 'installer').iterdir():
 page = out / 'index.html'
 page.write_text(page.read_text(encoding='utf-8').replace('{{VERSION}}', version), encoding='utf-8')
 (out / '.nojekyll').touch()
-(out / 'firmware').mkdir()
+firmware = out / 'firmware' / version
+firmware.mkdir(parents=True)
 files = {'bootloader.bin': build / 'bootloader.bin', 'partitions.bin': build / 'partitions.bin',
          'boot_app0.bin': root / '.pio-core/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin',
          'application.bin': build / 'firmware.bin'}
 for name, source in files.items():
-    shutil.copyfile(source, out / 'firmware' / name)
+    shutil.copyfile(source, firmware / name)
 base = {'name': 'DMX Light Studio', 'version': version, 'new_install_improv_wait_time': 0,
         'funding_url': 'https://ko-fi.com/petorian'}
-parts = [{'path': 'firmware/' + name, 'offset': offset} for name, offset in
+parts = [{'path': f'firmware/{version}/' + name, 'offset': offset} for name, offset in
          [('bootloader.bin', 0), ('partitions.bin', 0x8000), ('boot_app0.bin', 0xE000), ('application.bin', 0x10000)]]
 for route in ('install', 'update'):
     manifest = dict(base)
     manifest['new_install_prompt_erase'] = route == 'update'
     manifest['builds'] = [{'chipFamily': 'ESP32-S3', 'parts': parts if route == 'install' else [parts[-1]]}]
-    (out / f'manifest-{route}.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    payload=json.dumps(manifest, indent=2) + '\n'
+    (out / f'manifest-{route}-{version}.json').write_text(payload, encoding='utf-8')
+    (out / f'manifest-{route}.json').write_text(payload, encoding='utf-8')
 (out / 'manuals').mkdir()
 for locale, title in [('nl', 'Handleiding-NL'), ('en', 'User-Guide-EN')]:
     for extension, folder in [('pdf', 'pdf'), ('html', 'html')]:
@@ -61,6 +64,6 @@ license_root = root / 'publication' if (root / 'publication').exists() else root
 for name in ('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'):
     shutil.copyfile(license_root / name, out / name)
 shutil.copytree(license_root / 'third-party-licenses', out / 'third-party-licenses')
-hashes = [hashlib.sha256((out / 'firmware' / name).read_bytes()).hexdigest() + '  firmware/' + name for name in sorted(files)]
+hashes = [hashlib.sha256((firmware / name).read_bytes()).hexdigest() + f'  firmware/{version}/' + name for name in sorted(files)]
 (out / 'SHA256SUMS.txt').write_text('\n'.join(hashes) + '\n', encoding='utf-8')
 print(json.dumps({'version': version, 'site': str(out), 'partitions': partitions}, indent=2))

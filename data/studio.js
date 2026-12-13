@@ -3,6 +3,7 @@ let studioData=null, profiles=[], studioRevision=-1, studioLoading=false, studio
 let ayraModeDraft=false, showDraftIndex=0;
 let presetDraft=false;
 let sceneNameDirty=false,sceneEditIndex=0;
+let studioRetryAt=0;
 function libraryHasDrafts(){return (typeof sequenceDirty!=='undefined'&&sequenceDirty)||draftDirty||presetDraft||sceneNameDirty||(typeof pendingPadAssignment!=='undefined'&&!!pendingPadAssignment)||(typeof padDraft!=='undefined'&&padDraft)||(typeof movementDirty!=='undefined'&&movementDirty)||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)||(typeof setupViews!=='undefined'&&typeof setupViews.get==='function'&&!!setupViews.get('fixtures')?.context?.hasLocalDrafts?.());}
 function librarySaveState(){
   if(!state?.studio)return;const dirty=state.studio.dirty,draft=libraryHasDrafts();
@@ -18,14 +19,19 @@ function presetFields() {
   ['R','G','B','W'].forEach((key,i)=>$('preset'+key).value=p?.values[i]??0);librarySaveState();
 }
 async function refreshStudio() {
-  if (studioLoading) return;
+  if (studioLoading || Date.now()<studioRetryAt) return;
   studioLoading=true;
   const revision=state?.studio?.revision??-1;
   try {
-    studioData=await get('/api/studio');
-    profiles=await get('/api/profiles');
+    const next=await get('/api/studio');
+    if(!next || !['fixtures','scenes','shows','sequences','movements','pads','presets'].every(key=>Array.isArray(next[key])))throw Error('Library is not ready yet. Retrying…');
+    const nextProfiles=await get('/api/profiles');
+    if(!Array.isArray(nextProfiles)||nextProfiles.some(p=>p!==null&&(!p||!Array.isArray(p.channels))))throw Error('Fixture profiles are not ready yet. Retrying…');
+    // Publish the catalog and its profiles together. Rendering must never see
+    // half a refresh when the second request times out or memory is exhausted.
+    studioData=next;profiles=nextProfiles;studioRetryAt=0;
     studioRevision=revision; renderStudio();if(typeof renderScheduleState==='function')renderScheduleState();
-  } catch(error) { toast(error.message,true); }
+  } catch(error) { studioRetryAt=Date.now()+2000;toast(error.message,true); }
   finally { studioLoading=false;if(typeof renderSceneChannels==='function')renderSceneChannels(); }
 }
 async function studioCommand(command,refresh=true) {
