@@ -90,7 +90,7 @@ function renderPads(){
   for(let i=0;i<16;i++){
     const pad=pads[i]||emptyPad(),target=padTarget(pad),assigned=!!pad.kind,ready=assigned&&!!target&&target.channels!==0,layer=layers.find(l=>l.pad===i);
     for(const [edit,view] of [[false,padButtons[i]],[true,padEditButtons[i]]]){
-      view.b.style.setProperty('--pad-color',padPalette[pad.color]?.[1]||padPalette[5][1]);view.kind.textContent=pad.kind===1?'SCENE':pad.kind===2?'CHASE':pad.kind===3?'MOVEMENT':pad.kind===4?'SHOW':'—';view.name.textContent=padTitle(pad);
+      view.b.style.setProperty('--pad-color',padPalette[pad.color]?.[1]||padPalette[5][1]);view.kind.textContent=pad.kind===1?'SCENE':pad.kind===2?'CHASE':pad.kind===3?'MOVEMENT':pad.kind===4?'SHOW':'—';view.name.textContent=padTitle(pad);view.name.title=padTitle(pad);
       const on=!edit&&!!layer,pulse=on&&layer.kind!=='scene'&&layer.running&&!layer.paused;
       view.b.classList.toggle('is-empty',!assigned);view.b.classList.toggle('is-active',on);view.b.classList.toggle('is-pulsing',pulse);view.b.classList.toggle('is-selected',edit&&i===padEditIndex);
       view.badge.hidden=edit||!assigned;view.badge.textContent=!connected?'?':on?'✓ ON':'OFF';

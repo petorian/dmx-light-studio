@@ -304,8 +304,8 @@
     "en": "Blackout and output preview"
   },
   "chapter.3.block.7": {
-    "source": "BLACKOUT ACTIVE betekent dat alle uitgaande DMX-kanalen nul zijn. BLACKOUT OFF betekent dat blackout uit staat. Druk op dezelfde knop om te wisselen. Tijdens blackout blijft de tijd van een chase, Movement of Show doorlopen.",
-    "en": "BLACKOUT ACTIVE means all outgoing DMX channels are zero. BLACKOUT OFF means blackout is disabled. Press the same button to toggle it. During blackout, the clock of a chase, Movement or Show continues to run."
+    "source": "BLACKOUT ACTIVE betekent dat alle uitgaande DMX-kanalen nul zijn. Blackout = Off betekent dat blackout uit staat. Druk op dezelfde knop om te wisselen. Tijdens blackout blijft de tijd van een chase, Movement of Show doorlopen. Bij actieve blackout pulseert een gloed rond de knop. Als je telefoon of computer op verminderde beweging staat, blijft de knop rood zonder puls.",
+    "en": "BLACKOUT ACTIVE means all outgoing DMX channels are zero. Blackout = Off means blackout is disabled. Press the same button to toggle it. During blackout, the clock of a chase, Movement or Show continues to run. A glow pulses around the button while blackout is active. If your phone or computer is set to reduced motion, the button stays red without pulsing."
   },
   "chapter.3.block.9": {
     "source": "De outputpreview toont de verzonden waarden van de gekozen fixture, na dimmen en blackout. Het is geen terugmelding van de fysieke lamp. Klik op de preview voor details.",
@@ -804,8 +804,8 @@
     "en": "Choose a recognizable Pad color, click Update pad, then Save library. If all pads are assigned, Assign to pad first asks which assignment you want to replace."
   },
   "chapter.10.block.4": {
-    "source": "De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de opgeslagen lichtkleur berekend.",
-    "en": "The pad color is an identification color you choose. It is not automatically calculated from the stored lighting color."
+    "source": "De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en ON/OFF rechtsboven. Langere namen gebruiken maximaal twee regels.",
+    "en": "The pad color is an identification color you choose. It is not automatically calculated from the stored lighting color. The name is centered on the pad, with its number at the top left and ON/OFF at the top right. Longer names use up to two lines."
   },
   "chapter.10.block.5": {
     "source": "Controleren vóór gebruik",
@@ -1556,8 +1556,8 @@
     "en": "Light stays dark"
   },
   "chapter.16.block.1.1.3.1": {
-    "source": "BLACKOUT OFF? Juiste bron? Manual intensity en eventuele fixture-dimmer boven nul? Modus en adres op lamp gelijk aan patch? Kabel en DMX-aansluiting?",
-    "en": "BLACKOUT OFF? Correct source? Manual intensity and any fixture dimmer above zero? Mode and address on the light match the patch? Cable and DMX connection?"
+    "source": "Blackout = Off? Juiste bron? Manual intensity en eventuele fixture-dimmer boven nul? Modus en adres op lamp gelijk aan patch? Kabel en DMX-aansluiting?",
+    "en": "Blackout = Off? Correct source? Manual intensity and any fixture dimmer above zero? Mode and address on the light match the patch? Cable and DMX connection?"
   },
   "chapter.16.block.1.1.4.0": {
     "source": "Verkeerde kleuren/effecten",

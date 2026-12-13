@@ -1,5 +1,5 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.25.6'
+VERSION = '0.25.7'
 EDITION = '13 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
@@ -115,9 +115,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'tussen de hoofdtabbladen navigeren.'],
    ['h', 'Blackout en outputpreview'],
    ['p',
-    'BLACKOUT ACTIVE betekent dat alle uitgaande DMX-kanalen nul zijn. BLACKOUT OFF betekent dat '
-    'blackout uit staat. Druk op dezelfde knop om te wisselen. Tijdens blackout blijft de tijd van '
-    'een chase, Movement of Show doorlopen.'],
+    'BLACKOUT ACTIVE betekent dat alle uitgaande DMX-kanalen nul zijn. Blackout = Off betekent dat blackout uit staat. Druk op dezelfde knop om te wisselen. Tijdens blackout blijft de tijd van een chase, Movement of Show doorlopen. Bij actieve blackout pulseert een gloed rond de knop. Als je telefoon of computer op verminderde beweging staat, blijft de knop rood zonder puls.'],
    ['figure', 'blackout-control'],
    ['p',
     'De outputpreview toont de verzonden waarden van de gekozen fixture, na dimmen en blackout. '
@@ -392,7 +390,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ('figure', 'live-pad-editor'),
    ('p',
     'De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de '
-    'opgeslagen lichtkleur berekend.'),
+    'opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en ON/OFF rechtsboven. Langere namen gebruiken maximaal twee regels.'),
    ('h', 'Controleren vóór gebruik'),
    ('steps',
     ['Test iedere fixture apart en controleer kanaalmodus en adres.',
@@ -755,7 +753,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
        'Een Show eindigt op nul. Een gewone chase kan na voltooiing wel zijn laatste scene '
        'vasthouden.'],
       ['Lamp blijft donker',
-       'BLACKOUT OFF? Juiste bron? Manual intensity en eventuele fixture-dimmer boven nul? Modus '
+       'Blackout = Off? Juiste bron? Manual intensity en eventuele fixture-dimmer boven nul? Modus '
        'en adres op lamp gelijk aan patch? Kabel en DMX-aansluiting?'],
       ['Verkeerde kleuren/effecten',
        'Controleer 4CH tegenover 7CH, startadres, profiel en intern programma. In 7CH staan '

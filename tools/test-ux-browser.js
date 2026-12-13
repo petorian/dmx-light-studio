@@ -52,7 +52,7 @@
     check($('blackout').textContent.includes('BLACKOUT ACTIVE')&&$('blackout').getAttribute('aria-pressed')==='true','Confirmed blackout state is on the button');
     check(mockCommands.filter(c=>c.action==='blackout').length===1,'Double click cannot release an unconfirmed blackout');
     $('blackout').click();await until(()=>!state.blackout&&!blackoutBusy);
-    check($('blackout').textContent.includes('BLACKOUT OFF'),'Blackout release is explicit');
+    check($('blackout').textContent.includes('Blackout = Off'),'Blackout release is explicit');
     mockState.mode='show';mockState.studio.running=true;apply(structuredClone(mockState));
     check(!$('modeHint').textContent.includes('Art-Net'),'Chase status is never described as Art-Net');
     window.confirm=()=>false;await switchSource('manual');check(state.mode==='show','Cancelling takeover preserves chase ownership');
