@@ -96,3 +96,7 @@ h1,.page-title{font-size:20px;line-height:1.4}h2,:host h2{font-size:15px;line-he
 .workspace-live #padGrid .launch-pad{min-height:clamp(124px,13vh,144px);padding:30px 10px}
 @media(max-width:519px){.workspace-live #padGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}.workspace-live #padGrid .launch-pad{min-height:112px;padding:28px 8px}.workspace-live #padGrid .pad-name{font-size:14px}.workspace-live #padGrid .pad-type{font-size:9px;letter-spacing:0}.workspace-live #padGrid .pad-top{inset:8px 7px auto;font-size:10px}}
 @media(max-width:389px){.workspace-live #padGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Output is operational feedback: keep the swatch visible at every width. */
+@media(max-width:700px){.compact-header .live-statusbar{grid-template-columns:minmax(90px,1fr) minmax(46px,.7fr) minmax(110px,1fr);gap:6px}.compact-header .output-monitor{display:flex;grid-column:auto;grid-row:auto;min-width:0;gap:6px;min-height:44px}.compact-header .output-monitor>span{min-width:0}.compact-header .mini-preview{flex:0 0 24px;height:24px}.compact-header .output-monitor strong,.compact-header .output-monitor small{font-size:10px}}
+@media(max-width:389px){.compact-header .live-statusbar{grid-template-columns:minmax(0,1fr) 135px}.compact-header .output-monitor{display:flex;grid-column:1/-1;grid-row:2;min-height:30px}.compact-header .mini-preview{flex-basis:20px;height:20px}}

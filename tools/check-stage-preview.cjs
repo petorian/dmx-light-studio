@@ -8,6 +8,8 @@ for(const width of [1280,768,390,320]){
  await page.goto(base+'demo/index.html');try{await page.waitForFunction(()=>typeof online!=='undefined'&&online&&typeof studioData!=='undefined'&&studioData&&!studioLoading,{},{timeout:10000});}catch(e){console.error(JSON.stringify({errors,requests,text:(await page.locator('body').innerText()).slice(0,1200)}));throw e;}
  for(const [area,sub]of [['live',null],['operate',null],['program','scenes'],['program','chases'],['program','movement'],['program','sequences'],['program','pads'],['setup','network'],['setup','fixtures'],['setup','system'],['setup','backup']]){
   await page.evaluate(([area,sub])=>openWorkspace(area,sub),[area,sub]);if(area==='setup')await page.waitForFunction(k=>setupViews.get(k)?.ready,sub);
+  assert(await page.locator('.mini-preview').isVisible(),`${area} output swatch missing at ${width}`);
+  if(area==='live')assert.equal(await page.locator('#padGrid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),width>=520?4:width>=390?3:2);
   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)){console.error(await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.id,cls:e.className,right:e.getBoundingClientRect().right}))));throw Error(`${area}/${sub} overflow at ${width}`);}
   if(width===1280||width===390)await page.screenshot({path:`tmp/stage-app-${area}-${sub||'main'}-${width}.png`,fullPage:true});
  }

@@ -4,6 +4,7 @@ The app and project website use the beam mark, deep ink blue, warm off-white
 text and soft lime navigation. Live retains its original pad sizes and density:
 four columns from 520 px, three from 390 px, two below 390 px. Names stay centered.
 Fixture controls retain the colors of the channels they control.
+The header output swatch remains visible in every workspace, including mobile.
 
 The change affects browser assets, not the DMX engine, WiFi lifecycle, UART task,
 fixture data format, blackout logic or persisted configuration. The shared app
