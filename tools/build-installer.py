@@ -1,0 +1,66 @@
+"""Package the built ATOM S3 Lite firmware and matching manuals for HTTPS hosting."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import struct
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output', default='tmp/installer-site')
+args = parser.parse_args()
+out = (root / args.output).resolve()
+assert out.is_relative_to(root / 'tmp'), 'Generated site must be inside tmp'
+assert not out.exists(), 'Choose a new output directory; existing output is never removed'
+build = root / '.pio/build/atoms3-lite'
+version = re.search(r"^VERSION = '([^']+)'", (root / 'tools/manual_content.py').read_text(encoding='utf-8'), re.M)[1]
+assert f'{version}-interface'.encode() in (build / 'firmware.bin').read_bytes(), 'Firmware/manual version mismatch'
+# Decode the actual compiled partition table rather than trusting filenames.
+partitions = {}
+for offset in range(0, 0xC00, 32):
+    record = (build / 'partitions.bin').read_bytes()[offset:offset+32]
+    if len(record) < 32 or struct.unpack_from('<H', record)[0] != 0x50AA:
+        break
+    _, _, _, start, size, label, _ = struct.unpack('<HBBII16sI', record)
+    partitions[label.rstrip(b'\0').decode()] = (start, size)
+assert partitions['nvs'] == (0x9000, 0x5000)
+assert partitions['app0'] == (0x10000, 0x330000)
+assert partitions['app1'] == (0x340000, 0x330000)
+assert partitions['spiffs'] == (0x670000, 0x180000)
+assert (build / 'firmware.bin').stat().st_size <= partitions['app0'][1]
+out.mkdir(parents=True)
+for source in (root / 'installer').iterdir():
+    if source.is_file():
+        shutil.copyfile(source, out / source.name)
+page = out / 'index.html'
+page.write_text(page.read_text(encoding='utf-8').replace('{{VERSION}}', version), encoding='utf-8')
+(out / '.nojekyll').touch()
+(out / 'firmware').mkdir()
+files = {'bootloader.bin': build / 'bootloader.bin', 'partitions.bin': build / 'partitions.bin',
+         'boot_app0.bin': root / '.pio-core/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin',
+         'application.bin': build / 'firmware.bin'}
+for name, source in files.items():
+    shutil.copyfile(source, out / 'firmware' / name)
+base = {'name': 'DMX Light Studio', 'version': version, 'new_install_improv_wait_time': 0,
+        'funding_url': 'https://ko-fi.com/petorian'}
+parts = [{'path': 'firmware/' + name, 'offset': offset} for name, offset in
+         [('bootloader.bin', 0), ('partitions.bin', 0x8000), ('boot_app0.bin', 0xE000), ('application.bin', 0x10000)]]
+for route in ('install', 'update'):
+    manifest = dict(base)
+    manifest['new_install_prompt_erase'] = route == 'update'
+    manifest['builds'] = [{'chipFamily': 'ESP32-S3', 'parts': parts if route == 'install' else [parts[-1]]}]
+    (out / f'manifest-{route}.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+(out / 'manuals').mkdir()
+for locale, title in [('nl', 'Handleiding-NL'), ('en', 'User-Guide-EN')]:
+    for extension, folder in [('pdf', 'pdf'), ('html', 'html')]:
+        shutil.copyfile(root / f'output/{folder}/DMX-Light-Studio-{title}-v{version}.{extension}', out / f'manuals/guide-{locale}.{extension}')
+# Notices accompany every hosted binary distribution.
+license_root = root / 'publication' if (root / 'publication').exists() else root
+for name in ('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'):
+    shutil.copyfile(license_root / name, out / name)
+shutil.copytree(license_root / 'third-party-licenses', out / 'third-party-licenses')
+hashes = [hashlib.sha256((out / 'firmware' / name).read_bytes()).hexdigest() + '  firmware/' + name for name in sorted(files)]
+(out / 'SHA256SUMS.txt').write_text('\n'.join(hashes) + '\n', encoding='utf-8')
+print(json.dumps({'version': version, 'site': str(out), 'partitions': partitions}, indent=2))

@@ -2146,5 +2146,33 @@
   "ui.De chase Afwisselen herhaalt deze volgorde.": {
     "source": "De chase Afwisselen herhaalt deze volgorde.",
     "en": "The chase Afwisselen repeats this sequence."
+  },
+  "chapter.2.block.8": {
+    "source": "Firmware installeren via USB",
+    "en": "Install firmware over USB"
+  },
+  "chapter.2.block.9": {
+    "source": "Open https://petorian.github.io/dmx-light-studio/ in Chrome of Edge op een computer. Gebruik een USB-datakabel en bevestig dat je een M5Stack ATOM S3 Lite gebruikt. De installer is een preview; de volledige browserroute is nog niet op hardware gevalideerd.",
+    "en": "Open https://petorian.github.io/dmx-light-studio/ in Chrome or Edge on a computer. Use a USB data cable and confirm that you are using an M5Stack ATOM S3 Lite. The installer is a preview; the complete browser installation route has not yet been validated on hardware."
+  },
+  "chapter.2.block.10.0": {
+    "source": "Kies First installation voor een nieuwe controller of herstel. Deze route wist de bestaande instellingen en shows. Maak vooraf een backup als er al gegevens op staan.",
+    "en": "Choose First installation for a new controller or recovery. This route erases existing settings and shows. Make a backup first if the controller already contains data."
+  },
+  "chapter.2.block.10.1": {
+    "source": "Kies Update firmware alleen voor een bestaande DMX Light Studio-controller met de huidige 8 MB-partitie-indeling. Download eerst een backup via Setup. Laat Erase device uitgevinkt in het installatievenster.",
+    "en": "Choose Update firmware only for an existing DMX Light Studio controller with the current 8 MB partition layout. First download a backup through Setup. Leave Erase device unchecked in the installation dialog."
+  },
+  "chapter.2.block.10.2": {
+    "source": "Selecteer de USB-poort, bevestig de installatie en wacht tot de controller opnieuw is gestart. Sluit andere programma’s die de USB-poort gebruiken eerst af.",
+    "en": "Select the USB port, confirm installation and wait for the controller to restart. Close other programs using the USB port first."
+  },
+  "chapter.2.block.10.3": {
+    "source": "Na een eerste installatie verbind je met DMX-Light-Studio-xxxxxx en open je http://192.168.4.1 om een wachtwoord te kiezen. Na een update gebruik je het bestaande netwerk en account.",
+    "en": "After a first installation, connect to DMX-Light-Studio-xxxxxx and open http://192.168.4.1 to choose a password. After an update, use the existing network and account."
+  },
+  "chapter.2.block.11": {
+    "source": "Verschijnt geen USB-poort? Gebruik een andere datakabel. Houd zo nodig RESET ongeveer twee seconden ingedrukt tot de interne groene led brandt en laat los om de downloadmodus te starten. USB-installatie is geen update via wifi.",
+    "en": "No USB port appears? Try another data cable. If necessary, hold RESET for about two seconds until the internal green LED lights up, then release to enter download mode. USB installation is not an update over Wi-Fi."
   }
 }

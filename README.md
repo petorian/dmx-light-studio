@@ -43,10 +43,21 @@ a new or reset controller starts an open `DMX-Light-Studio-xxxxxx` hotspot.
 Open `http://192.168.4.1`, choose a password and reconnect using that password.
 You can then use the hotspot or configure an existing 2.4 GHz Wi-Fi network.
 
-A browser installer is planned, but **is not included as a verified installation
-method in this preview**. A factory installation and an update preserving data
-need separate, hardware-tested packages. Do not treat a merged factory image as
-a settings-preserving update.
+## Browser installer
+
+[**Install DMX Light Studio →**](https://petorian.github.io/dmx-light-studio/)
+
+Use desktop Chrome or Edge and a USB data cable. The page offers a first
+installation (erases existing data) and an update for the current 8 MB layout.
+Make a backup before updating and leave **Erase device** unchecked.
+The browser route is a preview pending complete hardware validation.
+
+## Support development
+
+[**☕ Buy me a coffee on Ko-fi**](https://ko-fi.com/petorian)
+
+DMX Light Studio is independently developed. Optional contributions help fund
+development and hardware testing.
 
 ## Manuals
 

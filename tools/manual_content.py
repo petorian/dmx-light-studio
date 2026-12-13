@@ -971,3 +971,10 @@ SHOTS = [(5,
   'shows-schedule',
   'Een Show plannen',
   'Schedule neemt de duur van de Show over. Synchroniseer de klok voordat je Arm gebruikt.')]
+
+CHAPTERS[1][1].extend([
+ ['h', 'Firmware installeren via USB'],
+ ['p', 'Open https://petorian.github.io/dmx-light-studio/ in Chrome of Edge op een computer. Gebruik een USB-datakabel en bevestig dat je een M5Stack ATOM S3 Lite gebruikt. De installer is een preview; de volledige browserroute is nog niet op hardware gevalideerd.'],
+ ['steps', ['Kies First installation voor een nieuwe controller of herstel. Deze route wist de bestaande instellingen en shows. Maak vooraf een backup als er al gegevens op staan.', 'Kies Update firmware alleen voor een bestaande DMX Light Studio-controller met de huidige 8 MB-partitie-indeling. Download eerst een backup via Setup. Laat Erase device uitgevinkt in het installatievenster.', 'Selecteer de USB-poort, bevestig de installatie en wacht tot de controller opnieuw is gestart. Sluit andere programma’s die de USB-poort gebruiken eerst af.', 'Na een eerste installatie verbind je met DMX-Light-Studio-xxxxxx en open je http://192.168.4.1 om een wachtwoord te kiezen. Na een update gebruik je het bestaande netwerk en account.']],
+ ['note', 'Verschijnt geen USB-poort? Gebruik een andere datakabel. Houd zo nodig RESET ongeveer twee seconden ingedrukt tot de interne groene led brandt en laat los om de downloadmodus te starten. USB-installatie is geen update via wifi.']
+])
