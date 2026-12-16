@@ -92,9 +92,11 @@ function renderPads(){
     for(const [edit,view] of [[false,padButtons[i]],[true,padEditButtons[i]]]){
       view.b.style.setProperty('--pad-color',padPalette[pad.color]?.[1]||padPalette[5][1]);view.kind.textContent=pad.kind===1?'SCENE':pad.kind===2?'CHASE':pad.kind===3?'MOVEMENT':pad.kind===4?'SHOW':'—';view.name.textContent=padTitle(pad);view.name.title=padTitle(pad);
       const on=!edit&&!!layer,pulse=on&&layer.kind!=='scene'&&layer.running&&!layer.paused;
+      const replaced=!edit&&!on&&connected&&!!(st?.replacedPads&(1<<i));view.status.hidden=!edit&&!replaced;view.b.dataset.paused=String(on&&!!layer.paused);view.b.dataset.replaced=String(replaced);
       view.b.classList.toggle('is-empty',!assigned);view.b.classList.toggle('is-active',on);view.b.classList.toggle('is-pulsing',pulse);view.b.classList.toggle('is-selected',edit&&i===padEditIndex);
       view.b.setAttribute('aria-pressed',String(edit?i===padEditIndex:on));view.b.disabled=edit?studioBusy:busy||!canPlay||!ready||(layers.some(l=>l.kind==='sequence')&&!on&&pad.kind!==4);
       view.status.textContent=edit?(i===padEditIndex?'EDITING':ready?(pad.kind===1?'Scene ':pad.kind===2?'Chase ':pad.kind===4?'Show ':'Movement ')+(pad.target+1):assigned?'UNAVAILABLE':'UNASSIGNED'):padPending===i?'SENDING…':!connected&&assigned?'DISCONNECTED':on?(layer.kind==='scene'?'APPLIED · '+(layer.channels??512)+' CH':layer.kind==='movement'?layerActivity(layer)+' · '+(layer.cycle/1000).toFixed(1)+' SEC':layerActivity(layer)+' · STEP '+(layer.step+1)):assigned?(ready?(target.channels??target.offsets?.length??512)+' CH':'UNAVAILABLE'):'UNASSIGNED';
+      if(replaced)view.status.textContent='Replaced';
       view.b.setAttribute('aria-label',(edit?'Edit pad ':'Pad ')+(i+1)+': '+padTitle(pad)+'. '+(assigned?view.kind.textContent+'. ':'')+view.status.textContent+(edit?'':on?'. Press to turn off.':'. Press to turn on.'));
     }
   }
@@ -107,7 +109,7 @@ function renderPads(){
   $('padActivity').classList.toggle('is-pulsing',pulsing);$('padActivity').classList.toggle('is-active',layers.length>0);
   $('padPause').disabled=busy||!running.length;$('padPause').textContent=running.length&&running.every(l=>l.paused)?'Resume all':'Pause all';$('padRestart').textContent='Restart all';$('padRestart').disabled=busy||!canPlay||!layers.length;$('padStop').disabled=busy||!canPlay;
   $('clearPads').disabled=locked||busy||layers.length>0||sceneNameDirty||padDraft||draftDirty||presetDraft||(typeof movementDirty!=='undefined'&&movementDirty)||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)||!pads.some(p=>p.kind);
-  $('padLibraryState').textContent=st?.dirty?'Library changes not saved':'Library saved';$('savePads').disabled=busy||padDraft||draftDirty||presetDraft||(typeof movementDirty!=='undefined'&&movementDirty)||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)||!st?.dirty;$('savePads').textContent=st?.dirty?'Save library *':'Library saved';
+  $('padLibraryState').textContent=libraryStatusText(!!st?.dirty);$('savePads').disabled=busy||padDraft||draftDirty||presetDraft||(typeof movementDirty!=='undefined'&&movementDirty)||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)||!st?.dirty;$('savePads').textContent=st?.dirty?'Save library *':'Library saved';
   $('padDraftStatus').textContent=pendingPadAssignment?'Choose a pad to replace. Nothing changes until Update pad.':padDraft?'Draft not applied · Update pad or Discard draft':locked?'Stop playback and disarm the schedule before editing pads.':'Assignment changes do not start playback.';
   for(const id of ['padKind','padName','padColor'])$(id).disabled=locked;$('padTarget').disabled=locked||$('padKind').value==='0';$('updatePad').disabled=locked||!padDraft||($('padKind').value!=='0'&&$('padTarget').value==='');$('updatePad').textContent=padDraft?'Update pad *':'Update pad';$('discardPad').disabled=(!padDraft&&!pendingPadAssignment)||studioBusy;librarySaveState();
 }

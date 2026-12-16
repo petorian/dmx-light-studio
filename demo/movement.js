@@ -69,7 +69,7 @@ function renderMovement(){
   document.querySelectorAll('[data-pattern]').forEach(b=>{const selected=Number(b.dataset.pattern)===movementPattern;b.setAttribute('aria-pressed',String(selected));b.classList.toggle('secondary',!selected);});
   $('movementSpread').disabled=locked||movementPattern!==0;$('movementDirection').disabled=locked||movementPattern!==0;
   $('previewMovement').disabled=busy||!canPlay||(!preview&&!!error);$('previewMovement').textContent=preview?'Stop preview':'Preview on lights · 10 s';
-  $('movementLibraryState').textContent=state?.studio?.dirty?'Library changes not saved':'Library saved';
+  $('movementLibraryState').textContent=libraryStatusText(!!state?.studio?.dirty);
   $('saveMovements').textContent=state?.studio?.dirty?'Save library *':'Library saved';
   $('saveMovements').disabled=busy||movementDirty||draftDirty||presetDraft||padDraft||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)||!state?.studio?.dirty;
   $('saveMovement').textContent=movementDirty?'Update movement *':'Update movement';

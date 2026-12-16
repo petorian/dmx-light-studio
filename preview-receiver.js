@@ -1,7 +1,9 @@
 /* Website demo only. Never included by tools/embed_web.py. All device APIs are
  * intercepted; unknown device actions are rejected instead of sent anywhere. */
 mockState.hostname='dmx-demo';mockState.ip='192.0.2.10';mockState.version='Browser demo';
-mockState.network={mode:'hotspot',ssid:'DMX-Light-Studio-demo',clients:1,dhcpServer:true,channel:1};
+mockState.simulation=true;
+mockState.network={mode:'demo',ssid:'Simulated network',clients:0,dhcpServer:false,channel:0};
+Object.assign(mockState.schedule,{trusted:false,synced:false,clockSource:'none',date:'',target:0,planSaved:false});
 mockState.studio.playbacks=[];
 mockCatalog.scenes=Array(32).fill(null);
 function demoScene(name,values){const channels=[1,3,4,5,6],bytes=Array(64).fill(0);channels.forEach(c=>bytes[(c-1)>>3]|=1<<((c-1)%8));return {name,channels:5,maskHex:bytes.map(v=>v.toString(16).padStart(2,'0')).join(''),values:[200,0,...values,0,...Array(505).fill(0)]};}
@@ -26,32 +28,15 @@ window.fetch=async(input,options={})=>{
   const raw=typeof input==='string'?input:input.url;
   const url=new URL(raw,location.href),route=url.pathname;
   const api=route.slice(route.indexOf('/api/'));
+  if(route.includes('/api/')&&options.method==='POST'&&['/api/control','/api/studio','/api/schedule'].includes(api))return DemoEngine.request(api,demoBody(options));
+  if(api==='/api/state')DemoEngine.tick();
   if(route.includes('/api/ui/'))return demoAssetFetch((api.slice(8)==='network'?'settings':api.slice(8))+'.html');
   if(route.endsWith('.css'))return demoAssetFetch(route.split('/').pop());
   if(api==='/api/wifi/networks')return demoResponse({phase:'ready',networks:[{ssid:'Example WiFi',rssi:-42,security:'WPA2',supported:true},{ssid:'Guest network',rssi:-57,security:'WPA2',supported:true}]});
-  if(api==='/api/studio'&&options.method==='POST'){
-    const c=demoBody(options),s=mockState.studio;
-    if(c.action==='liveColor'||c.action==='saveColorScene')return mockColorRequest(c);
-    if(c.action==='launchPad'){
-      const p=mockCatalog.pads[c.index];if(!p||!p.kind)return demoResponse({message:'Assign this pad first.'},409);
-      const mask=p.kind===1?mockCatalog.scenes[p.target]?.maskHex:p.kind===2?mockCatalog.shows[p.target]?.maskHex:p.kind===3?demoMask(demoArms):demoMask([...demoColors,...demoArms]);
-      const overlap=(a,b)=>a&&b&&Array.from({length:64},(_,i)=>(parseInt(a.slice(i*2,i*2+2),16)&parseInt(b.slice(i*2,i*2+2),16))).some(Boolean);
-      const keep=s.playbacks.filter(old=>!overlap(old.demoMask,mask));if(keep.length>=4)return demoResponse({message:'Up to 4 playbacks can run together.'},409);
-      const slots=new Set(keep.map(l=>l.slot));let slot=0;while(slots.has(slot))slot++;
-      s.playbacks=[...keep,{slot,instance:++demoInstance,pad:c.index,kind:['','scene','chase','movement','sequence'][p.kind],target:p.target,channels:p.kind===3?6:p.kind===4?15:5,running:p.kind!==1,paused:false,finished:false,step:0,speed:100,cycle:4000,remainingMs:180000,demoMask:mask}];
-      const scene=p.kind===1?mockCatalog.scenes[p.target]:p.kind===2?mockCatalog.scenes[mockCatalog.shows[p.target]?.steps[0]?.scene]:null;if(scene){for(let ch=0;ch<512;ch++)if(parseInt(scene.maskHex.slice((ch>>3)*2,(ch>>3)*2+2),16)&(1<<(ch%8)))mockState.web[ch]=scene.values[ch];}
-      mockState.output=mockState.blackout?Array(512).fill(0):[...mockState.web];s.activePad=c.index;s.running=s.playbacks.some(l=>l.running);mockState.mode=s.running?'show':'manual';return demoResponse({ok:true});
-    }
-    if(['stopLayer','stopOutput'].includes(c.action)){const removed=c.action==='stopLayer'?s.playbacks.filter(p=>p.slot===Number(c.slot)):s.playbacks;for(const layer of removed)if(layer.kind!=='movement'&&layer.demoMask)for(let ch=0;ch<512;ch++)if(parseInt(layer.demoMask.slice((ch>>3)*2,(ch>>3)*2+2),16)&(1<<(ch%8)))mockState.web[ch]=0;s.playbacks=c.action==='stopLayer'?s.playbacks.filter(p=>p.slot!==Number(c.slot)):[];s.activePad=s.playbacks[0]?.pad??-1;s.running=s.playbacks.some(p=>p.running);mockState.mode=s.running?'show':'manual';if(!s.playbacks.length){mockState.web.fill(0);}mockState.output=mockState.blackout?Array(512).fill(0):[...mockState.web];return demoResponse({ok:true});}
-    if(c.action==='pauseAll'||c.action==='pause'){s.playbacks.forEach(p=>p.paused=true);return demoResponse({ok:true});}
-    if(c.action==='restartAll'||c.action==='resume'){s.playbacks.forEach(p=>p.paused=false);return demoResponse({ok:true});}
-    if(c.action==='scene'){const values=[...mockState.web],maskHex=c.maskHex||'ff'.repeat(64);mockCatalog.scenes[c.index]={name:c.name||'New scene',values,maskHex,channels:512};s.dirty=true;s.revision++;return demoResponse({ok:true});}
-    if(c.action==='deleteScene'){mockCatalog.scenes[c.index]=null;s.dirty=true;s.revision++;return demoResponse({ok:true});}
-    if(c.action==='renameScene'&&mockCatalog.scenes[c.index]){mockCatalog.scenes[c.index].name=c.name;s.dirty=true;s.revision++;return demoResponse({ok:true});}
-  }
   if(['/settings','/system','/api/backup','/api/restart','/api/network'].includes(api)||route.endsWith('/settings')||route.endsWith('/system'))return demoResponse({message:'This is a browser demo. Device and account settings cannot be changed.'},409);
   if(route.includes('/api/')){try{return await demoMemoryFetch(api,options);}catch{return demoResponse({message:'This device action is not available in the browser demo.'},409);}}
   return demoResponse({message:'Only local demo data is available.'},404);
 };
 document.addEventListener('click',event=>{const a=event.target.closest('a');if(!a)return;const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;if(u.pathname==='/'||['/settings','/fixtures','/backup'].includes(u.pathname)){event.preventDefault();const page={'/settings':'network','/fixtures':'fixtures','/backup':'backup'}[u.pathname];if(typeof openWorkspace==='function'){const parts=u.hash.slice(1).split('/');openWorkspace(page?'setup':parts[0]||'live',page||parts[1]);}}},true);
 if(!location.hash)location.hash='live';
+window.demoTick=()=>DemoEngine.tick();

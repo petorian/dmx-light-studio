@@ -17,8 +17,8 @@ function sequenceIssues(c){
 }
 function sequenceReady(){return !!$('sequenceName').value.trim()&&sequenceSteps.length>0&&sequenceSteps.length<=16&&sequenceSteps.every(c=>Number.isInteger(c.seconds)&&c.seconds>=1&&c.seconds<=3600&&!sequenceIssues(c));}
 function nextSequenceAction(c={actions:[]}){const occupied=new Set(c.actions.flatMap(a=>[...sequenceMask(a)]));for(const kind of [2,3,1]){const list=sequenceList(kind)||[];for(let target=0;target<list.length;target++)if(list[target]){const a={kind,target},mask=sequenceMask(a);if(mask.size&&![...mask].some(ch=>occupied.has(ch)))return a;}}return {kind:2,target:-1};}
-function sequenceChanged(){sequenceDirty=true;renderSequenceState();librarySaveState();}
-function loadSequence(){const s=studioData?.sequences?.[sequenceIndex];$('sequenceName').value=s?.name||'';sequenceSteps=(s?.steps||[]).map(normalizeCue);sequenceDirty=false;renderSequenceSteps();renderSequenceState();}
+function sequenceChanged(){sequenceDirty=true;renderSequenceState();librarySaveState();if(typeof renderShowTimeline==='function')renderShowTimeline();}
+function loadSequence(){const s=studioData?.sequences?.[sequenceIndex];$('sequenceName').value=s?.name||'';sequenceSteps=(s?.steps||[]).map(normalizeCue);sequenceDirty=false;renderSequenceSteps();renderSequenceState();if(typeof renderShowTimeline==='function'&&studioData)renderShowTimeline();}
 function renderSequences(){slots('sequenceSlot',studioData?.sequences||[]);if(!sequenceDirty)loadSequence();else renderSequenceState();}
 function renderSequenceSteps(){
   const field=(title,control)=>{const label=document.createElement('label');label.textContent=title;label.append(control);return label;};

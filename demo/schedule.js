@@ -50,6 +50,7 @@ function renderScheduleState() {
   $('startSchedule').disabled=$('testSchedule').disabled=busy||locked||!$('scheduleShow').options.length;
   $('stopSchedule').disabled=busy||(!locked&&state.mode!=='scheduled');
   $('scheduleResult').textContent=scheduleMessages[s.result]||s.result;
+  if(typeof renderScheduleOverview==='function'&&studioData)renderScheduleOverview();
   if (state.mode==='scheduled') $('fixtureHint').textContent='Scheduled show active · use the Scheduled show panel for controls.';
   renderCountdowns();
 }
@@ -69,6 +70,7 @@ async function scheduleCommand(action) {
     command.date=$('scheduleDate').value; if (command.date.length===16) command.date+=':00';
     if (!$('scheduleShow').value || !Number.isInteger(command.duration) || command.duration<1 || command.duration>(command.show>=8?57600:3600)) return toast('Select a chase or show and a valid duration',true);
   }
+  if(action==='arm'&&!confirm(`Arm ${$('scheduleShow').selectedOptions[0]?.textContent} for ${command.date.replace('T',' ')} (Europe/Amsterdam)? Output stays dark until this start. This ${state.simulation?'simulates':'enables'} an unattended start.`))return;
   scheduleBusy=true; renderScheduleState();window.dispatchEvent(new Event('clock-sync-state'));
   try {
     const response=await fetch('/api/schedule',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify(command)});
@@ -80,7 +82,7 @@ async function scheduleCommand(action) {
   finally { scheduleBusy=false; renderScheduleState();window.dispatchEvent(new Event('clock-sync-state')); }
 }
 $('openSchedule').addEventListener('click',()=>openWorkspace('program','schedule'));
-for (const id of ['scheduleShow','scheduleDate','scheduleDuration']) $(id).addEventListener('input',()=>scheduleDraft=true);
+for (const id of ['scheduleShow','scheduleDate','scheduleDuration']) $(id).addEventListener('input',()=>{scheduleDraft=true;if(typeof renderScheduleOverview==='function'&&studioData)renderScheduleOverview();});
 $('scheduleShow').addEventListener('change',renderScheduleState);
 $('useNewYear').addEventListener('click',()=> { if (state?.schedule.newYearDate) { $('scheduleDate').value=state.schedule.newYearDate; scheduleDraft=true; } });
 for (const [id,action] of [['syncClock','sync'],['syncBrowserClock','syncBrowser'],['saveSchedule','save'],['armSchedule','arm'],['disarmSchedule','disarm'],['startSchedule','start'],['testSchedule','test'],['stopSchedule','stop']]) $(id).addEventListener('click',()=>scheduleCommand(action));

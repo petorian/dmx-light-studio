@@ -3,10 +3,11 @@ let studioData=null, profiles=[], studioRevision=-1, studioLoading=false, studio
 let ayraModeDraft=false, showDraftIndex=0;
 let presetDraft=false;
 let sceneNameDirty=false,sceneEditIndex=0;
-let studioRetryAt=0;
+let studioRetryAt=0,librarySaving=false,librarySaveError='';
+function playbackDescription(s=state){const kinds=[...new Set((s?.studio.playbacks||[]).map(l=>({scene:'Scene',chase:'Chase',movement:'Movement',sequence:'Show',color:'Colors'}[l.kind]||'Playback')))];return kinds.length?'Live playback · '+kinds.join(' + '):'Chase playback';}
 function libraryDraftNames(){
   return [
-    ['Scenes',sceneNameDirty||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)],
+    ['Scenes',sceneNameDirty||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)],['Scene capture',typeof captureEdited!=='undefined'&&captureEdited],
     ['Chases',draftDirty],['Shows',typeof sequenceDirty!=='undefined'&&sequenceDirty],
     ['Movement',typeof movementDirty!=='undefined'&&movementDirty],
     ['Pads',(typeof pendingPadAssignment!=='undefined'&&!!pendingPadAssignment)||(typeof padDraft!=='undefined'&&padDraft)],
@@ -15,11 +16,13 @@ function libraryDraftNames(){
   ].filter(([,dirty])=>dirty).map(([name])=>name);
 }
 function libraryHasDrafts(){return libraryDraftNames().length>0;}
-function libraryStatusText(dirty){const drafts=libraryDraftNames();return (dirty?'Library changes not saved.':'Library saved.')+(drafts.length?' Unapplied drafts: '+drafts.join(', ')+'.':'');}
+function libraryStatusText(dirty){const drafts=libraryDraftNames(),saved=state?.simulation?'Saved in this tab only.':'Saved.';return librarySaving?'Saving…':drafts.length?'Editing · '+drafts.join(', ')+'.'+(dirty?' Applied changes are unsaved.':''):(dirty?'Unsaved changes.':saved);}
+function librarySaveLabel(){return librarySaving?'Saving…':state?.simulation?'Save demo changes':'Save library';}
 function librarySaveState(){
-  if(!state?.studio)return;const dirty=state.studio.dirty;
-  if(typeof workspace!=='undefined'&&workspace==='program'){ $('setupSaveLibrary').disabled=!online||studioBusy||sending||pending.size>0||!dirty;$('setupSaveLibrary').textContent=dirty?'Save library *':'Library saved';$('setupLibraryState').textContent=libraryStatusText(dirty);}
-  for(const id of ['saveStudio','savePresets','savePads','saveMovements','saveShowLibrary'])if($(id)){ $(id).disabled=!online||studioBusy||sending||pending.size>0||!dirty;$(id).textContent=dirty?'Save library *':'Library saved';}
+  if(!state?.studio)return;const dirty=state.studio.dirty,label=librarySaveLabel(dirty),status=libraryStatusText(dirty);
+  if(typeof workspace!=='undefined'&&workspace==='program'){ $('setupSaveLibrary').disabled=!online||studioBusy||sending||pending.size>0||!dirty;$('setupSaveLibrary').textContent=label;$('setupLibraryState').textContent=status;}
+  for(const id of ['saveStudio','savePresets','savePads','saveMovements','saveShowLibrary'])if($(id)){ $(id).disabled=!online||studioBusy||sending||pending.size>0||!dirty;$(id).textContent=label;}
+  for(const id of ['libraryState','padLibraryState','movementLibraryState'])if($(id))$(id).textContent=status;
 }
 async function saveLibrary(){if(await studioCommand({action:'save'},false))toast(libraryStatusText(false));}
 function studioSlot(id,count) { for (let i=0;i<count;i++) $(id).append(new Option(`Slot ${i+1} · empty`,i)); }
@@ -41,21 +44,21 @@ async function refreshStudio() {
     // Publish the catalog and its profiles together. Rendering must never see
     // half a refresh when the second request times out or memory is exhausted.
     studioData=next;profiles=nextProfiles;studioRetryAt=0;
-    studioRevision=revision; renderStudio();if(typeof renderScheduleState==='function')renderScheduleState();
-  } catch(error) { studioRetryAt=Date.now()+2000;toast(error.message,true); }
+    studioRevision=revision; renderStudio();if(typeof renderScheduleState==='function')renderScheduleState();return true;
+  } catch(error) { studioRetryAt=Date.now()+2000;toast(error.message,true);return false; }
   finally { studioLoading=false;if(typeof renderSceneChannels==='function')renderSceneChannels(); }
 }
-async function studioCommand(command,refresh=true) {
+async function studioCommand(command,refresh=true,onError) {
   if (!online || studioBusy || sending || pending.size) { toast('Wait until the controller is connected and ready',true); return false; }
-  studioBusy=true;if(typeof renderPads==='function')renderPads();
+  studioBusy=true;librarySaving=command.action==='save';if(librarySaving)librarySaveError='';if(typeof renderPads==='function')renderPads();if(typeof renderTaskUX==='function')renderTaskUX();
   try {
     const response=await fetch('/api/studio',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify(command)});
     if (response.status===401) throw new Error('Session expired; refresh the page.');
     const result=await response.json(); if (!response.ok) throw new Error(result.message||'Command rejected');
-    apply(await get('/api/state')); if (refresh) await refreshStudio();
+    apply(await get('/api/state'));if(refresh&&!await refreshStudio())throw Error('Change accepted, but the library could not be verified. Reconnect and check before retrying.');
     return true;
-  } catch(error) { toast(error.message,true); return false; }
-  finally { studioBusy=false; renderStudioState(); }
+  } catch(error) { if(librarySaving)librarySaveError=error.message;onError?.(error.message);toast(error.message,true);return false; }
+  finally { studioBusy=false;librarySaving=false;renderStudioState(); }
 }
 function slots(id,list) { [...$(id).options].forEach((o,i)=>o.textContent=`Slot ${i+1} · ${list[i]?.name||'empty'}`); }
 function renderStudio() {
@@ -115,6 +118,7 @@ function renderStudioState() {
   $('playbackStatus').textContent=active?`${show?.name||'Chase'} · ${s.finished?'finished · holding last scene':s.paused?'paused':'playing'} · step ${s.step+1}/${show?.steps.length||'?'} · loop ${s.loop+(s.finished?0:1)}${state.blackout?' · blackout active (time continues)':''}`:'No chase active';
   const sequenceLayer=s.playbacks?.find(l=>l.kind==='sequence');if(sequenceLayer)$('playbackStatus').textContent=(studioData?.sequences?.[sequenceLayer.target]?.name||'Show')+' · '+(sequenceLayer.paused?'paused':'playing')+' · step '+(sequenceLayer.step+1);
   if(movementLayers.length)$('playbackStatus').textContent='Live · '+s.playbacks.length+' active playbacks. Open Live for controls.';
+  if(s.playbacks?.length)$('playbackStatus').textContent=playbackDescription(state)+' · '+s.playbacks.length+' active'+(s.playbacks.filter(l=>l.running).length&&s.playbacks.filter(l=>l.running).every(l=>l.paused)?' · paused':'');
   if (typeof refreshLiveFixtures==='function') refreshLiveFixtures();
   renderAyraMode();
   $('rgbwFixture').disabled=!online||studioBusy;
