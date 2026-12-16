@@ -3,7 +3,8 @@
 namespace studio {
 constexpr unsigned playbackCount=4;
 struct LiveLayer {
-  bool used=false,chase=false,movement=false,preview=false; Movement motion;uint32_t started=0,rendered=0;int pad=-1;unsigned target=0;uint32_t instance=0;
+  bool used=false,chase=false,movement=false,preview=false,color=false; Movement motion;uint32_t started=0,rendered=0;int pad=-1;unsigned target=0;uint32_t instance=0;
+  std::array<uint8_t,4> rgbw{};
   ChannelMask mask;Player player;
 };
 class LayerMixer {
@@ -31,7 +32,7 @@ class LayerMixer {
     }
   }
   dmx::Frame composed(const Library& lib) const {
-    auto frame=base;for(const auto& l:layers)if(l.used) {const auto& values=(l.chase||l.movement)?l.player.frame:lib.scenes[l.target].values;for(unsigned c=1;c<=512;++c)if(l.mask[c])frame[c]=values[c];}frame[0]=0;return frame;
+    auto frame=base;for(const auto& l:layers)if(l.used) {const auto& values=(l.chase||l.movement||l.color)?l.player.frame:lib.scenes[l.target].values;for(unsigned c=1;c<=512;++c)if(l.mask[c])frame[c]=values[c];}frame[0]=0;return frame;
   }
   void publish(const Library& lib,control::Engine& e,uint32_t now) {
     const auto frame=composed(lib);
@@ -45,8 +46,9 @@ class LayerMixer {
       const auto actual=e.sourceOutput(now);base=actual;
       for(auto& l:layers)if(l.used) {
         if(l.movement||l.chase){l.used=false;continue;}
-        if(!lib.scenes[l.target].used||l.mask!=lib.scenes[l.target].mask){l.used=false;continue;}
-        for(unsigned c=1;c<=512;++c)if(l.mask[c]&&actual[c]!=lib.scenes[l.target].values[c]){l.used=false;break;}
+        if(!l.color&&(!lib.scenes[l.target].used||l.mask!=lib.scenes[l.target].mask)){l.used=false;continue;}
+        const auto& values=l.color?l.player.frame:lib.scenes[l.target].values;
+        for(unsigned c=1;c<=512;++c)if(l.mask[c]&&actual[c]!=values[c]){l.used=false;break;}
       }
     } else {
       for(auto& l:layers)if(l.used) {
@@ -81,7 +83,7 @@ class LayerMixer {
       if(!sceneValid(lib,from))return false;
     }
     base=origin;replaceOverlaps(lib,mask);
-    auto& l=layers[slot];l.used=false;l.player.stop();l.mask=mask;l.movement=false;l.preview=false;l.chase=chase;l.target=target;l.pad=pad;l.instance=++generation;
+    auto& l=layers[slot];l.used=false;l.player.stop();l.mask=mask;l.movement=false;l.preview=false;l.color=false;l.chase=chase;l.target=target;l.pad=pad;l.instance=++generation;
     if(chase&&!l.player.start(lib,target,origin,now))return false;
     l.player.speed=100;l.used=true;publish(lib,e,now);return true;
   }
@@ -105,9 +107,19 @@ class LayerMixer {
     for(unsigned i=0;i<playbackCount;++i)if(!layers[i].used||(layers[i].mask&mask).any()){slot=int(i);break;}
     if(slot<0)return false;
     const auto origin=e.sourceOutput(now);base=origin;replaceOverlaps(lib,mask);
-    auto& l=layers[slot];l.used=false;l.chase=false;l.movement=true;l.preview=preview;l.motion=m;l.mask=mask;l.target=target;l.pad=pad;l.instance=++generation;l.started=l.rendered=now;
+    auto& l=layers[slot];l.used=false;l.chase=false;l.color=false;l.movement=true;l.preview=preview;l.motion=m;l.mask=mask;l.target=target;l.pad=pad;l.instance=++generation;l.started=l.rendered=now;
     l.player.stop();l.player.running=true;l.player.speed=100;l.player.last=now;l.player.origin=l.player.frame=origin;
     renderMovement(lib,l);l.used=true;publish(lib,e,now);return true;
+  }
+  bool launchColor(const Library& lib,control::Engine& e,const Scene& scene,const std::array<uint8_t,4>& rgbw,bool locked,uint32_t now) {
+    if(locked||(e.mode!=control::Mode::Manual&&e.mode!=control::Mode::Playback)||!sceneValid(lib,scene)||scene.mask.none())return false;
+    update(lib,e,now);int slot=-1;ChannelMask released=scene.mask;
+    for(unsigned i=0;i<playbackCount;++i)if(layers[i].used&&layers[i].color){slot=int(i);released|=layers[i].mask;}
+    if(slot<0)for(unsigned i=0;i<playbackCount;++i)if(!layers[i].used||(layers[i].mask&scene.mask).any()){slot=int(i);break;}
+    if(slot<0)return false;
+    base=e.sourceOutput(now);replaceOverlaps(lib,released);
+    auto& l=layers[slot];l.used=false;l.player.stop();l.chase=l.movement=l.preview=false;l.color=true;l.mask=scene.mask;l.player.frame=scene.values;l.rgbw=rgbw;l.target=0;l.pad=-1;l.instance=++generation;l.used=true;
+    publish(lib,e,now);return true;
   }
   bool launchPad(const Library& lib,control::Engine& e,unsigned pad,bool restart,bool locked,uint32_t now) {
     if(pad>=padCount||!padReady(lib,lib.pads[pad]))return false;

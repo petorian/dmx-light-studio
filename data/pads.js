@@ -75,7 +75,7 @@ function activePadLayers(){
   return [{slot:0,instance:0,pad:st.activePad,kind:state.mode==='show'?'chase':'scene',target:state.mode==='show'?st.show:studioData?.pads?.[st.activePad]?.target,channels:512,running:st.running,paused:st.paused,finished:st.finished,step:st.step,speed:st.speed}];
 }
 function layerActivity(l){return l.kind==='scene'?'APPLIED':l.finished?'HOLDING':l.paused?'PAUSED':'PLAYING';}
-function layerName(l){return l.pad>=0?padTitle(studioData?.pads?.[l.pad]):(l.kind==='scene'?studioData?.scenes[l.target]?.name:l.kind==='movement'?studioData?.movements?.[l.target]?.name:l.kind==='sequence'?studioData?.sequences?.[l.target]?.name:studioData?.shows[l.target]?.name)||'Playback';}
+function layerName(l){return l.kind==='color'?'Colors':l.pad>=0?padTitle(studioData?.pads?.[l.pad]):(l.kind==='scene'?studioData?.scenes[l.target]?.name:l.kind==='movement'?studioData?.movements?.[l.target]?.name:l.kind==='sequence'?studioData?.sequences?.[l.target]?.name:studioData?.shows[l.target]?.name)||'Playback';}
 $('padPause').onclick=()=>{const running=activePadLayers().filter(l=>l.kind!=='scene'&&l.running);void studioCommand({action:running.every(l=>l.paused)?'resume':'pause'},false);};
 $('padRestart').onclick=()=>Array.isArray(state?.studio?.playbacks)?studioCommand({action:'restartAll'},false):triggerPad(state.studio.activePad,true);
 $('padStop').onclick=()=>studioCommand({action:'stopOutput'},false);

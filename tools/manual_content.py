@@ -1,6 +1,6 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.26.1'
-EDITION = '13 december 2026'
+VERSION = '0.27.0'
+EDITION = '16 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
   [['p',
@@ -205,6 +205,8 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
      'profielen blijven leesbaar zolang ze in gebruik zijn; Create copy maakt ze bewerkbaar.',
      'Importeer eventueel een profiel-JSON of QLC+ .qxf-bestand. Kies bij QLC+ exact de '
      'kanaalmodus en gebruik Review selected mode. Dit vult eerst alleen de editor.',
+     'Manufacturer is het merk, Model de modelnaam en Mode name de DMX-kanaalmodus, bijvoorbeeld '
+     '4CH of 26CH. Deze velden blijven behouden wanneer je kanaalfuncties wijzigt. '
      'Controleer kanaalvolgorde, functies, defaults en waardebereiken met de apparaathandleiding. '
      'Position bevat eindpunten en eventueel een fine-kanaal; RGB/W-groepen houden verschillende '
      'kleursecties gescheiden.',
@@ -1061,3 +1063,27 @@ SHOTS.extend([(3,'editor-save','Bijwerken en de library bewaren','Save library s
 
 # Keep the information-button explanation beside the common header.
 CHAPTERS[2][1].insert(3,CHAPTERS[2][1].pop(13))
+
+# Shared fixture selection and the one transient Live color layer.
+CHAPTERS[4][1].extend([
+ ['h','Meerdere fixtures tegelijk een kleur geven'],
+ ['p','Colors is dezelfde kleurbediening in Operate en Live. Je hoeft geen fixtures één voor één langs te gaan. Alle volledige RGB/RGBW-groepen van de gekozen fixtures doen mee. Een profiel moet gecontroleerd zijn; fixtures met alleen een kleurenwiel, vaste kleurmacro of onvolledige RGB-groep vallen buiten deze bediening. Color groups blijven de kleursecties binnen een profiel, geen groepen van meerdere lampen.'],
+ ['steps',[
+  'Open Colors. Tik op een kleurpreset om de kleur direct naar alle geschikte kleurfixtures te sturen.',
+  'Open Fixtures, custom color & scene om de selectie te wijzigen. Kies All color fixtures of Selected fixtures en vink de gewenste lampen aan. Dit verandert nog geen output.',
+  'Voor een eigen kleur kies je Custom RGB en eventueel White, van 0 tot 255. Apply color stuurt die waarden samen. Heeft een RGB-groep geen witkanaal, dan wordt White bij rood, groen en blauw opgeteld, tot maximaal 255.',
+  'Dimmers blijven standaard ongewijzigd. Vink Include fixture dimmers aan om ze op het zichtbare percentage te zetten. Shutters, strobes en lichtmacro’s worden niet aangepast; controleer die in Operate wanneer een lamp donker blijft.',
+  'Open Save as scene, geef een naam en kies Create color scene. Dit maakt een nieuwe scene in een leeg slot met alleen de gekozen kleurkanalen en eventuele dimmers. De voorbereide kleur hoeft hiervoor niet eerst naar de lampen gestuurd te zijn. Kies Save library via Program om hem na een herstart te behouden. Open scene toont de opgenomen kanalen en waarden; Assign to pad koppelt hem aan een pad.']],
+ ['figure','global-colors'],
+ ['note','Colors gebruikt één van de vier playbackplaatsen. Een nieuwe kleur vervangt de vorige Colors-laag en ieder overlappend pad of chase volledig. Onafhankelijke bewegingen en strobes lopen door. Turn color off zet de kanalen van de kleurlaag op nul; een vervangen cue wordt niet hersteld. Een kleurfixture met een gesloten dimmer of shutter kan donker blijven.'],
+ ['p','De actieve kleur wordt door de controller bevestigd met Active en het kleurvakje in de Colors-balk. Blackout blijft onafhankelijk. Colors neemt Art-Net, een geplande show of een complete Show niet automatisch over. Zet Colors uit voordat je de fixturepatch of profielen wijzigt. De fixtureselectie en voorbereide kleur gelden alleen in deze browsertab; een opgeslagen scene hoort bij de library.']
+])
+CHAPTERS[9][1].extend([
+ ['h','Kleur kiezen naast de pads'],
+ ['p','De Colors-balk staat boven de pads en is standaard ingeklapt. Open hem voor de kleurpresets; Fixtures, custom color & scene bevat de minder vaak gebruikte instellingen. De padgrootte en kolommen blijven gelijk. Je kunt bijvoorbeeld een Movement-pad laten lopen en via Colors alle gekozen lampen blauw maken. Een overlappend kleurenpad wordt vervangen; het aparte Movement-pad blijft actief. Kleuren wisselen en Turn color off werken op de Colors-laag, onafhankelijk van niet-overlappende pads.'],
+ ['figure','global-colors-live']
+])
+SHOTS.extend([
+ (5,'global-colors','Kleur en fixtureselectie','Selecteer alle kleurfixtures of vink lampen aan. Include fixture dimmers neemt hun dimmers expliciet mee; Create color scene bewaart de voorbereide kleur in een nieuw sceneslot.'),
+ (10,'global-colors-live','Colors naast de Live-pads','De snelle presets staan direct onder Colors. Een afzonderlijke beweging kan blijven lopen terwijl je de kleur verandert. Klap de balk in voor maximale ruimte voor de pads.')
+])

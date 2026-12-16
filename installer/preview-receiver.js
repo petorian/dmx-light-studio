@@ -31,6 +31,7 @@ window.fetch=async(input,options={})=>{
   if(api==='/api/wifi/networks')return demoResponse({phase:'ready',networks:[{ssid:'Example WiFi',rssi:-42,security:'WPA2',supported:true},{ssid:'Guest network',rssi:-57,security:'WPA2',supported:true}]});
   if(api==='/api/studio'&&options.method==='POST'){
     const c=demoBody(options),s=mockState.studio;
+    if(c.action==='liveColor'||c.action==='saveColorScene')return mockColorRequest(c);
     if(c.action==='launchPad'){
       const p=mockCatalog.pads[c.index];if(!p||!p.kind)return demoResponse({message:'Assign this pad first.'},409);
       const mask=p.kind===1?mockCatalog.scenes[p.target]?.maskHex:p.kind===2?mockCatalog.shows[p.target]?.maskHex:p.kind===3?demoMask(demoArms):demoMask([...demoColors,...demoArms]);
@@ -41,7 +42,7 @@ window.fetch=async(input,options={})=>{
       const scene=p.kind===1?mockCatalog.scenes[p.target]:p.kind===2?mockCatalog.scenes[mockCatalog.shows[p.target]?.steps[0]?.scene]:null;if(scene){for(let ch=0;ch<512;ch++)if(parseInt(scene.maskHex.slice((ch>>3)*2,(ch>>3)*2+2),16)&(1<<(ch%8)))mockState.web[ch]=scene.values[ch];}
       mockState.output=mockState.blackout?Array(512).fill(0):[...mockState.web];s.activePad=c.index;s.running=s.playbacks.some(l=>l.running);mockState.mode=s.running?'show':'manual';return demoResponse({ok:true});
     }
-    if(['stopLayer','stopOutput'].includes(c.action)){s.playbacks=c.action==='stopLayer'?s.playbacks.filter(p=>p.slot!==Number(c.slot)):[];s.activePad=s.playbacks[0]?.pad??-1;s.running=s.playbacks.some(p=>p.running);mockState.mode=s.running?'show':'manual';if(!s.playbacks.length){mockState.web.fill(0);mockState.output.fill(0);}return demoResponse({ok:true});}
+    if(['stopLayer','stopOutput'].includes(c.action)){const removed=c.action==='stopLayer'?s.playbacks.filter(p=>p.slot===Number(c.slot)):s.playbacks;for(const layer of removed)if(layer.kind!=='movement'&&layer.demoMask)for(let ch=0;ch<512;ch++)if(parseInt(layer.demoMask.slice((ch>>3)*2,(ch>>3)*2+2),16)&(1<<(ch%8)))mockState.web[ch]=0;s.playbacks=c.action==='stopLayer'?s.playbacks.filter(p=>p.slot!==Number(c.slot)):[];s.activePad=s.playbacks[0]?.pad??-1;s.running=s.playbacks.some(p=>p.running);mockState.mode=s.running?'show':'manual';if(!s.playbacks.length){mockState.web.fill(0);}mockState.output=mockState.blackout?Array(512).fill(0):[...mockState.web];return demoResponse({ok:true});}
     if(c.action==='pauseAll'||c.action==='pause'){s.playbacks.forEach(p=>p.paused=true);return demoResponse({ok:true});}
     if(c.action==='restartAll'||c.action==='resume'){s.playbacks.forEach(p=>p.paused=false);return demoResponse({ok:true});}
     if(c.action==='scene'){const values=[...mockState.web],maskHex=c.maskHex||'ff'.repeat(64);mockCatalog.scenes[c.index]={name:c.name||'New scene',values,maskHex,channels:512};s.dirty=true;s.revision++;return demoResponse({ok:true});}

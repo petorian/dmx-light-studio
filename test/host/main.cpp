@@ -18,6 +18,7 @@
 #include "movement_tests.h"
 #include "render_tests.h"
 #include "blackout_tests.h"
+#include "color_scene_tests.h"
 #include "sequence_tests.h"
 #include "network_policy_tests.h"
 #include "wifi_scan_model.h"
@@ -352,6 +353,7 @@ void onboardingTests() {
 }
 }
 int main() {
+  colorSceneTests(checked);
   blackoutTests(checked);
   catalogTests(checked);
   wifiscan::Results networks;

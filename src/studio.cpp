@@ -6,6 +6,7 @@
 #include "generated_fixture_examples.h"
 #include "show_package.h"
 #include "live_pads.h"
+#include "color_scene.h"
 #include "control.h"
 #include "scheduler.h"
 #include "realtime.h"
@@ -125,7 +126,7 @@ void prepare(render::Plan& plan) {
   if(sequence.active){plan.base.fill(0);plan.sequenceLibrary=&store;plan.sequence=sequence;plan.sequenceFades=sequenceFades;return;}
   if(mixer.active()&&e.mode==control::Mode::Playback){plan.base=mixer.base;
     for(const auto& l:mixer.layers)if(l.used){
-      if(!l.chase&&!l.movement){for(unsigned c=1;c<=512;++c)if(l.mask[c])plan.base[c]=store.scenes[l.target].values[c];continue;}
+      if(!l.chase&&!l.movement){const auto& values=l.color?l.player.frame:store.scenes[l.target].values;for(unsigned c=1;c<=512;++c)if(l.mask[c])plan.base[c]=values[c];continue;}
       auto& out=plan.layers[plan.count++];
       if(l.chase){render::chase(out,store,l.player);continue;}
       out.movement=true;out.motion=l.motion;out.mask=l.mask;out.elapsed=l.player.elapsed;out.stamp=l.player.last;out.speed=l.player.speed;out.paused=l.player.paused;
@@ -154,7 +155,7 @@ std::string status() {
   o["activePad"]=activePad;o["revision"]=revision;o["dirty"]=dirty;o["selected"]=selected;o["profile"]=store.fixtures[selected].profile;
   o["show"]=show->show;o["running"]=show->running;o["paused"]=show->paused;o["finished"]=show->finished;o["step"]=show->step;o["loop"]=show->loop;o["speed"]=show->speed;
   auto layers=o.createNestedArray("playbacks");
-  for(unsigned i=0;i<playbackCount;++i) {const auto& l=mixer.layers[i];if(!l.used)continue;auto v=layers.createNestedObject();v["slot"]=i;v["instance"]=l.instance;v["pad"]=l.pad;v["kind"]=l.movement?"movement":l.chase?"chase":"scene";v["preview"]=l.preview;if(l.movement){v["cycle"]=l.motion.cycle;v["pattern"]=l.motion.pattern;}v["target"]=l.target;v["channels"]=l.mask.count();v["running"]=(l.chase||l.movement)&&l.player.running;v["paused"]=(l.chase||l.movement)&&l.player.paused;v["finished"]=l.chase&&l.player.finished;v["step"]=l.player.step;v["speed"]=l.player.speed;}
+  for(unsigned i=0;i<playbackCount;++i) {const auto& l=mixer.layers[i];if(!l.used)continue;auto v=layers.createNestedObject();v["slot"]=i;v["instance"]=l.instance;v["pad"]=l.pad;v["kind"]=l.color?"color":l.movement?"movement":l.chase?"chase":"scene";if(l.color){auto values=v.createNestedArray("rgbw");for(auto value:l.rgbw)values.add(value);}v["preview"]=l.preview;if(l.movement){v["cycle"]=l.motion.cycle;v["pattern"]=l.motion.pattern;}v["target"]=l.target;v["channels"]=l.mask.count();v["running"]=(l.chase||l.movement)&&l.player.running;v["paused"]=(l.chase||l.movement)&&l.player.paused;v["finished"]=l.chase&&l.player.finished;v["step"]=l.player.step;v["speed"]=l.player.speed;}
   if(sequence.active){layers.clear();auto v=layers.createNestedObject();v["slot"]=0;v["instance"]=sequence.instance;v["pad"]=sequence.pad;v["kind"]="sequence";v["target"]=sequence.index;v["channels"]=512;v["running"]=true;v["paused"]=sequence.paused;v["speed"]=100;uint64_t t=sequence.time(millis());unsigned cue=0;for(;cue<store.sequences[sequence.index].count;++cue){auto d=uint64_t(store.sequences[sequence.index].cues[cue].seconds)*1000;if(t<d)break;t-=d;}v["step"]=cue;const uint64_t length=uint64_t(sequenceSeconds(store.sequences[sequence.index]))*1000,elapsed=sequence.time(millis());v["remainingMs"]=elapsed>=length?0:length-elapsed;o["activePad"]=sequence.pad;o["running"]=true;o["paused"]=sequence.paused;}
   std::string out;serializeJson(doc,out);return out;
 }
@@ -229,13 +230,13 @@ int command(const std::string& json,std::string& message) {
     if(scheduler::locked() || !mixer.matches(slot,instance)) {message="Playback changed; refresh its controls";return 409;}
     update(millis());
     if(a=="stopLayer")return mixer.stop(store,e,slot,instance,millis())?200:409;
-    if(a=="restartLayer") {const auto& l=mixer.layers[slot];if(l.movement){const auto m=l.motion;return mixer.launchMovement(store,e,m,l.target,l.pad,true,false,millis(),l.preview)?200:409;}const bool chase=l.chase;const unsigned target=l.target;const int pad=l.pad;return mixer.launch(store,e,chase,target,pad,true,false,millis())?200:409;}
+    if(a=="restartLayer") {const auto& l=mixer.layers[slot];if(l.color)return 200;if(l.movement){const auto m=l.motion;return mixer.launchMovement(store,e,m,l.target,l.pad,true,false,millis(),l.preview)?200:409;}const bool chase=l.chase;const unsigned target=l.target;const int pad=l.pad;return mixer.launch(store,e,chase,target,pad,true,false,millis())?200:409;}
     return mixer.pause(a=="pause",int(slot),instance)?200:409;
   }
   if(a=="restartAll") {
     if(scheduler::locked() || !mixer.active())return 409;
     struct Restart {bool used,chase,movement,preview;unsigned target;int pad;Movement motion;};std::array<Restart,playbackCount> old{};
-    for(unsigned i=0;i<playbackCount;++i){const auto& l=mixer.layers[i];old[i]={l.used,l.chase,l.movement,l.preview,l.target,l.pad,l.motion};}
+    for(unsigned i=0;i<playbackCount;++i){const auto& l=mixer.layers[i];old[i]={l.used&&!l.color,l.chase,l.movement,l.preview,l.target,l.pad,l.motion};}
     for(const auto& l:old)if(l.used&&!(l.movement?mixer.launchMovement(store,e,l.motion,l.target,l.pad,true,false,millis(),l.preview):mixer.launch(store,e,l.chase,l.target,l.pad,true,false,millis())))return 409;
     return 200;
   }
@@ -250,6 +251,20 @@ int command(const std::string& json,std::string& message) {
     if(!integer(root["index"],showCount-1,index))return 400;
     if(!mixer.launch(store,e,true,index,-1,false,scheduler::locked(),millis())) {message="Choose Manual and a chase whose steps include the same channels";return 409;}
     return 200;
+  }
+  if(a=="liveColor"||a=="saveColorScene") {
+    unsigned expected=0,selection=0,level=0;std::array<uint8_t,4> values{};
+    if(!integer(root["revision"],0xffffffffu,expected)||expected!=revision){message="Fixture patch changed; refresh and choose the fixtures again";return 409;}
+    if(scheduler::locked()||(e.mode!=control::Mode::Manual&&e.mode!=control::Mode::Playback)){message="Take manual control before using Colors";return 409;}
+    if(!integer(root["fixtures"],255,selection)||!root["dimmers"].is<bool>()||!integer(root["level"],255,level))return 400;
+    const auto rgbw=root["rgbw"].as<JsonArrayConst>();if(rgbw.size()!=4)return 400;
+    for(unsigned i=0;i<4;++i){unsigned v=0;if(!integer(rgbw[i],255,v))return 400;values[i]=uint8_t(v);}
+    Scene next;if(!colorScene(store,selection,values,root["dimmers"].as<bool>(),uint8_t(level),next)){message="Choose reviewed fixtures with RGB or RGBW color groups";return 400;}
+    if(a=="liveColor") {if(!mixer.launchColor(store,e,next,values,false,millis())){message="Four playbacks are already active. Stop one or choose overlapping color channels.";return 409;}return 200;}
+    if(!integer(root["index"],sceneCount-1,index)||store.scenes[index].used){message="Choose an empty scene slot";return 409;}
+    if(!label(root["name"],next.name))return 400;
+    if(!realtime::retire()){message="Light engine busy; retry saving the scene";return 503;}
+    store.scenes[index]=next;changed();message="Color scene added. Save library to keep it after restart.";return 200;
   }
   if (!idle()) { message="Stop playback or disarm the schedule before editing the library"; return 409; }
   if(!realtime::retire()){message="Light engine busy; retry the edit";return 503;}
@@ -285,6 +300,7 @@ int command(const std::string& json,std::string& message) {
   }
   if(a=="resetPresets") {store.presets=colors::defaults();changed();return 200;}
   if(a=="profile" || a=="deleteProfile") {
+    for(const auto& l:mixer.layers)if(l.used&&l.color){message="Turn Colors off before changing fixture profiles";return 409;}
     if(!integer(root["index"],fixtures::customCount-1,index)) return 400;
     fixtures::Profile next;
     if(a=="profile" && !fixtures::read(root["item"],next)) { message="Invalid profile. Use 1–32 channels, valid functions/ranges and at most 3500 JSON bytes. Fade is allowed only on intensity/color channels."; return 400; }
@@ -303,6 +319,7 @@ int command(const std::string& json,std::string& message) {
     ++e.revision; return 200;
   }
   if (a=="convertMode") {
+    for(const auto& l:mixer.layers)if(l.used&&l.color){message="Turn Colors off before changing fixture modes";return 409;}
     if (!integer(root["index"],fixtureCount-1,index) || !integer(root["profile"],2,n) || !store.fixtures[index].used || !rgbwProfile(n)) return 400;
     const auto old=store.fixtures[index];
     if (old.profile==n) return 200;
@@ -311,6 +328,7 @@ int command(const std::string& json,std::string& message) {
     convertFrame(e.manual,old.address,old.profile,n); e.setBlackout(true); syncPatch(); changed(); return 200;
   }
   if (a=="fixture" || a=="deleteFixture") {
+    for(const auto& l:mixer.layers)if(l.used&&l.color){message="Turn Colors off before changing the fixture patch";return 409;}
     if (!integer(root["index"],fixtureCount-1,index)) return 400;
     const auto old=store.fixtures[index]; Fixture next{};
     if(a!="deleteFixture") {
@@ -350,7 +368,7 @@ int command(const std::string& json,std::string& message) {
       const auto previous=scene;scene=next;
       for(const auto& show:store.shows)if(show.used&&!showValid(store,show)) {scene=previous;message="This scene is used by a chase. All steps must include the same channels; use a new scene slot or change the chase first.";return 409;}
       if(!sequencesValid(store)){scene=previousScene;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}
-      for(auto& l:mixer.layers)if(l.used&&!l.chase&&!l.movement&&l.target==index)l.used=false;
+      for(auto& l:mixer.layers)if(l.used&&!l.chase&&!l.movement&&!l.color&&l.target==index)l.used=false;
     }
     if(!sequencesValid(store)){scene=previousScene;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}
     changed(); return 200;

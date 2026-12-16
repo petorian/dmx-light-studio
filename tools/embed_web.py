@@ -13,6 +13,8 @@ for name, filename in (("sequencesjs", "sequences.js"), ("editoractionsjs", "edi
     content = (root / "data" / filename).read_text(encoding="utf-8")
     assert ')DMXASSET"' not in content
     parts.append(f'const char {name}[] PROGMEM = R"DMXASSET({content})DMXASSET";\n')
+content=(root/'data/global-colors.js').read_text(encoding='utf-8')
+parts.append(f'const char globalcolorsjs[] PROGMEM = R"DMXASSET({content})DMXASSET";\n')
 parts.append("}\n")
 # Compress at build time. The ESP only streams flash bytes; it performs no
 # compression and allocates no asset-sized buffers while serving a browser.

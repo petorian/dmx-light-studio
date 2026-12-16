@@ -192,6 +192,7 @@ void handle(Client& c,const portal::Request& r) {
     if (r.path=="/app.js") { serveText(c,webassets::js,"application/javascript; charset=utf-8"); return; }
     if (r.path=="/ux.js") { serveText(c,webassets::uxjs,"application/javascript; charset=utf-8"); return; }
     if(r.path=="/sequences.js"){serveText(c,webassets::sequencesjs,"application/javascript; charset=utf-8");return;}
+    if(r.path=="/global-colors.js"){serveText(c,webassets::globalcolorsjs,"application/javascript; charset=utf-8");return;}
     if (r.path=="/movement.js") { serveText(c,webassets::movementjs,"application/javascript; charset=utf-8"); return; }
     if (r.path=="/movement.css") { serveText(c,webassets::movementcss,"text/css; charset=utf-8"); return; }
     if (r.path=="/show-files.js") { serveText(c,webassets::showfiles,"application/javascript; charset=utf-8"); return; }
