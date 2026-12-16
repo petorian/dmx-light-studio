@@ -202,6 +202,7 @@ function renderGeneric(f,p) {
 }
 function renderUX() {
   if(!state)return;refreshLiveFixtures();const s=state,manual=s.mode==='manual',busy=!online||sourceBusy||studioBusy||scheduleBusy;
+  if(typeof renderGlobalColors==='function')renderGlobalColors();
   $('sourceContext').hidden=online&&(manual||workspace==='live'&&s.mode==='show')&&!s.failed;
   $('diagnostics').hidden=(workspace!=='setup'||setupPage!=='system')&&!s.failed;
   $('controlSource').disabled=busy;for(const option of $('controlSource').options){if(['auto','show','scheduled'].includes(option.value))option.hidden=option.value!==s.mode;}if(document.activeElement!==$('controlSource')||!sourceBusy)$('controlSource').value=s.mode;

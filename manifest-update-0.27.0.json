@@ -1,0 +1,18 @@
+{
+  "name": "DMX Light Studio",
+  "version": "0.27.0",
+  "new_install_improv_wait_time": 0,
+  "funding_url": "https://ko-fi.com/petorian",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "firmware/0.27.0/application-3bebaaa96da3d009.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}
