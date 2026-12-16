@@ -18,7 +18,7 @@ The [PolyForm Noncommercial license](LICENSE) is source-available, not an OSI op
 [Community discussions](https://github.com/petorian/dmx-light-studio/discussions) ·
 [Releases](https://github.com/petorian/dmx-light-studio/releases)
 
-**0.27.1 — pre-1.0 preview.** The app is usable, but setup, recovery and release
+**0.28.0 — pre-1.0 preview.** The app is usable, but setup, recovery and release
 installation still need broader hardware testing before a 1.0 stability promise.
 
 ![Deep-blue DMX Light Studio app with its beam logo, centered toggle pads and separate color and movement playbacks](installer/assets/app-overview.jpg)
@@ -79,9 +79,13 @@ widths without JavaScript errors. Static web assets are compressed at build time
 Wi-Fi transfer size; manifests and firmware URLs are fingerprinted to prevent stale updates.
 The 0.26.0 test was a reinstall of the same version, not a cross-version web upgrade.
 
+Version 0.28.0 adds direct scene capture from Control, explicit dimmer recovery,
+free fixture/address suggestions, a Show timeline, and clearer playback and
+schedule states. The browser demo marks its simulated network and storage.
+
 Version 0.27.1 puts Colors behind a small Live button, with a color chip and a
-panel that opens over the pads. Operate retains expandable color controls.
-Version 0.27.0 introduced shared Colors controls in Live and Operate. Apply one color to
+panel that opens over the pads. Control retains expandable color controls.
+Version 0.27.0 introduced shared Colors controls in Live and Control. Apply one color to
 all reviewed RGB/RGBW fixtures or a selection, optionally include their dimmers,
 and create a color-only scene in an empty slot. Colors shares the four playback
 slots and replaces overlapping cues; independent movements continue.
@@ -117,13 +121,13 @@ updates depend on available spare time; there is no support SLA.
 
 ## Manuals
 
-The two guides cover the same chapters and procedures, with 41 current screenshots
+The two guides cover the same chapters and procedures, with 45 current screenshots
 of the Stage interface, including phone layout, output feedback and saving the library:
 
 | Language | PDF | Standalone offline HTML |
 | --- | --- | --- |
-| Nederlands | [Handleiding](output/pdf/DMX-Light-Studio-Handleiding-NL-v0.27.1.pdf) | [HTML](output/html/DMX-Light-Studio-Handleiding-NL-v0.27.1.html) |
-| English | [User guide](output/pdf/DMX-Light-Studio-User-Guide-EN-v0.27.1.pdf) | [HTML](output/html/DMX-Light-Studio-User-Guide-EN-v0.27.1.html) |
+| Nederlands | [Handleiding](output/pdf/DMX-Light-Studio-Handleiding-NL-v0.28.0.pdf) | [HTML](output/html/DMX-Light-Studio-Handleiding-NL-v0.28.0.html) |
+| English | [User guide](output/pdf/DMX-Light-Studio-User-Guide-EN-v0.28.0.pdf) | [HTML](output/html/DMX-Light-Studio-User-Guide-EN-v0.28.0.html) |
 
 ## Development and checks
 

@@ -35,9 +35,11 @@ def build_preview(root, out):
     for channel in profile['channels'][3:9]:
         channel['function']='generic';channel['position']={'min':0,'max':255}
     (demo/'example-receiver.js').write_text(
-        'const demoAssetFetch=window.fetch.bind(window);\n'+fixture['mock']+'\nconst demoMovementProfile='+json.dumps(profile)+';\n'+
+        'const demoAssetFetch=window.fetch.bind(window);\n'+fixture['mock'].replace('window.confirm=()=>true;','')+'\nconst demoMovementProfile='+json.dumps(profile)+';\n'+
+        (root/'installer/demo-engine.js').read_text(encoding='utf-8')+'\n'+
         (root/'installer/preview-receiver.js').read_text(encoding='utf-8'),encoding='utf-8')
     markup=(root/'data/index.html').read_text(encoding='utf-8')
+    markup=markup.replace('Runs on the controller · No cloud','Runs in this tab · No hardware')
     markup=re.sub(r'(src|href)="/([^"#]+\.(?:css|js))"',r'\1="\2"',markup)
     markup=markup.replace('<head>','<head><meta name="robots" content="noindex,follow"><script src="example-receiver.js"></script>')
     markup=markup.replace('<title>DMX Light Studio</title>','<title>App preview — DMX Light Studio</title>')

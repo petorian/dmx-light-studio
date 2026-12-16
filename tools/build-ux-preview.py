@@ -21,7 +21,7 @@ mock='var mockState='+json.dumps(state)+';var mockCatalog='+json.dumps(catalog)+
 mock+='''
 var mockCommands=[];
 window.confirm=()=>true;
-window.WebSocket=class {static OPEN=1;constructor(){this.readyState=1;queueMicrotask(()=>this.onopen?.());this.timer=setInterval(()=>this.onmessage?.({data:JSON.stringify(mockState)}),1000);}close(){this.readyState=3;clearInterval(this.timer);}};
+window.WebSocket=class {static OPEN=1;constructor(){this.readyState=1;queueMicrotask(()=>this.onopen?.());this.timer=setInterval(()=>{window.demoTick?.();this.onmessage?.({data:JSON.stringify(mockState)});},1000);}close(){this.readyState=3;clearInterval(this.timer);}};
 window.fetch=async(path,options={})=>{
   await new Promise(r=>setTimeout(r,10));
   let value;

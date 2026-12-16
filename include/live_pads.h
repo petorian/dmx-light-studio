@@ -9,7 +9,7 @@ struct LiveLayer {
 };
 class LayerMixer {
  public:
-  std::array<LiveLayer,playbackCount> layers{};dmx::Frame base{};uint32_t generation=0;
+  std::array<LiveLayer,playbackCount> layers{};dmx::Frame base{};uint32_t generation=0,replacedAt=0;uint16_t replacedPads=0;
   bool clearAssignments(Library& lib,bool locked){
     if(locked||active())return false;
     lib.pads={};return true;
@@ -17,8 +17,9 @@ class LayerMixer {
   bool active() const { for(const auto& l:layers)if(l.used)return true;return false; }
   bool moving() const { for(const auto& l:layers)if(l.used&&(l.chase||l.movement))return true;return false; }
   int findPad(int pad) const { if(pad<0)return -1;for(unsigned i=0;i<playbackCount;++i)if(layers[i].used&&layers[i].pad==pad)return int(i);return -1; }
-  void clear(){for(auto& l:layers){l.used=false;l.player.stop();}base.fill(0);}
-  void replaceOverlaps(const Library& lib,const ChannelMask& incoming) {
+  void clear(){for(auto& l:layers){l.used=false;l.player.stop();}base.fill(0);replacedPads=0;}
+  uint16_t recentReplacements(uint32_t now)const{return uint32_t(now-replacedAt)<5000?replacedPads:0;}
+  void replaceOverlaps(const Library& lib,const ChannelMask& incoming,uint32_t now,int incomingPad=-1) {
     // Release every channel owned by an evicted playback. Preserve actual
     // positions (including fine bytes), but stop its remaining light/effects.
     auto released=blackoutPolicy(lib);released.keep.reset();
@@ -26,7 +27,9 @@ class LayerMixer {
       const auto channel=fixtures::channel(f.profile,off,lib.profiles);
       if(channel.position){released.keep.set(f.address+off);if(channel.fine)released.keep.set(f.address+channel.fine-1);}
     }
+    replacedPads=0;replacedAt=now;
     for(auto& l:layers)if(l.used&&(l.mask&incoming).any()){
+      if(l.pad>=0&&l.pad<int(padCount)&&l.pad!=incomingPad)replacedPads|=uint16_t(1u<<l.pad);
       for(unsigned c=1;c<=512;++c)if(l.mask[c]&&!released.keep[c])base[c]=released.values[c];
       l.used=false;l.player.stop();
     }
@@ -82,7 +85,7 @@ class LayerMixer {
       for(unsigned c=1;c<=512;++c)if(mask[c])from.values[c]=origin[c];
       if(!sceneValid(lib,from))return false;
     }
-    base=origin;replaceOverlaps(lib,mask);
+    base=origin;replaceOverlaps(lib,mask,now,pad);
     auto& l=layers[slot];l.used=false;l.player.stop();l.mask=mask;l.movement=false;l.preview=false;l.color=false;l.chase=chase;l.target=target;l.pad=pad;l.instance=++generation;
     if(chase&&!l.player.start(lib,target,origin,now))return false;
     l.player.speed=100;l.used=true;publish(lib,e,now);return true;
@@ -106,7 +109,7 @@ class LayerMixer {
     const auto mask=movementMask(lib,m);int slot=-1;
     for(unsigned i=0;i<playbackCount;++i)if(!layers[i].used||(layers[i].mask&mask).any()){slot=int(i);break;}
     if(slot<0)return false;
-    const auto origin=e.sourceOutput(now);base=origin;replaceOverlaps(lib,mask);
+    const auto origin=e.sourceOutput(now);base=origin;replaceOverlaps(lib,mask,now,pad);
     auto& l=layers[slot];l.used=false;l.chase=false;l.color=false;l.movement=true;l.preview=preview;l.motion=m;l.mask=mask;l.target=target;l.pad=pad;l.instance=++generation;l.started=l.rendered=now;
     l.player.stop();l.player.running=true;l.player.speed=100;l.player.last=now;l.player.origin=l.player.frame=origin;
     renderMovement(lib,l);l.used=true;publish(lib,e,now);return true;
@@ -117,7 +120,7 @@ class LayerMixer {
     for(unsigned i=0;i<playbackCount;++i)if(layers[i].used&&layers[i].color){slot=int(i);released|=layers[i].mask;}
     if(slot<0)for(unsigned i=0;i<playbackCount;++i)if(!layers[i].used||(layers[i].mask&scene.mask).any()){slot=int(i);break;}
     if(slot<0)return false;
-    base=e.sourceOutput(now);replaceOverlaps(lib,released);
+    base=e.sourceOutput(now);replaceOverlaps(lib,released,now);
     auto& l=layers[slot];l.used=false;l.player.stop();l.chase=l.movement=l.preview=false;l.color=true;l.mask=scene.mask;l.player.frame=scene.values;l.rgbw=rgbw;l.target=0;l.pad=-1;l.instance=++generation;l.used=true;
     publish(lib,e,now);return true;
   }

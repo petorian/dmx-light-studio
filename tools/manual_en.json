@@ -76,8 +76,8 @@
     "en": "Color preset"
   },
   "chapter.1.block.1.1.7.1": {
-    "source": "Een snelle kleurkeuze voor de gekozen fixturegroep in Operate. Dit is geen scene of tijdlijn.",
-    "en": "A quick color choice for the selected fixture group in Operate. This is not a scene or timeline."
+    "source": "Een snelle kleurkeuze voor de gekozen fixturegroep in Control. Dit is geen scene of tijdlijn.",
+    "en": "A quick color choice for the selected fixture group in Control. This is not a scene or timeline."
   },
   "chapter.1.block.2": {
     "source": "Hoe de onderdelen samenwerken",
@@ -216,8 +216,8 @@
     "en": "During use: start and stop pads or a complete Show, pause playback or stop all output."
   },
   "chapter.3.block.0.1.1.0": {
-    "source": "Operate",
-    "en": "Operate"
+    "source": "Control",
+    "en": "Control"
   },
   "chapter.3.block.0.1.1.1": {
     "source": "Kies een fixture en stel haar kleuren en kanalen handmatig in.",
@@ -240,8 +240,8 @@
     "en": "Manage fixtures/profiles, Network, System and Backup."
   },
   "chapter.3.block.2": {
-    "source": "De bovenbalk blijft zichtbaar en heeft in Live, Operate, Program en Setup dezelfde compacte afmetingen. De geselecteerde tab en het geselecteerde submenu hebben een lichtgroene onderstreping. Program en Setup gebruiken dezelfde menustijl; alleen de inhoud eronder wisselt. Een andere tab openen verandert de outputbron niet en stopt geen lopende Show.",
-    "en": "The top bar stays visible and has the same compact dimensions in Live, Operate, Program and Setup. The selected tab and submenu have a light-green underline. Program and Setup use the same menu style; only the content below changes. Opening another tab does not change the output source or stop a running Show."
+    "source": "De bovenbalk blijft zichtbaar en heeft in Live, Control, Program en Setup dezelfde compacte afmetingen. De geselecteerde tab en het geselecteerde submenu hebben een lichtgroene onderstreping. Program en Setup gebruiken dezelfde menustijl; alleen de inhoud eronder wisselt. Een andere tab openen verandert de outputbron niet en stopt geen lopende Show.",
+    "en": "The top bar stays visible and has the same compact dimensions in Live, Control, Program and Setup. The selected tab and submenu have a light-green underline. Program and Setup use the same menu style; only the content below changes. Opening another tab does not change the output source or stop a running Show."
   },
   "chapter.3.block.4": {
     "source": "Control source: wie stuurt de lampen aan?",
@@ -336,20 +336,20 @@
     "en": "Adding a fixture"
   },
   "chapter.4.block.2.0": {
-    "source": "Open Setup → Fixtures → Fixture patch. Kies een vrij Fixture slot en geef de lamp een herkenbare naam.",
-    "en": "Open Setup → Fixtures → Fixture patch. Choose an empty Fixture slot and give the light a recognizable name."
+    "source": "Open Setup → Fixtures → Fixture patch en kies Add fixture. De app kiest een vrije plek. Geef de lamp een herkenbare naam.",
+    "en": "Open Setup → Fixtures → Fixture patch and choose Add fixture. The app chooses a free place. Give the lamp a recognizable name."
   },
   "chapter.4.block.2.1": {
     "source": "Kies het profiel én de kanaalmodus die op de fysieke lamp zijn ingesteld. Een 4CH-profiel past niet bij dezelfde lamp in 7CH.",
     "en": "Choose the profile and channel mode set on the physical light. A 4CH profile does not match the same light running in 7CH."
   },
   "chapter.4.block.2.2": {
-    "source": "Vul Start address in. Controleer of het volledige kanaalbereik vrij is.",
-    "en": "Enter Start address. Check that the entire channel range is free."
+    "source": "Controleer het voorgestelde Start address of vul zelf een adres in. Bij overlap toont de app de betrokken fixture en biedt Use next free address een vrije reeks aan.",
+    "en": "Check the suggested Start address or enter your own. If ranges overlap, the app identifies the fixture and Use next free address offers a free range."
   },
   "chapter.4.block.2.3": {
-    "source": "Kies Update fixture en daarna Save library. Patchwijzigingen schakelen blackout in; controleer de opstelling voordat je die weer vrijgeeft.",
-    "en": "Choose Update fixture, then Save library. Patch changes enable blackout; check the rig before releasing it."
+    "source": "Kies Add fixture voor een nieuwe lamp of Update fixture voor een bestaande lamp, daarna Save library. Patchwijzigingen schakelen blackout in; controleer de opstelling voordat je die weer vrijgeeft.",
+    "en": "Choose Add fixture for a new lamp or Update fixture for an existing lamp, then Save library. Patch changes enable blackout; check the setup before releasing it."
   },
   "chapter.4.block.4.0.0": {
     "source": "Voorbeeld",
@@ -432,8 +432,8 @@
     "en": "Controlling colors and channels"
   },
   "chapter.5.block.0.0": {
-    "source": "Open Operate en kies Take manual control wanneer een andere bron actief is.",
-    "en": "Open Operate and choose Take manual control if another source is active."
+    "source": "Open Control en kies Take manual control wanneer een andere bron actief is.",
+    "en": "Open Control and choose Take manual control if another source is active."
   },
   "chapter.5.block.0.1": {
     "source": "Kies de fixture die je wilt controleren. Zet de fysieke lamp in dezelfde DMX-modus als het gekozen profiel.",
@@ -476,8 +476,8 @@
     "en": "Enter a name and RGBW values, or copy the current color with Use current faders."
   },
   "chapter.5.block.11.2": {
-    "source": "Kies Update preset en Save library. De presetknop in Operate gebruikt daarna deze naam en kleur.",
-    "en": "Choose Update preset and Save library. The preset button in Operate then uses that name and color."
+    "source": "Kies Update preset en Save library. De presetknop in Control gebruikt daarna deze naam en kleur.",
+    "en": "Choose Update preset and Save library. The preset button in Control then uses that name and color."
   },
   "chapter.5.block.14": {
     "source": "Een preset is een snelle handmatige kleurkeuze voor de gekozen fixturegroep. Wil je die kleur als onderdeel van een chase of Show gebruiken, neem hem dan op in een scene.",
@@ -500,100 +500,36 @@
     "en": "A scene stores values for the channels you tick. The selection matters as much as the value: a recorded zero also controls that channel. Unselected channels remain untouched when you play an individual scene."
   },
   "chapter.6.block.1": {
-    "source": "Een vaste scene opnemen",
-    "en": "Recording a fixed scene"
+    "source": "Een scene direct opnemen vanuit Control",
+    "en": "Record a scene directly from Control"
   },
   "chapter.6.block.2.0": {
-    "source": "Stel de gewenste waarden in Operate in. Gebruik Manual en geef blackout vrij voordat je de scene opneemt.",
-    "en": "Set the desired values in Operate. Use Manual and release blackout before recording the scene."
+    "source": "Stel de lampen in via Control. Kies Manual en geef blackout vrij. Open Save as scene bij de fixture.",
+    "en": "Set the lamps in Control. Choose Manual and release blackout. Open Save as scene next to the fixture."
   },
   "chapter.6.block.2.1": {
-    "source": "Open Program → Scenes, kies een leeg Scene slot en voer een naam in.",
-    "en": "Open Program → Scenes, choose an empty Scene slot and enter a name."
+    "source": "Geef de scene een naam. Kies Selected fixture of All reviewed fixtures en vink aan wat je wilt opnemen. Standaard zijn kleur en intensiteit geselecteerd. Positiekanalen leggen een stand vast; een Movement of chase maakt beweging.",
+    "en": "Name the scene. Choose Selected fixture or All reviewed fixtures and check what you want to record. Color and intensity are selected by default. Position channels record a position; a Movement or chase creates motion."
   },
   "chapter.6.block.2.2": {
-    "source": "Kies bij Record channels welke kanalen bij deze scene horen. All channels maakt een complete scene; None maakt de selectie leeg. Een lege selectie kun je niet opnemen.",
-    "en": "Under Record channels, choose which channels belong to this scene. All channels creates a complete scene; None clears the selection. You cannot record an empty selection."
+    "source": "Vink eventueel Assign to next available Live pad aan. Create scene gebruikt de eerstvolgende vrije scene en wijst alleen een vrij pad toe. Bestaande scenes en pads blijven intact.",
+    "en": "Optionally check Assign to next available Live pad. Create scene uses the next free scene and assigns only a free pad. Existing scenes and pads remain intact."
   },
   "chapter.6.block.2.3": {
-    "source": "Kies Add scene. Bij een bestaand slot heet de knop Update scene en neemt die de huidige output opnieuw op voor de gekozen kanalen.",
-    "en": "Choose Add scene. For an existing slot, the button is called Update scene and records the current output again for the selected channels."
+    "source": "Kies Save library om de scene na een herstart te behouden. Met Open scene zie je de opgenomen kanalen en waarden in de geavanceerde editor.",
+    "en": "Choose Save library to keep the scene after restart. Open scene shows the recorded channels and values in the advanced editor."
   },
-  "chapter.6.block.2.4": {
-    "source": "Kies Save library om de scene na herstart te behouden.",
-    "en": "Choose Save library to keep the scene after a restart."
-  },
-  "chapter.6.block.5": {
+  "chapter.6.block.8": {
     "source": "Wat bewaar je samen?",
     "en": "What do you store together?"
   },
-  "chapter.6.block.7": {
+  "chapter.6.block.10": {
     "source": "In deze twee complete scenes zijn beide lampen opgenomen. Links rood bewaart links rood en rechts uit; Rechts blauw bewaart links uit en rechts blauw. Voor de volgende voorbeelden gaan we juist kleur en beweging apart opnemen.",
     "en": "Both lights are included in these two complete scenes. Links rood stores left red and right off; Rechts blauw stores left off and right blue. For the next examples, we will record color and movement separately."
   },
-  "chapter.6.block.8": {
-    "source": "Een opgeslagen scene controleren of wijzigen",
-    "en": "Checking or changing a saved scene"
-  },
-  "chapter.6.block.9": {
+  "chapter.6.block.12": {
     "source": "Selecteer de scene: Saved toont de opgeslagen waarden, Live de huidige output. Send scene speelt de opname af. Update scene neemt opnieuw op; Discard draft verwerpt je invoer. Wijzigingen werken door in gekoppelde chases en Shows. De app weigert wijzigingen die een chase ongelijksoortige kanaalselecties geven of acties in een Show laten overlappen. Maak dan een nieuwe scene in een vrij slot en pas eerst de gekoppelde chase of Show aan.",
     "en": "Select the scene: Saved shows the stored values; Live shows the current output. Send scene plays the recording. Update scene records again; Discard draft discards your input. Changes affect linked chases and Shows. The app rejects changes that give a chase inconsistent channel selections or cause actions in a Show to overlap. In that case, create a new scene in an empty slot and first update the linked chase or Show."
-  },
-  "chapter.6.block.10": {
-    "source": "Kleur, beweging en strobe scheiden",
-    "en": "Separating color, movement and strobe"
-  },
-  "chapter.6.block.11.0.0": {
-    "source": "Scene voor",
-    "en": "Scene for"
-  },
-  "chapter.6.block.11.0.1": {
-    "source": "Neem op",
-    "en": "Record"
-  },
-  "chapter.6.block.11.0.2": {
-    "source": "Laat buiten de selectie",
-    "en": "Leave unselected"
-  },
-  "chapter.6.block.11.1.0.0": {
-    "source": "Kleur",
-    "en": "Color"
-  },
-  "chapter.6.block.11.1.0.1": {
-    "source": "RGB/RGBW + fixture-dimmer",
-    "en": "RGB/RGBW + fixture dimmer"
-  },
-  "chapter.6.block.11.1.0.2": {
-    "source": "Posities; strobe",
-    "en": "Positions; strobe"
-  },
-  "chapter.6.block.11.1.1.0": {
-    "source": "Beweging",
-    "en": "Movement"
-  },
-  "chapter.6.block.11.1.1.1": {
-    "source": "Posities + fine-kanalen",
-    "en": "Positions + fine channels"
-  },
-  "chapter.6.block.11.1.1.2": {
-    "source": "Kleur; dimmer; strobe; macro",
-    "en": "Color; dimmer; strobe; macro"
-  },
-  "chapter.6.block.11.1.2.0": {
-    "source": "Strobe",
-    "en": "Strobe"
-  },
-  "chapter.6.block.11.1.2.1": {
-    "source": "Strobekanalen",
-    "en": "Strobe channels"
-  },
-  "chapter.6.block.11.1.2.2": {
-    "source": "Kleur; dimmer; posities",
-    "en": "Color; dimmer; positions"
-  },
-  "chapter.6.block.12": {
-    "source": "Gebruik Color, Movement of Strobe als begin en controleer de vinkjes per fixture. Snelheid en continue rotatie zijn geen vaste posities. All channels overlapt iedere andere Show-actie.",
-    "en": "Use Color, Movement or Strobe as a starting point and check the selections for each fixture. Speed and continuous rotation are not fixed positions. All channels overlaps every other Show action."
   },
   "chapter.7.title": {
     "source": "Chases samenstellen",
@@ -1368,8 +1304,8 @@
     "en": "Open http://192.168.4.1. If shown a No internet warning, choose to stay connected. DHCP assigns an address."
   },
   "chapter.15.block.4.2": {
-    "source": "Live, Operate, Program en lokale playback werken gewoon. Synchroniseer de klok via de browser als je Schedule wilt gebruiken.",
-    "en": "Live, Operate, Program and local playback work normally. Synchronize the clock from your browser if you want to use Schedule."
+    "source": "Live, Control, Program en lokale playback werken gewoon. Synchroniseer de klok via de browser als je Schedule wilt gebruiken.",
+    "en": "Live, Control, Program and local playback work normally. Synchronize the clock from your browser if you want to use Schedule."
   },
   "chapter.15.block.5": {
     "source": "Een bestaand netwerk kiezen",
@@ -1452,8 +1388,8 @@
     "en": "RGBW test"
   },
   "chapter.15.block.22": {
-    "source": "Test iedere fixture via Operate. Kies de fixture en de gewenste Color group, neem Manual over en test de beschikbare kleurkanalen één voor één. Verhoog een eventuele fixture-dimmer en geef blackout vrij om de kleuren te zien. Je kunt ook een kleurpreset gebruiken. Dit werkt met de kleurfuncties uit het profiel en is niet gebonden aan een lampmerk. De oude merkspecifieke modeconversie en RGBW-testblokken staan niet meer onder Setup → Fixtures.",
-    "en": "Test each fixture through Operate. Choose the fixture and Color group, take Manual control and test the available color channels one by one. Raise any fixture dimmer and release blackout to see the colors. You can also use a color preset. This uses color functions from the profile and is not tied to a light brand. The old brand-specific mode-conversion and RGBW test blocks are no longer shown under Setup → Fixtures."
+    "source": "Test iedere fixture via Control. Kies de fixture en de gewenste Color group, neem Manual over en test de beschikbare kleurkanalen één voor één. Verhoog een eventuele fixture-dimmer en geef blackout vrij om de kleuren te zien. Je kunt ook een kleurpreset gebruiken. Dit werkt met de kleurfuncties uit het profiel en is niet gebonden aan een lampmerk. De oude merkspecifieke modeconversie en RGBW-testblokken staan niet meer onder Setup → Fixtures.",
+    "en": "Test each fixture through Control. Choose the fixture and Color group, take Manual control and test the available color channels one by one. Raise any fixture dimmer and release blackout to see the colors. You can also use a color preset. This uses color functions from the profile and is not tied to a light brand. The old brand-specific mode-conversion and RGBW test blocks are no longer shown under Setup → Fixtures."
   },
   "chapter.15.block.23": {
     "source": "Controller status & diagnostics",
@@ -1740,8 +1676,8 @@
     "en": "Choosing a color"
   },
   "shot.color-buttons.caption": {
-    "source": "Deze knoppen staan in Operate. Klik Red om de gekozen lamp rood in te stellen.",
-    "en": "These buttons are in Operate. Click Red to set the selected light to red."
+    "source": "Deze knoppen staan in Control. Klik Red om de gekozen lamp rood in te stellen.",
+    "en": "These buttons are in Control. Click Red to set the selected light to red."
   },
   "shot.blackout-control.title": {
     "source": "Blackout is ingeschakeld",
@@ -1832,8 +1768,8 @@
     "en": "Check channel names and functions against the device manual before saving the profile."
   },
   "shot.fog.title": {
-    "source": "Een rookmachine kiezen in Operate",
-    "en": "Selecting a fog machine in Operate"
+    "source": "Een rookmachine kiezen in Control",
+    "en": "Selecting a fog machine in Control"
   },
   "shot.fog.caption": {
     "source": "Dit is een voorbeeldprofiel met één kanaal. Het is geen kanaaltabel van een bepaald merk rookmachine.",
@@ -2188,8 +2124,8 @@
     "en": "Color groups in the profile"
   },
   "chapter.4.block.11": {
-    "source": "Open bij Profiles het eigen profiel met Edit profile. Open ieder rood, groen, blauw of wit kanaal en vul Color group in. Geef bij elkaar horende RGB/W-kanalen dezelfde groepsnaam, bijvoorbeeld Main of Ring. Update profile past toe; Save library bewaart. Alle fixtures die dit profiel gebruiken delen deze groepsindeling. In Operate kies je daarna één groep of All color groups. Zonder groepsnamen koppelt de app componenten op volgorde en noemt de groepen Color 1, Color 2 enzovoort.",
-    "en": "Under Profiles, open the custom profile with Edit profile. Open each red, green, blue or white channel and enter Color group. Give matching RGB/W channels the same group name, for example Main or Ring. Update profile applies the change; Save library stores it. All fixtures using this profile share its group definitions. In Operate, choose one group or All color groups. Without names, the app matches components in order and names the groups Color 1, Color 2 and so on."
+    "source": "Open bij Profiles het eigen profiel met Edit profile. Open ieder rood, groen, blauw of wit kanaal en vul Color group in. Geef bij elkaar horende RGB/W-kanalen dezelfde groepsnaam, bijvoorbeeld Main of Ring. Update profile past toe; Save library bewaart. Alle fixtures die dit profiel gebruiken delen deze groepsindeling. In Control kies je daarna één groep of All color groups. Zonder groepsnamen koppelt de app componenten op volgorde en noemt de groepen Color 1, Color 2 enzovoort.",
+    "en": "Under Profiles, open the custom profile with Edit profile. Open each red, green, blue or white channel and enter Color group. Give matching RGB/W channels the same group name, for example Main or Ring. Update profile applies the change; Save library stores it. All fixtures using this profile share its group definitions. In Control, choose one group or All color groups. Without names, the app matches components in order and names the groups Color 1, Color 2 and so on."
   },
   "chapter.4.block.13": {
     "source": "Blackout per kanaal instellen",
@@ -2232,8 +2168,8 @@
     "en": "Updating items and saving the library"
   },
   "shot.editor-save.caption": {
-    "source": "Save library staat rechts naast de paginatitel. Het sterretje betekent dat toegepaste wijzigingen nog niet zijn bewaard.",
-    "en": "Save library is to the right of the page title. The asterisk means applied changes have not been saved yet."
+    "source": "Save library staat rechts naast de paginatitel. Unsaved changes betekent dat toegepaste wijzigingen nog niet zijn bewaard.",
+    "en": "Save library is to the right of the page title. Unsaved changes means applied changes have not been saved yet."
   },
   "shot.live-phone.title": {
     "source": "Live op een telefoon",
@@ -2248,12 +2184,12 @@
     "en": "Set the color of multiple fixtures together"
   },
   "chapter.5.block.19": {
-    "source": "Colors is dezelfde kleurbediening in Operate en Live. Je hoeft geen fixtures één voor één langs te gaan. Alle volledige RGB/RGBW-groepen van de gekozen fixtures doen mee. Een profiel moet gecontroleerd zijn; fixtures met alleen een kleurenwiel, vaste kleurmacro of onvolledige RGB-groep vallen buiten deze bediening. Color groups blijven de kleursecties binnen een profiel, geen groepen van meerdere lampen.",
-    "en": "Colors provides the same color controls in Operate and Live. You do not need to visit fixtures one by one. All complete RGB/RGBW groups of the chosen fixtures are included. Profiles must be reviewed; fixtures with only a color wheel, fixed color macro or incomplete RGB group are excluded. Color groups still describe color sections within a profile, rather than groups of lamps."
+    "source": "Colors is dezelfde kleurbediening in Control en Live. Je hoeft geen fixtures één voor één langs te gaan. Alle volledige RGB/RGBW-groepen van de gekozen fixtures doen mee. Een profiel moet gecontroleerd zijn; fixtures met alleen een kleurenwiel, vaste kleurmacro of onvolledige RGB-groep vallen buiten deze bediening. Color groups blijven de kleursecties binnen een profiel, geen groepen van meerdere lampen.",
+    "en": "Colors provides the same color controls in Control and Live. You do not need to visit fixtures one by one. All complete RGB/RGBW groups of the chosen fixtures are included. Profiles must be reviewed; fixtures with only a color wheel, fixed color macro or incomplete RGB group are excluded. Color groups still describe color sections within a profile, rather than groups of lamps."
   },
   "chapter.5.block.20.0": {
-    "source": "Open Colors: in Live via de knop naast Configure pads, in Operate via de uitklapbare bediening. Tik op een kleurpreset om de kleur direct naar alle geschikte kleurfixtures te sturen.",
-    "en": "Open Colors: use the button next to Configure pads in Live, or the expandable controls in Operate. Tap a color preset to send it immediately to all eligible color fixtures."
+    "source": "Open Colors: in Live via de knop naast Configure pads, in Control via de uitklapbare bediening. Tik op een kleurpreset om de kleur direct naar alle geschikte kleurfixtures te sturen.",
+    "en": "Open Colors: use the button next to Configure pads in Live, or the expandable controls in Control. Tap a color preset to send it immediately to all eligible color fixtures."
   },
   "chapter.5.block.20.1": {
     "source": "Open Fixtures, custom color & scene om de selectie te wijzigen. Kies All color fixtures of Selected fixtures en vink de gewenste lampen aan. Dit verandert nog geen output.",
@@ -2264,8 +2200,8 @@
     "en": "For a custom color, choose Custom RGB and optionally White, from 0 to 255. Apply color sends these values together. If an RGB group has no white channel, White is added to red, green and blue, up to 255."
   },
   "chapter.5.block.20.3": {
-    "source": "Dimmers blijven standaard ongewijzigd. Vink Include fixture dimmers aan om ze op het zichtbare percentage te zetten. Shutters, strobes en lichtmacro’s worden niet aangepast; controleer die in Operate wanneer een lamp donker blijft.",
-    "en": "Dimmers stay unchanged by default. Check Include fixture dimmers to set them to the visible percentage. Shutters, strobes and light macros are not adjusted; check them in Operate if a lamp stays dark."
+    "source": "Dimmers blijven standaard ongewijzigd. Vink Include fixture dimmers aan om ze op het zichtbare percentage te zetten. Shutters, strobes en lichtmacro’s worden niet aangepast; controleer die in Control wanneer een lamp donker blijft.",
+    "en": "Dimmers stay unchanged by default. Check Include fixture dimmers to set them to the visible percentage. Shutters, strobes and light macros are not adjusted; check them in Control if a lamp stays dark."
   },
   "chapter.5.block.20.4": {
     "source": "Open Save as scene, geef een naam en kies Create color scene. Dit maakt een nieuwe scene in een leeg slot met alleen de gekozen kleurkanalen en eventuele dimmers. De voorbereide kleur hoeft hiervoor niet eerst naar de lampen gestuurd te zijn. Kies Save library via Program om hem na een herstart te behouden. Open scene toont de opgenomen kanalen en waarden; Assign to pad koppelt hem aan een pad.",
@@ -2302,5 +2238,165 @@
   "shot.global-colors-live.caption": {
     "source": "Colors opent een paneel over de pads. Een afzonderlijke beweging blijft lopen terwijl je de kleur verandert. Close sluit het paneel; de Colors-knop toont de actieve kleur.",
     "en": "Colors opens a panel over the pads. An independent movement keeps running while you change the color. Close dismisses the panel; the Colors button shows the active color."
+  },
+  "chapter.2.block.14": {
+    "source": "App preview toont Demo ready en Demo · no hardware: alle waarden en verbindingen zijn gesimuleerd. Save demo changes bewaart wijzigingen alleen binnen deze browsertab; herladen zet de voorbeelden terug. Een scene wordt pas als toegevoegd gemeld nadat hij werkelijk in de catalogus staat. Bij het armen bevestig je het gekozen item en de starttijd. Een bronwissel waarschuwt ook voor een planning met status Armed.",
+    "en": "App preview shows Demo ready and Demo · no hardware: all values and connections are simulated. Save demo changes keeps changes only within this browser tab; reloading resets the examples. A scene is reported as added only after it exists in the catalogue. Arming asks you to confirm the selected item and start time. Source changes also warn about an armed schedule."
+  },
+  "chapter.3.block.14": {
+    "source": "De + New-knoppen in Program kiezen automatisch de eerstvolgende vrije plek voor een scene, chase, Show of Movement. De bestaande selectie blijft beschikbaar om opgeslagen items te openen. Bij een volle library verwijder je eerst een ongebruikt item.",
+    "en": "The + New buttons in Program choose the next free place for a scene, chase, Show or Movement. The existing selector remains available for opening stored items. If the library is full, delete an unused item first."
+  },
+  "chapter.5.block.24": {
+    "source": "Een gesloten dimmer openen",
+    "en": "Raise a closed dimmer"
+  },
+  "chapter.5.block.25": {
+    "source": "Zie je Color selected, but no light output? De gekozen fixture heeft een dimmer op nul. Set fixture dimmer to 100% opent alleen de dimmer van die fixture. De app doet dit nooit vanzelf bij een kleurkeuze. Controleer bij een donkere lamp ook blackout, de shutter en de aansluiting.",
+    "en": "If you see Color selected, but no light output, the chosen fixture has a dimmer at zero. Set fixture dimmer to 100% raises only that fixture’s dimmer. Choosing a color never does this automatically. If a lamp stays dark, also check blackout, the shutter and the connection."
+  },
+  "chapter.6.block.4": {
+    "source": "Een vaste scene opnemen",
+    "en": "Recording a fixed scene"
+  },
+  "chapter.6.block.5.0": {
+    "source": "Stel de gewenste waarden in Control in. Gebruik Manual en geef blackout vrij voordat je de scene opneemt.",
+    "en": "Set the desired values in Control. Use Manual and release blackout before recording the scene."
+  },
+  "chapter.6.block.5.1": {
+    "source": "Open Program → Scenes, kies een leeg Scene slot en voer een naam in.",
+    "en": "Open Program → Scenes, choose an empty Scene slot and enter a name."
+  },
+  "chapter.6.block.5.2": {
+    "source": "Kies bij Record channels welke kanalen bij deze scene horen. All channels maakt een complete scene; None maakt de selectie leeg. Een lege selectie kun je niet opnemen.",
+    "en": "Under Record channels, choose which channels belong to this scene. All channels creates a complete scene; None clears the selection. You cannot record an empty selection."
+  },
+  "chapter.6.block.5.3": {
+    "source": "Kies Add scene. Bij een bestaand slot heet de knop Update scene en neemt die de huidige output opnieuw op voor de gekozen kanalen.",
+    "en": "Choose Add scene. For an existing slot, the button is called Update scene and records the current output again for the selected channels."
+  },
+  "chapter.6.block.5.4": {
+    "source": "Kies Save library om de scene na herstart te behouden.",
+    "en": "Choose Save library to keep the scene after a restart."
+  },
+  "chapter.6.block.11": {
+    "source": "Een opgeslagen scene controleren of wijzigen",
+    "en": "Checking or changing a saved scene"
+  },
+  "chapter.6.block.13": {
+    "source": "Kleur, beweging en strobe scheiden",
+    "en": "Separating color, movement and strobe"
+  },
+  "chapter.6.block.14.0.0": {
+    "source": "Scene voor",
+    "en": "Scene for"
+  },
+  "chapter.6.block.14.0.1": {
+    "source": "Neem op",
+    "en": "Record"
+  },
+  "chapter.6.block.14.0.2": {
+    "source": "Laat buiten de selectie",
+    "en": "Leave unselected"
+  },
+  "chapter.6.block.14.1.0.0": {
+    "source": "Kleur",
+    "en": "Color"
+  },
+  "chapter.6.block.14.1.0.1": {
+    "source": "RGB/RGBW + fixture-dimmer",
+    "en": "RGB/RGBW + fixture dimmer"
+  },
+  "chapter.6.block.14.1.0.2": {
+    "source": "Posities; strobe",
+    "en": "Positions; strobe"
+  },
+  "chapter.6.block.14.1.1.0": {
+    "source": "Beweging",
+    "en": "Movement"
+  },
+  "chapter.6.block.14.1.1.1": {
+    "source": "Posities + fine-kanalen",
+    "en": "Positions + fine channels"
+  },
+  "chapter.6.block.14.1.1.2": {
+    "source": "Kleur; dimmer; strobe; macro",
+    "en": "Color; dimmer; strobe; macro"
+  },
+  "chapter.6.block.14.1.2.0": {
+    "source": "Strobe",
+    "en": "Strobe"
+  },
+  "chapter.6.block.14.1.2.1": {
+    "source": "Strobekanalen",
+    "en": "Strobe channels"
+  },
+  "chapter.6.block.14.1.2.2": {
+    "source": "Kleur; dimmer; posities",
+    "en": "Color; dimmer; positions"
+  },
+  "chapter.6.block.15": {
+    "source": "Gebruik Color, Movement of Strobe als begin en controleer de vinkjes per fixture. Snelheid en continue rotatie zijn geen vaste posities. All channels overlapt iedere andere Show-actie.",
+    "en": "Use Color, Movement or Strobe as a starting point and check the selections for each fixture. Speed and continuous rotation are not fixed positions. All channels overlaps every other Show action."
+  },
+  "shot.dimmer-recovery.title": {
+    "source": "Een dimmer op nul",
+    "en": "A dimmer at zero"
+  },
+  "shot.dimmer-recovery.caption": {
+    "source": "De herstelknop opent de dimmer alleen als je erop drukt.",
+    "en": "The recovery button raises the dimmer only when pressed."
+  },
+  "shot.control-capture.title": {
+    "source": "Scene opnemen vanuit Control",
+    "en": "Record a scene from Control"
+  },
+  "shot.control-capture.caption": {
+    "source": "Kies de fixtures en kanalen, geef de scene een naam en wijs eventueel een vrij Live-pad toe.",
+    "en": "Choose fixtures and channels, name the scene, and optionally assign a free Live pad."
+  },
+  "chapter.3.block.15": {
+    "source": "Editing betekent dat er nog een concept openstaat. Unsaved changes betekent dat toegepaste wijzigingen nog niet na een herstart behouden blijven. Saving verschijnt tijdens Save library. Saved verschijnt pas wanneer de opslag is gelukt en er geen concept meer openstaat. Opslaan past een open concept niet automatisch toe.",
+    "en": "Editing means an editor has an open draft. Unsaved changes means applied changes will not survive a restart yet. Saving appears while Save library is in progress. Saved appears after storage succeeds and no draft is open. Saving does not apply an open draft automatically."
+  },
+  "chapter.4.block.17": {
+    "source": "De bezettingsbalk bij Fixture patch toont hoeveel van de 512 DMX-kanalen zijn gepatcht. De kaarten onder de balk tonen de adresreeksen per fixture. De app verandert een handmatig gekozen adres niet vanzelf.",
+    "en": "The occupancy bar in Fixture patch shows how many of the 512 DMX channels are patched. The cards below it show each fixture’s address range. The app never changes a manually chosen address automatically."
+  },
+  "chapter.9.block.13": {
+    "source": "De showtijdlijn lezen",
+    "en": "Read the Show timeline"
+  },
+  "chapter.9.block.14": {
+    "source": "Timeline preview toont de volgorde en duur van de stappen. Acties binnen één stap staan bij elkaar en beginnen tegelijk. Een gemarkeerde stap heeft een probleem; open de stap voor het kanaalconflict of de ontbrekende actie. De tijdlijn geeft een overzicht en verandert geen output.",
+    "en": "Timeline preview shows step order and duration. Actions within a step are grouped and start together. A marked step has an issue; open it to see the channel conflict or missing action. The timeline is an overview and does not change output."
+  },
+  "chapter.10.block.28": {
+    "source": "Actieve effecten en overlap",
+    "en": "Active effects and overlap"
+  },
+  "chapter.10.block.29": {
+    "source": "Open het aantal actieve effecten naast Pause all om de namen, typen en toestanden te zien. Een gepauzeerde chase of Movement blijft gevuld en toont een pauzeteken. Replaced verschijnt kort wanneer een ander effect een pad door kanaaloverlap vervangt. Een aparte laag zonder overlappende kanalen blijft spelen.",
+    "en": "Open the active effect count next to Pause all to see names, types and states. A paused chase or Movement stays filled and shows a pause symbol. Replaced appears briefly when another effect replaces a pad because of channel overlap. A separate layer with no overlapping channels keeps playing."
+  },
+  "chapter.11.block.16": {
+    "source": "De planningssamenvatting toont het gekozen item, de starttijd, de klok en de status samen. Save schedule bewaart alleen het plan; bevestig Arm voor een start zonder bediening. Een planning met status Armed blijft na een herstart staan, maar heeft op tijd een betrouwbare klok nodig. Zonder betrouwbare klok of bij een gemiste start begint de show niet. In hotspotmodus: Disarm, synchroniseer de klok en kies Arm opnieuw. Een bevestigde bronwissel zet de planning uit.",
+    "en": "The schedule overview shows the item, start time, clock and state together. Save schedule stores the plan only; confirm Arm for an unattended start. An Armed plan survives restart but needs a trusted clock in time. Without a trusted clock or after a missed start, the show does not start. In hotspot mode: Disarm, sync the clock and choose Arm again. A confirmed source change disarms the plan."
+  },
+  "shot.show-timeline.title": {
+    "source": "Tijdlijn van een Show",
+    "en": "Show timeline"
+  },
+  "shot.show-timeline.caption": {
+    "source": "Elke stap toont de duur en de acties die tegelijk starten.",
+    "en": "Each step shows its duration and the actions starting together."
+  },
+  "shot.live-effects-summary.title": {
+    "source": "Actieve effecten in Live",
+    "en": "Active effects in Live"
+  },
+  "shot.live-effects-summary.caption": {
+    "source": "Het uitklapbare overzicht toont de lagen en hun toestand zonder een extra rij boven de pads.",
+    "en": "The expandable overview shows layers and their states without adding a row above the pads."
   }
 }

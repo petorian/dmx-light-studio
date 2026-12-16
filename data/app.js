@@ -173,7 +173,7 @@ function renderState() {
 }
 function connection() {
   online=Date.now()-seen<5000;window.dispatchEvent(new Event('controller-connection'));
-  $('connection').className='badge '+(online?'online':'offline'); $('connection').textContent=online?(ws?.readyState===WebSocket.OPEN?'Live connected':'Connected · HTTP'):'Disconnected';
+  $('connection').className='badge '+(online?'online':'offline'); $('connection').textContent=state?.simulation?(online?'Demo ready':'Demo unavailable'):online?(ws?.readyState===WebSocket.OPEN?'Live connected':'Connected · HTTP'):'Disconnected';
   if (state) renderState();
 }
 function apply(next) {

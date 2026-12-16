@@ -7,6 +7,7 @@
 #include "show_package.h"
 #include "live_pads.h"
 #include "color_scene.h"
+#include "ux_commands.h"
 #include "control.h"
 #include "scheduler.h"
 #include "realtime.h"
@@ -153,6 +154,7 @@ std::string status() {
   const Player* show=&player;
   if(lead>=0) { for(const auto& l:mixer.layers)if(l.used&&(l.chase||l.movement)){show=&l.player;break;} }
   o["activePad"]=activePad;o["revision"]=revision;o["dirty"]=dirty;o["selected"]=selected;o["profile"]=store.fixtures[selected].profile;
+  o["replacedPads"]=mixer.recentReplacements(millis());
   o["show"]=show->show;o["running"]=show->running;o["paused"]=show->paused;o["finished"]=show->finished;o["step"]=show->step;o["loop"]=show->loop;o["speed"]=show->speed;
   auto layers=o.createNestedArray("playbacks");
   for(unsigned i=0;i<playbackCount;++i) {const auto& l=mixer.layers[i];if(!l.used)continue;auto v=layers.createNestedObject();v["slot"]=i;v["instance"]=l.instance;v["pad"]=l.pad;v["kind"]=l.color?"color":l.movement?"movement":l.chase?"chase":"scene";if(l.color){auto values=v.createNestedArray("rgbw");for(auto value:l.rgbw)values.add(value);}v["preview"]=l.preview;if(l.movement){v["cycle"]=l.motion.cycle;v["pattern"]=l.motion.pattern;}v["target"]=l.target;v["channels"]=l.mask.count();v["running"]=(l.chase||l.movement)&&l.player.running;v["paused"]=(l.chase||l.movement)&&l.player.paused;v["finished"]=l.chase&&l.player.finished;v["step"]=l.player.step;v["speed"]=l.player.speed;}
@@ -266,6 +268,10 @@ int command(const std::string& json,std::string& message) {
     if(!realtime::retire()){message="Light engine busy; retry saving the scene";return 503;}
     store.scenes[index]=next;changed();message="Color scene added. Save library to keep it after restart.";return 200;
   }
+  if(a=="fixtureDimmers"){
+    unsigned expected=0;if(!integer(root["index"],fixtureCount-1,index)||!integer(root["value"],255,n)||!integer(root["revision"],0xffffffffu,expected)||expected!=revision){message="Fixture patch changed; refresh the controls";return 409;}
+    if(!fixtureDimmers(store,e,index,uint8_t(n),scheduler::locked())){message="Choose Manual and a fixture with a dimmer";return 409;}return 200;
+  }
   if (!idle()) { message="Stop playback or disarm the schedule before editing the library"; return 409; }
   if(!realtime::retire()){message="Light engine busy; retry the edit";return 503;}
   if(a=="movement" || a=="deleteMovement") {
@@ -343,9 +349,14 @@ int command(const std::string& json,std::string& message) {
     e.setBlackout(true);
     syncPatch(); changed(); return 200;
   }
-  if (a=="capture" || a=="deleteScene" || a=="scene" || a=="renameScene" || a=="applyScene") {
+  if (a=="capture" || a=="captureNew" || a=="deleteScene" || a=="scene" || a=="renameScene" || a=="applyScene") {
     if (!integer(root["index"],sceneCount-1,index)) return 400;
-    auto& scene=store.scenes[index];const auto previousScene=scene;
+    auto& scene=store.scenes[index];const auto previousScene=scene;unsigned capturePad=padCount;
+    if(a=="captureNew"){
+      unsigned expected=0;if(!integer(root["revision"],0xffffffffu,expected)||!root["assignPad"].is<bool>())return 400;
+      const auto destination=captureDestination(store,index,expected,revision,root["assignPad"].as<bool>(),capturePad);
+      if(destination!=CaptureDestination::Ready){message=destination==CaptureDestination::Stale?"Library changed; review the new scene before retrying":destination==CaptureDestination::NoPad?"All pads are assigned. Uncheck Assign to pad to create only the scene":"The scene slot is no longer empty; choose a new scene";return 409;}
+    }
     if (a=="deleteScene") { if (referenced(store,index)) { message="This scene is referenced by a chase"; return 409; } scene=Scene{};unlinkPads(store,PadKind::Scene,index); }
     else if (a=="applyScene") {
       if (e.mode!=control::Mode::Manual || !scene.used) { message="Select Manual and a saved scene first"; return 409; }
@@ -353,7 +364,7 @@ int command(const std::string& json,std::string& message) {
     } else if (a=="renameScene") { if (!scene.used || !label(root["name"],scene.name)) return 400; }
     else {
       Scene next{};
-      if (a=="capture") {
+      if (a=="capture" || a=="captureNew") {
         if (e.mode!=control::Mode::Manual || e.blackout) { message="Select Manual and release blackout before capturing a scene"; return 409; }
         if (!label(root["name"],next.name)) return 400;
         next.values=e.output(millis()); next.used=true;
@@ -371,6 +382,7 @@ int command(const std::string& json,std::string& message) {
       for(auto& l:mixer.layers)if(l.used&&!l.chase&&!l.movement&&!l.color&&l.target==index)l.used=false;
     }
     if(!sequencesValid(store)){scene=previousScene;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}
+    if(a=="captureNew"&&capturePad<padCount){auto& pad=store.pads[capturePad];pad=Pad{};pad.kind=PadKind::Scene;pad.target=uint8_t(index);pad.color=5;}
     changed(); return 200;
   }
   if(a=="sequence"||a=="deleteSequence"){

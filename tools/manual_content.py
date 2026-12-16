@@ -1,5 +1,5 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.27.1'
+VERSION = '0.28.0'
 EDITION = '16 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
@@ -27,7 +27,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
       ['Schedule',
        'Een kalenderstart voor een opgeslagen Show of chase. Bepaalt wanneer de playback begint.'],
       ['Kleurpreset',
-       'Een snelle kleurkeuze voor de gekozen fixturegroep in Operate. Dit is geen scene of '
+       'Een snelle kleurkeuze voor de gekozen fixturegroep in Control. Dit is geen scene of '
        'tijdlijn.']]]],
    ['h', 'Hoe de onderdelen samenwerken'],
    ['diagram', 'show-structure'],
@@ -118,13 +118,13 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
      [['Live',
        'Tijdens het gebruik: start en stop pads of een complete Show, pauzeer playback of stop '
        'alle output.'],
-      ['Operate', 'Kies een fixture en stel haar kleuren en kanalen handmatig in.'],
+      ['Control', 'Kies een fixture en stel haar kleuren en kanalen handmatig in.'],
       ['Program',
        'Maak scenes, chases, Movements en Shows. Stel pads in of plan een start met Schedule.'],
       ['Setup', 'Beheer fixtures/profielen, Network, System en Backup.']]]],
    ['figure', 'live-header'],
    ['p',
-    'De bovenbalk blijft zichtbaar en heeft in Live, Operate, Program en Setup dezelfde compacte '
+    'De bovenbalk blijft zichtbaar en heeft in Live, Control, Program en Setup dezelfde compacte '
     'afmetingen. De geselecteerde tab en het geselecteerde submenu hebben een lichtgroene '
     'onderstreping. Program en Setup gebruiken dezelfde menustijl; alleen de inhoud eronder '
     'wisselt. Een andere tab openen verandert de outputbron niet en stopt geen lopende Show.'],
@@ -176,12 +176,11 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'bepaalt waar haar kanaalbereik begint.'),
    ['h', 'Een fixture toevoegen'],
    ['steps',
-    ['Open Setup → Fixtures → Fixture patch. Kies een vrij Fixture slot en geef de lamp een '
-     'herkenbare naam.',
+    ['Open Setup → Fixtures → Fixture patch en kies Add fixture. De app kiest een vrije plek. Geef de lamp een herkenbare naam.',
      'Kies het profiel én de kanaalmodus die op de fysieke lamp zijn ingesteld. Een 4CH-profiel '
      'past niet bij dezelfde lamp in 7CH.',
-     'Vul Start address in. Controleer of het volledige kanaalbereik vrij is.',
-     'Kies Update fixture en daarna Save library. Patchwijzigingen schakelen blackout in; '
+     'Controleer het voorgestelde Start address of vul zelf een adres in. Bij overlap toont de app de betrokken fixture en biedt Use next free address een vrije reeks aan.',
+     'Kies Add fixture voor een nieuwe lamp of Update fixture voor een bestaande lamp, daarna Save library. Patchwijzigingen schakelen blackout in; '
      'controleer de opstelling voordat je die weer vrijgeeft.']],
    ['figure', 'fixtures'],
    ['table',
@@ -225,7 +224,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'Open bij Profiles het eigen profiel met Edit profile. Open ieder rood, groen, blauw of wit '
     'kanaal en vul Color group in. Geef bij elkaar horende RGB/W-kanalen dezelfde groepsnaam, '
     'bijvoorbeeld Main of Ring. Update profile past toe; Save library bewaart. Alle fixtures die '
-    'dit profiel gebruiken delen deze groepsindeling. In Operate kies je daarna één groep of All '
+    'dit profiel gebruiken delen deze groepsindeling. In Control kies je daarna één groep of All '
     'color groups. Zonder groepsnamen koppelt de app componenten op volgorde en noemt de groepen '
     'Color 1, Color 2 enzovoort.'],
    ['figure', 'fixture-color-groups'],
@@ -248,7 +247,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'kanaalkeuzes zelf in.']]],
  ['Kleuren en kanalen bedienen',
   [['steps',
-    ['Open Operate en kies Take manual control wanneer een andere bron actief is.',
+    ['Open Control en kies Take manual control wanneer een andere bron actief is.',
      'Kies de fixture die je wilt controleren. Zet de fysieke lamp in dezelfde DMX-modus als het '
      'gekozen profiel.',
      'Kies bij een lamp met meerdere kleursecties de gewenste RGB/RGBW-groep. All color groups '
@@ -277,7 +276,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ['steps',
     ['Open Program → Color presets en kies een presetpositie.',
      'Voer een naam en RGBW-waarden in, of kopieer de huidige kleur met Use current faders.',
-     'Kies Update preset en Save library. De presetknop in Operate gebruikt daarna deze naam en '
+     'Kies Update preset en Save library. De presetknop in Control gebruikt daarna deze naam en '
      'kleur.']],
    ['figure', 'tabs-presets'],
    ['figure', 'presets'],
@@ -298,7 +297,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'losse scene ongemoeid.'],
    ['h', 'Een vaste scene opnemen'],
    ['steps',
-    ['Stel de gewenste waarden in Operate in. Gebruik Manual en geef blackout vrij voordat je de '
+    ['Stel de gewenste waarden in Control in. Gebruik Manual en geef blackout vrij voordat je de '
      'scene opneemt.',
      'Open Program → Scenes, kies een leeg Scene slot en voer een naam in.',
      'Kies bij Record channels welke kanalen bij deze scene horen. All channels maakt een complete '
@@ -742,7 +741,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
      'bij jouw controller is ingesteld.',
      'Open http://192.168.4.1. Kies bij de melding Geen internet om verbonden te blijven. DHCP '
      'deelt een adres uit.',
-     'Live, Operate, Program en lokale playback werken gewoon. Synchroniseer de klok via de '
+     'Live, Control, Program en lokale playback werken gewoon. Synchroniseer de klok via de '
      'browser als je Schedule wilt gebruiken.']],
    ['h', 'Een bestaand netwerk kiezen'],
    ['steps',
@@ -799,7 +798,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'De pijlen bladeren door de kanalen; Group beperkt het zichtbare bereik.'],
    ['h', 'RGBW-test'],
    ['p',
-    'Test iedere fixture via Operate. Kies de fixture en de gewenste Color group, neem Manual over '
+    'Test iedere fixture via Control. Kies de fixture en de gewenste Color group, neem Manual over '
     'en test de beschikbare kleurkanalen één voor één. Verhoog een eventuele fixture-dimmer en geef '
     'blackout vrij om de kleuren te zien. Je kunt ook een kleurpreset gebruiken. Dit werkt met de '
     'kleurfuncties uit het profiel en is niet gebonden aan een lampmerk. De oude merkspecifieke '
@@ -891,7 +890,7 @@ SHOTS = [(5,
  (5,
   'color-buttons',
   'Een kleur kiezen',
-  'Deze knoppen staan in Operate. Klik Red om de gekozen lamp rood in te stellen.'),
+  'Deze knoppen staan in Control. Klik Red om de gekozen lamp rood in te stellen.'),
  (3,
   'blackout-control',
   'Blackout is ingeschakeld',
@@ -940,7 +939,7 @@ SHOTS = [(5,
   'profiel opslaat.'),
  (5,
   'fog',
-  'Een rookmachine kiezen in Operate',
+  'Een rookmachine kiezen in Control',
   'Dit is een voorbeeldprofiel met één kanaal. Het is geen kanaaltabel van een bepaald merk '
   'rookmachine.'),
  (15,
@@ -1059,7 +1058,7 @@ CHAPTERS[1][1].append(['note','Via App preview op https://petorian.github.io/dmx
 # Common save actions and phone layout shown where they are explained.
 CHAPTERS[2][1].insert(12,['figure','editor-save'])
 CHAPTERS[9][1].insert(5,['figure','live-phone'])
-SHOTS.extend([(3,'editor-save','Bijwerken en de library bewaren','Save library staat rechts naast de paginatitel. Het sterretje betekent dat toegepaste wijzigingen nog niet zijn bewaard.'),(10,'live-phone','Live op een telefoon','De bovenbalk en de eerste twee rijen op een telefoon. Het outputkleur-vierkantje blijft zichtbaar; de pads hebben dezelfde bediening als op een groot scherm.')])
+SHOTS.extend([(3,'editor-save','Bijwerken en de library bewaren','Save library staat rechts naast de paginatitel. Unsaved changes betekent dat toegepaste wijzigingen nog niet zijn bewaard.'),(10,'live-phone','Live op een telefoon','De bovenbalk en de eerste twee rijen op een telefoon. Het outputkleur-vierkantje blijft zichtbaar; de pads hebben dezelfde bediening als op een groot scherm.')])
 
 # Keep the information-button explanation beside the common header.
 CHAPTERS[2][1].insert(3,CHAPTERS[2][1].pop(13))
@@ -1067,12 +1066,12 @@ CHAPTERS[2][1].insert(3,CHAPTERS[2][1].pop(13))
 # Shared fixture selection and the one transient Live color layer.
 CHAPTERS[4][1].extend([
  ['h','Meerdere fixtures tegelijk een kleur geven'],
- ['p','Colors is dezelfde kleurbediening in Operate en Live. Je hoeft geen fixtures één voor één langs te gaan. Alle volledige RGB/RGBW-groepen van de gekozen fixtures doen mee. Een profiel moet gecontroleerd zijn; fixtures met alleen een kleurenwiel, vaste kleurmacro of onvolledige RGB-groep vallen buiten deze bediening. Color groups blijven de kleursecties binnen een profiel, geen groepen van meerdere lampen.'],
+ ['p','Colors is dezelfde kleurbediening in Control en Live. Je hoeft geen fixtures één voor één langs te gaan. Alle volledige RGB/RGBW-groepen van de gekozen fixtures doen mee. Een profiel moet gecontroleerd zijn; fixtures met alleen een kleurenwiel, vaste kleurmacro of onvolledige RGB-groep vallen buiten deze bediening. Color groups blijven de kleursecties binnen een profiel, geen groepen van meerdere lampen.'],
  ['steps',[
-  'Open Colors: in Live via de knop naast Configure pads, in Operate via de uitklapbare bediening. Tik op een kleurpreset om de kleur direct naar alle geschikte kleurfixtures te sturen.',
+  'Open Colors: in Live via de knop naast Configure pads, in Control via de uitklapbare bediening. Tik op een kleurpreset om de kleur direct naar alle geschikte kleurfixtures te sturen.',
   'Open Fixtures, custom color & scene om de selectie te wijzigen. Kies All color fixtures of Selected fixtures en vink de gewenste lampen aan. Dit verandert nog geen output.',
   'Voor een eigen kleur kies je Custom RGB en eventueel White, van 0 tot 255. Apply color stuurt die waarden samen. Heeft een RGB-groep geen witkanaal, dan wordt White bij rood, groen en blauw opgeteld, tot maximaal 255.',
-  'Dimmers blijven standaard ongewijzigd. Vink Include fixture dimmers aan om ze op het zichtbare percentage te zetten. Shutters, strobes en lichtmacro’s worden niet aangepast; controleer die in Operate wanneer een lamp donker blijft.',
+  'Dimmers blijven standaard ongewijzigd. Vink Include fixture dimmers aan om ze op het zichtbare percentage te zetten. Shutters, strobes en lichtmacro’s worden niet aangepast; controleer die in Control wanneer een lamp donker blijft.',
   'Open Save as scene, geef een naam en kies Create color scene. Dit maakt een nieuwe scene in een leeg slot met alleen de gekozen kleurkanalen en eventuele dimmers. De voorbereide kleur hoeft hiervoor niet eerst naar de lampen gestuurd te zijn. Kies Save library via Program om hem na een herstart te behouden. Open scene toont de opgenomen kanalen en waarden; Assign to pad koppelt hem aan een pad.']],
  ['figure','global-colors'],
  ['note','Colors gebruikt één van de vier playbackplaatsen. Een nieuwe kleur vervangt de vorige Colors-laag en ieder overlappend pad of chase volledig. Onafhankelijke bewegingen en strobes lopen door. Turn color off zet de kanalen van de kleurlaag op nul; een vervangen cue wordt niet hersteld. Een kleurfixture met een gesloten dimmer of shutter kan donker blijven.'],
@@ -1086,4 +1085,32 @@ CHAPTERS[9][1].extend([
 SHOTS.extend([
  (5,'global-colors','Kleur en fixtureselectie','Selecteer alle kleurfixtures of vink lampen aan. Include fixture dimmers neemt hun dimmers expliciet mee; Create color scene bewaart de voorbereide kleur in een nieuw sceneslot.'),
  (10,'global-colors-live','Colors naast de Live-pads','Colors opent een paneel over de pads. Een afzonderlijke beweging blijft lopen terwijl je de kleur verandert. Close sluit het paneel; de Colors-knop toont de actieve kleur.')
+])
+CHAPTERS[2][1].append(['note','De + New-knoppen in Program kiezen automatisch de eerstvolgende vrije plek voor een scene, chase, Show of Movement. De bestaande selectie blijft beschikbaar om opgeslagen items te openen. Bij een volle library verwijder je eerst een ongebruikt item.'])
+CHAPTERS[3][1].append(['p','De bezettingsbalk bij Fixture patch toont hoeveel van de 512 DMX-kanalen zijn gepatcht. De kaarten onder de balk tonen de adresreeksen per fixture. De app verandert een handmatig gekozen adres niet vanzelf.'])
+CHAPTERS[8][1].extend([['h','De showtijdlijn lezen'],['p','Timeline preview toont de volgorde en duur van de stappen. Acties binnen één stap staan bij elkaar en beginnen tegelijk. Een gemarkeerde stap heeft een probleem; open de stap voor het kanaalconflict of de ontbrekende actie. De tijdlijn geeft een overzicht en verandert geen output.'],['figure','show-timeline']])
+CHAPTERS[9][1].extend([['h','Actieve effecten en overlap'],['p','Open het aantal actieve effecten naast Pause all om de namen, typen en toestanden te zien. Een gepauzeerde chase of Movement blijft gevuld en toont een pauzeteken. Replaced verschijnt kort wanneer een ander effect een pad door kanaaloverlap vervangt. Een aparte laag zonder overlappende kanalen blijft spelen.'],['figure','live-effects-summary']])
+CHAPTERS[10][1].append(['note','De planningssamenvatting toont het gekozen item, de starttijd, de klok en de status samen. Save schedule bewaart alleen het plan; bevestig Arm voor een start zonder bediening. Een planning met status Armed blijft na een herstart staan, maar heeft op tijd een betrouwbare klok nodig. Zonder betrouwbare klok of bij een gemiste start begint de show niet. In hotspotmodus: Disarm, synchroniseer de klok en kies Arm opnieuw. Een bevestigde bronwissel zet de planning uit.'])
+SHOTS.extend([(9,'show-timeline','Tijdlijn van een Show','Elke stap toont de duur en de acties die tegelijk starten.'),(10,'live-effects-summary','Actieve effecten in Live','Het uitklapbare overzicht toont de lagen en hun toestand zonder een extra rij boven de pads.')])
+
+# Simulation identity and confirmed state after the usability bug fixes.
+CHAPTERS[1][1].append(['note','App preview toont Demo ready en Demo · no hardware: alle waarden en verbindingen zijn gesimuleerd. Save demo changes bewaart wijzigingen alleen binnen deze browsertab; herladen zet de voorbeelden terug. Een scene wordt pas als toegevoegd gemeld nadat hij werkelijk in de catalogus staat. Bij het armen bevestig je het gekozen item en de starttijd. Een bronwissel waarschuwt ook voor een planning met status Armed.'])
+
+CHAPTERS[2][1].append(['note','Editing betekent dat er nog een concept openstaat. Unsaved changes betekent dat toegepaste wijzigingen nog niet na een herstart behouden blijven. Saving verschijnt tijdens Save library. Saved verschijnt pas wanneer de opslag is gelukt en er geen concept meer openstaat. Opslaan past een open concept niet automatisch toe.'])
+CHAPTERS[4][1].extend([
+ ['h','Een gesloten dimmer openen'],
+ ['p','Zie je Color selected, but no light output? De gekozen fixture heeft een dimmer op nul. Set fixture dimmer to 100% opent alleen de dimmer van die fixture. De app doet dit nooit vanzelf bij een kleurkeuze. Controleer bij een donkere lamp ook blackout, de shutter en de aansluiting.'],
+ ['figure','dimmer-recovery']
+])
+CHAPTERS[5][1][1:1]=[
+ ['h','Een scene direct opnemen vanuit Control'],
+ ['steps',['Stel de lampen in via Control. Kies Manual en geef blackout vrij. Open Save as scene bij de fixture.',
+ 'Geef de scene een naam. Kies Selected fixture of All reviewed fixtures en vink aan wat je wilt opnemen. Standaard zijn kleur en intensiteit geselecteerd. Positiekanalen leggen een stand vast; een Movement of chase maakt beweging.',
+ 'Vink eventueel Assign to next available Live pad aan. Create scene gebruikt de eerstvolgende vrije scene en wijst alleen een vrij pad toe. Bestaande scenes en pads blijven intact.',
+ 'Kies Save library om de scene na een herstart te behouden. Met Open scene zie je de opgenomen kanalen en waarden in de geavanceerde editor.']],
+ ['figure','control-capture']
+]
+SHOTS.extend([
+ (5,'dimmer-recovery','Een dimmer op nul','De herstelknop opent de dimmer alleen als je erop drukt.'),
+ (6,'control-capture','Scene opnemen vanuit Control','Kies de fixtures en kanalen, geef de scene een naam en wijs eventueel een vrij Live-pad toe.')
 ])

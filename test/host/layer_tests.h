@@ -15,6 +15,7 @@ inline void layerTests(void (*checked)(bool,int)) {
     L(layers.launchPad(bank,engine,0,false,false,0));L(layers.launchPad(bank,engine,2,false,false,0));
     L(layers.launchPad(bank,engine,1,false,false,0));
     L(layers.findPad(0)<0&&layers.findPad(1)>=0&&layers.findPad(2)>=0);
+    L(layers.recentReplacements(0)==1&&layers.recentReplacements(5000)==0);
     L(engine.manual[2]==90&&engine.manual[6]==0&&engine.manual[7]==0);
     L(engine.manual[1]==100&&engine.manual[3]==210&&engine.manual[4]==77);
     // A replacement chase releases leftovers immediately, while its owned

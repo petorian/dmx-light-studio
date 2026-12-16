@@ -23,6 +23,7 @@ const uxHelp={
 };
 function showHelp(key) {
   let entry=uxHelp[key]; if(!entry)return;
+  if(key==='network'&&state?.simulation)entry=['Browser demo','No controller is connected. Wi-Fi and DMX data are simulated in this tab. Reloading resets the example library.'];
   if(key==='fixture'){
     const f=studioData?.fixtures[liveFixture],p=f&&profiles[f.profile];
     const groups=p?FixtureProfiles.colorGroups(p):[];
@@ -59,7 +60,7 @@ uxHelp.sequences=['Shows','A Show plays steps in order. Set the duration once pe
 uxHelp.system=['System','Change the admin password here. Diagnostics shows firmware, DMX output rate, network and memory status. Factory reset instructions describe the physical confirmation procedure. Changing the admin password signs out all browsers.'];
 uxHelp.backup=['Backup','Download the current controller configuration, including unapplied-to-storage library changes. A backup contains the saved Wi-Fi network password; keep it private. Restore checks the file before you confirm replacement and restart.'];
 uxHelp.showfiles=['Import show','Choose a show file, check its contents, then import it into empty library slots. The fixture patch must match. Import does not start playback. Save library keeps the imported scenes, chases and pads after restart.'];
-uxHelp.operate=['Operate','Select a fixture to change its colors and channels in Manual mode. Live values are sent immediately; they are not saved as a scene until recorded under Program. Other control sources display their received or generated output.'];
+uxHelp.operate=['Control','Select a fixture to change its colors and channels in Manual mode. Live values are sent immediately; they are not saved as a scene until recorded under Program. Other control sources display their received or generated output.'];
 for(const key of ['scenes','chase','movement','sequences','pads','presetEditing','patch'])if(uxHelp[key])uxHelp[key][1]+='\n\nSave library stores applied changes only. Unapplied editor drafts remain open and are listed next to Save library; use Add/Update in their editor to include them.';
 let pageHelpKey='patch';
 $('pageHelp').onclick=()=>showHelp(pageHelpKey);
@@ -67,7 +68,7 @@ $('setupSaveLibrary').onclick=()=>workspace==='setup'?setupViews.get('fixtures')
 $('pageNetworkSave').onclick=()=>setupViews.get('network')?.host.shadowRoot?.getElementById('saveNetwork').click();
 function renderPageHeading(){
   const programming=workspace==='program',setup=workspace==='setup',library=programming&&programPage!=='schedule'||setup&&setupPage==='fixtures';
-  $('setupPageHeading').hidden=workspace==='live';$('setupTitle').textContent=programming?{scenes:'Scenes',chases:'Chases',sequences:'Shows',movement:'Movement',pads:'Pads',showfiles:'Import show',presets:'Color presets',schedule:'Schedule'}[programPage]:setup?{fixtures:'Fixtures',network:'Network',system:'System',backup:'Backup'}[setupPage]:'Operate';
+  $('setupPageHeading').hidden=workspace==='live';$('setupTitle').textContent=programming?{scenes:'Scenes',chases:'Chases',sequences:'Shows',movement:'Movement',pads:'Pads',showfiles:'Import show',presets:'Color presets',schedule:'Schedule'}[programPage]:setup?{fixtures:'Fixtures',network:'Network',system:'System',backup:'Backup'}[setupPage]:'Control';
   pageHelpKey=programming?{scenes:'scenes',chases:'chase',sequences:'sequences',movement:'movement',pads:'pads',showfiles:'showfiles',presets:'presetEditing',schedule:'schedule'}[programPage]:setup?{fixtures:'patch',network:'network',system:'system',backup:'backup'}[setupPage]:'operate';$('pageHelp').setAttribute('aria-label','About '+$('setupTitle').textContent);
   $('setupSaveLibrary').hidden=!library;$('setupLibraryState').hidden=!library;$('saveSchedule').hidden=!programming||programPage!=='schedule';$('pageNetworkSave').hidden=!setup||setupPage!=='network';
   if(programming&&state?.studio)librarySaveState();
@@ -118,7 +119,7 @@ $('openChannels').onclick=()=>{$('channelsPanel').hidden=false;tab='channels';re
 async function switchSource(mode) {
   if(!state||!online||sourceBusy||pending.size||sending||studioBusy||scheduleBusy){toast('Wait until the controller is connected and ready',true);renderUX();return;}
   if(mode===state.mode)return;
-  if(['show','scheduled'].includes(state.mode)&&!confirm('Switch source? This stops playback and disarms the schedule.')){renderUX();return;}
+  if((['show','scheduled'].includes(state.mode)||state.schedule?.armed||state.schedule?.active||state.studio.playbacks?.length)&&!confirm('Switch source? This stops all active playbacks and disarms the schedule.')){renderUX();return;}
   sourceBusy=true;renderUX();
   try{
     const r=await fetch('/api/control',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'mode',mode,csrf})});
@@ -171,7 +172,7 @@ function renderFixtureColors(f,p,busy){
   }
   if(fullRGB&&writable('rgbw',$('picker')))$('picker').value='#'+values.slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('');
   const dimmers=p?.channels.flatMap((c,i)=>c.function==='dimmer'?[f.address+i-1]:[])||[];
-  const closed=target&&dimmers.length&&dimmers.every(c=>state.output[c]===0);
+  const closed=target&&dimmers.length&&dimmers.every(c=>source[c]===0);
   $('colorStatus').textContent=!target?'This profile has no RGB/RGBW color group. Use its available channel or fixed-color controls.':!manual?'Color controls are read-only for the current source.':closed?'Fixture dimmer is at zero. Raise the fixture dimmer to see the color.':mixed?'Groups have different values. Controls show the first group; editing a component applies it to all selected groups.':!fullRGB?'This group has no complete RGB mix. Use the available color sliders or presets.':'Picker changes RGB only; White is independent.';
   $('colorGroupHint').textContent=target?'Color control · '+(target.group?target.groups[0].name:'All color groups'):'';
   if(target){const rgb=out.slice(0,3).map(v=>Math.min(255,v+out[3]));$('preview').style.backgroundColor=online?`rgb(${rgb.join(',')})`:'#172234';$('preview').textContent='';$('outputValues').textContent=parts.flatMap((c,i)=>target.groups.some(g=>g.channels[c]!==undefined)?[c[0].toUpperCase()+' '+out[i]]:[]).join(' · ');$('previewLabel').textContent=!online?'Last known output · disconnected':state.blackout?'Blackout · light output suppressed':'DMX output · '+(target.group?target.groups[0].name:'first color group');}
@@ -223,13 +224,13 @@ function renderUX() {
   }else{$('fixtureTitle').textContent='No fixtures patched';$('monitorFixture').textContent='DMX output · no fixture';$('outputValues').textContent='Add a fixture under Setup';$('preview').textContent='—';}
   renderFixtureColors(f,p,busy);
   $('rgbwFixture').disabled=busy||!f;
-  $('fixtureHint').textContent=!f?'Add fixtures under Setup → Fixtures.':!online?'Disconnected · values are last known.':manual?(s.blackout?'Manual · editing values while blackout suppresses light output.':'Manual · changes are sent immediately.'):{artnet:'Art-Net output · select Manual to take over.',auto:'RGBW test · cycle controls are below.',show:'Chase playback · output values are read-only.',scheduled:'Scheduled show · output values are read-only.'}[s.mode];
+  $('fixtureHint').textContent=!f?'Add fixtures under Setup → Fixtures.':!online?'Disconnected · values are last known.':manual?(s.blackout?'Manual · editing values while blackout suppresses light output.':'Manual · changes are sent immediately.'):{artnet:'Art-Net output · select Manual to take over.',auto:'RGBW test · cycle controls are below.',show:playbackDescription(s)+' · output values are read-only.',scheduled:'Scheduled show · output values are read-only.'}[s.mode];
   $('liveApplyScene').disabled=busy||!manual||!$('liveScene').options.length;$('livePlay').disabled=busy||!manual||!$('liveShow').options.length;
   $('livePause').disabled=busy||s.mode!=='show'||(!s.studio.running&&!s.studio.paused);$('livePause').textContent=s.studio.paused?'Resume':'Pause';$('liveStop').disabled=busy||!['show','scheduled'].includes(s.mode);$('liveStop').textContent=s.mode==='scheduled'?'Stop / disarm':'Stop';
   $('liveSpeed').disabled=busy||s.mode!=='show'||s.studio.playbacks?.some(l=>l.kind==='sequence');if(document.activeElement!==$('liveSpeed')){$('liveSpeed').value=s.studio.speed;$('liveSpeedValue').textContent=s.studio.speed+'%';}
   $('livePlaybackStatus').textContent=s.mode==='show'?$('playbackStatus').textContent:manual?'Ready · scene and chase actions change the output.':'Take manual control before starting a scene or chase.';
   $('liveScheduleStatus').textContent=s.schedule?.armed||s.schedule?.active?'Schedule · '+$('scheduleBadge').textContent+' · '+$('scheduleCountdown').textContent:'';
-  $('libraryState').textContent=(libraryHasDrafts()?'Editor draft not applied · ':'')+(s.studio.dirty?'Library changes not saved':'Library saved');
+  $('libraryState').textContent=libraryStatusText(s.studio.dirty);
   $('applyPreset').textContent=presetDraft?'Update preset *':'Update preset';
   // Library editing is distinct from live playback and follows backend locks.
   const locked=busy||['show','scheduled'].includes(s.mode);
@@ -245,6 +246,7 @@ function renderUX() {
   if(s.studio.playbacks?.length){$('footerMode').textContent='Live · '+s.studio.playbacks.length+' active playbacks';if(s.studio.playbacks.length>1)$('livePlaybackStatus').textContent='Live · '+s.studio.playbacks.length+' active playbacks. Open Live for individual controls.';}
   renderPageHeading();if(typeof renderNetwork==='function')renderNetwork();
   if(typeof renderPads==='function')renderPads();if(typeof renderSceneChannels==='function')renderSceneChannels();
+  if(typeof renderTaskUX==='function')renderTaskUX();
   if(online&&s.failed){$('modeHint').textContent='DMX driver error · see Setup → System → Diagnostics';$('previewLabel').textContent='DMX driver error';}
 }
 $('liveApplyScene').onclick=()=>studioCommand({action:'applyScene',index:Number($('liveScene').value)},false);
@@ -253,7 +255,7 @@ $('livePause').onclick=()=>studioCommand({action:state.studio.paused?'resume':'p
 $('liveStop').onclick=()=>state.mode==='scheduled'?scheduleCommand('stop'):studioCommand({action:'stop'},false);
 $('liveSpeed').oninput=()=>$('liveSpeedValue').textContent=$('liveSpeed').value+'%';
 $('liveSpeed').onchange=()=>studioCommand({action:'speed',value:Number($('liveSpeed').value)},false);
-window.addEventListener('beforeunload',event=>{if(!(typeof movementDirty!=='undefined'&&movementDirty)&&!draftDirty&&!presetDraft&&!(typeof padDraft!=='undefined'&&padDraft)&&!(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)&&!sceneNameDirty&&!state?.studio?.dirty&&!state?.layoutDirty&&!scheduleDraft)return;event.preventDefault();event.returnValue='';});
+window.addEventListener('beforeunload',event=>{if(!libraryHasDrafts()&&!state?.studio?.dirty&&!state?.layoutDirty&&!scheduleDraft)return;event.preventDefault();event.returnValue='';});
 function restoreWorkspace(){const [next,page]=location.hash.slice(1).split('/');openWorkspace(['live','operate','program','setup'].includes(next)?next:'operate',next==='setup'?(['system','network','fixtures','backup'].includes(page)?page:page==='overview'?'system':'fixtures'):['scenes','chases','sequences','movement','pads','showfiles','presets','schedule'].includes(page)?page:next==='program'?'scenes':undefined,'none');}
 restoreWorkspace();
 window.addEventListener('popstate',restoreWorkspace);window.addEventListener('hashchange',restoreWorkspace);
@@ -262,8 +264,10 @@ if(state)renderState();
 function renderNetwork(){
   const n=state?.network,mode=n?.mode||(state?.wifi?'client':'unknown'),label={hotspot:'Hotspot',client:'Wi-Fi client',connecting:'Connecting…',unknown:'Network unknown'}[mode]||'Network unknown';
   $('networkModeBadge').textContent=label;$('networkModeBadge').dataset.mode=mode;$('networkModeBadge').title=label+(online?'':' · last known state');
+  if(state?.simulation){$('networkModeBadge').textContent='Demo · no hardware';$('networkModeBadge').title='Simulated data in this browser tab; no Wi-Fi or DMX hardware is connected.';}
   $('networkDetail').textContent=!n?'Waiting for network status':mode==='hotspot'?`Hotspot · ${n.ssid} · http://${state.ip} · DHCP ${n.dhcpServer?'running':'starting'} · ${n.clients}/4 devices`:mode==='client'?`Wi-Fi client · ${n.ssid} · ${state.ip}`:`Connecting to ${n.ssid} · fallback to hotspot after 30 seconds`;
-  const busy=!online||networkBusy||n?.switchPending||studioBusy||sourceBusy||scheduleBusy||sending||pending.size>0;
+  if(state?.simulation)$('networkDetail').textContent='Simulated network · this demo does not change Wi-Fi or send DMX.';
+  const busy=!online||state?.simulation||networkBusy||n?.switchPending||studioBusy||sourceBusy||scheduleBusy||sending||pending.size>0;
   $('startHotspot').disabled=busy||mode==='hotspot';$('tryWifi').disabled=busy||!n?.canTryClient||mode==='connecting'||mode==='client';
 }
 async function switchNetwork(mode){
