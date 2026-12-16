@@ -1,7 +1,10 @@
 # Shared Colors controls — 0.27.0
 
-Colors is a single, initially collapsed disclosure shared by Live and Operate.
-Its quick view contains the saved color presets and Turn color off. Fixture
+In 0.27.1, Live has a Colors button next to Configure pads, with a server-confirmed
+color chip. It opens a native modal dialog over the pads, with focus containment,
+Close, Escape and backdrop dismissal. The pad grid does not move. Operate retains
+the expandable Colors controls. Both views share the same selection and controls.
+The quick view contains the saved color presets and Turn color off. Fixture
 selection, a custom RGB/White value, optional dimmer level and scene creation
 are under Fixtures, custom color & scene. The Live pad grid is unchanged:
 4 columns at 520 px, 3 at 390–519 px, 2 below 390 px.
@@ -56,4 +59,7 @@ strobe, fog, control, motion and laser channels are not automatically opened.
 - Both guides: 16 matching chapters, 41 screenshots, 576 translation entries;
   48-page PDFs and offline HTML checked together at desktop/phone widths.
 
-No device was flashed and no hardware stability claim is made for this change.
+0.27.1 was flashed application-only over USB after backing up and saving the
+current library. Device validation compares the complete backup, excluding
+firmware metadata, and checks the overlay without sending output commands.
+This short hardware check does not establish all-evening stability.

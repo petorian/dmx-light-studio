@@ -2252,8 +2252,8 @@
     "en": "Colors provides the same color controls in Operate and Live. You do not need to visit fixtures one by one. All complete RGB/RGBW groups of the chosen fixtures are included. Profiles must be reviewed; fixtures with only a color wheel, fixed color macro or incomplete RGB group are excluded. Color groups still describe color sections within a profile, rather than groups of lamps."
   },
   "chapter.5.block.20.0": {
-    "source": "Open Colors. Tik op een kleurpreset om de kleur direct naar alle geschikte kleurfixtures te sturen.",
-    "en": "Open Colors. Tap a color preset to send it immediately to all eligible color fixtures."
+    "source": "Open Colors: in Live via de knop naast Configure pads, in Operate via de uitklapbare bediening. Tik op een kleurpreset om de kleur direct naar alle geschikte kleurfixtures te sturen.",
+    "en": "Open Colors: use the button next to Configure pads in Live, or the expandable controls in Operate. Tap a color preset to send it immediately to all eligible color fixtures."
   },
   "chapter.5.block.20.1": {
     "source": "Open Fixtures, custom color & scene om de selectie te wijzigen. Kies All color fixtures of Selected fixtures en vink de gewenste lampen aan. Dit verandert nog geen output.",
@@ -2276,16 +2276,16 @@
     "en": "Colors uses one of the four playback slots. A new color replaces the previous Colors layer and any overlapping pad or chase in full. Independent movements and strobes continue. Turn color off sets the color layer channels to zero; it does not restore a replaced cue. A color fixture with a closed dimmer or shutter may stay dark."
   },
   "chapter.5.block.23": {
-    "source": "De actieve kleur wordt door de controller bevestigd met Active en het kleurvakje in de Colors-balk. Blackout blijft onafhankelijk. Colors neemt Art-Net, een geplande show of een complete Show niet automatisch over. Zet Colors uit voordat je de fixturepatch of profielen wijzigt. De fixtureselectie en voorbereide kleur gelden alleen in deze browsertab; een opgeslagen scene hoort bij de library.",
-    "en": "The controller confirms the active color with Active and the color chip in the Colors bar. Blackout remains independent. Colors does not automatically take over Art-Net, a scheduled show or a complete Show. Turn Colors off before changing the fixture patch or profiles. The fixture selection and prepared color belong to this browser tab; a saved scene belongs to the library."
+    "source": "De actieve kleur wordt door de controller bevestigd met Active en het kleurvakje in de Colors-bediening. In Live toont de Colors-knop de actieve kleur ook wanneer het paneel gesloten is. Blackout blijft onafhankelijk. Colors neemt Art-Net, een geplande show of een complete Show niet automatisch over. Zet Colors uit voordat je de fixturepatch of profielen wijzigt. De fixtureselectie en voorbereide kleur gelden alleen in deze browsertab; een opgeslagen scene hoort bij de library.",
+    "en": "The controller confirms the active color with Active and the color chip in the Colors controls. In Live, the Colors button also shows the active color while the panel is closed. Blackout remains independent. Colors does not automatically take over Art-Net, a scheduled show or a complete Show. Turn Colors off before changing the fixture patch or profiles. The fixture selection and prepared color belong to this browser tab; a saved scene belongs to the library."
   },
   "chapter.10.block.25": {
     "source": "Kleur kiezen naast de pads",
     "en": "Choose a color alongside the pads"
   },
   "chapter.10.block.26": {
-    "source": "De Colors-balk staat boven de pads en is standaard ingeklapt. Open hem voor de kleurpresets; Fixtures, custom color & scene bevat de minder vaak gebruikte instellingen. De padgrootte en kolommen blijven gelijk. Je kunt bijvoorbeeld een Movement-pad laten lopen en via Colors alle gekozen lampen blauw maken. Een overlappend kleurenpad wordt vervangen; het aparte Movement-pad blijft actief. Kleuren wisselen en Turn color off werken op de Colors-laag, onafhankelijk van niet-overlappende pads.",
-    "en": "The Colors bar sits above the pads and starts collapsed. Open it for color presets; Fixtures, custom color & scene contains less frequently used settings. Pad sizes and columns stay the same. For example, leave a Movement pad running and use Colors to turn all chosen lamps blue. An overlapping color pad is replaced; the independent Movement pad stays active. Changing colors and Turn color off affect the Colors layer independently of non-overlapping pads."
+    "source": "De Colors-knop staat naast Configure pads en neemt geen extra rij boven de pads in. Tik erop om het kleurpaneel over de pads te openen. Close, Escape of een tik buiten het paneel sluit het; de gekozen kleur blijft actief. Fixtures, custom color & scene bevat de minder vaak gebruikte instellingen. De pads verschuiven niet en hun grootte en kolommen blijven gelijk. Je kunt bijvoorbeeld een Movement-pad laten lopen en via Colors alle gekozen lampen blauw maken. Een overlappend kleurenpad wordt vervangen; het aparte Movement-pad blijft actief. Kleuren wisselen en Turn color off werken op de Colors-laag, onafhankelijk van niet-overlappende pads.",
+    "en": "The Colors button sits next to Configure pads and adds no extra row above the pads. Tap it to open the color panel over the pads. Close, Escape or tapping outside the panel closes it; the chosen color stays active. Fixtures, custom color & scene contains less frequently used settings. The pads do not move, and their sizes and columns stay the same. For example, leave a Movement pad running and use Colors to turn all chosen lamps blue. An overlapping color pad is replaced; the independent Movement pad stays active. Changing colors and Turn color off affect the Colors layer independently of non-overlapping pads."
   },
   "shot.global-colors.title": {
     "source": "Kleur en fixtureselectie",
@@ -2300,7 +2300,7 @@
     "en": "Colors alongside Live pads"
   },
   "shot.global-colors-live.caption": {
-    "source": "De snelle presets staan direct onder Colors. Een afzonderlijke beweging kan blijven lopen terwijl je de kleur verandert. Klap de balk in voor maximale ruimte voor de pads.",
-    "en": "Quick presets sit directly below Colors. An independent movement can keep running while you change the color. Collapse the bar to give the pads maximum room."
+    "source": "Colors opent een paneel over de pads. Een afzonderlijke beweging blijft lopen terwijl je de kleur verandert. Close sluit het paneel; de Colors-knop toont de actieve kleur.",
+    "en": "Colors opens a panel over the pads. An independent movement keeps running while you change the color. Close dismisses the panel; the Colors button shows the active color."
   }
 }
