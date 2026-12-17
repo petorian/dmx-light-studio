@@ -113,12 +113,12 @@ function renderStudioState() {
   $('pauseShow').disabled=!online||!active||!s.running||s.paused; $('resumeShow').disabled=!online||!active||!s.paused; $('stopShow').disabled=!online||!active;
   $('showSpeed').disabled=!online||!active||s.playbacks?.some(l=>l.kind==='sequence');
   if (document.activeElement!==$('showSpeed')) { $('showSpeed').value=s.speed; $('showSpeedValue').textContent=s.speed+'%'; }
-  const movementLayers=s.playbacks?.filter(l=>l.kind==='movement')||[];
   const show=studioData?.shows[s.show];
   $('playbackStatus').textContent=active?`${show?.name||'Chase'} · ${s.finished?'finished · holding last scene':s.paused?'paused':'playing'} · step ${s.step+1}/${show?.steps.length||'?'} · loop ${s.loop+(s.finished?0:1)}${state.blackout?' · blackout active (time continues)':''}`:'No chase active';
-  const sequenceLayer=s.playbacks?.find(l=>l.kind==='sequence');if(sequenceLayer)$('playbackStatus').textContent=(studioData?.sequences?.[sequenceLayer.target]?.name||'Show')+' · '+(sequenceLayer.paused?'paused':'playing')+' · step '+(sequenceLayer.step+1);
-  if(movementLayers.length)$('playbackStatus').textContent='Live · '+s.playbacks.length+' active playbacks. Open Live for controls.';
-  if(s.playbacks?.length)$('playbackStatus').textContent=playbackDescription(state)+' · '+s.playbacks.length+' active'+(s.playbacks.filter(l=>l.running).length&&s.playbacks.filter(l=>l.running).every(l=>l.paused)?' · paused':'');
+  if(s.playbacks?.length){
+    const running=s.playbacks.filter(l=>l.running);
+    $('playbackStatus').textContent=playbackDescription(state)+' · '+activePlaybackLabel(s.playbacks.length)+(running.length&&running.every(l=>l.paused)?' · paused':'');
+  }
   if (typeof refreshLiveFixtures==='function') refreshLiveFixtures();
   renderAyraMode();
   $('rgbwFixture').disabled=!online||studioBusy;

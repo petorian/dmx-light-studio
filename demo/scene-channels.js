@@ -61,7 +61,7 @@ function renderSceneChannels(){
   const count=sceneFull?512:sceneMask.size;
   $('sceneChannelSummary').textContent=sceneFull?'All channels · complete scene':count+' channels selected · other channels stay untouched';
   $('sceneSavedStatus').textContent=saved?(sceneSelectionDirty?'Draft not applied · Update scene records the selected channels and current output.':'Saved scene · checked channels and Saved values show what was recorded.'):'New scene · set values in Control, choose channels, then Add scene.';
-  $('discardSceneSelection').hidden=false;$('discardSceneSelection').disabled=locked||(!sceneSelectionDirty&&!sceneNameDirty);$('captureScene').textContent=saved?'Update scene':'Add scene';$('renameScene').hidden=!sceneNameDirty;$('renameScene').disabled=locked||!saved||!sceneNameDirty||sceneSelectionDirty;librarySaveState();
+  $('discardSceneSelection').hidden=false;$('discardSceneSelection').disabled=locked||(!sceneSelectionDirty&&!sceneNameDirty);$('captureScene').textContent=saved?'Update scene':'Add scene';$('renameScene').hidden=!saved||!sceneNameDirty;$('renameScene').disabled=locked||!saved||!sceneNameDirty||sceneSelectionDirty;librarySaveState();
   document.querySelectorAll('[data-scene-select]').forEach(b=>b.disabled=locked);
   $('captureScene').disabled=locked||state.mode!=='manual'||state.blackout||count===0;
 }

@@ -166,7 +166,6 @@ function renderState() {
     if (writable('ch:'+channel,row.slider)) row.slider.value=s.web[channel-1]; if (writable('ch:'+channel,row.value)) row.value.value=s.web[channel-1];
     row.actual.textContent='Out '+s.output[channel-1]; row.card.classList.toggle('has-output',s.output[channel-1]>0);
   }
-  $('footerMode').textContent=(s.blackout?'BLACKOUT · ':'')+({manual:'Manual',artnet:'Art-Net',auto:'RGBW cycle',show:'Chase',scheduled:'Scheduled show'}[s.mode])+' · '+(s.conflicts?s.conflicts+' source conflicts':'One active control source');
   if (typeof renderStudioState==='function') renderStudioState();
   if (typeof renderScheduleState==='function') renderScheduleState();
   if (typeof renderUX==='function') renderUX();

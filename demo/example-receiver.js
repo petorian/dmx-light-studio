@@ -138,10 +138,11 @@ const DemoEngine=(()=>{
   if(c.action==='capture'||c.action==='captureNew'||c.action==='scene'){
    if(mockState.mode!=='manual'||mockState.blackout)reject('Choose Manual and release blackout before capturing.');if(!int(i,0,31))reject('Choose a scene.',400);
    if(c.action==='captureNew'&&(Number(c.revision)!==s.revision||mockCatalog.scenes[i]))reject('Library changed; choose another empty scene.');
+   if(c.action==='captureNew'&&c.padColor!==undefined&&!int(c.padColor,0,7))reject('Choose a valid pad color.',400);
    const next=checkedScene(c.action==='scene'?c.item:{name:c.name,maskHex:c.maskHex||'ff'.repeat(64),values:[...mockState.web]});
    const pad=c.assignPad?mockCatalog.pads.findIndex(p=>!p.kind):-1;if(c.assignPad&&pad<0)reject('All pads are assigned.');
    for(const show of mockCatalog.shows)if(show?.steps?.some(step=>step.scene===i)&&show.steps.some(step=>(step.scene===i?next.maskHex:mockCatalog.scenes[step.scene]?.maskHex)!==next.maskHex))reject('Chase steps must include the same channels.');
-   mockCatalog.scenes[i]=next;if(pad>=0)mockCatalog.pads[pad]={kind:1,target:i,name:'',color:5};changed();return;
+   mockCatalog.scenes[i]=next;if(pad>=0)mockCatalog.pads[pad]={kind:1,target:i,name:'',color:c.action==='captureNew'?Number(c.padColor??5):5};changed();return;
   }
   if(c.action==='renameScene'){if(!mockCatalog.scenes[i]||!c.name?.trim())reject('Choose a scene and name.',400);mockCatalog.scenes[i].name=c.name.trim();changed();return;}
   if(c.action==='deleteScene'){if(mockCatalog.shows.some(s=>s?.steps?.some(step=>step.scene===i)))reject('Remove this scene from its chases first.');mockCatalog.scenes[i]=null;mockCatalog.pads.forEach((p,j)=>{if(p.kind===1&&p.target===i)mockCatalog.pads[j]={kind:0,target:0,name:'',color:5};});changed();return;}

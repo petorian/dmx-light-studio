@@ -1,6 +1,6 @@
 'use strict';
 let scheduleBusy=false, scheduleRevision=-1, scheduleDraft=false, scheduleStamp=0, scheduleSnapshot=null, scheduleShows='';
-const scheduleMessages={idle:'Disarmed',armed:'Armed · waiting for the scheduled start',consumed:'This schedule has been consumed and will not resume after a restart',missed:'Start time missed · show skipped',untrusted:'Start skipped: the clock was no longer trusted',blocked:'Start blocked by blackout or an unavailable chase',stopped:'Timed show stopped · Disarmed',storage_error:'Storage error · automatic start blocked',running:'Scheduled show is running',complete:'Timed show finished · output at zero',manual_running:'Manually started timed show is running',test_wait:'Test starts after a five-second countdown',test_running:'Test show is running'};
+const scheduleMessages={idle:'',armed:'Waiting for the scheduled start',consumed:'This schedule has been consumed and will not resume after a restart',missed:'Start time missed · show skipped',untrusted:'Start skipped: the clock was no longer trusted',blocked:'Start blocked by blackout or an unavailable chase',stopped:'Timed show stopped · Disarmed',storage_error:'Storage error · automatic start blocked',running:'Scheduled show is running',complete:'Timed show finished · output at zero',manual_running:'Manually started timed show is running',test_wait:'Test starts after a five-second countdown',test_running:'Test show is running'};
 window.ControllerClock={
   allowed(controller){const s=controller?.schedule;return !!s&&(s.canSyncClock??(!s.armed&&!s.active&&!['show','scheduled'].includes(controller.mode)));},
   render(root,controller,connected,busy){const s=controller?.schedule;if(!s)return;const source=s.clockSource||(s.synced?'ntp':'none'),label=source==='browser'?'browser':'NTP',allowed=this.allowed(controller);
@@ -41,7 +41,6 @@ function renderScheduleState() {
   const sequence=studioData?.sequences?.[Number($('scheduleShow').value)-8];if(sequence){$('scheduleDuration').value=sequence.duration;}$('scheduleDuration').max=sequence?'57600':'3600';$('scheduleDuration').readOnly=!!sequence;
 
   ControllerClock.render(document,state,online,scheduleBusy);
-  $('scheduleBadge').textContent=s.armed?'Armed':s.active?'Scheduled show active':'Disarmed';
   for (const id of ['scheduleShow','scheduleDate','scheduleDuration']) $(id).disabled=busy||locked;
   $('armSchedule').disabled=busy||locked||!s.trusted||!$('scheduleShow').options.length;
   $('saveSchedule').disabled=busy||locked||!$('scheduleShow').options.length;
@@ -49,7 +48,7 @@ function renderScheduleState() {
   $('useNewYear').disabled=busy||locked||!s.newYearDate;
   $('startSchedule').disabled=$('testSchedule').disabled=busy||locked||!$('scheduleShow').options.length;
   $('stopSchedule').disabled=busy||(!locked&&state.mode!=='scheduled');
-  $('scheduleResult').textContent=scheduleMessages[s.result]||s.result;
+  $('scheduleResult').textContent=scheduleMessages[s.result]??s.result;
   if(typeof renderScheduleOverview==='function'&&studioData)renderScheduleOverview();
   if (state.mode==='scheduled') $('fixtureHint').textContent='Scheduled show active · use the Scheduled show panel for controls.';
   renderCountdowns();
