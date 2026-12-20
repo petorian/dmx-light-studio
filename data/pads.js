@@ -2,6 +2,27 @@
 let pendingPadAssignment=null;
 let padDraft=false, padEditIndex=0, padEditorKey='', padPending=-1;
 const padPalette=[['Coral','#ff7488'],['Amber','#ffc66f'],['Lime','#bfdb73'],['Mint','#68dfbc'],['Cyan','#6fd7ed'],['Blue','#8da7ff'],['Violet','#ba98ff'],['Pink','#ee94d0']];
+function suggestedPadColor(values,channels){
+  const rgb=[0,0,0];
+  for(const [index,component] of ['red','green','blue'].entries())
+    for(const channel of channels)if(channel.c.function===component)
+      rgb[index]=Math.max(rgb[index],values[channel.channel-1]||0);
+  const [r,g,b]=rgb,max=Math.max(...rgb),min=Math.min(...rgb),span=max-min;
+  if(!max||span<max/5)return 5;
+  const hue=((max===r?(g-b)/span:max===g?2+(b-r)/span:4+(r-g)/span)*60+360)%360;
+  const hues=[0,37,105,155,185,225,270,315];
+  const distance=h=>Math.min(Math.abs(h-hue),360-Math.abs(h-hue));
+  return hues.reduce((best,h,index)=>distance(h)<distance(hues[best])?index:best,0);
+}
+function assignmentPadColor(kind,target){
+  if(kind===3)return 4;
+  if(kind===2)return 6;
+  if(kind!==1)return 5;
+  const scene=studioData.scenes[target];
+  if(!scene?.values)return 5;
+  const mask=parseSceneMask(scene.maskHex||fullSceneMask);
+  return suggestedPadColor(scene.values,availableSceneChannels().filter(row=>row.allowed&&mask.has(row.channel)));
+}
 const padButtons=[],padEditButtons=[];
 const emptyPad=()=>({kind:0,target:0,name:'',color:5});
 function padTarget(p){return p?.kind===1?studioData?.scenes[p.target]:p?.kind===2?studioData?.shows[p.target]:p?.kind===3?studioData?.movements?.[p.target]:p?.kind===4?studioData?.sequences?.[p.target]:null;}
@@ -14,7 +35,11 @@ function makePad(index,edit){
   const name=document.createElement('strong');name.className='pad-name';
   const status=document.createElement('span');status.className='pad-status';status.hidden=!edit;
   b.append(top,name,status);
-  b.onclick=()=>edit?selectPad(index):triggerPad(index);
+  b.onclick=()=>{
+    if(edit)return selectPad(index);
+    if(studioData?.pads[index]?.kind)return triggerPad(index);
+    if(selectPad(index))openWorkspace('program','pads');
+  };
   (edit?$('padEditorGrid'):$('padGrid')).append(b);
   return {b,kind,name,status};
 }
@@ -34,15 +59,19 @@ function loadPadFields(){
   padDraft=false;
 }
 function selectPad(index){
-  if(padDraft&&!confirm('Discard this pad draft?'))return;
-  padEditIndex=index;loadPadFields();if(pendingPadAssignment){const {kind,target}=pendingPadAssignment;pendingPadAssignment=null;$('padKind').value=String(kind);updatePadTargets(target);$('padTarget').value=target;padDraft=true;}renderPads();
+  if(padDraft&&!confirm('Discard this pad draft?'))return false;
+  padEditIndex=index;loadPadFields();if(pendingPadAssignment){const {kind,target}=pendingPadAssignment;pendingPadAssignment=null;preparePadAssignment(kind,target);}renderPads();return true;
 }
 function markPadDraft(){pendingPadAssignment=null;padDraft=true;renderPads();}
+function preparePadAssignment(kind,target){
+  $('padKind').value=String(kind);updatePadTargets(target);$('padTarget').value=target;
+  $('padColor').value=assignmentPadColor(kind,target);padDraft=true;
+}
 function assignToPad(kind,target){
   if(!online||studioBusy||sourceBusy||scheduleBusy||!['manual'].includes(state?.mode)||state?.schedule?.armed)return toast('Stop playback and choose Manual before assigning a pad.',true);
   const list=kind===1?studioData?.scenes:kind===2?studioData?.shows:kind===4?studioData?.sequences:studioData?.movements;if(!list?.[target])return toast('Update this item before assigning it to a pad.',true);
   const empty=studioData.pads.findIndex(p=>!p.kind);
-  if(padDraft&&!confirm('Discard this pad draft?'))return;padDraft=false;if(empty<0){pendingPadAssignment={kind,target};openWorkspace('program','pads');renderPads();toast('All pads are assigned. Select a pad to replace, then choose Update pad.');return;}pendingPadAssignment=null;openWorkspace('program','pads');selectPad(empty);$('padKind').value=String(kind);updatePadTargets(target);$('padTarget').value=target;$('padColor').value=kind===3?'4':kind===2?'6':'5';markPadDraft();toast('Choose Update pad, then Save library');
+  if(padDraft&&!confirm('Discard this pad draft?'))return;padDraft=false;if(empty<0){pendingPadAssignment={kind,target};openWorkspace('program','pads');renderPads();toast('All pads are assigned. Select a pad to replace, then choose Update pad.');return;}pendingPadAssignment=null;openWorkspace('program','pads');selectPad(empty);preparePadAssignment(kind,target);renderPads();toast('Choose Update pad, then Save library');
 }
 $('assignScene').onclick=()=>assignToPad(1,Number($('sceneSlot').value));$('assignShow').onclick=()=>assignToPad(2,Number($('showSlot').value));
 $('padKind').onchange=()=>{updatePadTargets();markPadDraft();};
@@ -98,13 +127,19 @@ function renderPads(){
       view.status.textContent=edit?(i===padEditIndex?'EDITING':ready?(pad.kind===1?'Scene ':pad.kind===2?'Chase ':pad.kind===4?'Show ':'Movement ')+(pad.target+1):assigned?'UNAVAILABLE':'UNASSIGNED'):padPending===i?'SENDING…':!connected&&assigned?'DISCONNECTED':on?(layer.kind==='scene'?'APPLIED · '+(layer.channels??512)+' CH':layer.kind==='movement'?layerActivity(layer)+' · '+(layer.cycle/1000).toFixed(1)+' SEC':layerActivity(layer)+' · STEP '+(layer.step+1)):assigned?(ready?(target.channels??target.offsets?.length??512)+' CH':'UNAVAILABLE'):'UNASSIGNED';
       if(replaced)view.status.textContent='Replaced';
       view.b.setAttribute('aria-label',(edit?'Edit pad ':'Pad ')+(i+1)+': '+padTitle(pad)+'. '+(assigned?view.kind.textContent+'. ':'')+view.status.textContent+(edit?'':on?'. Press to turn off.':'. Press to turn on.'));
+      if(!edit&&!assigned){
+        view.name.textContent='+ Assign effect';view.name.title='';
+        view.b.disabled=busy;view.b.removeAttribute('aria-pressed');
+        view.b.setAttribute('aria-label','Assign effect to pad '+(i+1));
+      }
     }
   }
   $('assignScene').disabled=locked||s?.mode!=='manual'||sceneNameDirty||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)||!studioData?.scenes?.[Number($('sceneSlot').value)];$('assignShow').disabled=locked||s?.mode!=='manual'||draftDirty||!studioData?.shows?.[Number($('showSlot').value)];
+  $('padCapacity').textContent=pads.length?pads.filter(p=>p.kind).length+' / '+pads.length+' used':'';
   $('padEmptyNotice').hidden=pads.some(p=>p.kind);
   const notice=!connected?'Disconnected · pad states are unavailable.':s.failed?'DMX driver error · pads are disabled.':!canPlay?'Choose Take manual control before starting pads.':s.blackout?'BLACKOUT ACTIVE · light is suppressed; movement keeps updating according to the fixture profiles.':'';
   $('padSourceNotice').hidden=!notice;$('padSourceNotice').textContent=notice;
-  $('padNowTitle').textContent=!connected?'Disconnected':layers.length===1?layerName(layers[0]):layers.length?layers.length+' active playbacks':canPlay?'Ready':'External control';
+  $('padNowTitle').textContent=!connected?'Disconnected':layers.length===1?layerName(layers[0]):layers.length?activePlaybackLabel(layers.length):canPlay?'Ready':'External control';
   $('padNowDetail').textContent=!connected?'Waiting for the controller':layers.length?(layers.some(l=>l.kind==='sequence')?'Show owns all output · tap its pad to stop':'Tap a lit pad to turn it off · other pads keep playing')+(s.blackout?' · BLACKOUT ACTIVE':''):canPlay?'Tap a pad on or off · up to 4 can play together':'Pads do not change the control source automatically';
   $('padActivity').classList.toggle('is-pulsing',pulsing);$('padActivity').classList.toggle('is-active',layers.length>0);
   $('padPause').disabled=busy||!running.length;$('padPause').textContent=running.length&&running.every(l=>l.paused)?'Resume all':'Pause all';$('padRestart').textContent='Restart all';$('padRestart').disabled=busy||!canPlay||!layers.length;$('padStop').disabled=busy||!canPlay;

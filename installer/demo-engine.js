@@ -13,6 +13,35 @@ const DemoEngine=(()=>{
  function changed(){mockState.studio.dirty=true;mockState.studio.revision++;}
  function editing(){if(mockState.schedule.armed||mockState.schedule.active||mockState.mode==='show'||mockState.mode==='scheduled')reject('Stop playback and disarm the schedule before editing the library.');}
  function available(){if(mockState.schedule.armed||mockState.schedule.active||!['manual','show'].includes(mockState.mode))reject('Take manual control first.');}
+ function tempo(){return mockState.studio.tempo??={rate:100,bpm:0,chases:Array(8).fill(0),movements:Array(4).fill(0)};}
+ function beats(l){return l.kind==='movement'?tempo().movements[l.target]:l.kind==='chase'?tempo().chases[l.target]:0;}
+ function tempoSpeed(l){
+  const count=beats(l),{rate,bpm}=tempo();
+  if(!count)return 100;
+  if(!bpm)return rate;
+  const duration=l.kind==='movement'?l.cycle:mockCatalog.shows[l.target].steps.reduce((n,s)=>n+s.fade+s.hold,0);
+  return Math.max(25,Math.min(400,Math.round(duration*bpm/(600*count))));
+ }
+ function changeTempo(c,s){
+  available();
+  if(s.playbacks.some(l=>l.kind==='sequence'))reject('Stop the active show before changing Live tempo.');
+  const settings=tempo();
+  if(c.kind!==undefined){
+   const list=c.kind==='chase'?'shows':c.kind==='movement'?'movements':null;
+   if(!list||!mockCatalog[list][c.index]||!int(c.beats,0,16))reject('Choose an effect and 0–16 beats.',400);
+   settings[c.kind==='chase'?'chases':'movements'][c.index]=Number(c.beats);
+  }else{
+   if(!int(c.rate,25,400)||!(c.bpm===0||int(c.bpm,30,240)))reject('Invalid Live tempo.',400);
+   settings.rate=Number(c.rate);settings.bpm=Number(c.bpm);
+  }
+  const stamp=now();
+  for(const l of s.playbacks){
+   if(c.kind!==undefined?(l.kind!==c.kind||l.target!==Number(c.index)):!beats(l))continue;
+   const d=details.get(l.instance);
+   d.elapsed+=l.paused?0:(stamp-d.started)*l.speed/100;
+   d.started=stamp;l.speed=tempoSpeed(l);
+  }
+ }
  function checkedScene(item){
   if(!item||typeof item.name!=='string'||!item.name.trim()||new TextEncoder().encode(item.name).length>24||!Array.isArray(item.values)||item.values.length!==512||!item.values.every(v=>Number.isInteger(v)&&v>=0&&v<=255)||!/^[0-9a-f]{128}$/.test(item.maskHex||''))reject('Enter a scene name and valid recorded channels.',400);
   const selected=mask(item.maskHex);if(!selected.length)reject('Select at least one channel.',400);
@@ -34,14 +63,14 @@ const DemoEngine=(()=>{
   if(kind==='sequence'){const show=mockCatalog.sequences[target];let time=elapsed,step=0;while(step<show.steps.length&&time>=show.steps[step].seconds*1000){time-=show.steps[step].seconds*1000;step++;}if(step>=show.steps.length)return Array(512).fill(0);const frame=Array(512).fill(0);for(const a of show.steps[step].actions){const values=actionFrame(['','scene','chase','movement'][a.kind],a.target,time,frame);for(const ch of mask(actionMask(a)))frame[ch-1]=values[ch-1];}return frame;}return origin;
  }
  function tick(){
-  const s=mockState.studio,t=now();if(Date.now()-replacedAt>=5000)s.replacedPads=0;mockState.schedule.canSyncClock=!mockState.schedule.armed&&!mockState.schedule.active&&!['show','scheduled'].includes(mockState.mode);mockState.schedule.utcMs=t;mockState.schedule.local=localDate(t).replace('T',' ')+' · demo clock';mockState.schedule.newYearDate=localDate(Date.UTC(new Date(t).getUTCFullYear()+1,0,1)-3600000);mockState.schedule.newYear=parseDate(mockState.schedule.newYearDate)/1000;
+  const s=mockState.studio,t=now();tempo();if(Date.now()-replacedAt>=5000)s.replacedPads=0;mockState.schedule.canSyncClock=!mockState.schedule.armed&&!mockState.schedule.active&&!['show','scheduled'].includes(mockState.mode);mockState.schedule.utcMs=t;mockState.schedule.local=localDate(t).replace('T',' ')+' · demo clock';mockState.schedule.newYearDate=localDate(Date.UTC(new Date(t).getUTCFullYear()+1,0,1)-3600000);mockState.schedule.newYear=parseDate(mockState.schedule.newYearDate)/1000;
   if(mockState.schedule.armed&&t>=mockState.schedule.target*1000){mockState.schedule.armed=false;mockState.schedule.active=true;mockState.schedule.result='running';start(mockState.schedule.show>=8?'sequence':'chase',mockState.schedule.show>=8?mockState.schedule.show-8:mockState.schedule.show,-1,true);mockState.mode='scheduled';}
   if(!s.playbacks?.length){output();return;}ensureBase();const frame=[...base];
   for(const l of [...s.playbacks]){const d=details.get(l.instance)||{started:t,elapsed:0,origin:[...mockState.web]};details.set(l.instance,d);const elapsed=d.elapsed+(l.paused?0:(t-d.started)*l.speed/100);const values=actionFrame(l.kind,l.target,elapsed,d.origin);for(const ch of mask(l.demoMask))frame[ch-1]=values[ch-1];if(l.kind==='sequence'){const show=mockCatalog.sequences[l.target];l.remainingMs=Math.max(0,show.duration*1000-elapsed);let time=elapsed;l.step=0;while(l.step<show.steps.length-1&&time>=show.steps[l.step].seconds*1000){time-=show.steps[l.step].seconds*1000;l.step++;}if(!l.remainingMs){clear();base=Array(512).fill(0);mockState.mode='manual';mockState.schedule.active=false;mockState.schedule.result='complete';mockState.web=[...base];output();return;}}}
   mockState.web=frame;output();s.running=s.playbacks.some(l=>l.running);s.paused=s.playbacks.some(l=>l.running)&&s.playbacks.filter(l=>l.running).every(l=>l.paused);s.activePad=s.playbacks.at(-1)?.pad??-1;
  }
  function start(kind,target,pad,replacing=false){
-  if(!replacing)available();tick();ensureBase();const h=kind==='sequence'?'ff'.repeat(64):actionMask({kind:{scene:1,chase:2,movement:3}[kind],target});if(!h)reject('Choose an available item.');const incoming=new Set(mask(h));const old=mockState.studio.playbacks||[];if(old.some(l=>l.kind==='sequence')&&kind!=='sequence')reject('Stop the Show before starting other effects.');const removed=kind==='sequence'?old:old.filter(l=>mask(l.demoMask).some(ch=>incoming.has(ch)));const keep=old.filter(l=>!removed.includes(l));if(keep.length>=4)reject('Four playbacks are active. Stop one first.');base=[...mockState.web];mockState.studio.replacedPads=kind==='sequence'?0:removed.reduce((bits,l)=>l.pad>=0&&l.pad!==pad?bits|(1<<l.pad):bits,0);replacedAt=Date.now();removed.forEach(l=>release(l));let slot=0;while(keep.some(l=>l.slot===slot))slot++;const l={slot,instance:++serial,pad,kind,target,channels:incoming.size,running:!['scene','color'].includes(kind),paused:false,finished:false,step:0,speed:100,cycle:mockCatalog.movements[target]?.cycle||4000,demoMask:h};details.set(l.instance,{started:now(),elapsed:0,origin:[...mockState.web]});mockState.studio.playbacks=[...keep,l];mockState.mode=l.running||keep.some(l=>l.running)?'show':'manual';tick();
+  if(!replacing)available();tick();ensureBase();const h=kind==='sequence'?'ff'.repeat(64):actionMask({kind:{scene:1,chase:2,movement:3}[kind],target});if(!h)reject('Choose an available item.');const incoming=new Set(mask(h));const old=mockState.studio.playbacks||[];if(old.some(l=>l.kind==='sequence')&&kind!=='sequence')reject('Stop the Show before starting other effects.');const removed=kind==='sequence'?old:old.filter(l=>mask(l.demoMask).some(ch=>incoming.has(ch)));const keep=old.filter(l=>!removed.includes(l));if(keep.length>=4)reject('Four playbacks are active. Stop one first.');base=[...mockState.web];mockState.studio.replacedPads=kind==='sequence'?0:removed.reduce((bits,l)=>l.pad>=0&&l.pad!==pad?bits|(1<<l.pad):bits,0);replacedAt=Date.now();removed.forEach(l=>release(l));let slot=0;while(keep.some(l=>l.slot===slot))slot++;const l={slot,instance:++serial,pad,kind,target,channels:incoming.size,running:!['scene','color'].includes(kind),paused:false,finished:false,step:0,speed:100,cycle:mockCatalog.movements[target]?.cycle||4000,demoMask:h};if(!replacing)l.speed=tempoSpeed(l);details.set(l.instance,{started:now(),elapsed:0,origin:[...mockState.web]});mockState.studio.playbacks=[...keep,l];mockState.mode=l.running||keep.some(l=>l.running)?'show':'manual';tick();
  }
  function control(c){
   if(c.action==='mode'){if(!['manual','artnet','auto'].includes(c.mode))reject('Invalid source.',400);clear();base=Array(512).fill(0);mockState.web=[...base];mockState.mode=c.mode;mockState.schedule.armed=mockState.schedule.active=false;mockState.schedule.result='idle';output();return;}
@@ -52,21 +81,23 @@ const DemoEngine=(()=>{
  }
  function studio(c){
   const s=mockState.studio;if(c.action==='save'){s.dirty=false;return;}
+  if(c.action==='tempo')return changeTempo(c,s);
   if(c.action==='liveColor'||c.action==='saveColorScene'){const old=[...s.playbacks],response=mockColorRequest(c);if(response.ok&&c.action==='liveColor'){const removed=old.filter(l=>!s.playbacks.includes(l));s.replacedPads=removed.reduce((bits,l)=>l.pad>=0?bits|(1<<l.pad):bits,0);replacedAt=Date.now();removed.forEach(l=>details.delete(l.instance));base=[...mockState.web];const l=s.playbacks.find(l=>l.kind==='color');l.instance=++serial;details.set(l.instance,{started:now(),elapsed:0,origin:[...mockState.web]});}return response;}
   if(c.action==='launchPad'){const p=mockCatalog.pads[c.index];if(!p?.kind)reject('Assign this pad first.');start(['','scene','chase','movement','sequence'][p.kind],p.target,c.index);return;}
   if(c.action==='playSequence'||c.action==='play'||c.action==='applyScene'){start(c.action==='playSequence'?'sequence':c.action==='play'?'chase':'scene',Number(c.index),-1);return;}
   if(c.action==='stopOutput'||c.action==='stop'){available();clear();base=Array(512).fill(0);mockState.web=[...base];mockState.mode='manual';output();return;}
   if(c.action==='stopLayer'){available();const l=s.playbacks.find(l=>l.slot===Number(c.slot)&&l.instance===Number(c.instance));if(!l)reject('Playback changed; refresh.');tick();base=[...mockState.web];release(l,true);s.playbacks=s.playbacks.filter(v=>v!==l);mockState.mode=s.playbacks.some(l=>l.running)?'show':'manual';mockState.web=[...base];tick();return;}
-  if(['pause','resume','restartAll','restartLayer','speed'].includes(c.action)){available();tick();for(const l of s.playbacks){if(c.slot!==undefined&&(l.slot!==Number(c.slot)||l.instance!==Number(c.instance)))continue;const d=details.get(l.instance);if(!d||(!l.running&&['pause','resume','speed'].includes(c.action)))continue;d.elapsed+=l.paused?0:(now()-d.started)*l.speed/100;d.started=now();if(c.action==='pause'||c.action==='resume')l.paused=c.action==='pause';if(c.action==='speed'&&int(c.value,25,400))l.speed=Number(c.value);if(c.action.startsWith('restart')){d.elapsed=0;l.paused=false;}}return;}
+  if(['pause','resume','restartAll','restartLayer','speed'].includes(c.action)){available();tick();for(const l of s.playbacks){if(c.slot!==undefined&&(l.slot!==Number(c.slot)||l.instance!==Number(c.instance)))continue;const d=details.get(l.instance);if(!d||(!l.running&&['pause','resume','speed'].includes(c.action)))continue;d.elapsed+=l.paused?0:(now()-d.started)*l.speed/100;d.started=now();if(c.action==='pause'||c.action==='resume')l.paused=c.action==='pause';if(c.action==='speed'&&!beats(l)&&int(c.value,25,400))l.speed=Number(c.value);if(c.action.startsWith('restart')){d.elapsed=0;l.paused=false;}}return;}
   if(c.action==='select'){const index=Number(c.index),f=mockCatalog.fixtures[index];if(!f)reject('Choose a patched fixture.');s.selected=index;s.profile=f.profile;mockState.address=f.address;mockState.rgbAddress=f.address+(f.profile===2?2:0);mockState.fixtureWidth=mockProfiles[f.profile].channels.length;return;}
   editing();const i=Number(c.index);
   if(c.action==='capture'||c.action==='captureNew'||c.action==='scene'){
    if(mockState.mode!=='manual'||mockState.blackout)reject('Choose Manual and release blackout before capturing.');if(!int(i,0,31))reject('Choose a scene.',400);
    if(c.action==='captureNew'&&(Number(c.revision)!==s.revision||mockCatalog.scenes[i]))reject('Library changed; choose another empty scene.');
+   if(c.action==='captureNew'&&c.padColor!==undefined&&!int(c.padColor,0,7))reject('Choose a valid pad color.',400);
    const next=checkedScene(c.action==='scene'?c.item:{name:c.name,maskHex:c.maskHex||'ff'.repeat(64),values:[...mockState.web]});
    const pad=c.assignPad?mockCatalog.pads.findIndex(p=>!p.kind):-1;if(c.assignPad&&pad<0)reject('All pads are assigned.');
    for(const show of mockCatalog.shows)if(show?.steps?.some(step=>step.scene===i)&&show.steps.some(step=>(step.scene===i?next.maskHex:mockCatalog.scenes[step.scene]?.maskHex)!==next.maskHex))reject('Chase steps must include the same channels.');
-   mockCatalog.scenes[i]=next;if(pad>=0)mockCatalog.pads[pad]={kind:1,target:i,name:'',color:5};changed();return;
+   mockCatalog.scenes[i]=next;if(pad>=0)mockCatalog.pads[pad]={kind:1,target:i,name:'',color:c.action==='captureNew'?Number(c.padColor??5):5};changed();return;
   }
   if(c.action==='renameScene'){if(!mockCatalog.scenes[i]||!c.name?.trim())reject('Choose a scene and name.',400);mockCatalog.scenes[i].name=c.name.trim();changed();return;}
   if(c.action==='deleteScene'){if(mockCatalog.shows.some(s=>s?.steps?.some(step=>step.scene===i)))reject('Remove this scene from its chases first.');mockCatalog.scenes[i]=null;mockCatalog.pads.forEach((p,j)=>{if(p.kind===1&&p.target===i)mockCatalog.pads[j]={kind:0,target:0,name:'',color:5};});changed();return;}
@@ -83,7 +114,7 @@ const DemoEngine=(()=>{
   if(c.action==='deleteProfile'){if(mockCatalog.fixtures.some(f=>f?.profile===i+3))reject('Remove fixtures using this profile first.');mockProfiles[i+3]=null;changed();return;}
   if(c.action==='preset'){mockCatalog.presets[i]=structuredClone(c.item);changed();return;}
   if(c.action==='movement'){mockCatalog.movements[i]=structuredClone(c.item);changed();return;}
-  if(['deleteSequence','deleteShow','deleteMovement','deletePreset'].includes(c.action)){const list={deleteSequence:'sequences',deleteShow:'shows',deleteMovement:'movements',deletePreset:'presets'}[c.action];mockCatalog[list][i]=null;changed();return;}
+  if(['deleteSequence','deleteShow','deleteMovement','deletePreset'].includes(c.action)){const list={deleteSequence:'sequences',deleteShow:'shows',deleteMovement:'movements',deletePreset:'presets'}[c.action];mockCatalog[list][i]=null;if(c.action==='deleteShow')tempo().chases[i]=0;if(c.action==='deleteMovement')tempo().movements[i]=0;changed();return;}
   reject('This demo action is not supported. No changes were saved.');
  }
  function schedule(c){const s=mockState.schedule;if(c.action==='syncBrowser'||c.action==='sync'){if(!s.canSyncClock)reject('Disarm and stop playback before syncing the clock.');clockOffset=c.action==='syncBrowser'?Number(c.utcMs)-Date.now():0;Object.assign(s,{trusted:true,synced:true,clockSource:c.action==='syncBrowser'?'browser':'ntp',syncAge:0});s.revision++;tick();return;}

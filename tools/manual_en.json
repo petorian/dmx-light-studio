@@ -512,8 +512,8 @@
     "en": "Name the scene. Choose Selected fixture or All reviewed fixtures and check what you want to record. Color and intensity are selected by default. Position channels record a position; a Movement or chase creates motion."
   },
   "chapter.6.block.2.2": {
-    "source": "Vink eventueel Assign to next available Live pad aan. Create scene gebruikt de eerstvolgende vrije scene en wijst alleen een vrij pad toe. Bestaande scenes en pads blijven intact.",
-    "en": "Optionally check Assign to next available Live pad. Create scene uses the next free scene and assigns only a free pad. Existing scenes and pads remain intact."
+    "source": "Vink eventueel Assign to next available Live pad aan. Create scene gebruikt de eerstvolgende vrije scene en wijst alleen een vrij pad toe. Bestaande scenes en pads blijven intact. Bij een duidelijke RGB-kleur kiest de app een bijpassende padkleur. Je kunt die wijzigen in Program → Pads.",
+    "en": "Optionally check Assign to next available Live pad. Create scene uses the next free scene and assigns only a free pad. Existing scenes and pads remain intact. The app suggests a matching pad color for a distinct RGB color. You can change it in Program → Pads."
   },
   "chapter.6.block.2.3": {
     "source": "Kies Save library om de scene na een herstart te behouden. Met Open scene zie je de opgenomen kanalen en waarden in de geavanceerde editor.",
@@ -740,8 +740,8 @@
     "en": "Choose a recognizable Pad color, click Update pad, then Save library. If all pads are assigned, Assign to pad first asks which assignment you want to replace."
   },
   "chapter.10.block.4": {
-    "source": "De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en het type SCENE, CHASE, MOVEMENT of SHOW rechtsboven. Een gevulde, oplichtende tegel is actief. Live-tegels hebben geen extra statusregel. Langere namen gebruiken maximaal twee regels. Het raster past zich aan de schermbreedte aan: vier pads naast elkaar op een groot scherm, drie op een bredere telefoon en twee op een smal scherm.",
-    "en": "The pad color is an identification color you choose. It is not calculated automatically from the stored lighting color. The name is centered on the pad, with its number at the top left and its type SCENE, CHASE, MOVEMENT or SHOW at the top right. A filled, illuminated tile is active. Live tiles have no extra status line. Longer names use up to two lines. The grid adapts to the screen width: four pads across on a large screen, three on a wider phone and two on a narrow screen."
+    "source": "De padkleur helpt je het effect te herkennen. Als je een scene met een duidelijke RGB-kleur automatisch laat toewijzen, doet de app een kleursuggestie. De padkleur kun je altijd wijzigen in Program → Pads. De naam staat midden op de pad; het nummer linksboven en het type SCENE, CHASE, MOVEMENT of SHOW rechtsboven. Een gevulde, oplichtende tegel is actief. Live-tegels hebben geen extra statusregel. Langere namen gebruiken maximaal twee regels. Het raster past zich aan de schermbreedte aan: vier pads naast elkaar op een groot scherm, drie op een bredere telefoon en twee op een smal scherm.",
+    "en": "The pad color helps you identify the effect. When you automatically assign a scene with a distinct RGB color, the app suggests a pad color. You can always change it in Program → Pads. The name is centered on the pad, with its number at the top left and its type SCENE, CHASE, MOVEMENT or SHOW at the top right. A filled, illuminated tile is active. Live tiles have no extra status line. Longer names use up to two lines. The grid adapts to the screen width: four pads across on a large screen, three on a wider phone and two on a narrow screen."
   },
   "chapter.10.block.6": {
     "source": "Controleren vóór gebruik",
@@ -2244,8 +2244,8 @@
     "en": "App preview shows Demo ready and Demo · no hardware: all values and connections are simulated. Save demo changes keeps changes only within this browser tab; reloading resets the examples. A scene is reported as added only after it exists in the catalogue. Arming asks you to confirm the selected item and start time. Source changes also warn about an armed schedule."
   },
   "chapter.3.block.14": {
-    "source": "De + New-knoppen in Program kiezen automatisch de eerstvolgende vrije plek voor een scene, chase, Show of Movement. De bestaande selectie blijft beschikbaar om opgeslagen items te openen. Bij een volle library verwijder je eerst een ongebruikt item.",
-    "en": "The + New buttons in Program choose the next free place for a scene, chase, Show or Movement. The existing selector remains available for opening stored items. If the library is full, delete an unused item first."
+    "source": "De + New-knoppen in Program kiezen automatisch de eerstvolgende vrije plek voor een scene, chase, Show of Movement. De bestaande selectie blijft beschikbaar om opgeslagen items te openen. De teller toont hoeveel plekken bezet zijn en hoeveel er beschikbaar zijn in totaal. Bij een volle library verwijder je eerst een ongebruikt item.",
+    "en": "The + New buttons in Program choose the next free place for a scene, chase, Show or Movement. The existing selector remains available for opening stored items. The counter shows the number of used places and the total capacity. If the library is full, delete an unused item first."
   },
   "chapter.5.block.24": {
     "source": "Een gesloten dimmer openen",
@@ -2376,8 +2376,8 @@
     "en": "Active effects and overlap"
   },
   "chapter.10.block.29": {
-    "source": "Open het aantal actieve effecten naast Pause all om de namen, typen en toestanden te zien. Een gepauzeerde chase of Movement blijft gevuld en toont een pauzeteken. Replaced verschijnt kort wanneer een ander effect een pad door kanaaloverlap vervangt. Een aparte laag zonder overlappende kanalen blijft spelen.",
-    "en": "Open the active effect count next to Pause all to see names, types and states. A paused chase or Movement stays filled and shows a pause symbol. Replaced appears briefly when another effect replaces a pad because of channel overlap. A separate layer with no overlapping channels keeps playing."
+    "source": "Open het aantal actieve effecten onder de bedieningsknoppen. Het overzicht schuift de pads omlaag en toont de namen, typen en toestanden. Een gepauzeerde chase of Movement blijft gevuld en toont een pauzeteken. Replaced verschijnt kort wanneer een ander effect een pad door kanaaloverlap vervangt. Een aparte laag zonder overlappende kanalen blijft spelen.",
+    "en": "Open the active effect count below the transport controls. The list pushes the pads down and shows effect names, types and states. A paused chase or Movement stays filled and shows a pause symbol. Replaced appears briefly when another effect replaces a pad because of channel overlap. A separate layer with no overlapping channels keeps playing."
   },
   "chapter.11.block.16": {
     "source": "De planningssamenvatting toont het gekozen item, de starttijd, de klok en de status samen. Save schedule bewaart alleen het plan; bevestig Arm voor een start zonder bediening. Een planning met status Armed blijft na een herstart staan, maar heeft op tijd een betrouwbare klok nodig. Zonder betrouwbare klok of bij een gemiste start begint de show niet. In hotspotmodus: Disarm, synchroniseer de klok en kies Arm opnieuw. Een bevestigde bronwissel zet de planning uit.",
@@ -2396,7 +2396,35 @@
     "en": "Active effects in Live"
   },
   "shot.live-effects-summary.caption": {
-    "source": "Het uitklapbare overzicht toont de lagen en hun toestand zonder een extra rij boven de pads.",
-    "en": "The expandable overview shows layers and their states without adding a row above the pads."
+    "source": "Het uitklapbare overzicht toont de lagen en hun toestand boven de pads.",
+    "en": "The expandable overview shows layers and their states above the pads."
+  },
+  "chapter.3.block.16": {
+    "source": "Control source toont Live en het aantal actieve playbacks, ook wanneer er alleen een scene actief is. Kies Manual om de actieve lagen te stoppen.",
+    "en": "Control source shows Live and the active playback count, even when only a scene is active. Choose Manual to stop the active layers."
+  },
+  "chapter.10.block.31": {
+    "source": "Klik op Assign effect op een leeg Live-pad om de toewijzing voor dat pad te openen in Program → Pads.",
+    "en": "Click Assign effect on an empty Live pad to open that pad’s assignment in Program → Pads."
+  },
+  "chapter.10.block.32": {
+    "source": "Het tempo veranderen tijdens Live",
+    "en": "Change tempo during Live playback"
+  },
+  "chapter.10.block.33": {
+    "source": "Open een opgeslagen chase of Movement in Program en kies bij Live tempo hoeveel beats één volledige cyclus duurt. Own speed gebruikt de geprogrammeerde timing. Open dan Tempo in Live. Met Speed verander je de snelheid van alle effecten die Live volgen. Met Tap tempo tik je twee of meer keer mee met de muziek. Use speed schakelt terug naar de slider.",
+    "en": "Open a saved chase or Movement in Program and choose how many beats a full cycle takes under Live tempo. Own speed uses the programmed timing. Then open Tempo in Live. Speed changes the rate of all effects following Live. Tap tempo two or more times in time with the music. Use speed returns to the slider."
+  },
+  "chapter.10.block.34": {
+    "source": "Bij een chase met vier even lange stappen geeft vier beats per cyclus één stap per beat. Langere en kortere stappen houden hun onderlinge duur. De snelheid loopt van 25% tot 400%, dus een extreem kort of lang ritme kan buiten het bereik vallen. Tap tempo bepaalt de snelheid zonder de effecten te herstarten of ze op de volgende tel te laten invallen. Scenes, volledige Shows en geplande playbacks houden hun eigen timing. De Live-tempo-instellingen gelden tot de controller opnieuw opstart, of tot je de demo herlaadt.",
+    "en": "For a chase with four equal steps, four beats per cycle gives one step per beat. Longer and shorter steps keep their relative lengths. Speed ranges from 25% to 400%, so a very short or long rhythm may fall outside that range. Tap tempo sets the rate without restarting effects or aligning them to the next beat. Scenes, full Shows and scheduled playback keep their own timing. Live tempo settings last until the controller restarts or you reload the demo."
+  },
+  "shot.live-tempo.title": {
+    "source": "Tempo in Live",
+    "en": "Tempo in Live"
+  },
+  "shot.live-tempo.caption": {
+    "source": "Het getikte tempo staat boven de snelheidsregelaar.",
+    "en": "The tapped tempo appears above the speed slider."
   }
 }

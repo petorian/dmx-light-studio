@@ -118,7 +118,7 @@ document.querySelectorAll('[data-open-program]').forEach(b=>b.onclick=()=>openWo
 $('openChannels').onclick=()=>{$('channelsPanel').hidden=false;tab='channels';renderChannels();$('channelsPanel').scrollIntoView({block:'start',behavior:'smooth'});};
 async function switchSource(mode) {
   if(!state||!online||sourceBusy||pending.size||sending||studioBusy||scheduleBusy){toast('Wait until the controller is connected and ready',true);renderUX();return;}
-  if(mode===state.mode)return;
+  if(mode===state.mode&&!state.studio.playbacks?.length)return;
   if((['show','scheduled'].includes(state.mode)||state.schedule?.armed||state.schedule?.active||state.studio.playbacks?.length)&&!confirm('Switch source? This stops all active playbacks and disarms the schedule.')){renderUX();return;}
   sourceBusy=true;renderUX();
   try{
@@ -201,17 +201,31 @@ function renderGeneric(f,p) {
     row.output.textContent=online?'Out '+state.output[row.channel-1]:'Out —';const v=Number(row.number.value),range=(row.c.ranges||[]).find(r=>v>=r.min&&v<=r.max);row.range.textContent=range?range.min+'–'+range.max+': '+range.name:'';
   });
 }
+function activePlaybackLabel(count){return count+' active playback'+(count===1?'':'s');}
+function displayedSource(s){
+  const count=s.studio.playbacks?.length||0;
+  const schedule=s.schedule;
+  const labels={manual:'Manual',artnet:'Art-Net',auto:'RGBW test',show:'Live playback',scheduled:'Scheduled show'};
+  if(count)labels.show='Live · '+activePlaybackLabel(count);
+  else if(s.mode==='show')labels.show=(s.studio.paused?'Paused':s.studio.finished?'Finished':'Chase')+' · '+(studioData?.shows[s.studio.show]?.name||'Playback')+' · '+(s.studio.step+1);
+  if(schedule?.active)labels.scheduled='Scheduled · Running';
+  else if(schedule?.armed)labels.scheduled='Scheduled · Armed';
+  const mode=s.mode==='scheduled'?'scheduled':count?'show':s.mode;
+  return {mode,labels,count};
+}
 function renderUX() {
   if(!state)return;refreshLiveFixtures();const s=state,manual=s.mode==='manual',busy=!online||sourceBusy||studioBusy||scheduleBusy;
   if(typeof renderGlobalColors==='function')renderGlobalColors();
-  $('sourceContext').hidden=online&&(manual||workspace==='live'&&s.mode==='show')&&!s.failed;
+  const source=displayedSource(s),live=source.count>0&&source.mode==='show';
+  $('sourceContext').hidden=online&&(source.mode==='manual'||workspace==='live'&&source.mode==='show')&&!s.failed;
   $('diagnostics').hidden=(workspace!=='setup'||setupPage!=='system')&&!s.failed;
-  $('controlSource').disabled=busy;for(const option of $('controlSource').options){if(['auto','show','scheduled'].includes(option.value))option.hidden=option.value!==s.mode;}if(document.activeElement!==$('controlSource')||!sourceBusy)$('controlSource').value=s.mode;
-  const activeOption=$('controlSource').querySelector('option[value="'+s.mode+'"]');
-  if(activeOption&&s.mode==='show'&&s.studio.playbacks?.length)activeOption.textContent='Live · '+s.studio.playbacks.length+' active';
-  else if(activeOption&&s.mode==='show')activeOption.textContent=(s.studio.paused?'Paused':s.studio.finished?'Finished':'Chase')+' · '+(studioData?.shows[s.studio.show]?.name||'Playback')+' · '+(s.studio.step+1);
-  if(activeOption&&s.mode==='scheduled')activeOption.textContent=s.schedule.armed?'Scheduled · Armed':s.schedule.active?'Scheduled · Running':'Scheduled · '+s.schedule.result;
-  $('takeManual').hidden=manual;$('takeManual').disabled=busy;$('startTest').disabled=busy||!s.fixtureWidth;$('stopTest').disabled=busy||s.mode!=='auto';
+  $('controlSource').disabled=busy;
+  for(const option of $('controlSource').options){
+    if(option.disabled)option.hidden=option.value!==source.mode;
+    if(option.textContent!==source.labels[option.value])option.textContent=source.labels[option.value];
+  }
+  $('controlSource').value=source.mode;
+  $('takeManual').hidden=source.mode==='manual';$('takeManual').disabled=busy;$('startTest').disabled=busy||!s.fixtureWidth;$('stopTest').disabled=busy||s.mode!=='auto';
   const f=studioData?.fixtures[liveFixture],p=f&&profiles[f.profile],ayra=!!f&&(f.profile===0||f.profile===2),ready=ayra&&s.studio.selected===liveFixture;
   $('ayraLiveControls').hidden=!p||(!ayra&&!FixtureProfiles.colorGroups(p).length&&!p.channels.some(c=>c.function==='dimmer'));$('sevenControls').hidden=!ayra||s.fixtureWidth!==7;$('genericFixtureControls').hidden=!f||ayra;$('genericControlsDetails').hidden=!p||ayra;
   $('picker').disabled=busy||!manual||!ready;document.querySelectorAll('.preset').forEach(b=>b.disabled=busy||!manual||!ready);
@@ -229,7 +243,11 @@ function renderUX() {
   $('livePause').disabled=busy||s.mode!=='show'||(!s.studio.running&&!s.studio.paused);$('livePause').textContent=s.studio.paused?'Resume':'Pause';$('liveStop').disabled=busy||!['show','scheduled'].includes(s.mode);$('liveStop').textContent=s.mode==='scheduled'?'Stop / disarm':'Stop';
   $('liveSpeed').disabled=busy||s.mode!=='show'||s.studio.playbacks?.some(l=>l.kind==='sequence');if(document.activeElement!==$('liveSpeed')){$('liveSpeed').value=s.studio.speed;$('liveSpeedValue').textContent=s.studio.speed+'%';}
   $('livePlaybackStatus').textContent=s.mode==='show'?$('playbackStatus').textContent:manual?'Ready · scene and chase actions change the output.':'Take manual control before starting a scene or chase.';
-  $('liveScheduleStatus').textContent=s.schedule?.armed||s.schedule?.active?'Schedule · '+$('scheduleBadge').textContent+' · '+$('scheduleCountdown').textContent:'';
+  if(live){
+    $('fixtureHint').textContent=playbackDescription(s)+(manual?' · Active pads are shown in Live.':' · Output values are read-only.');
+    $('livePlaybackStatus').textContent=source.labels.show+' · Open Live for pad controls.';
+  }
+  $('liveScheduleStatus').textContent=s.schedule?.armed||s.schedule?.active?source.labels.scheduled+($('scheduleCountdown').textContent?' · '+$('scheduleCountdown').textContent:''):'';
   $('libraryState').textContent=libraryStatusText(s.studio.dirty);
   $('applyPreset').textContent=presetDraft?'Update preset *':'Update preset';
   // Library editing is distinct from live playback and follows backend locks.
@@ -237,13 +255,13 @@ function renderUX() {
   for(const id of ['applyShow','deleteShow','captureScene','renameScene','deleteScene','importFile'])$(id).disabled=locked;
   $('applyScene').disabled=busy||!manual||!studioData?.scenes[Number($('sceneSlot').value)];
   if(!online)$('modeHint').textContent='Controller disconnected · state is last known.';
+  else if(live)$('modeHint').textContent=source.labels.show;
   else if(s.mode==='manual')$('modeHint').textContent='Manual · live fixture control';
   else if(s.mode==='artnet')$('modeHint').textContent=s.artnetActive?'Art-Net receiving · Universe '+s.universe:'Art-Net selected · waiting for data';
   else if(s.mode==='show')$('modeHint').textContent=$('playbackStatus').textContent;
-  else if(s.mode==='scheduled')$('modeHint').textContent=$('scheduleBadge').textContent+' · '+$('scheduleResult').textContent;
+  else if(s.mode==='scheduled')$('modeHint').textContent=$('scheduleResult').textContent;
   else $('modeHint').textContent='RGBW fixture test running';
-  if(s.studio.playbacks?.some(l=>l.kind==='movement'))$('modeHint').textContent='Live · '+s.studio.playbacks.length+' active playbacks';
-  if(s.studio.playbacks?.length){$('footerMode').textContent='Live · '+s.studio.playbacks.length+' active playbacks';if(s.studio.playbacks.length>1)$('livePlaybackStatus').textContent='Live · '+s.studio.playbacks.length+' active playbacks. Open Live for individual controls.';}
+  $('footerMode').textContent=(s.blackout?'BLACKOUT · ':'')+source.labels[source.mode]+(s.conflicts?' · '+s.conflicts+' source conflict'+(s.conflicts===1?'':'s'):'');
   renderPageHeading();if(typeof renderNetwork==='function')renderNetwork();
   if(typeof renderPads==='function')renderPads();if(typeof renderSceneChannels==='function')renderSceneChannels();
   if(typeof renderTaskUX==='function')renderTaskUX();

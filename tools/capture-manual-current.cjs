@@ -69,6 +69,10 @@ await capture('control-capture',{donkey:true,area:'operate',selector:'#controlCa
 await capture('dimmer-recovery',{donkey:true,area:'operate',selector:'#dimmerRecovery',prepare:()=>{mockState.web[0]=0;mockState.web[2]=180;mockState.output=[...mockState.web];apply(structuredClone(mockState));}});
 await capture('show-timeline',{donkey:true,area:'program',page:'sequences',selector:'#showTimeline',prepare:()=>renderShowTimeline()});
 await capture('live-effects-summary',{donkey:true,area:'live',width:900,selector:'#padLivePanel',clip:440,prepare:()=>{docLayers([4,13]);mockState.studio.playbacks[1].paused=true;mockState.studio.replacedPads=32;apply(structuredClone(mockState));$('activeEffects').open=true;}});
+await capture('live-tempo',{donkey:true,area:'live',width:900,selector:'.live-tempo',prepare:()=>{
+ mockState.studio.tempo={rate:100,bpm:120,chases:Array(8).fill(0),movements:[4,0,0,0]};
+ apply(structuredClone(mockState));tempoPanel.open=true;
+}});
 await fs.mkdir(path.join(root,'tmp/manual-captures'),{recursive:true});await fs.writeFile(path.join(root,'tmp/manual-captures/manifest-current.json'),JSON.stringify(manifest,null,2));
 }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -10,6 +10,23 @@ struct LiveLayer {
 class LayerMixer {
  public:
   std::array<LiveLayer,playbackCount> layers{};dmx::Frame base{};uint32_t generation=0,replacedAt=0;uint16_t replacedPads=0;
+  std::array<uint8_t,showCount> chaseBeats{};
+  std::array<uint8_t,movementCount> movementBeats{};
+  unsigned tempoRate=100, tempoBpm=0;
+  unsigned beats(const LiveLayer& layer) const {
+    if(layer.chase)return chaseBeats[layer.target];
+    if(layer.movement&&!layer.preview&&layer.target<movementBeats.size())return movementBeats[layer.target];
+    return 0;
+  }
+  unsigned tempoSpeed(const LiveLayer& layer) const {
+    const unsigned count=beats(layer);
+    if(!count)return 100;
+    if(!tempoBpm)return tempoRate;
+    const uint64_t duration=layer.movement?uint64_t(layer.motion.cycle)*100:layer.player.duration;
+    const uint64_t period=60000u*count;
+    const uint64_t rate=(duration*tempoBpm+period/2)/period;
+    return unsigned(std::max(uint64_t(25),std::min(uint64_t(400),rate)));
+  }
   bool clearAssignments(Library& lib,bool locked){
     if(locked||active())return false;
     lib.pads={};return true;
@@ -88,7 +105,7 @@ class LayerMixer {
     base=origin;replaceOverlaps(lib,mask,now,pad);
     auto& l=layers[slot];l.used=false;l.player.stop();l.mask=mask;l.movement=false;l.preview=false;l.color=false;l.chase=chase;l.target=target;l.pad=pad;l.instance=++generation;
     if(chase&&!l.player.start(lib,target,origin,now))return false;
-    l.player.speed=100;l.used=true;publish(lib,e,now);return true;
+    l.player.speed=uint16_t(tempoSpeed(l));l.used=true;publish(lib,e,now);return true;
   }
   static void renderMovement(const Library& lib,LiveLayer& l) {
     const auto& m=l.motion;const unsigned address=lib.fixtures[m.fixture].address;
@@ -112,6 +129,7 @@ class LayerMixer {
     const auto origin=e.sourceOutput(now);base=origin;replaceOverlaps(lib,mask,now,pad);
     auto& l=layers[slot];l.used=false;l.chase=false;l.color=false;l.movement=true;l.preview=preview;l.motion=m;l.mask=mask;l.target=target;l.pad=pad;l.instance=++generation;l.started=l.rendered=now;
     l.player.stop();l.player.running=true;l.player.speed=100;l.player.last=now;l.player.origin=l.player.frame=origin;
+    l.player.speed=uint16_t(tempoSpeed(l));
     renderMovement(lib,l);l.used=true;publish(lib,e,now);return true;
   }
   bool launchColor(const Library& lib,control::Engine& e,const Scene& scene,const std::array<uint8_t,4>& rgbw,bool locked,uint32_t now) {
@@ -144,7 +162,8 @@ class LayerMixer {
     if(slot>=0&&!matches(unsigned(slot),instance))return false;
     bool changed=false;for(unsigned i=0;i<playbackCount;++i){auto& l=layers[i];if(l.used&&(l.chase||l.movement)&&l.player.running&&(slot<0||int(i)==slot)){l.player.paused=value;changed=true;}}return changed;
   }
-  void speed(unsigned value) {for(auto& l:layers)if(l.used&&(l.chase||l.movement))l.player.speed=uint16_t(value);}
+  void speed(unsigned value) {for(auto& l:layers)if(l.used&&(l.chase||l.movement)&&!beats(l))l.player.speed=uint16_t(value);}
+  void applyTempo(){for(auto& l:layers)if(l.used&&beats(l))l.player.speed=uint16_t(tempoSpeed(l));}
   int leading() const {int out=-1;for(unsigned i=0;i<playbackCount;++i)if(layers[i].used&&(out<0||layers[i].instance>layers[out].instance))out=int(i);return out;}
 };
 }

@@ -465,7 +465,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
      'Assign to pad eerst welke toewijzing je wilt vervangen.']),
    ('figure', 'live-pad-editor'),
    ('p',
-    'De padkleur is een herkenningskleur die je zelf kiest. Hij wordt niet automatisch uit de opgeslagen lichtkleur berekend. De naam staat midden op de pad; het nummer linksboven en het type SCENE, CHASE, MOVEMENT of SHOW rechtsboven. Een gevulde, oplichtende tegel is actief. Live-tegels hebben geen extra statusregel. Langere namen gebruiken maximaal twee regels. Het raster past zich aan de schermbreedte aan: vier pads naast elkaar op een groot scherm, drie op een bredere telefoon en twee op een smal scherm.'),
+    'De padkleur helpt je het effect te herkennen. Als je een scene met een duidelijke RGB-kleur automatisch laat toewijzen, doet de app een kleursuggestie. De padkleur kun je altijd wijzigen in Program → Pads. De naam staat midden op de pad; het nummer linksboven en het type SCENE, CHASE, MOVEMENT of SHOW rechtsboven. Een gevulde, oplichtende tegel is actief. Live-tegels hebben geen extra statusregel. Langere namen gebruiken maximaal twee regels. Het raster past zich aan de schermbreedte aan: vier pads naast elkaar op een groot scherm, drie op een bredere telefoon en twee op een smal scherm.'),
    ('h', 'Controleren vóór gebruik'),
    ('steps',
     ['Test iedere fixture apart en controleer kanaalmodus en adres.',
@@ -1086,12 +1086,12 @@ SHOTS.extend([
  (5,'global-colors','Kleur en fixtureselectie','Selecteer alle kleurfixtures of vink lampen aan. Include fixture dimmers neemt hun dimmers expliciet mee; Create color scene bewaart de voorbereide kleur in een nieuw sceneslot.'),
  (10,'global-colors-live','Colors naast de Live-pads','Colors opent een paneel over de pads. Een afzonderlijke beweging blijft lopen terwijl je de kleur verandert. Close sluit het paneel; de Colors-knop toont de actieve kleur.')
 ])
-CHAPTERS[2][1].append(['note','De + New-knoppen in Program kiezen automatisch de eerstvolgende vrije plek voor een scene, chase, Show of Movement. De bestaande selectie blijft beschikbaar om opgeslagen items te openen. Bij een volle library verwijder je eerst een ongebruikt item.'])
+CHAPTERS[2][1].append(['note','De + New-knoppen in Program kiezen automatisch de eerstvolgende vrije plek voor een scene, chase, Show of Movement. De bestaande selectie blijft beschikbaar om opgeslagen items te openen. De teller toont hoeveel plekken bezet zijn en hoeveel er beschikbaar zijn in totaal. Bij een volle library verwijder je eerst een ongebruikt item.'])
 CHAPTERS[3][1].append(['p','De bezettingsbalk bij Fixture patch toont hoeveel van de 512 DMX-kanalen zijn gepatcht. De kaarten onder de balk tonen de adresreeksen per fixture. De app verandert een handmatig gekozen adres niet vanzelf.'])
 CHAPTERS[8][1].extend([['h','De showtijdlijn lezen'],['p','Timeline preview toont de volgorde en duur van de stappen. Acties binnen één stap staan bij elkaar en beginnen tegelijk. Een gemarkeerde stap heeft een probleem; open de stap voor het kanaalconflict of de ontbrekende actie. De tijdlijn geeft een overzicht en verandert geen output.'],['figure','show-timeline']])
-CHAPTERS[9][1].extend([['h','Actieve effecten en overlap'],['p','Open het aantal actieve effecten naast Pause all om de namen, typen en toestanden te zien. Een gepauzeerde chase of Movement blijft gevuld en toont een pauzeteken. Replaced verschijnt kort wanneer een ander effect een pad door kanaaloverlap vervangt. Een aparte laag zonder overlappende kanalen blijft spelen.'],['figure','live-effects-summary']])
+CHAPTERS[9][1].extend([['h','Actieve effecten en overlap'],['p','Open het aantal actieve effecten onder de bedieningsknoppen. Het overzicht schuift de pads omlaag en toont de namen, typen en toestanden. Een gepauzeerde chase of Movement blijft gevuld en toont een pauzeteken. Replaced verschijnt kort wanneer een ander effect een pad door kanaaloverlap vervangt. Een aparte laag zonder overlappende kanalen blijft spelen.'],['figure','live-effects-summary']])
 CHAPTERS[10][1].append(['note','De planningssamenvatting toont het gekozen item, de starttijd, de klok en de status samen. Save schedule bewaart alleen het plan; bevestig Arm voor een start zonder bediening. Een planning met status Armed blijft na een herstart staan, maar heeft op tijd een betrouwbare klok nodig. Zonder betrouwbare klok of bij een gemiste start begint de show niet. In hotspotmodus: Disarm, synchroniseer de klok en kies Arm opnieuw. Een bevestigde bronwissel zet de planning uit.'])
-SHOTS.extend([(9,'show-timeline','Tijdlijn van een Show','Elke stap toont de duur en de acties die tegelijk starten.'),(10,'live-effects-summary','Actieve effecten in Live','Het uitklapbare overzicht toont de lagen en hun toestand zonder een extra rij boven de pads.')])
+SHOTS.extend([(9,'show-timeline','Tijdlijn van een Show','Elke stap toont de duur en de acties die tegelijk starten.'),(10,'live-effects-summary','Actieve effecten in Live','Het uitklapbare overzicht toont de lagen en hun toestand boven de pads.')])
 
 # Simulation identity and confirmed state after the usability bug fixes.
 CHAPTERS[1][1].append(['note','App preview toont Demo ready en Demo · no hardware: alle waarden en verbindingen zijn gesimuleerd. Save demo changes bewaart wijzigingen alleen binnen deze browsertab; herladen zet de voorbeelden terug. Een scene wordt pas als toegevoegd gemeld nadat hij werkelijk in de catalogus staat. Bij het armen bevestig je het gekozen item en de starttijd. Een bronwissel waarschuwt ook voor een planning met status Armed.'])
@@ -1106,7 +1106,7 @@ CHAPTERS[5][1][1:1]=[
  ['h','Een scene direct opnemen vanuit Control'],
  ['steps',['Stel de lampen in via Control. Kies Manual en geef blackout vrij. Open Save as scene bij de fixture.',
  'Geef de scene een naam. Kies Selected fixture of All reviewed fixtures en vink aan wat je wilt opnemen. Standaard zijn kleur en intensiteit geselecteerd. Positiekanalen leggen een stand vast; een Movement of chase maakt beweging.',
- 'Vink eventueel Assign to next available Live pad aan. Create scene gebruikt de eerstvolgende vrije scene en wijst alleen een vrij pad toe. Bestaande scenes en pads blijven intact.',
+ 'Vink eventueel Assign to next available Live pad aan. Create scene gebruikt de eerstvolgende vrije scene en wijst alleen een vrij pad toe. Bestaande scenes en pads blijven intact. Bij een duidelijke RGB-kleur kiest de app een bijpassende padkleur. Je kunt die wijzigen in Program → Pads.',
  'Kies Save library om de scene na een herstart te behouden. Met Open scene zie je de opgenomen kanalen en waarden in de geavanceerde editor.']],
  ['figure','control-capture']
 ]
@@ -1114,3 +1114,13 @@ SHOTS.extend([
  (5,'dimmer-recovery','Een dimmer op nul','De herstelknop opent de dimmer alleen als je erop drukt.'),
  (6,'control-capture','Scene opnemen vanuit Control','Kies de fixtures en kanalen, geef de scene een naam en wijs eventueel een vrij Live-pad toe.')
 ])
+
+CHAPTERS[2][1].append(['note', 'Control source toont Live en het aantal actieve playbacks, ook wanneer er alleen een scene actief is. Kies Manual om de actieve lagen te stoppen.'])
+
+CHAPTERS[9][1].append(['note', 'Klik op Assign effect op een leeg Live-pad om de toewijzing voor dat pad te openen in Program → Pads.'])
+
+CHAPTERS[9][1].append(['h', 'Het tempo veranderen tijdens Live'])
+CHAPTERS[9][1].append(['p', 'Open een opgeslagen chase of Movement in Program en kies bij Live tempo hoeveel beats één volledige cyclus duurt. Own speed gebruikt de geprogrammeerde timing. Open dan Tempo in Live. Met Speed verander je de snelheid van alle effecten die Live volgen. Met Tap tempo tik je twee of meer keer mee met de muziek. Use speed schakelt terug naar de slider.'])
+CHAPTERS[9][1].append(['p', 'Bij een chase met vier even lange stappen geeft vier beats per cyclus één stap per beat. Langere en kortere stappen houden hun onderlinge duur. De snelheid loopt van 25% tot 400%, dus een extreem kort of lang ritme kan buiten het bereik vallen. Tap tempo bepaalt de snelheid zonder de effecten te herstarten of ze op de volgende tel te laten invallen. Scenes, volledige Shows en geplande playbacks houden hun eigen timing. De Live-tempo-instellingen gelden tot de controller opnieuw opstart, of tot je de demo herlaadt.'])
+CHAPTERS[9][1].append(['figure','live-tempo'])
+SHOTS.append((10,'live-tempo','Tempo in Live','Het getikte tempo staat boven de snelheidsregelaar.'))

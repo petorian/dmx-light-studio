@@ -75,6 +75,18 @@ inline void layerTests(void (*checked)(bool,int)) {
   e.mode=control::Mode::ArtNet;L(!mixer.launchPad(lib,e,0,false,false,1800));L(!mixer.stopAll(e,false,1800));
   e.mode=control::Mode::Scheduled;L(!mixer.launchPad(lib,e,0,false,false,1800));
   e.mode=control::Mode::Manual;e.setBlackout(true);L(mixer.stopAll(e,false,1900));L(e.blackout&&!mixer.active());L(std::all_of(e.manual.begin(),e.manual.end(),[](auto v){return !v;}));
+  mixer.chaseBeats[0]=4;mixer.tempoRate=150;
+  L(mixer.launchPad(lib,e,12,false,false,2000));L(mixer.launchPad(lib,e,13,false,false,2000));
+  auto& follower=mixer.layers[mixer.findPad(12)];
+  auto& ownSpeed=mixer.layers[mixer.findPad(13)];
+  L(follower.player.speed==150&&ownSpeed.player.speed==100);
+  mixer.update(lib,e,2200);L(follower.player.elapsed==30000);
+  const auto tempoInstance=follower.instance;
+  mixer.tempoBpm=120;mixer.applyTempo();
+  L(follower.player.speed==200&&follower.player.elapsed==30000&&follower.instance==tempoInstance);
+  mixer.update(lib,e,2300);L(follower.player.elapsed==50000&&ownSpeed.player.elapsed==30000);
+  mixer.tempoBpm=240;mixer.chaseBeats[0]=1;mixer.applyTempo();L(follower.player.speed==400);
+  L(mixer.stopAll(e,false,2300));
   L(studio::showValid(lib,lib.shows[0]));lib.scenes[1].mask.set(4);L(!studio::showValid(lib,lib.shows[0]));lib.scenes[1].mask.reset(4);
   const auto encoded=studio::maskHex(lib.scenes[0].mask);studio::ChannelMask decoded;L(studio::decodeMask(encoded,decoded)&&decoded==lib.scenes[0].mask);L(!studio::decodeMask(encoded.substr(1),decoded));L(!studio::decodeMask(std::string(128,'z'),decoded));
   auto snap=std::make_unique<backup::Snapshot>();snap->library=lib;auto next=std::make_unique<backup::Snapshot>();

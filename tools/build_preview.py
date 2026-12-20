@@ -39,6 +39,7 @@ def build_preview(root, out):
         (root/'installer/demo-engine.js').read_text(encoding='utf-8')+'\n'+
         (root/'installer/preview-receiver.js').read_text(encoding='utf-8'),encoding='utf-8')
     markup=(root/'data/index.html').read_text(encoding='utf-8')
+    markup=markup.replace('class="brand" href="/"','class="brand" href="https://petorian.github.io/dmx-light-studio/" target="_top"',1)
     markup=markup.replace('Runs on the controller · No cloud','Runs in this tab · No hardware')
     markup=re.sub(r'(src|href)="/([^"#]+\.(?:css|js))"',r'\1="\2"',markup)
     markup=markup.replace('<head>','<head><meta name="robots" content="noindex,follow"><script src="example-receiver.js"></script>')

@@ -155,6 +155,9 @@ std::string status() {
   if(lead>=0) { for(const auto& l:mixer.layers)if(l.used&&(l.chase||l.movement)){show=&l.player;break;} }
   o["activePad"]=activePad;o["revision"]=revision;o["dirty"]=dirty;o["selected"]=selected;o["profile"]=store.fixtures[selected].profile;
   o["replacedPads"]=mixer.recentReplacements(millis());
+  auto tempo=o.createNestedObject("tempo");tempo["rate"]=mixer.tempoRate;tempo["bpm"]=mixer.tempoBpm;
+  auto chaseBeats=tempo.createNestedArray("chases");for(auto beats:mixer.chaseBeats)chaseBeats.add(beats);
+  auto movementBeats=tempo.createNestedArray("movements");for(auto beats:mixer.movementBeats)movementBeats.add(beats);
   o["show"]=show->show;o["running"]=show->running;o["paused"]=show->paused;o["finished"]=show->finished;o["step"]=show->step;o["loop"]=show->loop;o["speed"]=show->speed;
   auto layers=o.createNestedArray("playbacks");
   for(unsigned i=0;i<playbackCount;++i) {const auto& l=mixer.layers[i];if(!l.used)continue;auto v=layers.createNestedObject();v["slot"]=i;v["instance"]=l.instance;v["pad"]=l.pad;v["kind"]=l.color?"color":l.movement?"movement":l.chase?"chase":"scene";if(l.color){auto values=v.createNestedArray("rgbw");for(auto value:l.rgbw)values.add(value);}v["preview"]=l.preview;if(l.movement){v["cycle"]=l.motion.cycle;v["pattern"]=l.motion.pattern;}v["target"]=l.target;v["channels"]=l.mask.count();v["running"]=(l.chase||l.movement)&&l.player.running;v["paused"]=(l.chase||l.movement)&&l.player.paused;v["finished"]=l.chase&&l.player.finished;v["step"]=l.player.step;v["speed"]=l.player.speed;}
@@ -192,6 +195,27 @@ int command(const std::string& json,std::string& message) {
     if(!realtime::retire()){message="Light engine did not acknowledge the library change";return 503;}
     store=std::move(*next);changed();
     message="Show imported. Save library to keep it after restart.";return 200;
+  }
+  if(a=="tempo"){
+    if(sequence.active||scheduler::locked()||(e.mode!=control::Mode::Manual&&e.mode!=control::Mode::Playback)){message="Take manual control before changing Live tempo";return 409;}
+    if(root.containsKey("kind")){
+      const auto kind=root["kind"]|"";unsigned count=0;
+      if(!integer(root["beats"],16,count))return 400;
+      if(std::strcmp(kind,"chase")==0){
+        if(!integer(root["index"],showCount-1,index)||!store.shows[index].used)return 400;
+      }else if(std::strcmp(kind,"movement")==0){
+        if(!integer(root["index"],movementCount-1,index)||!store.movements[index].used)return 400;
+      }else return 400;
+      const bool chase=std::strcmp(kind,"chase")==0;
+      mixer.update(store,e,millis());
+      if(chase)mixer.chaseBeats[index]=uint8_t(count);else mixer.movementBeats[index]=uint8_t(count);
+      for(auto& layer:mixer.layers)if(layer.used&&!layer.preview&&(chase?layer.chase:layer.movement)&&layer.target==index)layer.player.speed=uint16_t(mixer.tempoSpeed(layer));
+    }else{
+      unsigned rate=0,bpm=0;
+      if(!integer(root["rate"],400,rate)||rate<25||!integer(root["bpm"],240,bpm)||(bpm&&bpm<30))return 400;
+      mixer.update(store,e,millis());mixer.tempoRate=rate;mixer.tempoBpm=bpm;mixer.applyTempo();
+    }
+    return 200;
   }
   if (a=="save") { if (!save()) { message="Save failed; wait 10 seconds and try again"; return 503; } return 200; }
   if(a=="playSequence"){if(!integer(root["index"],sequenceCount-1,index)||!sequenceStart(index,-1,false,millis())){message="Choose Manual and a valid show";return 409;}return 200;}
@@ -278,7 +302,7 @@ int command(const std::string& json,std::string& message) {
     if(!integer(root["index"],movementCount-1,index))return 400;
     if(a=="deleteMovement"&&sequenceReferences(store,3,index)){message="This movement is used by a Show";return 409;}
     Movement next;if(a=="movement"&&!readMovement(root["item"],store,next)){message="Choose reviewed position channels, cycle 0.5–120 s and valid limits";return 400;}
-    const auto previous=store.movements[index];store.movements[index]=next;if(!sequencesValid(store)){store.movements[index]=previous;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}if(a=="deleteMovement")unlinkPads(store,PadKind::Movement,index);changed();return 200;
+    const auto previous=store.movements[index];store.movements[index]=next;if(!sequencesValid(store)){store.movements[index]=previous;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}if(a=="deleteMovement"){mixer.movementBeats[index]=0;unlinkPads(store,PadKind::Movement,index);}changed();return 200;
   }
   if(a=="clearPads") {
     if(!root["confirm"].is<bool>()||!root["confirm"].as<bool>())return 400;
@@ -351,9 +375,10 @@ int command(const std::string& json,std::string& message) {
   }
   if (a=="capture" || a=="captureNew" || a=="deleteScene" || a=="scene" || a=="renameScene" || a=="applyScene") {
     if (!integer(root["index"],sceneCount-1,index)) return 400;
-    auto& scene=store.scenes[index];const auto previousScene=scene;unsigned capturePad=padCount;
+    auto& scene=store.scenes[index];const auto previousScene=scene;unsigned capturePad=padCount,padColor=5;
     if(a=="captureNew"){
       unsigned expected=0;if(!integer(root["revision"],0xffffffffu,expected)||!root["assignPad"].is<bool>())return 400;
+      if(root.containsKey("padColor")&&!integer(root["padColor"],7,padColor))return 400;
       const auto destination=captureDestination(store,index,expected,revision,root["assignPad"].as<bool>(),capturePad);
       if(destination!=CaptureDestination::Ready){message=destination==CaptureDestination::Stale?"Library changed; review the new scene before retrying":destination==CaptureDestination::NoPad?"All pads are assigned. Uncheck Assign to pad to create only the scene":"The scene slot is no longer empty; choose a new scene";return 409;}
     }
@@ -382,7 +407,7 @@ int command(const std::string& json,std::string& message) {
       for(auto& l:mixer.layers)if(l.used&&!l.chase&&!l.movement&&!l.color&&l.target==index)l.used=false;
     }
     if(!sequencesValid(store)){scene=previousScene;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}
-    if(a=="captureNew"&&capturePad<padCount){auto& pad=store.pads[capturePad];pad=Pad{};pad.kind=PadKind::Scene;pad.target=uint8_t(index);pad.color=5;}
+    if(a=="captureNew"&&capturePad<padCount){auto& pad=store.pads[capturePad];pad=Pad{};pad.kind=PadKind::Scene;pad.target=uint8_t(index);pad.color=uint8_t(padColor);}
     changed(); return 200;
   }
   if(a=="sequence"||a=="deleteSequence"){
@@ -397,7 +422,7 @@ int command(const std::string& json,std::string& message) {
     if (root.containsKey("patch") && (!root["patch"].is<const char*>() || root["patch"].as<std::string>()!=patchKey(store))) { message="The imported file uses a different fixture patch"; return 409; }
     Show next{}; if (a=="show" && !readShow(root["item"],store,next)) {message="Check chase timing and scene selections. All steps must include the same channels.";return 400;}
     if(sequenceReferences(store,2,index)&&!next.used){message="This chase is used by a Show";return 409;}
-    const auto previous=store.shows[index];store.shows[index]=next;if(!sequencesValid(store)){store.shows[index]=previous;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}if(a=="deleteShow")unlinkPads(store,PadKind::Chase,index);changed(); return 200;
+    const auto previous=store.shows[index];store.shows[index]=next;if(!sequencesValid(store)){store.shows[index]=previous;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}if(a=="deleteShow"){mixer.chaseBeats[index]=0;unlinkPads(store,PadKind::Chase,index);}changed(); return 200;
   }
   return 400;
 }
