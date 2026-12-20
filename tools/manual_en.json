@@ -2412,8 +2412,8 @@
     "en": "Change tempo during Live playback"
   },
   "chapter.10.block.33": {
-    "source": "Open een opgeslagen chase of Movement in Program en kies bij Live tempo hoeveel beats één volledige cyclus duurt. Own speed gebruikt de geprogrammeerde timing. Open dan Tempo in Live. Met Speed verander je de snelheid van alle effecten die Live volgen. Stel met de Beat-slider 30–240 BPM in of tik twee of meer keer mee met Tap tempo. Use speed schakelt naar de procentuele snelheid. Use BPM haalt je laatst gebruikte BPM terug, ook na herladen in dezelfde browser.",
-    "en": "Open a saved chase or Movement in Program and choose how many beats a full cycle takes under Live tempo. Own speed uses the programmed timing. Then open Tempo in Live. Speed changes the rate of all effects following Live. Set 30–240 BPM with the Beat slider, or tap twice or more in time with the music using Tap tempo. Use speed switches to percentage speed. Use BPM recalls your last BPM, even after reloading in the same browser."
+    "source": "Open een opgeslagen chase of Movement in Program en kies bij Live tempo hoeveel beats één volledige cyclus duurt. Own speed gebruikt de geprogrammeerde timing. Open in Live de tempoknop links van Pause all. De knop toont het actieve BPM of snelheidspercentage. Stel in de popup 30–240 BPM in met de slider, typ de waarde of tik twee of meer keer mee met Tap tempo. Playback speed geeft de snelheid als percentage van de geprogrammeerde timing. Ook die waarde kun je schuiven of typen. Use speed schakelt naar de procentuele snelheid. Use BPM haalt je laatst gebruikte BPM terug, ook na herladen in dezelfde browser.",
+    "en": "Open a saved chase or Movement in Program and choose how many beats a full cycle takes under Live tempo. Own speed uses the programmed timing. In Live, open the tempo button to the left of Pause all. The button shows the active BPM or speed percentage. In the popup, use the slider to set 30–240 BPM, type a value or tap twice or more with Tap tempo. Playback speed is a percentage of the programmed timing. You can set it with the slider or type a value. Use speed switches to percentage speed. Use BPM recalls your last BPM, even after reloading in the same browser."
   },
   "chapter.10.block.34": {
     "source": "Bij een chase met vier even lange stappen geeft vier beats per cyclus één stap per beat. Langere en kortere stappen houden hun onderlinge duur. De snelheid loopt van 25% tot 400%, dus een extreem kort of lang ritme kan buiten het bereik vallen. Tap tempo bepaalt de snelheid zonder de effecten te herstarten of ze op de volgende tel te laten invallen. Scenes, volledige Shows en geplande playbacks houden hun eigen timing. De Live-tempo-instellingen gelden tot de controller opnieuw opstart, of tot je de demo herlaadt.",
@@ -2424,7 +2424,7 @@
     "en": "Tempo in Live"
   },
   "shot.live-tempo.caption": {
-    "source": "Het getikte tempo staat boven de snelheidsregelaar.",
-    "en": "The tapped tempo appears above the speed slider."
+    "source": "Stel BPM en afspeelsnelheid in met een slider of voer de waarde in.",
+    "en": "Set BPM and playback speed with a slider or by typing a value."
   }
 }

@@ -11,6 +11,7 @@ const examples=`
 window.docMask=channels=>{const bytes=Array(64).fill(0);for(const c of channels)bytes[(c-1)>>3]|=1<<((c-1)%8);return bytes.map(b=>b.toString(16).padStart(2,'0')).join('');};
 window.docScene=(name,channels,values={})=>({name,maskHex:docMask(channels),channels:channels.length,values:Array.from({length:512},(_,i)=>values[i+1]||0)});
 mockState.version=${JSON.stringify(firmwareVersion)};mockState.hostname='dmx-controller';mockState.network={mode:'hotspot',ssid:'DMX-Light-Studio-example',dhcpServer:true,clients:1,channel:1,canTryClient:true};mockState.wifi=false;mockState.studio.playbacks=[];mockState.schedule.clockSource='browser';mockState.schedule.local='12-12-2026 20:00:00 CET';mockState.schedule.canSyncClock=true;
+mockState.studio.tempo={rate:100,bpm:120,chases:Array(8).fill(0),movements:[4,0,0,0]};
 mockCatalog.fixtures=[{name:'Links',profile:0,address:1},{name:'Rechts',profile:0,address:5},{name:'Rookmachine',profile:3,address:9},null,null,null,null,null];
 mockCatalog.scenes=Array(32).fill(null);mockCatalog.scenes[0]=docScene('Links rood',Array.from({length:512},(_,i)=>i+1),{1:255});mockCatalog.scenes[1]=docScene('Rechts blauw',Array.from({length:512},(_,i)=>i+1),{7:255});
 mockCatalog.shows=Array(8).fill(null);mockCatalog.shows[0]={name:'Afwisselen',loops:0,steps:[{scene:0,fade:0,hold:3000},{scene:1,fade:0,hold:3000}],maskHex:'ff'.repeat(64),channels:512};
@@ -71,7 +72,7 @@ await capture('show-timeline',{donkey:true,area:'program',page:'sequences',selec
 await capture('live-effects-summary',{donkey:true,area:'live',width:900,selector:'#padLivePanel',clip:440,prepare:()=>{docLayers([4,13]);mockState.studio.playbacks[1].paused=true;mockState.studio.replacedPads=32;apply(structuredClone(mockState));$('activeEffects').open=true;}});
 await capture('live-tempo',{donkey:true,area:'live',width:900,selector:'.live-tempo',prepare:()=>{
  mockState.studio.tempo={rate:100,bpm:120,chases:Array(8).fill(0),movements:[4,0,0,0]};
- apply(structuredClone(mockState));tempoPanel.open=true;
+ apply(structuredClone(mockState));tempoPanel.showModal();
 }});
 await fs.mkdir(path.join(root,'tmp/manual-captures'),{recursive:true});await fs.writeFile(path.join(root,'tmp/manual-captures/manifest-current.json'),JSON.stringify(manifest,null,2));
 }finally{await browser.close();}

@@ -17,11 +17,11 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
    await page.locator('#movementLiveTempo').selectOption('4');
    await page.waitForFunction(i=>state.studio.tempo.movements[i]===4,movementTarget);
    await page.evaluate(()=>openWorkspace('live'));
+   await page.locator('#padGrid .launch-pad').nth(7).click();
+   await page.waitForFunction(()=>padPending===-1&&state.studio.playbacks.some(l=>l.kind==='movement'));
    await page.locator('#liveTempoSummary').click();
    await page.locator('#tempoRate').fill('150');
-   await page.locator('#tempoRate').dispatchEvent('change');
    await page.waitForFunction(()=>state.studio.tempo.rate===150);
-   await page.locator('#padGrid .launch-pad').nth(7).click();
    await page.waitForFunction(()=>state.studio.playbacks.some(l=>l.kind==='movement'&&l.speed===150));
    const movementInstance=await page.evaluate(()=>state.studio.playbacks.find(l=>l.kind==='movement').instance);
    await page.evaluate(()=>{tempoTaps=[performance.now()-500];});
@@ -35,9 +35,15 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
    assert(savedBpm>=30&&savedBpm<=240);
    await page.locator('#tempoUseBpm').click();
    await page.waitForFunction(bpm=>state.studio.tempo.bpm===bpm,savedBpm);
-   await page.locator('#tempoBpm').fill('96');
+   await page.locator('#tempoBpm').evaluate(slider=>{
+    for(let i=90;i<97;i++){slider.value=i;slider.dispatchEvent(new Event('input',{bubbles:true}));}
+   });
    await page.waitForFunction(()=>state.studio.tempo.bpm===96);
    assert.equal(await page.evaluate(()=>localStorage.getItem('dmx-live-tempo-bpm')),'96');
+   await page.locator('#tempoBpmValue').fill('101');await page.locator('#tempoBpmValue').press('Enter');
+   await page.waitForFunction(()=>state.studio.tempo.bpm===101);
+   assert.equal(await page.locator('#liveTempoSummary').textContent(),'101 BPM');
+   await page.getByRole('dialog',{name:'Live tempo'}).getByRole('button',{name:'Close'}).click();
    await page.locator('#padGrid .launch-pad').nth(7).click();
    await page.waitForFunction(()=>padPending===-1&&!state.studio.playbacks.length);
    for(let repeat=0;repeat<2;repeat++){
@@ -82,9 +88,9 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   if(width===1280){
    await page.reload();await ready();await page.evaluate(()=>openWorkspace('live'));
    await page.locator('#liveTempoSummary').click();
-   assert.equal(await page.locator('#tempoBpm').inputValue(),'96');
+   assert.equal(await page.locator('#tempoBpm').inputValue(),'101');
    await page.locator('#tempoUseBpm').click();
-   await page.waitForFunction(()=>state.studio.tempo.bpm===96);
+   await page.waitForFunction(()=>state.studio.tempo.bpm===101);
   }
   assert.deepEqual(errors,[]);assert(!requests.some(r=>r.includes('/api/')),'Demo sent a physical API request');assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),width+' overflow');console.log(JSON.stringify({width,ownership:true,maskedCapture:true,sceneVisible:true,padAssignment:true,colorAndMovement:true,blackoutKeepsPosition:true,scheduleAndShow:width===1280,errors}));await page.close();
  }
