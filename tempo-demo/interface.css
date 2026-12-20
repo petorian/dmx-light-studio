@@ -119,8 +119,14 @@ h1,.page-title{font-size:20px;line-height:1.4}h2,:host h2{font-size:15px;line-he
 #globalColorFixtureChoices{display:flex;flex-wrap:wrap;gap:8px 18px}#globalColorFixtureChoices label{display:flex;gap:8px;align-items:center;min-height:36px;font-size:13px}
 .global-color-presets{display:flex;flex-wrap:wrap;gap:8px}.global-color-preset{display:flex;align-items:center;gap:7px;min-height:42px;padding:8px 10px;font-size:12px;background:#17263d;color:#e8e4d7;border:1px solid #36445b}.global-color-preset:before{content:'';display:inline-block;width:17px;height:17px;background:var(--swatch);border:1px solid #8a93a3;border-radius:2px}.global-color-preset[aria-pressed=true]{border-color:#c1ce81;box-shadow:inset 0 -3px #c1ce81}.global-color-save{border-top:1px solid #2a3851;padding-top:8px}.global-color-save>summary{cursor:pointer;font-size:13px;padding:6px 0}.global-color-save small{display:block;font-size:12px;margin-top:8px}.global-color-save input{max-width:100%}.global-color-save form{margin-top:8px}.global-color-content>.text-action{justify-self:start}
 @media(max-width:389px){.global-colors>summary{gap:7px;font-size:12px}.global-color-state{font-size:11px}.global-color-tools select{min-width:0;width:100%}.global-color-tools>label:first-child{max-width:100%}}
-.live-tempo{margin:0 0 10px;color:var(--stage-accent)}
-.live-tempo summary{cursor:pointer;width:max-content;padding:6px 0}
-.live-tempo-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0}
-.live-tempo-controls label{display:flex;align-items:center;gap:8px;margin:0}
-.live-tempo-controls small{flex-basis:100%;color:var(--muted)}
+.live-tempo-button{color:var(--stage-accent)}
+.workspace-live #padLivePanel .pad-transport{flex-wrap:wrap}
+.workspace-live #padLivePanel .pad-transport-buttons{width:100%;max-width:100%;min-width:0}
+.live-tempo-controls{display:grid;gap:12px}
+.live-tempo-controls .studio-actions{margin:0}
+.tempo-row{display:grid;grid-template-columns:minmax(0,1fr) 5rem;align-items:center;gap:6px 12px}
+.tempo-row label{grid-column:1/-1;margin:0}
+.tempo-row input{width:100%;min-width:0;margin:0}
+.tempo-row input[type=range]{accent-color:var(--stage-accent)}
+.live-tempo-controls small{color:var(--muted)}
+@media(max-width:560px){.workspace-live #padLivePanel .pad-transport-buttons button{padding-inline:3px;flex:1;min-width:0}}

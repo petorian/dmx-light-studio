@@ -56,10 +56,27 @@ function renderActiveEffects(){
 }
 function renderEditorUX(){if(workspace==='program'){renderQuickNew();if(programPage==='sequences')renderShowTimeline();if(programPage==='schedule')renderScheduleOverview();}if(workspace==='live')renderActiveEffects();}
 
-const tempoPanel=document.createElement('details');
-tempoPanel.className='live-tempo';
-tempoPanel.innerHTML='<summary id="liveTempoSummary">Tempo · 100%</summary><div class="live-tempo-controls"><label>Speed <input id="tempoRate" type="range" min="25" max="400" step="5" value="100"><output id="tempoRateLabel">100%</output></label><button id="tempoUseSpeed" class="secondary" type="button">Use speed</button><label>Beat <input id="tempoBpm" type="range" min="30" max="240" step="1" value="120"><output id="tempoBpmLabel">120 BPM</output></label><button id="tempoUseBpm" class="secondary" type="button">Use BPM</button><button id="tempoTap" class="secondary" type="button">Tap tempo</button><small id="tempoStatus" role="status"></small></div>';
-$('padLivePanel').querySelector('.pad-transport').after(tempoPanel);
+const tempoButton=document.createElement('button');
+Object.assign(tempoButton,{id:'liveTempoSummary',type:'button',className:'secondary live-tempo-button',hidden:true});
+tempoButton.setAttribute('aria-haspopup','dialog');
+$('padLivePanel').querySelector('.pad-transport-buttons').prepend(tempoButton);
+const tempoPanel=document.createElement('dialog');
+tempoPanel.className='live-color-dialog live-tempo';
+tempoPanel.setAttribute('aria-labelledby','liveTempoTitle');
+tempoPanel.innerHTML=`<div class="live-color-dialog-head"><h2 id="liveTempoTitle">Live tempo</h2><form method="dialog"><button class="secondary">Close</button></form></div>
+<div class="live-tempo-controls">
+<div class="tempo-row"><label for="tempoBpm">Tempo (BPM)</label><input id="tempoBpm" aria-label="Tempo slider" type="range" min="30" max="240" step="1" value="120"><input id="tempoBpmValue" aria-label="BPM value" type="number" min="30" max="240" step="1" value="120"></div>
+<div class="studio-actions"><button id="tempoTap" class="secondary" type="button">Tap tempo</button><button id="tempoUseBpm" class="secondary" type="button">Use BPM</button></div>
+<div class="tempo-row"><label for="tempoRate">Playback speed (%)</label><input id="tempoRate" aria-label="Playback speed slider" type="range" min="25" max="400" step="1" value="100"><input id="tempoRateValue" aria-label="Playback speed value" type="number" min="25" max="400" step="1" value="100"></div>
+<div class="studio-actions"><button id="tempoUseSpeed" class="secondary" type="button">Use speed</button></div>
+<small id="tempoStatus" role="status"></small></div>`;
+document.body.append(tempoPanel);
+tempoButton.onclick=()=>tempoPanel.showModal();
+tempoPanel.onclick=e=>{
+  if(e.target!==tempoPanel)return;
+  const b=tempoPanel.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)tempoPanel.close();
+};
 const tempoEditors=[
   {kind:'chase',list:'shows',key:'chases',slot:'showSlot'},
   {kind:'movement',list:'movements',key:'movements',slot:'movementSlot'}
@@ -92,15 +109,41 @@ for(const editor of tempoEditors){
   $(editor.slot).addEventListener('change',()=>queueMicrotask(renderLiveTempo));
   select.onchange=()=>sendTempo({kind:editor.kind,index:Number($(editor.slot).value),beats:Number(select.value)});
 }
-$('tempoRate').oninput=()=>$('tempoRateLabel').value=$('tempoRate').value+'%';
-$('tempoRate').onchange=()=>{tempoTaps=[];void sendTempo({rate:Number($('tempoRate').value),bpm:0});};
-$('tempoUseSpeed').onclick=()=>{tempoTaps=[];void sendTempo({rate:state.studio.tempo.rate,bpm:0});};
-$('tempoBpm').oninput=()=>$('tempoBpmLabel').value=$('tempoBpm').value+' BPM';
-function activateBpm(bpm){
-  return sendTempo({rate:state.studio.tempo.rate,bpm});
+// Keep one command in flight and send only the most recent slider position.
+let tempoPending=null,tempoFlight=null,tempoTimer=0;
+function queueTempo(rate,bpm){
+  tempoPending={rate,bpm};
+  if(!tempoFlight&&!tempoTimer)tempoTimer=setTimeout(flushTempo,120);
 }
-$('tempoBpm').onchange=()=>{tempoTaps=[];void activateBpm(Number($('tempoBpm').value));};
-$('tempoUseBpm').onclick=()=>{tempoTaps=[];void activateBpm(rememberedBpm);};
+async function flushTempo(){
+  tempoTimer=0;
+  if(!tempoPending)return;
+  if(!liveTempoAvailable()){tempoPending=null;renderLiveTempo();return;}
+  if(studioBusy||sending||pending.size){tempoTimer=setTimeout(flushTempo,120);return;}
+  tempoFlight=tempoPending;tempoPending=null;
+  await sendTempo(tempoFlight);
+  tempoFlight=null;
+  if(tempoPending)tempoTimer=setTimeout(flushTempo,120);
+  renderLiveTempo();
+}
+function tempoDraft(){return tempoPending||tempoFlight||state.studio.tempo;}
+for(const [id,min,max] of [['tempoBpm',30,240],['tempoRate',25,400]]){
+  const slider=$(id),number=$(id+'Value');
+  const update=value=>{
+    tempoTaps=[];
+    slider.value=number.value=value;
+    if(id==='tempoBpm')queueTempo(tempoDraft().rate,value);else queueTempo(value,0);
+  };
+  slider.oninput=()=>update(Number(slider.value));
+  number.onchange=()=>{
+    const value=number.valueAsNumber;
+    if(Number.isInteger(value)&&value>=min&&value<=max)update(value);
+    else number.value=slider.value;
+  };
+  number.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();number.blur();}};
+}
+$('tempoUseSpeed').onclick=()=>{tempoTaps=[];queueTempo(tempoDraft().rate,0);};
+$('tempoUseBpm').onclick=()=>{tempoTaps=[];queueTempo(tempoDraft().rate,rememberedBpm);};
 $('tempoTap').onclick=()=>{
   const now=performance.now(),gap=now-tempoTaps.at(-1);
   if(!(gap>=250&&gap<=2000))tempoTaps=[];
@@ -108,30 +151,36 @@ $('tempoTap').onclick=()=>{
   if(tempoTaps.length>5)tempoTaps.shift();
   if(tempoTaps.length===1){$('tempoStatus').textContent='Tap again on the next beat';return;}
   const bpm=Math.round(60000*(tempoTaps.length-1)/(now-tempoTaps[0]));
-  void activateBpm(bpm);
+  $('tempoBpm').value=$('tempoBpmValue').value=bpm;
+  queueTempo(tempoDraft().rate,bpm);
 };
+function liveTempoAvailable(){
+  return online&&!sourceBusy&&!scheduleBusy&&['manual','show'].includes(state?.mode)&&!state.schedule?.armed&&!state.schedule?.active&&!state.studio.playbacks?.some(layer=>layer.kind==='sequence');
+}
 function renderLiveTempo(){
   const tempo=state?.studio?.tempo;
-  const enabled=tempo&&online&&!sourceBusy&&!studioBusy&&!scheduleBusy&&['manual','show'].includes(state.mode)&&!state.schedule?.armed&&!state.schedule?.active&&!state.studio.playbacks?.some(layer=>layer.kind==='sequence');
-  tempoPanel.hidden=!tempo;
+  const enabled=tempo&&liveTempoAvailable();
+  tempoButton.hidden=!tempo;
+  tempoButton.disabled=!enabled;
   if(!tempo){for(const {select} of tempoEditors)select.parentElement.hidden=true;return;}
   if(tempo.bpm)rememberBpm(tempo.bpm);
   for(const {select,key,slot,list} of tempoEditors){
     const index=Number($(slot).value);
     select.parentElement.hidden=!studioData?.[list]?.[index];
-    select.disabled=!enabled;
+    select.disabled=!enabled||studioBusy;
     select.value=tempo[key][index]||0;
   }
-  $('liveTempoSummary').textContent='Tempo · '+(tempo.bpm?tempo.bpm+' BPM':tempo.rate+'%');
-  $('tempoRate').disabled=!enabled;$('tempoTap').disabled=!enabled;$('tempoUseSpeed').disabled=!enabled||!tempo.bpm;
-  $('tempoBpm').disabled=!enabled;$('tempoUseBpm').disabled=!enabled||!!tempo.bpm;
-  if(document.activeElement!==$('tempoBpm')||studioBusy){
-    $('tempoBpm').value=rememberedBpm;$('tempoBpmLabel').value=rememberedBpm+' BPM';
+  tempoButton.textContent=tempo.bpm?tempo.bpm+' BPM':tempo.rate+'% speed';
+  tempoButton.setAttribute('aria-label','Live tempo · '+tempoButton.textContent);
+  $('tempoUseSpeed').disabled=!enabled||!tempoDraft().bpm;
+  $('tempoUseBpm').disabled=!enabled||!!tempoDraft().bpm;
+  for(const id of ['tempoRate','tempoRateValue','tempoBpm','tempoBpmValue','tempoTap'])$(id).disabled=!enabled;
+  const draft=tempoDraft();
+  for(const [id,value] of [['tempoRate',draft.rate],['tempoBpm',draft.bpm||rememberedBpm]]){
+    if($(id).value!==String(value))$(id).value=value;
+    const number=$(id+'Value');
+    if(document.activeElement!==number&&number.value!==String(value))number.value=value;
   }
-  if(document.activeElement!==$('tempoRate')||studioBusy){
-    $('tempoRate').value=tempo.rate;
-    $('tempoRateLabel').value=tempo.rate+'%';
-  }
-  if(tempoTaps.length!==1)$('tempoStatus').textContent='Applies to chases and Movements set to follow Live.';
+  if(tempoTaps.length!==1)$('tempoStatus').textContent=tempoPending||tempoFlight?'Updating tempo…':'Applies to chases and Movements set to follow Live.';
 }
 renderTaskUX();
