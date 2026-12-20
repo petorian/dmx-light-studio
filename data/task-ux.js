@@ -98,7 +98,7 @@ function sendTempo(fields){
 }
 for(const editor of tempoEditors){
   const label=document.createElement('label');
-  label.textContent='Live tempo (session)';
+  label.textContent='Live tempo';
   const select=document.createElement('select');
   select.id=editor.kind+'LiveTempo';
   select.add(new Option('Own speed',0));
@@ -163,7 +163,7 @@ function renderLiveTempo(){
   tempoButton.hidden=!tempo;
   tempoButton.disabled=!enabled;
   if(!tempo){for(const {select} of tempoEditors)select.parentElement.hidden=true;return;}
-  if(tempo.bpm)rememberBpm(tempo.bpm);
+  if(tempo.bpm||tempo.lastBpm)rememberBpm(tempo.bpm||tempo.lastBpm);
   for(const {select,key,slot,list} of tempoEditors){
     const index=Number($(slot).value);
     select.parentElement.hidden=!studioData?.[list]?.[index];
@@ -181,6 +181,10 @@ function renderLiveTempo(){
     const number=$(id+'Value');
     if(document.activeElement!==number&&number.value!==String(value))number.value=value;
   }
-  if(tempoTaps.length!==1)$('tempoStatus').textContent=tempoPending||tempoFlight?'Updating tempo…':'Applies to chases and Movements set to follow Live.';
+  if(tempoTaps.length!==1)$('tempoStatus').textContent=
+    tempoPending||tempoFlight?'Updating tempo…':
+    tempo.storage===false?'Controller storage unavailable. Changes last until restart.':
+    tempo.pending?'Saving tempo…':
+    tempo.storage?'Tempo saved. Applies to chases and Movements set to follow Live.':'Applies to chases and Movements set to follow Live.';
 }
 renderTaskUX();

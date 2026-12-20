@@ -6,6 +6,7 @@
 #include "generated_fixture_examples.h"
 #include "show_package.h"
 #include "live_pads.h"
+#include "tempo_persistence.h"
 #include "color_scene.h"
 #include "ux_commands.h"
 #include "control.h"
@@ -24,6 +25,9 @@ studio::SequenceClock sequence;studio::ChannelMask sequenceFades;uint32_t sequen
 unsigned selected=0;
 int activePad=-1;
 bool dirty=false, disk=false;
+bool tempoDirty=false;
+unsigned lastBpm=120;
+uint32_t tempoChangedAt=0,tempoWriteAt=0;
 uint32_t savedAt=0, revision=0;
 constexpr uint32_t magic=0x53545502;
 uint32_t legacyChecksum(const studio::LegacyLibrary& value) {
@@ -35,6 +39,34 @@ bool writeLibraryFile(const studio::Library& value) {
   if(!studio::valid(value)) return false;
   auto file=LittleFS.open("/studio.tmp","w");if(!file)return false;
   const bool ok=studio::writeLibraryStream(file,value);file.flush();file.close();return ok&&LittleFS.rename("/studio.tmp","/studio.bin");
+}
+void queueTempoSave() {
+  tempoDirty=true;
+  tempoChangedAt=millis();
+}
+void loadTempo() {
+  auto file=LittleFS.open("/tempo.json","r");
+  if(!file||file.size()>2048)return;
+  StaticJsonDocument<2048> doc;
+  if(deserializeJson(doc,file))return;
+  const auto saved=studio::readTempoSettings(doc.as<JsonObjectConst>(),store);
+  mixer.tempoRate=saved.rate;mixer.tempoBpm=saved.bpm;lastBpm=saved.lastBpm;
+  mixer.chaseBeats=saved.chases;mixer.movementBeats=saved.movements;
+}
+void saveTempoIfDue(uint32_t now) {
+  if(!disk||!tempoDirty||uint32_t(now-tempoChangedAt)<1500||(tempoWriteAt&&uint32_t(now-tempoWriteAt)<5000))return;
+  tempoWriteAt=now;
+  studio::TempoSettings value;
+  value.rate=mixer.tempoRate;value.bpm=mixer.tempoBpm;value.lastBpm=lastBpm;
+  value.chases=mixer.chaseBeats;value.movements=mixer.movementBeats;
+  StaticJsonDocument<2048> doc;
+  studio::writeTempoSettings(doc.to<JsonObject>(),store,value);
+  if(doc.overflowed())return;
+  auto file=LittleFS.open("/tempo.tmp","w");
+  if(!file)return;
+  const bool written=serializeJson(doc,file)==measureJson(doc);
+  file.flush();file.close();
+  if(written&&LittleFS.rename("/tempo.tmp","/tempo.json"))tempoDirty=false;
 }
 void syncPatch() {
   auto& e=control::engine(); e.masterChannels.fill(false);
@@ -59,12 +91,17 @@ bool save() {
   if (!dirty) return true;
   const auto now=millis(); if (!disk || (savedAt && uint32_t(now-savedAt)<10000)) return false;
   const bool ok=writeLibraryFile(store);
-  if (ok) { dirty=false; savedAt=now; } return ok;
+  if (ok) { dirty=false; savedAt=now; queueTempoSave(); } return ok;
 }
 bool idle() { return control::engine().mode!=control::Mode::Playback && !scheduler::locked(); }
 }
 namespace studio {
-bool restoreLibrary(const Library& value) { return writeLibraryFile(value); }
+bool restoreLibrary(const Library& value) {
+  if(!writeLibraryFile(value))return false;
+  // A restored library may reuse slot numbers for unrelated effects.
+  if(LittleFS.exists("/tempo.json"))LittleFS.remove("/tempo.json");
+  return true;
+}
 void begin() {
   // store already has static default initialization. Avoid a whole-library
   // stack temporary: the Arduino loop task has an 8 KiB stack.
@@ -85,6 +122,7 @@ void begin() {
       if(schema>=2&&schema<=9&&readLibraryStream(file,*next,schema))store=std::move(*next);
     }
     file.close();
+    loadTempo();
   }
   mixer.clear();player=Player{}; syncPatch();
 }
@@ -112,6 +150,7 @@ bool timedStart(unsigned index,uint32_t now) {
   auto& e=control::engine(); e.setMode(control::Mode::Scheduled,now); e.playback=player.frame; return true;
 }
 void update(uint32_t now) {
+  saveTempoIfDue(now);
   if(sequence.active){sequence.tick(now);auto& e=control::engine();if(e.mode!=control::Mode::Playback&&e.mode!=control::Mode::Scheduled){sequence.active=false;return;}
     if(sequence.elapsed>=uint64_t(sequenceSeconds(store.sequences[sequence.index]))*1000){sequence.active=false;if(e.mode==control::Mode::Playback){e.setMode(control::Mode::Manual,now);e.manual.fill(0);}}
     e.playback=render::sequenceFrame(store,store.sequences[sequence.index],sequence.elapsed,sequenceFades);return;}
@@ -156,6 +195,7 @@ std::string status() {
   o["activePad"]=activePad;o["revision"]=revision;o["dirty"]=dirty;o["selected"]=selected;o["profile"]=store.fixtures[selected].profile;
   o["replacedPads"]=mixer.recentReplacements(millis());
   auto tempo=o.createNestedObject("tempo");tempo["rate"]=mixer.tempoRate;tempo["bpm"]=mixer.tempoBpm;
+  tempo["lastBpm"]=lastBpm;tempo["pending"]=tempoDirty;tempo["storage"]=disk;
   auto chaseBeats=tempo.createNestedArray("chases");for(auto beats:mixer.chaseBeats)chaseBeats.add(beats);
   auto movementBeats=tempo.createNestedArray("movements");for(auto beats:mixer.movementBeats)movementBeats.add(beats);
   o["show"]=show->show;o["running"]=show->running;o["paused"]=show->paused;o["finished"]=show->finished;o["step"]=show->step;o["loop"]=show->loop;o["speed"]=show->speed;
@@ -193,7 +233,11 @@ int command(const std::string& json,std::string& message) {
     unsigned expected=0;
     if(!integer(root["revision"],0xffffffffu,expected)||expected!=revision){message="Library changed. Check the show file again.";return 409;}
     if(!realtime::retire()){message="Light engine did not acknowledge the library change";return 503;}
-    store=std::move(*next);changed();
+    for(unsigned i=0;i<showCount;++i)
+      if(std::strcmp(store.shows[i].name,next->shows[i].name)!=0)mixer.chaseBeats[i]=0;
+    for(unsigned i=0;i<movementCount;++i)
+      if(std::strcmp(store.movements[i].name,next->movements[i].name)!=0)mixer.movementBeats[i]=0;
+    store=std::move(*next);changed();queueTempoSave();
     message="Show imported. Save library to keep it after restart.";return 200;
   }
   if(a=="tempo"){
@@ -207,15 +251,19 @@ int command(const std::string& json,std::string& message) {
         if(!integer(root["index"],movementCount-1,index)||!store.movements[index].used)return 400;
       }else return 400;
       const bool chase=std::strcmp(kind,"chase")==0;
+      auto& beats=chase?mixer.chaseBeats[index]:mixer.movementBeats[index];
+      if(beats==count)return 200;
       mixer.update(store,e,millis());
-      if(chase)mixer.chaseBeats[index]=uint8_t(count);else mixer.movementBeats[index]=uint8_t(count);
+      beats=uint8_t(count);
       for(auto& layer:mixer.layers)if(layer.used&&!layer.preview&&(chase?layer.chase:layer.movement)&&layer.target==index)layer.player.speed=uint16_t(mixer.tempoSpeed(layer));
     }else{
       unsigned rate=0,bpm=0;
       if(!integer(root["rate"],400,rate)||rate<25||!integer(root["bpm"],240,bpm)||(bpm&&bpm<30))return 400;
+      if(rate==mixer.tempoRate&&bpm==mixer.tempoBpm)return 200;
       mixer.update(store,e,millis());mixer.tempoRate=rate;mixer.tempoBpm=bpm;mixer.applyTempo();
+      if(bpm)lastBpm=bpm;
     }
-    return 200;
+    queueTempoSave();return 200;
   }
   if (a=="save") { if (!save()) { message="Save failed; wait 10 seconds and try again"; return 503; } return 200; }
   if(a=="playSequence"){if(!integer(root["index"],sequenceCount-1,index)||!sequenceStart(index,-1,false,millis())){message="Choose Manual and a valid show";return 409;}return 200;}
@@ -302,7 +350,7 @@ int command(const std::string& json,std::string& message) {
     if(!integer(root["index"],movementCount-1,index))return 400;
     if(a=="deleteMovement"&&sequenceReferences(store,3,index)){message="This movement is used by a Show";return 409;}
     Movement next;if(a=="movement"&&!readMovement(root["item"],store,next)){message="Choose reviewed position channels, cycle 0.5–120 s and valid limits";return 400;}
-    const auto previous=store.movements[index];store.movements[index]=next;if(!sequencesValid(store)){store.movements[index]=previous;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}if(a=="deleteMovement"){mixer.movementBeats[index]=0;unlinkPads(store,PadKind::Movement,index);}changed();return 200;
+    const auto previous=store.movements[index];store.movements[index]=next;if(!sequencesValid(store)){store.movements[index]=previous;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}if(a=="deleteMovement"){mixer.movementBeats[index]=0;queueTempoSave();unlinkPads(store,PadKind::Movement,index);}changed();return 200;
   }
   if(a=="clearPads") {
     if(!root["confirm"].is<bool>()||!root["confirm"].as<bool>())return 400;
@@ -422,7 +470,7 @@ int command(const std::string& json,std::string& message) {
     if (root.containsKey("patch") && (!root["patch"].is<const char*>() || root["patch"].as<std::string>()!=patchKey(store))) { message="The imported file uses a different fixture patch"; return 409; }
     Show next{}; if (a=="show" && !readShow(root["item"],store,next)) {message="Check chase timing and scene selections. All steps must include the same channels.";return 400;}
     if(sequenceReferences(store,2,index)&&!next.used){message="This chase is used by a Show";return 409;}
-    const auto previous=store.shows[index];store.shows[index]=next;if(!sequencesValid(store)){store.shows[index]=previous;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}if(a=="deleteShow"){mixer.chaseBeats[index]=0;unlinkPads(store,PadKind::Chase,index);}changed(); return 200;
+    const auto previous=store.shows[index];store.shows[index]=next;if(!sequencesValid(store)){store.shows[index]=previous;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}if(a=="deleteShow"){mixer.chaseBeats[index]=0;queueTempoSave();unlinkPads(store,PadKind::Chase,index);}changed(); return 200;
   }
   return 400;
 }

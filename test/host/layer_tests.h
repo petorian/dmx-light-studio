@@ -1,5 +1,6 @@
 #pragma once
 #include "live_pads.h"
+#include "tempo_persistence.h"
 #include "backup_model.h"
 inline void layerTests(void (*checked)(bool,int)) {
 #define L(v) checked((v),__LINE__)
@@ -87,6 +88,21 @@ inline void layerTests(void (*checked)(bool,int)) {
   mixer.update(lib,e,2300);L(follower.player.elapsed==50000&&ownSpeed.player.elapsed==30000);
   mixer.tempoBpm=240;mixer.chaseBeats[0]=1;mixer.applyTempo();L(follower.player.speed==400);
   L(mixer.stopAll(e,false,2300));
+  auto& wave=lib.movements[0];wave.used=true;std::strcpy(wave.name,"Wave");
+  studio::TempoSettings tempoSettings;tempoSettings.rate=145;tempoSettings.bpm=123;tempoSettings.lastBpm=123;
+  tempoSettings.chases[0]=4;tempoSettings.movements[0]=8;
+  StaticJsonDocument<2048> tempoDoc;
+  studio::writeTempoSettings(tempoDoc.to<JsonObject>(),lib,tempoSettings);
+  std::string serializedTempo;serializeJson(tempoDoc,serializedTempo);
+  tempoDoc.clear();L(!deserializeJson(tempoDoc,serializedTempo));
+  const auto restoredTempo=studio::readTempoSettings(tempoDoc.as<JsonObjectConst>(),lib);
+  L(restoredTempo.bpm==123&&restoredTempo.lastBpm==123&&restoredTempo.rate==145);
+  L(restoredTempo.chases[0]==4&&restoredTempo.movements[0]==8);
+  std::strcpy(wave.name,"Different");
+  L(studio::readTempoSettings(tempoDoc.as<JsonObjectConst>(),lib).movements[0]==0);
+  wave={};tempoDoc["bpm"]=999;tempoDoc["lastBpm"]=0;
+  const auto safeTempo=studio::readTempoSettings(tempoDoc.as<JsonObjectConst>(),lib);
+  L(safeTempo.bpm==0&&safeTempo.lastBpm==120);
   L(studio::showValid(lib,lib.shows[0]));lib.scenes[1].mask.set(4);L(!studio::showValid(lib,lib.shows[0]));lib.scenes[1].mask.reset(4);
   const auto encoded=studio::maskHex(lib.scenes[0].mask);studio::ChannelMask decoded;L(studio::decodeMask(encoded,decoded)&&decoded==lib.scenes[0].mask);L(!studio::decodeMask(encoded.substr(1),decoded));L(!studio::decodeMask(std::string(128,'z'),decoded));
   auto snap=std::make_unique<backup::Snapshot>();snap->library=lib;auto next=std::make_unique<backup::Snapshot>();
