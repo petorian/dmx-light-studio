@@ -1,0 +1,16 @@
+/* One navigation hierarchy for controls and all setup pages. */
+.app-nav,.live-shell .app-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1440px;width:100%;margin:0 auto;padding:10px 42px;border:0;background:transparent;box-sizing:border-box}
+.app-nav>a,.app-nav>button,.live-shell .app-nav>a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 6px;border:1px solid #263347;border-radius:9px;background:#172234;color:#eef3fc;text-decoration:none;text-align:center;font:600 13px/1.3 Segoe UI,system-ui,sans-serif;cursor:pointer}
+.app-nav>[aria-current=page],.live-shell .app-nav>[aria-current=page]{background:#293f70;border-color:#789aff;color:white}
+.app-nav>:focus-visible,.setup-nav>a:focus-visible{outline:2px solid #a6bbff;outline-offset:3px}
+.live-shell{padding:0!important}.live-shell .shell-top,.live-shell .shell-status{box-sizing:border-box;max-width:1440px;margin:0 auto;padding:16px 42px}
+.pinned-header .topbar{padding:16px 42px}.live-shell .shell-top{min-height:77px}.live-shell .shell-status{padding-top:10px;padding-bottom:10px;grid-template-columns:minmax(170px,1fr) minmax(180px,1fr) auto}
+.app-brand{display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:19px}.app-brand .brandmark{display:flex;align-items:center;justify-content:center;width:45px;height:45px;border:1px solid #7698ff;background:linear-gradient(140deg,#4669d8,#263e87);border-radius:13px;font-size:25px;font-weight:750}.app-brand .brandmark span{color:#8df2d3}
+.shell-badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.live-shell .shell-network,.live-shell .shell-connection{border:1px solid #263347;border-radius:30px;padding:6px 9px;font-size:11px;white-space:nowrap;width:auto}
+.live-shell .shell-network[data-mode=hotspot]{color:#ffc66f;border-color:#7c6032}.live-shell .shell-network[data-mode=client]{color:#9bbaff;border-color:#46669f}
+.live-shell~main{width:100%;max-width:1000px!important;margin:24px auto!important}.live-shell~main>h1{margin-top:0}
+.compact-header .pinned-header .app-nav{padding:4px 16px 6px;gap:6px}.compact-header .pinned-header .app-nav>button{padding:7px 5px}
+@media(max-width:720px){.app-nav,.live-shell .app-nav{padding:8px 14px;gap:6px}.pinned-header .topbar,.live-shell .shell-top{padding:10px 14px}.live-shell .shell-top{min-height:52px;flex-wrap:nowrap}.app-brand{font-size:14px}.app-brand .brandmark{display:none}.live-shell .shell-status{padding:8px 14px;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.live-shell .shell-output{grid-column:1/-1;grid-row:2}.live-shell .shell-connection,.live-shell .shell-network{font-size:10px;padding:4px 7px}.live-shell~main{padding:0 14px 24px!important}.compact-header .pinned-header .app-nav{padding:4px 12px 6px}}
+
+section[id],article[id],details[id]{scroll-margin-top:var(--app-header-height,240px)!important}
+#setupViews{min-width:0}#setupViews>[hidden]{display:none!important}
