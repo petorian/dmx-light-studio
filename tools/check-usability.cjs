@@ -31,6 +31,13 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
    assert.equal(matched.instance,movementInstance);assert.equal(matched.speed,matched.expected);
    await page.locator('#tempoUseSpeed').click();
    await page.waitForFunction(()=>state.studio.tempo.bpm===0&&state.studio.playbacks.some(l=>l.speed===150));
+   const savedBpm=Number(await page.locator('#tempoBpm').inputValue());
+   assert(savedBpm>=30&&savedBpm<=240);
+   await page.locator('#tempoUseBpm').click();
+   await page.waitForFunction(bpm=>state.studio.tempo.bpm===bpm,savedBpm);
+   await page.locator('#tempoBpm').fill('96');
+   await page.waitForFunction(()=>state.studio.tempo.bpm===96);
+   assert.equal(await page.evaluate(()=>localStorage.getItem('dmx-live-tempo-bpm')),'96');
    await page.locator('#padGrid .launch-pad').nth(7).click();
    await page.waitForFunction(()=>padPending===-1&&!state.studio.playbacks.length);
    for(let repeat=0;repeat<2;repeat++){
@@ -71,6 +78,13 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
    await page.evaluate(()=>openWorkspace('program','schedule'));await page.locator('#syncBrowserClock').click();await ready();await page.locator('#scheduleShow').selectOption('9');await page.locator('#useNewYear').click();const selectedDate=await page.locator('#scheduleDate').inputValue();const expectedDate=selectedDate.length===16?selectedDate+':00':selectedDate;await page.locator('#saveSchedule').click();await ready();assert.equal(await page.evaluate(()=>state.schedule.date),expectedDate);assert(!(await page.evaluate(()=>state.schedule.armed)));assert((await page.locator('#scheduleOverview').textContent()).includes('Saved plan'));await page.locator('#armSchedule').click();await ready();assert(await page.evaluate(()=>state.schedule.armed));assert.equal(await page.locator('#controlSource').inputValue(),'scheduled');assert.equal(await page.locator('#controlSource option[value=scheduled]').textContent(),'Scheduled · Armed');accept=false;await page.locator('#controlSource').selectOption('artnet');await ready();assert(await page.evaluate(()=>state.schedule.armed));accept=true;await page.locator('#controlSource').selectOption('artnet');await ready();assert(!(await page.evaluate(()=>state.schedule.armed)));assert.equal(await page.locator('#controlSource option[value=scheduled]').textContent(),'Scheduled show');assert.equal(await page.evaluate(()=>state.studio.playbacks.length),0);assert(dialogs.some(s=>s.includes('Arm ')));await page.locator('#controlSource').selectOption('manual');await ready();
    const rejected=await page.evaluate(async()=>{const r=await fetch('/api/studio',{method:'POST',body:JSON.stringify({action:'fixture',index:2,name:'Conflict',profile:2,address:1})});return r.status;});assert.equal(rejected,409);
    await page.evaluate(()=>openWorkspace('program','scenes'));await page.locator('#sceneName').fill('Keep this draft');await page.evaluate(()=>openWorkspace('setup','system'));await page.evaluate(()=>openWorkspace('program','scenes'));assert.equal(await page.locator('#sceneName').inputValue(),'Keep this draft');await page.evaluate(()=>{seen=0;connection();});assert(await page.locator('#captureScene').isDisabled());await ready();assert.equal(await page.locator('#sceneName').inputValue(),'Keep this draft');
+  }
+  if(width===1280){
+   await page.reload();await ready();await page.evaluate(()=>openWorkspace('live'));
+   await page.locator('#liveTempoSummary').click();
+   assert.equal(await page.locator('#tempoBpm').inputValue(),'96');
+   await page.locator('#tempoUseBpm').click();
+   await page.waitForFunction(()=>state.studio.tempo.bpm===96);
   }
   assert.deepEqual(errors,[]);assert(!requests.some(r=>r.includes('/api/')),'Demo sent a physical API request');assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),width+' overflow');console.log(JSON.stringify({width,ownership:true,maskedCapture:true,sceneVisible:true,padAssignment:true,colorAndMovement:true,blackoutKeepsPosition:true,scheduleAndShow:width===1280,errors}));await page.close();
  }
