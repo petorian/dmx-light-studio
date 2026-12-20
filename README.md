@@ -23,7 +23,7 @@ installation still need broader hardware testing before a 1.0 stability promise.
 
 ![Deep-blue DMX Light Studio app with its beam logo, centered toggle pads and separate color and movement playbacks](installer/assets/app-overview.jpg)
 
-Live pads combine independent effects on one DMX universe. The controller runs playback locally; the browser is the control surface.
+Live pads combine independent effects on one DMX universe. Use the Live Tempo button to set BPM with tap tempo, a slider or numeric input, or adjust playback speed as a percentage. Chases and Movements can follow Live tempo, and the ESP32 remembers these choices after restart.
 
 ## Features
 
@@ -121,7 +121,7 @@ updates depend on available spare time; there is no support SLA.
 
 ## Manuals
 
-The two guides cover the same chapters and procedures, with 45 current screenshots
+The two guides cover the same chapters and procedures, with 46 current screenshots
 of the Stage interface, including phone layout, output feedback and saving the library:
 
 | Language | PDF | Standalone offline HTML |
