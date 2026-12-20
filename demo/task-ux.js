@@ -33,6 +33,7 @@ function renderTaskUX(){
  $('controlCaptureStatus').textContent=captureError||(captureCreated>=0?'Scene created · '+(librarySaveError||libraryStatusText(state.studio.dirty)):!online?'Disconnected · reconnect before recording.':!empty?'All 32 scene slots are occupied. Delete an unused scene in Program.':state.blackout?'Release blackout before recording the visible output.':locked?'Stop playback and choose Manual before recording.':selected.size+' channels selected'+(!freePad?' · all pads are assigned; create a scene without a pad.':'.'));
  $('captureSaveLibrary').hidden=captureCreated<0||!state.studio.dirty;$('captureSaveLibrary').disabled=studioBusy||!online;$('captureSaveLibrary').textContent=state.simulation?'Save demo changes':'Save library';$('openControlScene').hidden=captureCreated<0;
  }
+ renderLiveTempo();
  if(typeof renderEditorUX==='function')renderEditorUX();
 }
 // New actions select free IDs; stored IDs and advanced slot editors stay intact.
@@ -54,4 +55,136 @@ function renderActiveEffects(){
  for(const name of names){const item=document.createElement('li');item.textContent=name;$('activeEffectsList').append(item);}
 }
 function renderEditorUX(){if(workspace==='program'){renderQuickNew();if(programPage==='sequences')renderShowTimeline();if(programPage==='schedule')renderScheduleOverview();}if(workspace==='live')renderActiveEffects();}
+
+const tempoButton=document.createElement('button');
+Object.assign(tempoButton,{id:'liveTempoSummary',type:'button',className:'secondary live-tempo-button',hidden:true});
+tempoButton.setAttribute('aria-haspopup','dialog');
+$('padLivePanel').querySelector('.pad-transport-buttons').prepend(tempoButton);
+const tempoPanel=document.createElement('dialog');
+tempoPanel.className='live-color-dialog live-tempo';
+tempoPanel.setAttribute('aria-labelledby','liveTempoTitle');
+tempoPanel.innerHTML=`<div class="live-color-dialog-head"><h2 id="liveTempoTitle">Live tempo</h2><form method="dialog"><button class="secondary">Close</button></form></div>
+<div class="live-tempo-controls">
+<div class="tempo-row"><label for="tempoBpm">Tempo (BPM)</label><input id="tempoBpm" aria-label="Tempo slider" type="range" min="30" max="240" step="1" value="120"><input id="tempoBpmValue" aria-label="BPM value" type="number" min="30" max="240" step="1" value="120"></div>
+<div class="studio-actions"><button id="tempoTap" class="secondary" type="button">Tap tempo</button><button id="tempoUseBpm" class="secondary" type="button">Use BPM</button></div>
+<div class="tempo-row"><label for="tempoRate">Playback speed (%)</label><input id="tempoRate" aria-label="Playback speed slider" type="range" min="25" max="400" step="1" value="100"><input id="tempoRateValue" aria-label="Playback speed value" type="number" min="25" max="400" step="1" value="100"></div>
+<div class="studio-actions"><button id="tempoUseSpeed" class="secondary" type="button">Use speed</button></div>
+<small id="tempoStatus" role="status"></small></div>`;
+document.body.append(tempoPanel);
+tempoButton.onclick=()=>tempoPanel.showModal();
+tempoPanel.onclick=e=>{
+  if(e.target!==tempoPanel)return;
+  const b=tempoPanel.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)tempoPanel.close();
+};
+const tempoEditors=[
+  {kind:'chase',list:'shows',key:'chases',slot:'showSlot'},
+  {kind:'movement',list:'movements',key:'movements',slot:'movementSlot'}
+];
+let tempoTaps=[];
+const tempoBpmKey='dmx-live-tempo-bpm';
+let rememberedBpm=120;
+try {
+  const saved=Number(localStorage.getItem(tempoBpmKey));
+  if(Number.isInteger(saved)&&saved>=30&&saved<=240)rememberedBpm=saved;
+}catch{}
+function rememberBpm(bpm){
+  if(bpm===rememberedBpm)return;
+  rememberedBpm=bpm;
+  try{localStorage.setItem(tempoBpmKey,String(bpm));}catch{}
+}
+function sendTempo(fields){
+  return studioCommand({action:'tempo',...fields},false);
+}
+for(const editor of tempoEditors){
+  const label=document.createElement('label');
+  label.textContent='Live tempo';
+  const select=document.createElement('select');
+  select.id=editor.kind+'LiveTempo';
+  select.add(new Option('Own speed',0));
+  for(let beats=1;beats<=16;beats++)select.add(new Option('Follow Live · '+beats+(beats===1?' beat':' beats')+' per cycle',beats));
+  label.append(select);
+  $(editor.slot).closest('.studio-form').append(label);
+  editor.select=select;
+  $(editor.slot).addEventListener('change',()=>queueMicrotask(renderLiveTempo));
+  select.onchange=()=>sendTempo({kind:editor.kind,index:Number($(editor.slot).value),beats:Number(select.value)});
+}
+// Keep one command in flight and send only the most recent slider position.
+let tempoPending=null,tempoFlight=null,tempoTimer=0;
+function queueTempo(rate,bpm){
+  tempoPending={rate,bpm};
+  if(!tempoFlight&&!tempoTimer)tempoTimer=setTimeout(flushTempo,120);
+}
+async function flushTempo(){
+  tempoTimer=0;
+  if(!tempoPending)return;
+  if(!liveTempoAvailable()){tempoPending=null;renderLiveTempo();return;}
+  if(studioBusy||sending||pending.size){tempoTimer=setTimeout(flushTempo,120);return;}
+  tempoFlight=tempoPending;tempoPending=null;
+  await sendTempo(tempoFlight);
+  tempoFlight=null;
+  if(tempoPending)tempoTimer=setTimeout(flushTempo,120);
+  renderLiveTempo();
+}
+function tempoDraft(){return tempoPending||tempoFlight||state.studio.tempo;}
+for(const [id,min,max] of [['tempoBpm',30,240],['tempoRate',25,400]]){
+  const slider=$(id),number=$(id+'Value');
+  const update=value=>{
+    tempoTaps=[];
+    slider.value=number.value=value;
+    if(id==='tempoBpm')queueTempo(tempoDraft().rate,value);else queueTempo(value,0);
+  };
+  slider.oninput=()=>update(Number(slider.value));
+  number.onchange=()=>{
+    const value=number.valueAsNumber;
+    if(Number.isInteger(value)&&value>=min&&value<=max)update(value);
+    else number.value=slider.value;
+  };
+  number.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();number.blur();}};
+}
+$('tempoUseSpeed').onclick=()=>{tempoTaps=[];queueTempo(tempoDraft().rate,0);};
+$('tempoUseBpm').onclick=()=>{tempoTaps=[];queueTempo(tempoDraft().rate,rememberedBpm);};
+$('tempoTap').onclick=()=>{
+  const now=performance.now(),gap=now-tempoTaps.at(-1);
+  if(!(gap>=250&&gap<=2000))tempoTaps=[];
+  tempoTaps.push(now);
+  if(tempoTaps.length>5)tempoTaps.shift();
+  if(tempoTaps.length===1){$('tempoStatus').textContent='Tap again on the next beat';return;}
+  const bpm=Math.round(60000*(tempoTaps.length-1)/(now-tempoTaps[0]));
+  $('tempoBpm').value=$('tempoBpmValue').value=bpm;
+  queueTempo(tempoDraft().rate,bpm);
+};
+function liveTempoAvailable(){
+  return online&&!sourceBusy&&!scheduleBusy&&['manual','show'].includes(state?.mode)&&!state.schedule?.armed&&!state.schedule?.active&&!state.studio.playbacks?.some(layer=>layer.kind==='sequence');
+}
+function renderLiveTempo(){
+  const tempo=state?.studio?.tempo;
+  const enabled=tempo&&liveTempoAvailable();
+  tempoButton.hidden=!tempo;
+  tempoButton.disabled=!enabled;
+  if(!tempo){for(const {select} of tempoEditors)select.parentElement.hidden=true;return;}
+  if(tempo.bpm||tempo.lastBpm)rememberBpm(tempo.bpm||tempo.lastBpm);
+  for(const {select,key,slot,list} of tempoEditors){
+    const index=Number($(slot).value);
+    select.parentElement.hidden=!studioData?.[list]?.[index];
+    select.disabled=!enabled||studioBusy;
+    select.value=tempo[key][index]||0;
+  }
+  tempoButton.textContent=tempo.bpm?tempo.bpm+' BPM':tempo.rate+'% speed';
+  tempoButton.setAttribute('aria-label','Live tempo · '+tempoButton.textContent);
+  $('tempoUseSpeed').disabled=!enabled||!tempoDraft().bpm;
+  $('tempoUseBpm').disabled=!enabled||!!tempoDraft().bpm;
+  for(const id of ['tempoRate','tempoRateValue','tempoBpm','tempoBpmValue','tempoTap'])$(id).disabled=!enabled;
+  const draft=tempoDraft();
+  for(const [id,value] of [['tempoRate',draft.rate],['tempoBpm',draft.bpm||rememberedBpm]]){
+    if($(id).value!==String(value))$(id).value=value;
+    const number=$(id+'Value');
+    if(document.activeElement!==number&&number.value!==String(value))number.value=value;
+  }
+  if(tempoTaps.length!==1)$('tempoStatus').textContent=
+    tempoPending||tempoFlight?'Updating tempo…':
+    tempo.storage===false?'Controller storage unavailable. Changes last until restart.':
+    tempo.pending?'Saving tempo…':
+    tempo.storage?'Tempo saved. Applies to chases and Movements set to follow Live.':'Applies to chases and Movements set to follow Live.';
+}
 renderTaskUX();
