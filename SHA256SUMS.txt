@@ -1,4 +1,4 @@
-4ed8a7ef2e1ad4b119ecfc4df4592c7a3c8137b4fd02709caebcb7c2db8af1f0  firmware/0.28.0/application-4ed8a7ef2e1ad4b1.bin
+5bab37fb28d6856c488cac8e9ac12a27ab938369910803ad6f416c4b091e5d46  firmware/0.28.0/application-5bab37fb28d6856c.bin
 f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0  firmware/0.28.0/boot_app0.bin
 1776e4dd896a69d0a5c2e79957b0e2a88aa4129b1381d6478683515a1f6af343  firmware/0.28.0/bootloader.bin
 1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c  firmware/0.28.0/partitions.bin
