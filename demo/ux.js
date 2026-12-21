@@ -228,6 +228,12 @@ function renderUX() {
   $('takeManual').hidden=source.mode==='manual';$('takeManual').disabled=busy;$('startTest').disabled=busy||!s.fixtureWidth;$('stopTest').disabled=busy||s.mode!=='auto';
   const f=studioData?.fixtures[liveFixture],p=f&&profiles[f.profile],ayra=!!f&&(f.profile===0||f.profile===2),ready=ayra&&s.studio.selected===liveFixture;
   $('ayraLiveControls').hidden=!p||(!ayra&&!FixtureProfiles.colorGroups(p).length&&!p.channels.some(c=>c.function==='dimmer'));$('sevenControls').hidden=!ayra||s.fixtureWidth!==7;$('genericFixtureControls').hidden=!f||ayra;$('genericControlsDetails').hidden=!p||ayra;
+  if(ayra||!p){
+    $('fixtureDimmerControls').replaceChildren();
+    $('genericFixtureControls').replaceChildren();
+    genericRows=[];
+  }
+  $('fixtureDimmerAddress').textContent=f&&ayra?' · DMX '+f.address:'';
   $('picker').disabled=busy||!manual||!ready;document.querySelectorAll('.preset').forEach(b=>b.disabled=busy||!manual||!ready);
   for(let i=0;i<4;i++)for(const id of ['rgb'+i,'num'+i])$(id).disabled=busy||!manual||!ready;
   if(f&&p){
