@@ -86,9 +86,12 @@ document.querySelectorAll('main .fineprint, #studioPanel article>p.muted, #prese
   const owner=p.closest('article,section'),head=owner?.querySelector(':scope>.panel-head');
   if(!head)return;
   let button=head.querySelector('[data-info]'),key=button?.dataset.info;
-  if(!button){key='detail'+helpSerial++;uxHelp[key]=['About '+(head.querySelector('h1,h2,h3')?.textContent||'this control'),''];button=document.createElement('button');button.type='button';button.className='info inline-info';button.textContent='ⓘ';button.dataset.info=key;button.setAttribute('aria-label',uxHelp[key][0]);button.onclick=()=>showHelp(key);head.append(button);}
+  if(!button){key='detail'+helpSerial++;uxHelp[key]=['About '+(head.querySelector('h1,h2,h3')?.textContent||'this control'),''];button=document.createElement('button');button.type='button';button.className='info inline-info';button.dataset.info=key;button.setAttribute('aria-label',uxHelp[key][0]);button.onclick=()=>showHelp(key);head.append(button);}
   if(!uxHelp[key][1].includes(p.textContent))uxHelp[key][1]+=(uxHelp[key][1]?'\n\n':'')+p.textContent;p.remove();
 });
+installHelpIcons(document);
+$('previous').replaceChildren(stageIcon('previous'));
+$('next').replaceChildren(stageIcon('next'));
 for(const head of document.querySelectorAll('.panel-head')){const title=head.querySelector('h1,h2,h3'),info=head.querySelector('.info');if(title&&info){const label=document.createElement('div');label.className='heading-label';title.before(label);label.append(title,info);}}
 
 function openWorkspace(next, detail, historyMode='push') {
@@ -318,4 +321,26 @@ async function switchNetwork(mode){
 }
 $('startHotspot').onclick=()=>switchNetwork('hotspot');$('tryWifi').onclick=()=>switchNetwork('client');
 
-if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>document.documentElement.style.setProperty('--app-header-height',(document.querySelector('.pinned-header').getBoundingClientRect().height+12)+'px')).observe(document.querySelector('.pinned-header'));
+const appHeader=document.querySelector('.pinned-header');
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>document.documentElement.style.setProperty('--app-header-height',(appHeader.getBoundingClientRect().height+12)+'px')).observe(appHeader);
+
+document.addEventListener('focusin',event=>{
+  if(!event.target.closest('main'))return;
+  const control=event.composedPath()[0];
+  requestAnimationFrame(()=>{
+    if(!control.matches(':focus-visible')||control.closest('dialog[open]'))return;
+    // Native focus scrolling can leave controls underneath a pinned bar.
+    let visibleTop=0;
+    const bars=document.querySelectorAll('.pinned-header,.sequence-toolbar');
+    for(const bar of bars){
+      if(!bar.offsetHeight||bar.contains(control))continue;
+      const style=getComputedStyle(bar);
+      const bounds=bar.getBoundingClientRect();
+      if(style.position==='sticky'&&bounds.top<=parseFloat(style.top)+1){
+        visibleTop=Math.max(visibleTop,bounds.bottom);
+      }
+    }
+    const top=control.getBoundingClientRect().top;
+    if(visibleTop&&top<visibleTop+6)window.scrollBy(0,top-visibleTop-6);
+  });
+});

@@ -86,9 +86,10 @@ function insertCue(index,cue={seconds:60,description:'',actions:[nextSequenceAct
   renderSequenceSteps();sequenceChanged();
   cueViews[index].description.focus();
 }
-function cueButton(text,label,handler,disabled=false){
+function cueButton(content,label,handler,disabled=false){
   const button=document.createElement('button');
-  Object.assign(button,{type:'button',className:'secondary',textContent:text,title:label});
+  Object.assign(button,{type:'button',className:'secondary',title:label});
+  button.append(content);
   button.setAttribute('aria-label',label);
   button.dataset.edgeDisabled=disabled?'1':'0';
   button.onclick=handler;
@@ -98,7 +99,6 @@ function setCueOpen(view,open){
   if(open)openCues.add(view.cue);else openCues.delete(view.cue);
   view.row.classList.toggle('is-open',open);
   view.toggle.setAttribute('aria-expanded',String(open));
-  view.toggle.textContent=open?'⌄':'›';
   view.description.hidden=view.editor.hidden=view.body.hidden=!open;
   view.summary.hidden=view.duration.hidden=open;
   if(open&&!view.hint)renderCueActions(view);
@@ -142,7 +142,7 @@ function renderCueActions(view){
       renderCueActions(view);sequenceChanged();body.querySelectorAll('select')[j*2].focus();
     };
     target.onchange=()=>{a.target=Number(target.value);sequenceChanged();};
-    const remove=cueButton('×',`Remove action ${j+1} from step ${i}`,()=>{
+    const remove=cueButton(stageIcon('remove'),`Remove action ${j+1} from step ${i}`,()=>{
       cue.actions.splice(j,1);renderCueActions(view);sequenceChanged();
     },cue.actions.length===1);
     row.append(number,kind,target,remove);body.append(row);
@@ -161,7 +161,7 @@ function renderSequenceSteps(){
   cueViews=sequenceSteps.map((cue,index)=>{
     const i=index+1,row=document.createElement('div'),head=document.createElement('div'),body=document.createElement('div');
     row.className='show-cue layered-cue';head.className='cue-head';body.className='cue-body';body.id='cue-body-'+i;
-    const toggle=cueButton('›','Toggle step '+i,()=>{
+    const toggle=cueButton(stageIcon('expand'),'Toggle step '+i,()=>{
       changeSequenceView('accordion');setCueOpen(view,!openCues.has(cue));renderSequenceState();
     });
     toggle.className='secondary cue-toggle';toggle.setAttribute('aria-controls',body.id);
@@ -193,10 +193,10 @@ function renderSequenceSteps(){
       [sequenceSteps[index+delta],sequenceSteps[index]]=[cue,sequenceSteps[index+delta]];
       renderSequenceSteps();sequenceChanged();
     };
-    actions.append(cueButton('↑','Move step up '+i,()=>move(-1),index===0),
-      cueButton('↓','Move step down '+i,()=>move(1),index===sequenceSteps.length-1),
-      cueButton('⧉','Duplicate step '+i,()=>insertCue(i,cue),sequenceSteps.length>=16),
-      cueButton('×','Remove step '+i,()=>{sequenceSteps.splice(index,1);renderSequenceSteps();sequenceChanged();}));
+    actions.append(cueButton(stageIcon('up'),'Move step up '+i,()=>move(-1),index===0),
+      cueButton(stageIcon('down'),'Move step down '+i,()=>move(1),index===sequenceSteps.length-1),
+      cueButton(stageIcon('copy'),'Duplicate step '+i,()=>insertCue(i,cue),sequenceSteps.length>=16),
+      cueButton(stageIcon('remove'),'Remove step '+i,()=>{sequenceSteps.splice(index,1);renderSequenceSteps();sequenceChanged();}));
     head.append(toggle,number,starts,summary,description,duration,editor,count,actions);
     head.onclick=e=>{if(!e.target.closest('button,input,.cue-duration'))toggle.click();};
     row.append(head,body);fragment.append(row);

@@ -189,11 +189,11 @@ function renderTimeline() {
     const durationText=document.createElement('span'); durationText.className='cue-summary-duration'; durationText.title='Fade plus hold';
     const body=document.createElement('div'); body.className='cue-body chase-cue-body'; body.id='chase-step-body-'+i;
     const toggle=document.createElement('button'); toggle.type='button'; toggle.className='secondary cue-toggle';
+    toggle.append(stageIcon('expand'));
     toggle.setAttribute('aria-controls',body.id);
     function refresh(){
       const open=chaseView==='expanded'||chaseView==='accordion'&&openChaseSteps.has(step);
       body.hidden=!open;
-      toggle.textContent=open?'⌄':'›';
       toggle.setAttribute('aria-expanded',String(open));
       toggle.setAttribute('aria-label',(open?'Collapse':'Expand')+' step '+(i+1));
     }
@@ -216,12 +216,12 @@ function renderTimeline() {
       input.addEventListener('input',()=> { step[key]=input.value===''?-1:Math.round(Number(input.value)*1000); updateChaseTiming(); dirtyDraft(); }); label.append(input); return label;
     };
     const actions=document.createElement('div'); actions.className='cue-actions';
-    for (const [label,delta] of [['↑',-1],['↓',1],['×',0]]) {
-      const button=document.createElement('button'); button.type='button'; button.className=delta===0?'danger':'secondary'; button.textContent=label; button.setAttribute('aria-label',`${delta===0?'Remove':delta<0?'Move up':'Move down'} step ${i+1}`);
+    for (const [icon,delta] of [['up',-1],['down',1],['remove',0]]) {
+      const button=document.createElement('button'); button.type='button'; button.className=delta===0?'danger':'secondary'; button.append(stageIcon(icon)); button.setAttribute('aria-label',`${delta===0?'Remove':delta<0?'Move up':'Move down'} step ${i+1}`);
       button.disabled=delta!==0 && (i+delta<0 || i+delta>=draftSteps.length);
       button.addEventListener('click',()=> { if (!delta) draftSteps.splice(i,1); else [draftSteps[i],draftSteps[i+delta]]=[draftSteps[i+delta],draftSteps[i]]; dirtyDraft(); renderTimeline(); }); actions.append(button);
     }
-    const duplicate=document.createElement('button'); duplicate.type='button'; duplicate.className='secondary'; duplicate.textContent='⧉';
+    const duplicate=document.createElement('button'); duplicate.type='button'; duplicate.className='secondary'; duplicate.append(stageIcon('copy'));
     duplicate.setAttribute('aria-label','Duplicate chase step '+(i+1));
     duplicate.disabled=draftSteps.length>=16;
     duplicate.onclick=()=>addChaseStep(i+1,step);
