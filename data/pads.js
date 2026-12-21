@@ -1,6 +1,7 @@
 'use strict';
 let pendingPadAssignment=null;
 let padDraft=false, padEditIndex=0, padEditorKey='', padPending=-1;
+let stopRequested=false,stopStatus='';
 const padPalette=[['Coral','#ff7488'],['Amber','#ffc66f'],['Lime','#bfdb73'],['Mint','#68dfbc'],['Cyan','#6fd7ed'],['Blue','#8da7ff'],['Violet','#ba98ff'],['Pink','#ee94d0']];
 function suggestedPadColor(values,channels){
   const rgb=[0,0,0];
@@ -33,10 +34,11 @@ function makePad(index,edit){
   const number=document.createElement('span');number.textContent=String(index+1).padStart(2,'0');
   const kind=document.createElement('span');kind.className='pad-kind pad-type';top.append(number,kind);
   const name=document.createElement('strong');name.className='pad-name';
-  const status=document.createElement('span');status.className='pad-status';status.hidden=!edit;
+  const status=document.createElement('span');status.className='pad-status';
   b.append(top,name,status);
   b.onclick=()=>{
     if(edit)return selectPad(index);
+    if(b.getAttribute('aria-disabled')==='true')return;
     if(studioData?.pads[index]?.kind)return triggerPad(index);
     if(selectPad(index))openWorkspace('program','pads');
   };
@@ -90,10 +92,10 @@ $('clearPads').onclick=async()=>{
   if(await studioCommand({action:'clearPads',confirm:true,revision:state.studio.revision})){pendingPadAssignment=null;padDraft=false;loadPadFields();renderPads();toast('All pads cleared · Save library to keep this change');}
 };
 async function triggerPad(index,restart=false){
-  if(padButtons[index]?.b.disabled||padPending!==-1)return;
+  if(padButtons[index]?.b.getAttribute('aria-disabled')==='true'||padPending!==-1||stopRequested)return;
   // Use server state only. No optimistic active glow or local playback clock.
   const active=activePadLayers().find(l=>l.pad===index);
-  padPending=index;renderPads();
+  stopStatus='';padPending=index;renderPads();
   try{await studioCommand(active&&!restart?{action:'stopLayer',slot:active.slot,instance:active.instance}:{action:'launchPad',index,restart},false);}
   finally{padPending=-1;renderPads();}
 }
@@ -107,10 +109,27 @@ function layerActivity(l){return l.kind==='scene'?'APPLIED':l.finished?'HOLDING'
 function layerName(l){return l.kind==='color'?'Colors':l.pad>=0?padTitle(studioData?.pads?.[l.pad]):(l.kind==='scene'?studioData?.scenes[l.target]?.name:l.kind==='movement'?studioData?.movements?.[l.target]?.name:l.kind==='sequence'?studioData?.sequences?.[l.target]?.name:studioData?.shows[l.target]?.name)||'Playback';}
 $('padPause').onclick=()=>{const running=activePadLayers().filter(l=>l.kind!=='scene'&&l.running);void studioCommand({action:running.every(l=>l.paused)?'resume':'pause'},false);};
 $('padRestart').onclick=()=>Array.isArray(state?.studio?.playbacks)?studioCommand({action:'restartAll'},false):triggerPad(state.studio.activePad,true);
-$('padStop').onclick=()=>studioCommand({action:'stopOutput'},false);
+function canStopPads(){
+  return online&&['manual','show'].includes(state?.mode)&&!state.schedule?.armed&&!state.schedule?.active&&!state.failed;
+}
+$('padStop').onclick=async()=>{
+  if(stopRequested||!canStopPads())return;
+  stopRequested=true;stopStatus='Stop queued';renderPads();
+  try{
+    const deadline=performance.now()+5000;
+    while(canStopPads()&&(studioBusy||sourceBusy||scheduleBusy||sending||pending.size||padPending!==-1)&&performance.now()<deadline){
+      await new Promise(resolve=>setTimeout(resolve,40));
+    }
+    if(!canStopPads()||studioBusy||sourceBusy||scheduleBusy||sending||pending.size||padPending!==-1){
+      stopStatus='Stop not sent · retry';toast(stopStatus,true);return;
+    }
+    stopStatus='Stopping…';renderPads();
+    stopStatus=await studioCommand({action:'stopOutput'},false)?'Output stopped':'Stop unconfirmed · check output';
+  }finally{stopRequested=false;renderPads();}
+};
 function renderPads(){
   const s=state,st=s?.studio,pads=studioData?.pads||[],connected=online&&!!s;
-  const busy=!connected||studioBusy||sourceBusy||scheduleBusy||blackoutBusy||sending||pending.size>0||padPending!==-1;
+  const busy=!connected||studioBusy||sourceBusy||scheduleBusy||blackoutBusy||sending||pending.size>0||padPending!==-1||stopRequested;
   const canPlay=!!s&&['manual','show'].includes(s.mode)&&!s.schedule?.armed&&!s.schedule?.active&&!s.failed;
   const locked=!connected||studioBusy||sourceBusy||scheduleBusy||['show','scheduled'].includes(s?.mode)||!!s?.schedule?.armed;
   const key=JSON.stringify([pads,studioData?.scenes,studioData?.shows,studioData?.movements,studioData?.sequences]);
@@ -121,15 +140,19 @@ function renderPads(){
     for(const [edit,view] of [[false,padButtons[i]],[true,padEditButtons[i]]]){
       view.b.style.setProperty('--pad-color',padPalette[pad.color]?.[1]||padPalette[5][1]);view.kind.textContent=pad.kind===1?'SCENE':pad.kind===2?'CHASE':pad.kind===3?'MOVEMENT':pad.kind===4?'SHOW':'—';view.name.textContent=padTitle(pad);view.name.title=padTitle(pad);
       const on=!edit&&!!layer,pulse=on&&layer.kind!=='scene'&&layer.running&&!layer.paused;
-      const replaced=!edit&&!on&&connected&&!!(st?.replacedPads&(1<<i));view.status.hidden=!edit&&!replaced;view.b.dataset.paused=String(on&&!!layer.paused);view.b.dataset.replaced=String(replaced);
+      const replaced=!edit&&!on&&connected&&!!(st?.replacedPads&(1<<i));view.b.dataset.paused=String(on&&!!layer.paused);view.b.dataset.replaced=String(replaced);
       view.b.classList.toggle('is-empty',!assigned);view.b.classList.toggle('is-active',on);view.b.classList.toggle('is-pulsing',pulse);view.b.classList.toggle('is-selected',edit&&i===padEditIndex);
-      view.b.setAttribute('aria-pressed',String(edit?i===padEditIndex:on));view.b.disabled=edit?studioBusy:busy||!canPlay||!ready||(layers.some(l=>l.kind==='sequence')&&!on&&pad.kind!==4);
-      view.status.textContent=edit?(i===padEditIndex?'EDITING':ready?(pad.kind===1?'Scene ':pad.kind===2?'Chase ':pad.kind===4?'Show ':'Movement ')+(pad.target+1):assigned?'UNAVAILABLE':'UNASSIGNED'):padPending===i?'SENDING…':!connected&&assigned?'DISCONNECTED':on?(layer.kind==='scene'?'APPLIED · '+(layer.channels??512)+' CH':layer.kind==='movement'?layerActivity(layer)+' · '+(layer.cycle/1000).toFixed(1)+' SEC':layerActivity(layer)+' · STEP '+(layer.step+1)):assigned?(ready?(target.channels??target.offsets?.length??512)+' CH':'UNAVAILABLE'):'UNASSIGNED';
-      if(replaced)view.status.textContent='Replaced';
-      view.b.setAttribute('aria-label',(edit?'Edit pad ':'Pad ')+(i+1)+': '+padTitle(pad)+'. '+(assigned?view.kind.textContent+'. ':'')+view.status.textContent+(edit?'':on?'. Press to turn off.':'. Press to turn on.'));
+      const blocked=busy||!canPlay||!ready||(layers.some(l=>l.kind==='sequence')&&!on&&pad.kind!==4);
+      view.b.setAttribute('aria-pressed',String(edit?i===padEditIndex:on));
+      if(edit)view.b.disabled=studioBusy;
+      else view.b.setAttribute('aria-disabled',String(assigned?blocked:busy));
+      view.status.textContent=edit
+        ?i===padEditIndex?'EDITING':ready?view.kind.textContent+' '+(pad.target+1):assigned?'UNAVAILABLE':'UNASSIGNED'
+        :padPending===i?'Pending…':!connected?'Offline':replaced?'Replaced':on?layerActivity(layer):!assigned?'Empty':blocked?'Unavailable':'Ready';
+      view.b.setAttribute('aria-label',(edit?'Edit pad ':'Pad ')+(i+1)+': '+padTitle(pad)+'. '+(assigned?view.kind.textContent+'. ':'')+view.status.textContent+(edit||blocked?'':on?'. Press to turn off.':'. Press to turn on.'));
       if(!edit&&!assigned){
         view.name.textContent='+ Assign effect';view.name.title='';
-        view.b.disabled=busy;view.b.removeAttribute('aria-pressed');
+        view.b.removeAttribute('aria-pressed');
         view.b.setAttribute('aria-label','Assign effect to pad '+(i+1));
       }
     }
@@ -137,12 +160,19 @@ function renderPads(){
   $('assignScene').disabled=locked||s?.mode!=='manual'||sceneNameDirty||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)||!studioData?.scenes?.[Number($('sceneSlot').value)];$('assignShow').disabled=locked||s?.mode!=='manual'||draftDirty||!studioData?.shows?.[Number($('showSlot').value)];
   $('padCapacity').textContent=pads.length?pads.filter(p=>p.kind).length+' / '+pads.length+' used':'';
   $('padEmptyNotice').hidden=pads.some(p=>p.kind);
-  const notice=!connected?'Disconnected · pad states are unavailable.':s.failed?'DMX driver error · pads are disabled.':!canPlay?'Choose Take manual control before starting pads.':s.blackout?'BLACKOUT ACTIVE · light is suppressed; movement keeps updating according to the fixture profiles.':'';
-  $('padSourceNotice').hidden=!notice;$('padSourceNotice').textContent=notice;
+  const replacedNames=pads.flatMap((pad,index)=>st?.replacedPads&(1<<index)?[padTitle(pad)]:[]);
+  const playbackNotice=stopStatus&&(!layers.length||stopStatus!=='Output stopped')?stopStatus:
+    replacedNames.length?'Overlap replaced '+replacedNames.join(', '):layers.map(layerName).join(' · ')||'Ready';
+  const notice=!connected?'Offline · waiting for controller':s.failed?'DMX driver error':[
+    s.blackout?'Blackout · light suppressed':'',
+    canPlay?playbackNotice:'Take manual control to use pads'
+  ].filter(Boolean).join(' · ');
+  const status=$('padSourceNotice');
+  if(status.textContent!==notice){status.textContent=notice;status.title=notice;}
   $('padNowTitle').textContent=!connected?'Disconnected':layers.length===1?layerName(layers[0]):layers.length?activePlaybackLabel(layers.length):canPlay?'Ready':'External control';
   $('padNowDetail').textContent=!connected?'Waiting for the controller':layers.length?(layers.some(l=>l.kind==='sequence')?'Show owns all output · tap its pad to stop':'Tap a lit pad to turn it off · other pads keep playing')+(s.blackout?' · BLACKOUT ACTIVE':''):canPlay?'Tap a pad on or off · up to 4 can play together':'Pads do not change the control source automatically';
   $('padActivity').classList.toggle('is-pulsing',pulsing);$('padActivity').classList.toggle('is-active',layers.length>0);
-  $('padPause').disabled=busy||!running.length;$('padPause').textContent=running.length&&running.every(l=>l.paused)?'Resume all':'Pause all';$('padRestart').textContent='Restart all';$('padRestart').disabled=busy||!canPlay||!layers.length;$('padStop').disabled=busy||!canPlay;
+  $('padPause').disabled=busy||!running.length;$('padPause').textContent=running.length&&running.every(l=>l.paused)?'Resume all':'Pause all';$('padRestart').textContent='Restart all';$('padRestart').disabled=busy||!canPlay||!layers.length;$('padStop').disabled=!canStopPads();$('padStop').setAttribute('aria-disabled',String(!canStopPads()||stopRequested));
   $('clearPads').disabled=locked||busy||layers.length>0||sceneNameDirty||padDraft||draftDirty||presetDraft||(typeof movementDirty!=='undefined'&&movementDirty)||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)||!pads.some(p=>p.kind);
   $('padLibraryState').textContent=libraryStatusText(!!st?.dirty);$('savePads').disabled=busy||padDraft||draftDirty||presetDraft||(typeof movementDirty!=='undefined'&&movementDirty)||(typeof sceneSelectionDirty!=='undefined'&&sceneSelectionDirty)||!st?.dirty;$('savePads').textContent=st?.dirty?'Save library *':'Library saved';
   $('padDraftStatus').textContent=pendingPadAssignment?'Choose a pad to replace. Nothing changes until Update pad.':padDraft?'Draft not applied · Update pad or Discard draft':locked?'Stop playback and disarm the schedule before editing pads.':'Assignment changes do not start playback.';

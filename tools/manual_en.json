@@ -336,16 +336,16 @@
     "en": "Adding a fixture"
   },
   "chapter.4.block.2.0": {
-    "source": "Open Setup → Fixtures → Fixture patch en kies Add fixture. De app kiest een vrije plek. Geef de lamp een herkenbare naam.",
-    "en": "Open Setup → Fixtures → Fixture patch and choose Add fixture. The app chooses a free place. Give the lamp a recognizable name."
+    "source": "Kies in Setup → Fixtures → Fixture patch de knop + Add fixture naast het aantal gebruikte plekken. De app kiest een vrije plek. Geef de lamp een herkenbare naam.",
+    "en": "In Setup → Fixtures → Fixture patch, choose + Add fixture next to the number of slots in use. The app chooses a free place. Give the lamp a recognizable name."
   },
   "chapter.4.block.2.1": {
     "source": "Kies het profiel én de kanaalmodus die op de fysieke lamp zijn ingesteld. Een 4CH-profiel past niet bij dezelfde lamp in 7CH.",
     "en": "Choose the profile and channel mode set on the physical light. A 4CH profile does not match the same light running in 7CH."
   },
   "chapter.4.block.2.2": {
-    "source": "Controleer het voorgestelde Start address of vul zelf een adres in. Bij overlap toont de app de betrokken fixture en biedt Use next free address een vrije reeks aan.",
-    "en": "Check the suggested Start address or enter your own. If ranges overlap, the app identifies the fixture and Use next free address offers a free range."
+    "source": "Controleer het voorgestelde Start address of vul zelf een adres in. Bij overlap zie je onder Start address welke bereiken botsen. Met Use next free address kies je een vrije reeks.",
+    "en": "Check the suggested Start address or enter your own. If ranges overlap, Start address shows which ranges conflict. Use next free address to select an available range."
   },
   "chapter.4.block.2.3": {
     "source": "Kies Add fixture voor een nieuwe lamp of Update fixture voor een bestaande lamp, daarna Save library. Patchwijzigingen schakelen blackout in; controleer de opstelling voordat je die weer vrijgeeft.",
@@ -408,8 +408,8 @@
     "en": "Creating, copying or importing a profile"
   },
   "chapter.4.block.7.0": {
-    "source": "Kies Profiles binnen Setup → Fixtures. Een nieuwe of geresette controller bevat drie bewerkbare voorbeelden: Ayra Q-Par 6 in 4CH en 7CH en Donkey Kong 26CH. Kies Edit profile om een profiel te bewerken; Delete profile verwijdert een ongebruikt profiel. Verwijder eerst de bijbehorende fixtures als het profiel in gebruik is. Create profile begint leeg; Create copy maakt een aparte versie. Controleer altijd de kanaalindeling met je lamp. Bestaande installaties worden bij een update niet opnieuw gevuld met voorbeelden. Oudere ingebouwde profielen blijven leesbaar zolang ze in gebruik zijn; Create copy maakt ze bewerkbaar.",
-    "en": "Choose Profiles within Setup → Fixtures. A new or reset controller contains three editable examples: Ayra Q-Par 6 in 4CH and 7CH and Donkey Kong 26CH. Choose Edit profile to edit a profile; Delete profile removes an unused profile. Remove the associated fixtures first if the profile is in use. Create profile starts empty; Create copy creates a separate version. Always check the channel table against your light. Updating an existing installation does not repopulate its examples. Older built-in profiles remain readable while in use; Create copy makes them editable."
+    "source": "Open Setup → Fixtures → Profiles. Kies bij Existing profile een profiel. Editable betekent dat je het kunt bewerken. In use toont de gekoppelde fixtures. Bij Legacy · Read-only kun je met Create copy een aparte versie maken als er plek is. Een nieuwe of geresette controller bevat drie bewerkbare voorbeelden: Ayra Q-Par 6 in 4CH en 7CH en Donkey Kong 26CH. Kies Edit profile om een profiel te bewerken; Delete profile verwijdert een ongebruikt profiel. Verwijder eerst de bijbehorende fixtures als het profiel in gebruik is. Create profile begint leeg; Create copy maakt een aparte versie. Controleer altijd de kanaalindeling met je lamp. Bestaande installaties worden bij een update niet opnieuw gevuld met voorbeelden. Oudere ingebouwde profielen blijven leesbaar zolang ze in gebruik zijn; Create copy maakt ze bewerkbaar.",
+    "en": "Open Setup → Fixtures → Profiles. Select an Existing profile. Editable means you can change it. In use lists the linked fixtures. For Legacy · Read-only, use Create copy if a custom slot is free. A new or reset controller contains three editable examples: Ayra Q-Par 6 in 4CH and 7CH and Donkey Kong 26CH. Choose Edit profile to edit a profile; Delete profile removes an unused profile. Remove the associated fixtures first if the profile is in use. Create profile starts empty; Create copy creates a separate version. Always check the channel table against your light. Updating an existing installation does not repopulate its examples. Older built-in profiles remain readable while in use; Create copy makes them editable."
   },
   "chapter.4.block.7.1": {
     "source": "Importeer eventueel een profiel-JSON of QLC+ .qxf-bestand. Kies bij QLC+ exact de kanaalmodus en gebruik Review selected mode. Dit vult eerst alleen de editor.",
@@ -468,16 +468,16 @@
     "en": "Saving color presets"
   },
   "chapter.5.block.11.0": {
-    "source": "Open Program → Color presets en kies een presetpositie.",
-    "en": "Open Program → Color presets and choose a preset slot."
+    "source": "Open Program → Color presets. Zoek een preset op naam of kies Browse. Met + New preset kies je de eerste vrije plek.",
+    "en": "Open Program → Color presets. Search by name or choose Browse. Use + New preset to select the first free slot."
   },
   "chapter.5.block.11.1": {
     "source": "Voer een naam en RGBW-waarden in, of kopieer de huidige kleur met Use current faders.",
     "en": "Enter a name and RGBW values, or copy the current color with Use current faders."
   },
   "chapter.5.block.11.2": {
-    "source": "Kies Update preset en Save library. De presetknop in Control gebruikt daarna deze naam en kleur.",
-    "en": "Choose Update preset and Save library. The preset button in Control then uses that name and color."
+    "source": "Kies Update preset en Save library. Update preset wordt beschikbaar zodra je de naam of kleurwaarden wijzigt. De presetknop in Control gebruikt daarna deze naam en kleur.",
+    "en": "Choose Update preset and Save library. Update preset becomes available when you change the name or color values. The preset button in Control then uses that name and color."
   },
   "chapter.5.block.14": {
     "source": "Een preset is een snelle handmatige kleurkeuze voor de gekozen fixturegroep. Wil je die kleur als onderdeel van een chase of Show gebruiken, neem hem dan op in een scene.",
@@ -528,8 +528,8 @@
     "en": "Both lights are included in these two complete scenes. Links rood stores left red and right off; Rechts blauw stores left off and right blue. For the next examples, we will record color and movement separately."
   },
   "chapter.6.block.12": {
-    "source": "Selecteer de scene: Saved toont de opgeslagen waarden, Live de huidige output. Send scene speelt de opname af. Update scene neemt opnieuw op; Discard draft verwerpt je invoer. Wijzigingen werken door in gekoppelde chases en Shows. De app weigert wijzigingen die een chase ongelijksoortige kanaalselecties geven of acties in een Show laten overlappen. Maak dan een nieuwe scene in een vrij slot en pas eerst de gekoppelde chase of Show aan.",
-    "en": "Select the scene: Saved shows the stored values; Live shows the current output. Send scene plays the recording. Update scene records again; Discard draft discards your input. Changes affect linked chases and Shows. The app rejects changes that give a chase inconsistent channel selections or cause actions in a Show to overlap. In that case, create a new scene in an empty slot and first update the linked chase or Show."
+    "source": "Open de kanalen van de scene. Saved toont de opname en Live de actuele uitgang. Vink een kanaal aan en typ de gewenste waarde in het invoerveld. Zero all scene values zet alle conceptwaarden op nul en behoudt je vinkjes. Update scene past de waarden toe zonder de lampen aan te sturen. Send scene speelt het resultaat af. Met Record current values neem je in Manual de actuele uitgang voor de geselecteerde kanalen opnieuw op. Discard draft verwerpt je invoer. Wijzigingen werken door in gekoppelde chases en Shows. De app weigert wijzigingen die een chase ongelijksoortige kanaalselecties geven of acties in een Show laten overlappen. Maak dan een nieuwe scene in een vrij slot en pas eerst de gekoppelde chase of Show aan.",
+    "en": "Open the scene’s channels. Saved shows the recording and Live shows the current output. Check a channel and type a value in its input. Zero all scene values sets every draft value to zero and keeps your channel selection. Update scene applies the values without sending them to the lights. Send scene plays the result. In Manual, Record current values captures the current output again for the selected channels. Discard draft discards your input. Changes affect linked chases and Shows. The app rejects changes that give a chase inconsistent channel selections or cause actions in a Show to overlap. In that case, create a new scene in an empty slot and first update the linked chase or Show."
   },
   "chapter.7.title": {
     "source": "Chases samenstellen",
@@ -548,20 +548,20 @@
     "en": "Create a blue and an amber scene, for example. Record exactly the same color and dimmer channels in both."
   },
   "chapter.7.block.2.1": {
-    "source": "Open Program → Chases. Kies een leeg Chase slot en geef een naam, bijvoorbeeld Color cycle.",
-    "en": "Open Program → Chases. Choose an empty Chase slot and enter a name, such as Color cycle."
+    "source": "Open Program → Chases. Kies + New chase en geef een naam, bijvoorbeeld Color cycle.",
+    "en": "Open Program → Chases. Choose + New chase and enter a name, such as Color cycle."
   },
   "chapter.7.block.2.2": {
-    "source": "Kies + Add scene onder de laatste stap. Selecteer de eerste scene en vul Fade en Hold in. Voeg daarna de volgende scene toe.",
-    "en": "Choose + Add scene below the last step. Select the first scene and enter Fade and Hold. Then add the next scene."
+    "source": "Kies + Add scene onder de laatste stap. Selecteer de eerste scene en vul Fade en Hold in. Voeg daarna de volgende scene toe. In de compacte kop zie je de scene, starttijd binnen de ronde en de duur van Fade en Hold samen. De strook boven de stappen toont één ronde op schaal. Blauw geeft de overgang aan, groen de tijd dat de scene blijft staan. Gebruik View om alle stappen dicht of open te zetten, of kies Accordion om ze afzonderlijk te openen. Met Insert step voeg je een stap tussen bestaande stappen in. Het kopieericoon dupliceert de scene en beide tijden.",
+    "en": "Choose + Add scene below the last step. Select the first scene and enter Fade and Hold. Then add the next scene. The compact header shows the scene, its start time within the loop, and the combined fade and hold duration. The strip above the steps represents one loop to scale. Blue shows the fade and green shows the hold. Use View to collapse or expand all steps, or choose Accordion to open steps individually. Use Insert step to add a step between existing steps. The copy icon duplicates the scene and both times."
   },
   "chapter.7.block.2.3": {
-    "source": "Stel Loops in. 0 herhaalt onbeperkt; een positief aantal speelt zoveel rondes.",
-    "en": "Set Loops. 0 repeats indefinitely; a positive number plays that many rounds."
+    "source": "Vul Name in voordat je de chase opslaat. Stel Loops in. 0 herhaalt onbeperkt; een positief aantal speelt zoveel rondes.",
+    "en": "Enter a name before saving the chase. Set Loops. 0 repeats indefinitely; a positive number plays that many rounds."
   },
   "chapter.7.block.2.4": {
-    "source": "Kies Update chase en Save library. Start chase speelt de toegepaste versie af vanuit Manual.",
-    "en": "Choose Update chase and Save library. Start chase plays the applied version from Manual."
+    "source": "Kies Add chase voor een nieuwe chase of Update chase nadat je een bestaande chase hebt gewijzigd. Kies daarna Save library. Start chase speelt de toegepaste versie af vanuit Manual.",
+    "en": "Choose Add chase for a new chase or Update chase after editing an existing one. Then choose Save library. Start chase plays the applied version from Manual."
   },
   "chapter.7.block.4.0.0": {
     "source": "Instelling",
@@ -628,8 +628,8 @@
     "en": "A Movement calculates continuous motion on the position channels of a fixture. You do not need a scene for every intermediate point. The profile determines which channels represent position and which fine channels are linked to them."
   },
   "chapter.8.block.1.0": {
-    "source": "Open Program → Movement. Kies een slot, naam en een fixture met een gecontroleerd profiel en positiekanalen. Ontbreken de kanalen, controleer dan Position en de reviewbevestiging onder Setup → Fixtures → Profiles.",
-    "en": "Open Program → Movement. Choose a slot, name and fixture with a reviewed profile and position channels. If channels are missing, check Position and the review confirmation under Setup → Fixtures → Profiles."
+    "source": "Open Program → Movement. Kies + New movement, geef een naam en kies een fixture met een gecontroleerd profiel en positiekanalen. Ontbreken de kanalen, controleer dan Position en de reviewbevestiging onder Setup → Fixtures → Profiles.",
+    "en": "Open Program → Movement. Choose + New movement, enter a name and select a fixture with a reviewed profile and position channels. If channels are missing, check Position and the review confirmation under Setup → Fixtures → Profiles."
   },
   "chapter.8.block.1.1": {
     "source": "Kies Wave, Together of Alternating. Wave gebruikt de gekozen kanaalvolgorde; Together beweegt gelijk; Alternating zet om en om een halve cyclus verschil.",
@@ -668,8 +668,8 @@
     "en": "A Show consists of consecutive steps. Up to four actions can run together within a step: Scenes, Chases or Movements. Playback duration belongs to the step, not to each individual action."
   },
   "chapter.9.block.2.0": {
-    "source": "Open Program → Shows. Kies een leeg Show-slot, geef een naam en kies + Add step. Vul de duur in minuten en seconden in.",
-    "en": "Open Program → Shows. Choose an empty Show slot, enter a name and choose + Add step. Enter the duration in minutes and seconds."
+    "source": "Open Program → Shows. Kies + New show, geef een naam en kies + Add step. Vul de duur in minuten en seconden in. Voeg eventueel een korte Description toe. Die verschijnt ook in Timeline preview.",
+    "en": "Open Program → Shows. Choose + New show, enter a name and choose + Add step. Enter the duration in minutes and seconds. Add an optional short Description. It also appears in Timeline preview."
   },
   "chapter.9.block.2.1": {
     "source": "Kies de eerste actie, bijvoorbeeld Chase → Color cycle. Klik + Add action binnen dezelfde stap en kies Chase → Slow move of Movement → New wave.",
@@ -692,12 +692,12 @@
     "en": "Adding steps and saving"
   },
   "chapter.9.block.9.0": {
-    "source": "Voeg met + Add step onder de laatste stap een volgend deel toe. Bijvoorbeeld twee minuten Color cycle + Slow move, daarna één minuut Blue + Wave, en ten slotte één minuut een vaste eindscene. De totale duur is vier minuten.",
-    "en": "Use + Add step below the last step to add the next section. For example, two minutes of Color cycle + Slow move, then one minute of Blue + Wave, and finally one minute of a fixed final scene. The total duration is four minutes."
+    "source": "Voeg met + Add step een deel toe aan het einde, of kies + Insert step tussen twee bestaande stappen. Bijvoorbeeld twee minuten Color cycle + Slow move, daarna één minuut Blue + Wave, en ten slotte één minuut een vaste eindscene. De totale duur is vier minuten.",
+    "en": "Use + Add step to append a section or choose + Insert step between two existing steps. For example, two minutes of Color cycle + Slow move, then one minute of Blue + Wave, and finally one minute of a fixed final scene. The total duration is four minutes."
   },
   "chapter.9.block.9.1": {
-    "source": "Met de pijlen verplaats je een hele stap inclusief zijn acties. Er zijn vier Shows, maximaal zestien stappen per Show en vier acties per stap. Een stap duurt één seconde tot zestig minuten.",
-    "en": "The arrows move a whole step including its actions. There are four Shows, with up to sixteen steps per Show and four actions per step. A step lasts from one second to sixty minutes."
+    "source": "Met de pijlen verplaats je een hele stap. Duplicate step zet direct eronder een kopie met dezelfde beschrijving, duur en acties. Er zijn vier Shows, maximaal zestien stappen per Show en vier acties per stap. Een stap duurt één seconde tot zestig minuten.",
+    "en": "Use the arrows to move a whole step. Duplicate step inserts a copy immediately below it with the same description, duration and actions. There are four Shows, with up to sixteen steps per Show and four actions per step. A step lasts from one second to sixty minutes."
   },
   "chapter.9.block.9.2": {
     "source": "Add show of Update show past toe. Save library rechts naast de titel bewaart na herstart. Discard draft verwerpt alleen het nog niet toegepaste formulier.",
@@ -772,8 +772,8 @@
     "en": "Open Live. Deliberately take Manual control if Art-Net or another source still controls the output."
   },
   "chapter.10.block.9.1": {
-    "source": "Druk eenmaal op een pad om te starten. Een gevulde, oplichtende pad is actief. Druk opnieuw op dezelfde pad om hem uit te zetten.",
-    "en": "Tap a pad once to start it. A filled, lit pad is active. Tap the same pad again to turn it off."
+    "source": "Druk eenmaal op een pad om te starten. Een actieve pad heeft een gekleurde vulling, een rand en een vinkje bij de status. Druk opnieuw op dezelfde pad om hem uit te zetten.",
+    "en": "Tap a pad once to start it. An active pad has a color fill, an outline and a check mark next to its status. Tap the same pad again to turn it off."
   },
   "chapter.10.block.12.0.0": {
     "source": "Status",
@@ -784,12 +784,12 @@
     "en": "Meaning"
   },
   "chapter.10.block.12.1.0.0": {
-    "source": "Omlijnde pad",
-    "en": "Outlined pad"
+    "source": "Pad met kleurstrip",
+    "en": "Pad with a color strip"
   },
   "chapter.10.block.12.1.0.1": {
-    "source": "De pad is toegewezen, maar niet actief.",
-    "en": "The pad is assigned but inactive."
+    "source": "De pad is toegewezen en staat uit. Een lege pad heeft een stippelrand.",
+    "en": "The pad is assigned and inactive. An empty pad has a dashed outline."
   },
   "chapter.10.block.12.1.1.0": {
     "source": "Gevulde pad",
@@ -804,8 +804,8 @@
     "en": "Pause all"
   },
   "chapter.10.block.12.1.2.1": {
-    "source": "De playbacktijd staat stil; de actieve tegels blijven gevuld. Resume all hervat de playback.",
-    "en": "Playback timing is paused; active tiles remain filled. Resume all resumes playback."
+    "source": "De tijd staat stil. Gepauzeerde pads tonen twee streepjes bij Paused. Kies Resume all om verder te gaan.",
+    "en": "Timing stops. Paused pads show two bars next to Paused. Choose Resume all to continue."
   },
   "chapter.10.block.12.1.3.0": {
     "source": "Chase afgelopen",
@@ -868,8 +868,8 @@
     "en": "Stop output"
   },
   "chapter.10.block.19.1.2.1": {
-    "source": "Stopt playback en zet alle 512 DMX-kanalen op nul.",
-    "en": "Stops playback and sets all 512 DMX channels to zero."
+    "source": "Stopt playback en zet alle 512 DMX-kanalen op nul. Bij een lopend commando wacht Stop op bevestiging daarvan. Controleer de uitgang als de app de stop niet kan bevestigen.",
+    "en": "Stops playback and sets all 512 DMX channels to zero. If a command is already in progress, Stop waits for it to finish. Check the output if the app cannot confirm the stop."
   },
   "chapter.10.block.19.1.3.0": {
     "source": "Blackout",
@@ -1748,8 +1748,8 @@
     "en": "Setting a scheduled start"
   },
   "shot.schedule.caption": {
-    "source": "Save schedule bewaart de planning. Arm schakelt de automatische start in.",
-    "en": "Save schedule saves the schedule. Arm enables the automatic start."
+    "source": "Controleer bovenaan de tijd en de synchronisatiestatus. Save schedule bewaart de planning. Arm schakelt de automatische start in.",
+    "en": "Check the time and sync status at the top. Save schedule stores the plan. Arm enables the automatic start."
   },
   "shot.fixtures.title": {
     "source": "De twee lampen in de patch",
@@ -1796,8 +1796,8 @@
     "en": "Overall manual intensity"
   },
   "shot.manual-intensity.caption": {
-    "source": "Manual intensity werkt op alle geschikte gepatchte lampen, niet alleen op de geselecteerde lamp.",
-    "en": "Manual intensity affects all compatible patched lights, not just the selected light."
+    "source": "Open Manual intensity · all fixtures om het algemene uitgangsniveau aan te passen. Fixture dimmer bedient alleen de geselecteerde lamp.",
+    "en": "Open Manual intensity · all fixtures to adjust the overall output level. Fixture dimmer controls the selected fixture only."
   },
   "shot.live-pad-editor.title": {
     "source": "Een pad voor de Show Birthday",
@@ -1852,8 +1852,8 @@
     "en": "Active and inactive"
   },
   "shot.live-toggle.caption": {
-    "source": "Een gevulde, oplichtende pad is actief. Het type staat rechtsboven. Druk opnieuw op dezelfde pad om die playback uit te zetten. Andere pads met verschillende kanalen blijven actief.",
-    "en": "A filled, lit pad is active. Its type is shown at the top right. Tap the same pad again to stop that playback. Other pads using different channels remain active."
+    "source": "Links rood is actief. Het vinkje naast APPLIED geeft aan dat de scene is toegepast. Druk opnieuw op de pad om de scene uit te zetten. Pads op andere kanalen blijven actief.",
+    "en": "Links rood is active. The check mark next to APPLIED shows that the scene has been applied. Tap the pad again to turn the scene off. Pads on other channels stay active."
   },
   "shot.show-import-file.title": {
     "source": "Een showbestand kiezen",
@@ -2096,8 +2096,8 @@
     "en": "Choose First installation for a new controller or recovery. This route erases existing settings and shows. Make a backup first if the controller already contains data."
   },
   "chapter.2.block.10.1": {
-    "source": "Kies Update firmware alleen voor een bestaande DMX Light Studio-controller met de huidige 8 MB-partitie-indeling. Download eerst een backup via Setup. Laat Erase device uitgevinkt in het installatievenster.",
-    "en": "Choose Update firmware only for an existing DMX Light Studio controller with the current 8 MB partition layout. First download a backup through Setup. Leave Erase device unchecked in the installation dialog."
+    "source": "Kies Update firmware alleen voor een bestaande DMX Light Studio-controller met de huidige 8 MB-partitie-indeling. Sla de library op en download een backup via Setup. Laat Erase device uitgevinkt in het installatievenster.",
+    "en": "Choose Update firmware only for an existing DMX Light Studio controller with the current 8 MB partition layout. Save the library and download a backup through Setup. Leave Erase device unchecked in the installation dialog."
   },
   "chapter.2.block.10.2": {
     "source": "Selecteer de USB-poort, bevestig de installatie en wacht tot de controller opnieuw is gestart. Sluit andere programma’s die de USB-poort gebruiken eerst af.",
@@ -2240,8 +2240,8 @@
     "en": "Colors opens a panel over the pads. An independent movement keeps running while you change the color. Close dismisses the panel; the Colors button shows the active color."
   },
   "chapter.2.block.14": {
-    "source": "App preview toont Demo ready en Demo · no hardware: alle waarden en verbindingen zijn gesimuleerd. Save demo changes bewaart wijzigingen alleen binnen deze browsertab; herladen zet de voorbeelden terug. Een scene wordt pas als toegevoegd gemeld nadat hij werkelijk in de catalogus staat. Bij het armen bevestig je het gekozen item en de starttijd. Een bronwissel waarschuwt ook voor een planning met status Armed.",
-    "en": "App preview shows Demo ready and Demo · no hardware: all values and connections are simulated. Save demo changes keeps changes only within this browser tab; reloading resets the examples. A scene is reported as added only after it exists in the catalogue. Arming asks you to confirm the selected item and start time. Source changes also warn about an armed schedule."
+    "source": "App preview toont Demo ready en Demo · no hardware: alle waarden en verbindingen zijn gesimuleerd. Save demo changes bewaart wijzigingen alleen binnen deze browsertab; herladen zet de voorbeelden terug. In Setup zijn netwerk- en accountwijzigingen en apparaatback-ups uitgeschakeld. Gebruik geen echte inloggegevens. Bij het armen bevestig je het gekozen item en de starttijd. Een bronwissel waarschuwt ook voor een planning met status Armed.",
+    "en": "App preview shows Demo ready and Demo · no hardware: all values and connections are simulated. Save demo changes keeps changes only within this browser tab; reloading resets the examples. In Setup, network changes, account changes and device backups are unavailable. Never enter real credentials. Arming asks you to confirm the selected item and start time. Source changes also warn about an armed schedule."
   },
   "chapter.3.block.14": {
     "source": "De + New-knoppen in Program kiezen automatisch de eerstvolgende vrije plek voor een scene, chase, Show of Movement. De bestaande selectie blijft beschikbaar om opgeslagen items te openen. De teller toont hoeveel plekken bezet zijn en hoeveel er beschikbaar zijn in totaal. Bij een volle library verwijder je eerst een ongebruikt item.",
@@ -2264,16 +2264,16 @@
     "en": "Set the desired values in Control. Use Manual and release blackout before recording the scene."
   },
   "chapter.6.block.5.1": {
-    "source": "Open Program → Scenes, kies een leeg Scene slot en voer een naam in.",
-    "en": "Open Program → Scenes, choose an empty Scene slot and enter a name."
+    "source": "Kies in Program → Scenes de knop + New scene naast het aantal gebruikte plekken en vul een naam in. Je kunt ook zelf een leeg Scene slot kiezen. Zoek bestaande scenes op naam of slotnummer. Browse toont de kanaalaantallen en gekoppelde pads. Draft markeert je concept. Kies de scene om die te bewerken.",
+    "en": "In Program → Scenes, choose + New scene next to the slot count and enter a name. You can also select an empty Scene slot yourself. Find existing scenes by name or slot number. Browse lists channel counts and linked pads. Draft marks your current edit. Select a scene to edit it."
   },
   "chapter.6.block.5.2": {
     "source": "Kies bij Record channels welke kanalen bij deze scene horen. All channels maakt een complete scene; None maakt de selectie leeg. Een lege selectie kun je niet opnemen.",
     "en": "Under Record channels, choose which channels belong to this scene. All channels creates a complete scene; None clears the selection. You cannot record an empty selection."
   },
   "chapter.6.block.5.3": {
-    "source": "Kies Add scene. Bij een bestaand slot heet de knop Update scene en neemt die de huidige output opnieuw op voor de gekozen kanalen.",
-    "en": "Choose Add scene. For an existing slot, the button is called Update scene and records the current output again for the selected channels."
+    "source": "Kies Add scene. Gebruik Record current values om de actuele uitgang voor de gekozen kanalen in een bestaande scene opnieuw op te nemen.",
+    "en": "Choose Add scene. Use Record current values to capture the current output again for the selected channels in an existing scene."
   },
   "chapter.6.block.5.4": {
     "source": "Kies Save library om de scene na herstart te behouden.",
@@ -2368,16 +2368,16 @@
     "en": "Read the Show timeline"
   },
   "chapter.9.block.14": {
-    "source": "Timeline preview toont de volgorde en duur van de stappen. Acties binnen één stap staan bij elkaar en beginnen tegelijk. Een gemarkeerde stap heeft een probleem; open de stap voor het kanaalconflict of de ontbrekende actie. De tijdlijn geeft een overzicht en verandert geen output.",
-    "en": "Timeline preview shows step order and duration. Actions within a step are grouped and start together. A marked step has an issue; open it to see the channel conflict or missing action. The timeline is an overview and does not change output."
+    "source": "Elke Show-stap toont de starttijd, duur en het aantal acties. Met View kies je Compact, Accordion of Expanded. Expand all en Collapse all veranderen de hele lijst. De browser onthoudt de gekozen weergave. Gebruik Tab en Shift+Tab om door de velden van een Show of Chase te gaan. De pagina schuift mee als een vaste balk het geselecteerde veld bedekt. De strook boven Timeline preview toont de duur per stap op schaal. Twee minuten neemt twee keer zoveel ruimte in als één minuut. Acties binnen één stap staan bij elkaar en beginnen tegelijk. Een gemarkeerde stap heeft een probleem; open de stap voor het kanaalconflict of de ontbrekende actie. De tijdlijn geeft een overzicht en verandert geen output.",
+    "en": "Each Show step displays its start time, duration and action count. View offers Compact, Accordion and Expanded. Expand all and Collapse all apply to the entire list. The browser remembers the selected view. Use Tab and Shift+Tab to move through Show or Chase fields. The page scrolls if a pinned bar covers the focused field. The strip above Timeline preview shows each step to scale. A two-minute step is twice as wide as a one-minute step. Actions within a step are grouped and start together. A marked step has an issue; open it to see the channel conflict or missing action. The timeline is an overview and does not change output."
   },
   "chapter.10.block.28": {
     "source": "Actieve effecten en overlap",
     "en": "Active effects and overlap"
   },
   "chapter.10.block.29": {
-    "source": "Open het aantal actieve effecten onder de bedieningsknoppen. Het overzicht schuift de pads omlaag en toont de namen, typen en toestanden. Een gepauzeerde chase of Movement blijft gevuld en toont een pauzeteken. Replaced verschijnt kort wanneer een ander effect een pad door kanaaloverlap vervangt. Een aparte laag zonder overlappende kanalen blijft spelen.",
-    "en": "Open the active effect count below the transport controls. The list pushes the pads down and shows effect names, types and states. A paused chase or Movement stays filled and shows a pause symbol. Replaced appears briefly when another effect replaces a pad because of channel overlap. A separate layer with no overlapping channels keeps playing."
+    "source": "Een pad toont zijn status, bijvoorbeeld Applied, Playing, Paused of Pending. Open het aantal actieve effecten onder de bedieningsknoppen om de namen en typen te zien. De pads blijven op hun plek. Replaced en de statusregel laten zien welk effect door kanaaloverlap is vervangen. Een aparte laag zonder overlappende kanalen blijft spelen.",
+    "en": "The pad displays its status, such as Applied, Playing, Paused or Pending. Open the active effect count below the transport controls to see the names and types. The pads stay in place. Replaced and the status line identify effects replaced because of channel overlap. A separate layer with no overlapping channels keeps playing."
   },
   "chapter.11.block.16": {
     "source": "De planningssamenvatting toont het gekozen item, de starttijd, de klok en de status samen. Save schedule bewaart alleen het plan; bevestig Arm voor een start zonder bediening. Een planning met status Armed blijft na een herstart staan, maar heeft op tijd een betrouwbare klok nodig. Zonder betrouwbare klok of bij een gemiste start begint de show niet. In hotspotmodus: Disarm, synchroniseer de klok en kies Arm opnieuw. Een bevestigde bronwissel zet de planning uit.",
@@ -2412,8 +2412,8 @@
     "en": "Change tempo during Live playback"
   },
   "chapter.10.block.33": {
-    "source": "Open een opgeslagen chase of Movement in Program en kies bij Live tempo hoeveel beats één volledige cyclus duurt. Own speed gebruikt de geprogrammeerde timing. Open in Live de tempoknop links van Pause all. De knop toont het actieve BPM of snelheidspercentage. Stel in de popup 30–240 BPM in met de slider, typ de waarde of tik twee of meer keer mee met Tap tempo. Playback speed geeft de snelheid als percentage van de geprogrammeerde timing. Ook die waarde kun je schuiven of typen. Use speed schakelt naar de procentuele snelheid. Use BPM haalt je laatst gebruikte BPM terug, ook na herladen in dezelfde browser.",
-    "en": "Open a saved chase or Movement in Program and choose how many beats a full cycle takes under Live tempo. Own speed uses the programmed timing. In Live, open the tempo button to the left of Pause all. The button shows the active BPM or speed percentage. In the popup, use the slider to set 30–240 BPM, type a value or tap twice or more with Tap tempo. Playback speed is a percentage of the programmed timing. You can set it with the slider or type a value. Use speed switches to percentage speed. Use BPM recalls your last BPM, even after reloading in the same browser."
+    "source": "Open een opgeslagen chase of Movement in Program en kies bij Live tempo hoeveel beats één volledige cyclus duurt. Own speed gebruikt de geprogrammeerde timing. Open in Live de tempoknop links van Pause all. Kies BPM of Speed (%). De geselecteerde modus wordt direct toegepast. Schuif of typ de waarde, of gebruik Tap tempo in BPM-modus. BPM haalt je laatst gebruikte waarde terug. Onder het invoerveld staat hoeveel actieve chases en Movements Follow Live gebruiken.",
+    "en": "Open a saved chase or Movement in Program and choose how many beats a full cycle takes under Live tempo. Own speed uses the programmed timing. In Live, open the tempo button to the left of Pause all. Choose BPM or Speed (%). The selected mode takes effect immediately. Drag or type the value, or use Tap tempo in BPM mode. BPM recalls your last value. The line below the control shows how many active chases and Movements use Follow Live."
   },
   "chapter.10.block.34": {
     "source": "Bij een chase met vier even lange stappen geeft vier beats per cyclus één stap per beat. Langere en kortere stappen houden hun onderlinge duur. De snelheid loopt van 25% tot 400%, dus een extreem kort of lang ritme kan buiten het bereik vallen. Tap tempo bepaalt de snelheid zonder de effecten te herstarten of ze op de volgende tel te laten invallen. Scenes, volledige Shows en geplande playbacks houden hun eigen timing. De controller bewaart het actieve tempo, het laatst gebruikte BPM en de Follow Live-keuzes automatisch. Wacht tot Saving tempo is verdwenen als je de controller meteen wilt uitzetten. Sla nieuwe of gewijzigde chases en Movements ook op met Save library. In de demo worden de Follow Live-keuzes bij herladen teruggezet.",

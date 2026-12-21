@@ -421,7 +421,7 @@ int command(const std::string& json,std::string& message) {
     e.setBlackout(true);
     syncPatch(); changed(); return 200;
   }
-  if (a=="capture" || a=="captureNew" || a=="deleteScene" || a=="scene" || a=="renameScene" || a=="applyScene") {
+  if (a=="capture" || a=="captureNew" || a=="editScene" || a=="deleteScene" || a=="scene" || a=="renameScene" || a=="applyScene") {
     if (!integer(root["index"],sceneCount-1,index)) return 400;
     auto& scene=store.scenes[index];const auto previousScene=scene;unsigned capturePad=padCount,padColor=5;
     if(a=="captureNew"){
@@ -445,6 +445,10 @@ int command(const std::string& json,std::string& message) {
         if(next.mask.none()) {message="Select at least one channel to record";return 400;}
         for(unsigned c=1;c<=512;++c)if(!next.mask[c])next.values[c]=0;
         if (!sceneValid(store,next)) { message="Scenes require reviewed profiles; clear unpatched and unreviewed channels"; return 409; }
+      } else if(a=="editScene"){
+        unsigned expected=0;
+        if(!integer(root["revision"],0xffffffffu,expected)||expected!=revision){message="Library changed. Discard the draft and reopen the scene.";return 409;}
+        if(!readScene(root["item"],store,next)||next.mask.none()){message="Enter a scene name and valid values for the selected channels.";return 400;}
       } else {
         if (!root["patch"].is<const char*>() || root["patch"].as<std::string>()!=patchKey(store)) { message="The imported file uses a different fixture patch"; return 409; }
         if (!readScene(root["item"],store,next)) return 400;
@@ -468,7 +472,14 @@ int command(const std::string& json,std::string& message) {
   if (a=="show" || a=="deleteShow") {
     if (!integer(root["index"],showCount-1,index)) return 400;
     if (root.containsKey("patch") && (!root["patch"].is<const char*>() || root["patch"].as<std::string>()!=patchKey(store))) { message="The imported file uses a different fixture patch"; return 409; }
-    Show next{}; if (a=="show" && !readShow(root["item"],store,next)) {message="Check chase timing and scene selections. All steps must include the same channels.";return 400;}
+    Show next{};
+    if(a=="show"){
+      const auto item=root["item"];
+      if(!label(item["name"],next.name)||std::strspn(next.name," \t\r\n")==std::strlen(next.name)){
+        message="Enter a chase name (up to 24 bytes).";return 400;
+      }
+      if(!readShow(item,store,next)){message="Check chase timing and scene selections. All steps must include the same channels.";return 400;}
+    }
     if(sequenceReferences(store,2,index)&&!next.used){message="This chase is used by a Show";return 409;}
     const auto previous=store.shows[index];store.shows[index]=next;if(!sequencesValid(store)){store.shows[index]=previous;message="This change creates invalid or overlapping Show actions. Update the Show first";return 409;}if(a=="deleteShow"){mixer.chaseBeats[index]=0;queueTempoSave();unlinkPads(store,PadKind::Chase,index);}changed(); return 200;
   }

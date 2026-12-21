@@ -27,6 +27,15 @@ def build_preview(root, out):
               'address':'192.0.2.10','hotspot':'DMX-Light-Studio-demo'}
     for name in ('settings','fixtures','system','backup'):
         markup=(root/f'data/{name}.html').read_text(encoding='utf-8')
+        if name != 'fixtures':
+            # Never ship hardware form handlers or credential inputs in the demo.
+            key = 'network' if name == 'settings' else name
+            (demo/f'{name}.js').write_text(
+                f'window.SetupViews.{key}=(root,context)=>demoSetup("{key}",root,context);',
+                encoding='utf-8')
+            markup=re.sub(r'<form [^>]+>',lambda m: '<form id="networkForm">' if name=='settings' else '<form>',markup)
+            markup=re.sub(r'<input [^>]*type="password"[^>]*>', '<span class="notice">Unavailable in preview</span>', markup)
+            markup=markup.replace('href="/recovery"', 'aria-disabled="true"').replace('View factory reset instructions →','Unavailable in preview')
         markup=markup.replace('SETTINGS_CONFIG',json.dumps(config).replace('&','&amp;').replace("'",'&#39;'))
         markup=markup.replace('SETTINGS_CSRF','demo-only').replace('SETTINGS_ERROR','')
         (demo/f'{name}.html').write_text(markup,encoding='utf-8')
@@ -37,8 +46,12 @@ def build_preview(root, out):
     (demo/'example-receiver.js').write_text(
         'const demoAssetFetch=window.fetch.bind(window);\n'+fixture['mock'].replace('window.confirm=()=>true;','')+'\nconst demoMovementProfile='+json.dumps(profile)+';\n'+
         (root/'installer/demo-engine.js').read_text(encoding='utf-8')+'\n'+
+        (root/'installer/demo-setup.js').read_text(encoding='utf-8')+'\n'+
         (root/'installer/preview-receiver.js').read_text(encoding='utf-8'),encoding='utf-8')
     markup=(root/'data/index.html').read_text(encoding='utf-8')
+    markup=markup.replace('>Save and restart</button>', '>Restart unavailable<br>in preview</button>')
+    for label in ('Use hotspot','Try saved Wi-Fi'):
+        markup=markup.replace('>'+label+'</button>', '>'+label+' · Unavailable in preview</button>')
     markup=markup.replace('class="brand" href="/"','class="brand" href="https://petorian.github.io/dmx-light-studio/" target="_top"',1)
     markup=markup.replace('Runs on the controller · No cloud','Runs in this tab · No hardware')
     markup=re.sub(r'(src|href)="/([^"#]+\.(?:css|js))"',r'\1="\2"',markup)

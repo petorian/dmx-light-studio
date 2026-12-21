@@ -15,7 +15,7 @@ const uxHelp={
   playback:['Scenes, chases and schedules','A scene is a stored lighting look. A chase plays scenes in order using Fade and Hold times. A schedule starts a saved chase at a calendar time.\n\nSend scene and Start chase operate in Manual mode. Choose Take manual control first when another source owns the output. Pause freezes chase time; Stop clears manual values. A finished chase holds its last scene until stopped.'],
   master:['Manual intensity','Scales intensity/color channels on patched fixtures in Manual and RGBW test modes. It does not scale Art-Net or chase/schedule output. Scenes capture the resulting intensity; applying a scene sets this control to 100%. It is not a universal grand master.'],
   patch:['Fixture setup','Patch each physical fixture to a profile, channel mode and DMX start address. Keep the fixture itself in the same mode and at the same address. Setup → Fixtures is the single general patch editor. Patch changes enable blackout and may move or clear scene values.'],
-  scenes:['Scenes','Record channels chooses what this scene controls. Use the shortcuts or check individual channels. Zero values are recorded too; unchecked channels stay untouched.\n\nSet the included channels in Manual, then Add scene or Update scene. Selecting an existing scene shows its recorded channel selection and Saved values. Update scene replaces those values with the current output. All channels keeps the original complete-scene behavior.'],
+  scenes:['Scenes','Record channels chooses what this scene controls. Use the shortcuts or check individual channels. Zero values are recorded too; unchecked channels stay untouched.\n\nChoose Add scene to create a scene. To capture new output for an existing scene in Manual, use Record current values. To change the scene by typing DMX values, use Update scene.'],
   chase:['Chase timing','All steps of a chase must include the same channels. Make movement steps with the same movement channels, and color steps with the same color channels. Those chases can run together in Live.\n\nFade interpolates supported colors and dimmers. Other channels change at the end of the fade. Hold keeps the scene before the next step. Save library keeps the applied chase after restart.'],
   schedule:['Schedule','Save schedule stores the plan without arming it. Arm selects the schedule as output source and holds DMX at zero until start. A fresh clock sync from NTP or your browser and a saved library are required. After a restart, synchronize again before arming. Armed and running schedules lock library editing. Changing source disarms the schedule.'],
   fixture:['Selected fixture','Choose a patched fixture to control its available colors and channels.'],
@@ -55,7 +55,13 @@ const chaseActions=EditorActions(document,{edit:['applyShow','discardShow'],outp
 EditorActions(document,{edit:['saveMovement','discardMovement'],output:['previewMovement','assignMovement'],danger:['deleteMovement']});
 EditorActions(document,{edit:['updatePad','discardPad']});
 EditorActions(document,{edit:['applyPreset','discardPreset'],transfer:['exportPresets'],danger:['deletePreset']});
-uxHelp.schedule[1]+=' A Show uses its total step duration automatically; a Chase uses the entered duration.';
+for(const [id,button] of [['chaseEditStatus','applyShow'],['presetEditStatus','applyPreset']]){
+  const status=document.createElement('div');
+  status.id=id;status.className='muted editor-change-hint';
+  $(button).closest('.editor-actions').before(status);
+  $(button).setAttribute('aria-describedby',id);
+}
+uxHelp.schedule[1]+=' A Show uses its total step duration automatically; a Chase uses the entered duration. Scheduled playback uses its programmed timing independently of Live tempo.';
 uxHelp.sequences=['Shows','A Show plays steps in order. Set the duration once per step. Add up to four Scene, Chase or Movement actions; they start together and run for the whole step. Actions must control different DMX channels. Overlap is shown in the editor and rejected by the controller. The total duration is calculated automatically. A chase repeats at 100% speed for its entire step, regardless of its own Loops setting. Each step starts with other channels at zero. Combine a color chase, a movement chase or Movement, and optional dimmer/strobe scenes using separate channel selections. Steps switch directly; chase fades still work inside a step.\n\nStart show takes over the whole universe and replaces active Live pads. At the end, or when stopped, all channels go to zero. A show does not loop. Pause freezes its timeline; effects generated inside a fixture may continue. Assign to pad prepares a toggle pad. Schedule can start a saved Show at a calendar time and uses its total duration.\n\nAdd/Update show applies the steps in memory. Save library keeps changes after restart. Scenes/chases used by a Show cannot be deleted until removed from its steps. Export/import uses the same scene/chase slot references and requires the same fixture patch; use Backup for a complete transfer.'];
 uxHelp.system=['System','Change the admin password here. Diagnostics shows firmware, DMX output rate, network and memory status. Factory reset instructions describe the physical confirmation procedure. Changing the admin password signs out all browsers.'];
 uxHelp.backup=['Backup','Download the current controller configuration, including unapplied-to-storage library changes. A backup contains the saved Wi-Fi network password; keep it private. Restore checks the file before you confirm replacement and restart.'];
@@ -80,9 +86,12 @@ document.querySelectorAll('main .fineprint, #studioPanel article>p.muted, #prese
   const owner=p.closest('article,section'),head=owner?.querySelector(':scope>.panel-head');
   if(!head)return;
   let button=head.querySelector('[data-info]'),key=button?.dataset.info;
-  if(!button){key='detail'+helpSerial++;uxHelp[key]=['About '+(head.querySelector('h1,h2,h3')?.textContent||'this control'),''];button=document.createElement('button');button.type='button';button.className='info inline-info';button.textContent='ⓘ';button.dataset.info=key;button.setAttribute('aria-label',uxHelp[key][0]);button.onclick=()=>showHelp(key);head.append(button);}
+  if(!button){key='detail'+helpSerial++;uxHelp[key]=['About '+(head.querySelector('h1,h2,h3')?.textContent||'this control'),''];button=document.createElement('button');button.type='button';button.className='info inline-info';button.dataset.info=key;button.setAttribute('aria-label',uxHelp[key][0]);button.onclick=()=>showHelp(key);head.append(button);}
   if(!uxHelp[key][1].includes(p.textContent))uxHelp[key][1]+=(uxHelp[key][1]?'\n\n':'')+p.textContent;p.remove();
 });
+installHelpIcons(document);
+$('previous').replaceChildren(stageIcon('previous'));
+$('next').replaceChildren(stageIcon('next'));
 for(const head of document.querySelectorAll('.panel-head')){const title=head.querySelector('h1,h2,h3'),info=head.querySelector('.info');if(title&&info){const label=document.createElement('div');label.className='heading-label';title.before(label);label.append(title,info);}}
 
 function openWorkspace(next, detail, historyMode='push') {
@@ -103,10 +112,10 @@ function openWorkspace(next, detail, historyMode='push') {
   $('presetEditorPanel').hidden=next!=='program'||programPage!=='presets';$('schedulePanel').hidden=next!=='program'||programPage!=='schedule';
   $('channelsPanel').hidden=true;$('diagnostics').hidden=next!=='setup'||setupPage!=='system';tab=next==='operate'?'fixture':next==='program'?'studio':'setup';
   $('subtitle').hidden=true;
-  document.querySelectorAll('[data-setup]').forEach(b=>{const selected=b.dataset.setup===setupPage;b.classList.toggle('active',selected);b.setAttribute('aria-selected',String(selected));});
+  document.querySelectorAll('[data-setup]').forEach(b=>{const selected=b.dataset.setup===setupPage;b.classList.toggle('active',selected);b.setAttribute('aria-current',selected?'page':'false');});
   if(typeof showSetupView==='function')void showSetupView(next==='setup'?setupPage:null);
   document.querySelectorAll('[data-workspace]').forEach(b=>{if(b.dataset.workspace===next)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  document.querySelectorAll('[data-program]').forEach(b=>{const selected=b.dataset.program===programPage;b.classList.toggle('active',selected);b.setAttribute('aria-selected',String(selected));});
+  document.querySelectorAll('[data-program]').forEach(b=>{const selected=b.dataset.program===programPage;b.classList.toggle('active',selected);b.setAttribute('aria-current',selected?'page':'false');});
   renderPageHeading();if(state)renderUX();
   if(typeof renderMovement==='function')renderMovement();
 }
@@ -228,6 +237,12 @@ function renderUX() {
   $('takeManual').hidden=source.mode==='manual';$('takeManual').disabled=busy;$('startTest').disabled=busy||!s.fixtureWidth;$('stopTest').disabled=busy||s.mode!=='auto';
   const f=studioData?.fixtures[liveFixture],p=f&&profiles[f.profile],ayra=!!f&&(f.profile===0||f.profile===2),ready=ayra&&s.studio.selected===liveFixture;
   $('ayraLiveControls').hidden=!p||(!ayra&&!FixtureProfiles.colorGroups(p).length&&!p.channels.some(c=>c.function==='dimmer'));$('sevenControls').hidden=!ayra||s.fixtureWidth!==7;$('genericFixtureControls').hidden=!f||ayra;$('genericControlsDetails').hidden=!p||ayra;
+  if(ayra||!p){
+    $('fixtureDimmerControls').replaceChildren();
+    $('genericFixtureControls').replaceChildren();
+    genericRows=[];
+  }
+  $('fixtureDimmerAddress').textContent=f&&ayra?' · DMX '+f.address:'';
   $('picker').disabled=busy||!manual||!ready;document.querySelectorAll('.preset').forEach(b=>b.disabled=busy||!manual||!ready);
   for(let i=0;i<4;i++)for(const id of ['rgb'+i,'num'+i])$(id).disabled=busy||!manual||!ready;
   if(f&&p){
@@ -249,10 +264,18 @@ function renderUX() {
   }
   $('liveScheduleStatus').textContent=s.schedule?.armed||s.schedule?.active?source.labels.scheduled+($('scheduleCountdown').textContent?' · '+$('scheduleCountdown').textContent:''):'';
   $('libraryState').textContent=libraryStatusText(s.studio.dirty);
-  $('applyPreset').textContent=presetDraft?'Update preset *':'Update preset';
+  const presetChanged=presetHasChanges();
+  const presetAction=$('applyPreset');
+  presetAction.textContent=studioData?.presets[Number($('presetSlot').value)]?'Update preset':'Add preset';
+  presetAction.disabled=busy||['show','scheduled'].includes(s.mode)||!presetChanged;
+  $('presetEditStatus').textContent=presetChanged?'':'Edit the name or color values to apply a change.';
   // Library editing is distinct from live playback and follows backend locks.
   const locked=busy||['show','scheduled'].includes(s.mode);
-  for(const id of ['applyShow','deleteShow','captureScene','renameScene','deleteScene','importFile'])$(id).disabled=locked;
+  for(const id of ['deleteShow','captureScene','renameScene','deleteScene','importFile'])$(id).disabled=locked;
+  const chaseChanged=chaseHasChanges();
+  $('applyShow').disabled=locked||!chaseChanged;
+  $('applyShow').textContent=studioData?.shows[Number($('showSlot').value)]?'Update chase':'Add chase';
+  $('chaseEditStatus').textContent=chaseChanged?'':'Edit the chase name, loops or steps to apply a change.';
   $('applyScene').disabled=busy||!manual||!studioData?.scenes[Number($('sceneSlot').value)];
   if(!online)$('modeHint').textContent='Controller disconnected · state is last known.';
   else if(live)$('modeHint').textContent=source.labels.show;
@@ -298,4 +321,26 @@ async function switchNetwork(mode){
 }
 $('startHotspot').onclick=()=>switchNetwork('hotspot');$('tryWifi').onclick=()=>switchNetwork('client');
 
-if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>document.documentElement.style.setProperty('--app-header-height',(document.querySelector('.pinned-header').getBoundingClientRect().height+12)+'px')).observe(document.querySelector('.pinned-header'));
+const appHeader=document.querySelector('.pinned-header');
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>document.documentElement.style.setProperty('--app-header-height',(appHeader.getBoundingClientRect().height+12)+'px')).observe(appHeader);
+
+document.addEventListener('focusin',event=>{
+  if(!event.target.closest('main'))return;
+  const control=event.composedPath()[0];
+  requestAnimationFrame(()=>{
+    if(!control.matches(':focus-visible')||control.closest('dialog[open]'))return;
+    // Native focus scrolling can leave controls underneath a pinned bar.
+    let visibleTop=0;
+    const bars=document.querySelectorAll('.pinned-header,.sequence-toolbar');
+    for(const bar of bars){
+      if(!bar.offsetHeight||bar.contains(control))continue;
+      const style=getComputedStyle(bar);
+      const bounds=bar.getBoundingClientRect();
+      if(style.position==='sticky'&&bounds.top<=parseFloat(style.top)+1){
+        visibleTop=Math.max(visibleTop,bounds.bottom);
+      }
+    }
+    const top=control.getBoundingClientRect().top;
+    if(visibleTop&&top<visibleTop+6)window.scrollBy(0,top-visibleTop-6);
+  });
+});

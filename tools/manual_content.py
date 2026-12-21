@@ -1,5 +1,5 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.28.0'
+VERSION = '0.28.1'
 EDITION = '16 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
@@ -96,7 +96,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     ['Kies First installation voor een nieuwe controller of herstel. Deze route wist de bestaande '
      'instellingen en shows. Maak vooraf een backup als er al gegevens op staan.',
      'Kies Update firmware alleen voor een bestaande DMX Light Studio-controller met de huidige 8 '
-     'MB-partitie-indeling. Download eerst een backup via Setup. Laat Erase device uitgevinkt in '
+     'MB-partitie-indeling. Sla de library op en download een backup via Setup. Laat Erase device uitgevinkt in '
      'het installatievenster.',
      'Selecteer de USB-poort, bevestig de installatie en wacht tot de controller opnieuw is '
      'gestart. Sluit andere programma’s die de USB-poort gebruiken eerst af.',
@@ -176,10 +176,10 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'bepaalt waar haar kanaalbereik begint.'),
    ['h', 'Een fixture toevoegen'],
    ['steps',
-    ['Open Setup → Fixtures → Fixture patch en kies Add fixture. De app kiest een vrije plek. Geef de lamp een herkenbare naam.',
+    ['Kies in Setup → Fixtures → Fixture patch de knop + Add fixture naast het aantal gebruikte plekken. De app kiest een vrije plek. Geef de lamp een herkenbare naam.',
      'Kies het profiel én de kanaalmodus die op de fysieke lamp zijn ingesteld. Een 4CH-profiel '
      'past niet bij dezelfde lamp in 7CH.',
-     'Controleer het voorgestelde Start address of vul zelf een adres in. Bij overlap toont de app de betrokken fixture en biedt Use next free address een vrije reeks aan.',
+     'Controleer het voorgestelde Start address of vul zelf een adres in. Bij overlap zie je onder Start address welke bereiken botsen. Met Use next free address kies je een vrije reeks.',
      'Kies Add fixture voor een nieuwe lamp of Update fixture voor een bestaande lamp, daarna Save library. Patchwijzigingen schakelen blackout in; '
      'controleer de opstelling voordat je die weer vrijgeeft.']],
    ['figure', 'fixtures'],
@@ -195,7 +195,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'accepteert geen overlappende fixturepatches.'],
    ['h', 'Een profiel maken, kopiëren of importeren'],
    ['steps',
-    ['Kies Profiles binnen Setup → Fixtures. Een nieuwe of geresette controller bevat drie '
+    ['Open Setup → Fixtures → Profiles. Kies bij Existing profile een profiel. Editable betekent dat je het kunt bewerken. In use toont de gekoppelde fixtures. Bij Legacy · Read-only kun je met Create copy een aparte versie maken als er plek is. Een nieuwe of geresette controller bevat drie '
      'bewerkbare voorbeelden: Ayra Q-Par 6 in 4CH en 7CH en Donkey Kong 26CH. Kies Edit profile om '
      'een profiel te bewerken; Delete profile verwijdert een ongebruikt profiel. Verwijder eerst '
      'de bijbehorende fixtures als het profiel in gebruik is. Create profile begint leeg; Create '
@@ -274,9 +274,9 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ['figure', 'fog'],
    ['h', 'Kleurpresets bewaren'],
    ['steps',
-    ['Open Program → Color presets en kies een presetpositie.',
+    ['Open Program → Color presets. Zoek een preset op naam of kies Browse. Met + New preset kies je de eerste vrije plek.',
      'Voer een naam en RGBW-waarden in, of kopieer de huidige kleur met Use current faders.',
-     'Kies Update preset en Save library. De presetknop in Control gebruikt daarna deze naam en '
+     'Kies Update preset en Save library. Update preset wordt beschikbaar zodra je de naam of kleurwaarden wijzigt. De presetknop in Control gebruikt daarna deze naam en '
      'kleur.']],
    ['figure', 'tabs-presets'],
    ['figure', 'presets'],
@@ -299,11 +299,10 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ['steps',
     ['Stel de gewenste waarden in Control in. Gebruik Manual en geef blackout vrij voordat je de '
      'scene opneemt.',
-     'Open Program → Scenes, kies een leeg Scene slot en voer een naam in.',
+     'Kies in Program → Scenes de knop + New scene naast het aantal gebruikte plekken en vul een naam in. Je kunt ook zelf een leeg Scene slot kiezen. Zoek bestaande scenes op naam of slotnummer. Browse toont de kanaalaantallen en gekoppelde pads. Draft markeert je concept. Kies de scene om die te bewerken.',
      'Kies bij Record channels welke kanalen bij deze scene horen. All channels maakt een complete '
      'scene; None maakt de selectie leeg. Een lege selectie kun je niet opnemen.',
-     'Kies Add scene. Bij een bestaand slot heet de knop Update scene en neemt die de huidige '
-     'output opnieuw op voor de gekozen kanalen.',
+     'Kies Add scene. Gebruik Record current values om de actuele uitgang voor de gekozen kanalen in een bestaande scene opnieuw op te nemen.',
      'Kies Save library om de scene na herstart te behouden.']],
    ['figure', 'tabs-scenes'],
    ['figure', 'scenes'],
@@ -315,8 +314,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'we juist kleur en beweging apart opnemen.'],
    ['h', 'Een opgeslagen scene controleren of wijzigen'],
    ('p',
-    'Selecteer de scene: Saved toont de opgeslagen waarden, Live de huidige output. Send scene '
-    'speelt de opname af. Update scene neemt opnieuw op; Discard draft verwerpt je invoer. '
+    'Open de kanalen van de scene. Saved toont de opname en Live de actuele uitgang. Vink een kanaal aan en typ de gewenste waarde in het invoerveld. Zero all scene values zet alle conceptwaarden op nul en behoudt je vinkjes. Update scene past de waarden toe zonder de lampen aan te sturen. Send scene speelt het resultaat af. Met Record current values neem je in Manual de actuele uitgang voor de geselecteerde kanalen opnieuw op. Discard draft verwerpt je invoer. '
     'Wijzigingen werken door in gekoppelde chases en Shows. De app weigert wijzigingen die een '
     'chase ongelijksoortige kanaalselecties geven of acties in een Show laten overlappen. Maak dan '
     'een nieuwe scene in een vrij slot en pas eerst de gekoppelde chase of Show aan.'),
@@ -339,11 +337,14 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ['steps',
     ['Maak bijvoorbeeld een blauwe en een amberkleurige scene. Neem in beide exact dezelfde kleur- '
      'en dimmerkanalen op.',
-     'Open Program → Chases. Kies een leeg Chase slot en geef een naam, bijvoorbeeld Color cycle.',
+     'Open Program → Chases. Kies + New chase en geef een naam, bijvoorbeeld Color cycle.',
      'Kies + Add scene onder de laatste stap. Selecteer de eerste scene en vul Fade en Hold in. '
-     'Voeg daarna de volgende scene toe.',
-     'Stel Loops in. 0 herhaalt onbeperkt; een positief aantal speelt zoveel rondes.',
-     'Kies Update chase en Save library. Start chase speelt de toegepaste versie af vanuit '
+     'Voeg daarna de volgende scene toe. In de compacte kop zie je de scene, starttijd binnen '
+     'de ronde en de duur van Fade en Hold samen. De strook boven de stappen toont één ronde op schaal. Blauw geeft de overgang aan, groen de tijd dat de scene blijft staan. Gebruik View om alle stappen dicht of open '
+     'te zetten, of kies Accordion om ze afzonderlijk te openen. Met Insert step voeg je '
+     'een stap tussen bestaande stappen in. Het kopieericoon dupliceert de scene en beide tijden.',
+     'Vul Name in voordat je de chase opslaat. Stel Loops in. 0 herhaalt onbeperkt; een positief aantal speelt zoveel rondes.',
+     'Kies Add chase voor een nieuwe chase of Update chase nadat je een bestaande chase hebt gewijzigd. Kies daarna Save library. Start chase speelt de toegepaste versie af vanuit '
      'Manual.']],
    ['figure', 'chase'],
    ['table',
@@ -379,7 +380,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'daarvoor niet voor ieder tussenpunt een scene te maken. Het profiel bepaalt welke kanalen '
     'positie zijn en welke fine-kanalen eraan gekoppeld zijn.'],
    ['steps',
-    ['Open Program → Movement. Kies een slot, naam en een fixture met een gecontroleerd profiel en '
+    ['Open Program → Movement. Kies + New movement, geef een naam en kies een fixture met een gecontroleerd profiel en '
      'positiekanalen. Ontbreken de kanalen, controleer dan Position en de reviewbevestiging onder '
      'Setup → Fixtures → Profiles.',
      'Kies Wave, Together of Alternating. Wave gebruikt de gekozen kanaalvolgorde; Together '
@@ -411,8 +412,8 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'tegelijk lopen: Scenes, Chases of Movements. De speelduur hoort bij de stap, niet bij iedere '
     'actie afzonderlijk.'],
    ['steps',
-    ['Open Program → Shows. Kies een leeg Show-slot, geef een naam en kies + Add step. Vul de duur '
-     'in minuten en seconden in.',
+    ['Open Program → Shows. Kies + New show, geef een naam en kies + Add step. Vul de duur '
+     'in minuten en seconden in. Voeg eventueel een korte Description toe. Die verschijnt ook in Timeline preview.',
      'Kies de eerste actie, bijvoorbeeld Chase → Color cycle. Klik + Add action binnen dezelfde '
      'stap en kies Chase → Slow move of Movement → New wave.']],
    ['figure', 'shows-step'],
@@ -431,10 +432,10 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ['figure', 'shows-overlap'],
    ['h', 'Volgende stappen en bewaren'],
    ['steps',
-    ['Voeg met + Add step onder de laatste stap een volgend deel toe. Bijvoorbeeld twee minuten '
+    ['Voeg met + Add step een deel toe aan het einde, of kies + Insert step tussen twee bestaande stappen. Bijvoorbeeld twee minuten '
      'Color cycle + Slow move, daarna één minuut Blue + Wave, en ten slotte één minuut een vaste '
      'eindscene. De totale duur is vier minuten.',
-     'Met de pijlen verplaats je een hele stap inclusief zijn acties. Er zijn vier Shows, maximaal '
+     'Met de pijlen verplaats je een hele stap. Duplicate step zet direct eronder een kopie met dezelfde beschrijving, duur en acties. Er zijn vier Shows, maximaal '
      'zestien stappen per Show en vier acties per stap. Een stap duurt één seconde tot zestig '
      'minuten.',
      'Add show of Update show past toe. Save library rechts naast de titel bewaart na herstart. '
@@ -477,14 +478,14 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ('h', 'Een pad aan en uit zetten'),
    ('steps',
     ['Open Live. Neem bewust Manual over als Art-Net of een andere bron nog de uitgang bestuurt.',
-     'Druk eenmaal op een pad om te starten. Een gevulde, oplichtende pad is actief. Druk opnieuw op dezelfde pad om hem uit te zetten.']),
+     'Druk eenmaal op een pad om te starten. Een actieve pad heeft een gekleurde vulling, een rand en een vinkje bij de status. Druk opnieuw op dezelfde pad om hem uit te zetten.']),
    ('figure', 'live-pad-grid'),
    ('figure', 'live-toggle'),
    ('table',
     (['Status', 'Betekenis'],
-     [['Omlijnde pad', 'De pad is toegewezen, maar niet actief.'],
+     [['Pad met kleurstrip', 'De pad is toegewezen en staat uit. Een lege pad heeft een stippelrand.'],
       ['Gevulde pad', 'De playback is actief. Het type rechtsboven blijft SCENE, CHASE, MOVEMENT of SHOW.'],
-      ['Pause all', 'De playbacktijd staat stil; de actieve tegels blijven gevuld. Resume all hervat de playback.'],
+      ['Pause all', 'De tijd staat stil. Gepauzeerde pads tonen twee streepjes bij Paused. Kies Resume all om verder te gaan.'],
       ['Chase afgelopen', 'Een gewone chase is klaar en houdt zijn laatste scene vast.'],
       ['BLACKOUT ACTIVE',
        'De playback blijft actief en de tegel blijft gevuld. Het licht wordt onderdrukt volgens het profiel; positiekanalen blijven doorlopen. De blackoutstatus staat bovenaan, niet op de tegels.']])),
@@ -503,7 +504,8 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
      [['Pause all / Resume all',
        'Bevriest/hervat de tijd van lopende chases, Movements of de Show.'],
       ['Restart all', 'Begint actieve playbacks opnieuw. Een Show begint bij stap 1.'],
-      ['Stop output', 'Stopt playback en zet alle 512 DMX-kanalen op nul.'],
+      ['Stop output', 'Stopt playback en zet alle 512 DMX-kanalen op nul. Bij een lopend commando '
+       'wacht Stop op bevestiging daarvan. Controleer de uitgang als de app de stop niet kan bevestigen.'],
       ['Blackout', 'Onderdrukt licht volgens het profiel; beweging en playbacktijd lopen door.']])),
    ('p',
     'Een losse scene of chase uitzetten maakt haar kanalen nul; eerdere waarden keren niet terug. '
@@ -927,7 +929,7 @@ SHOTS = [(5,
  (11,
   'schedule',
   'De geplande start instellen',
-  'Save schedule bewaart de planning. Arm schakelt de automatische start in.'),
+  'Controleer bovenaan de tijd en de synchronisatiestatus. Save schedule bewaart de planning. Arm schakelt de automatische start in.'),
  (4,
   'fixtures',
   'De twee lampen in de patch',
@@ -954,8 +956,8 @@ SHOTS = [(5,
  (5,
   'manual-intensity',
   'De gezamenlijke helderheid',
-  'Manual intensity werkt op alle geschikte gepatchte lampen, niet alleen op de geselecteerde '
-  'lamp.'),
+  'Open Manual intensity · all fixtures om het algemene uitgangsniveau aan te passen. '
+  'Fixture dimmer bedient alleen de geselecteerde lamp.'),
  (10,
   'live-pad-editor',
   'Een pad voor de Show Birthday',
@@ -988,7 +990,7 @@ SHOTS = [(5,
  (10,
   'live-toggle',
   'Actief en niet actief',
-  'Een gevulde, oplichtende pad is actief. Het type staat rechtsboven. Druk opnieuw op dezelfde pad om die playback uit te zetten. Andere pads met verschillende kanalen blijven actief.'),
+  'Links rood is actief. Het vinkje naast APPLIED geeft aan dat de scene is toegepast. Druk opnieuw op de pad om de scene uit te zetten. Pads op andere kanalen blijven actief.'),
  (12,
   'show-import-file',
   'Een showbestand kiezen',
@@ -1088,13 +1090,13 @@ SHOTS.extend([
 ])
 CHAPTERS[2][1].append(['note','De + New-knoppen in Program kiezen automatisch de eerstvolgende vrije plek voor een scene, chase, Show of Movement. De bestaande selectie blijft beschikbaar om opgeslagen items te openen. De teller toont hoeveel plekken bezet zijn en hoeveel er beschikbaar zijn in totaal. Bij een volle library verwijder je eerst een ongebruikt item.'])
 CHAPTERS[3][1].append(['p','De bezettingsbalk bij Fixture patch toont hoeveel van de 512 DMX-kanalen zijn gepatcht. De kaarten onder de balk tonen de adresreeksen per fixture. De app verandert een handmatig gekozen adres niet vanzelf.'])
-CHAPTERS[8][1].extend([['h','De showtijdlijn lezen'],['p','Timeline preview toont de volgorde en duur van de stappen. Acties binnen één stap staan bij elkaar en beginnen tegelijk. Een gemarkeerde stap heeft een probleem; open de stap voor het kanaalconflict of de ontbrekende actie. De tijdlijn geeft een overzicht en verandert geen output.'],['figure','show-timeline']])
-CHAPTERS[9][1].extend([['h','Actieve effecten en overlap'],['p','Open het aantal actieve effecten onder de bedieningsknoppen. Het overzicht schuift de pads omlaag en toont de namen, typen en toestanden. Een gepauzeerde chase of Movement blijft gevuld en toont een pauzeteken. Replaced verschijnt kort wanneer een ander effect een pad door kanaaloverlap vervangt. Een aparte laag zonder overlappende kanalen blijft spelen.'],['figure','live-effects-summary']])
+CHAPTERS[8][1].extend([['h','De showtijdlijn lezen'],['p','Elke Show-stap toont de starttijd, duur en het aantal acties. Met View kies je Compact, Accordion of Expanded. Expand all en Collapse all veranderen de hele lijst. De browser onthoudt de gekozen weergave. Gebruik Tab en Shift+Tab om door de velden van een Show of Chase te gaan. De pagina schuift mee als een vaste balk het geselecteerde veld bedekt. De strook boven Timeline preview toont de duur per stap op schaal. Twee minuten neemt twee keer zoveel ruimte in als één minuut. Acties binnen één stap staan bij elkaar en beginnen tegelijk. Een gemarkeerde stap heeft een probleem; open de stap voor het kanaalconflict of de ontbrekende actie. De tijdlijn geeft een overzicht en verandert geen output.'],['figure','show-timeline']])
+CHAPTERS[9][1].extend([['h','Actieve effecten en overlap'],['p','Een pad toont zijn status, bijvoorbeeld Applied, Playing, Paused of Pending. Open het aantal actieve effecten onder de bedieningsknoppen om de namen en typen te zien. De pads blijven op hun plek. Replaced en de statusregel laten zien welk effect door kanaaloverlap is vervangen. Een aparte laag zonder overlappende kanalen blijft spelen.'],['figure','live-effects-summary']])
 CHAPTERS[10][1].append(['note','De planningssamenvatting toont het gekozen item, de starttijd, de klok en de status samen. Save schedule bewaart alleen het plan; bevestig Arm voor een start zonder bediening. Een planning met status Armed blijft na een herstart staan, maar heeft op tijd een betrouwbare klok nodig. Zonder betrouwbare klok of bij een gemiste start begint de show niet. In hotspotmodus: Disarm, synchroniseer de klok en kies Arm opnieuw. Een bevestigde bronwissel zet de planning uit.'])
 SHOTS.extend([(9,'show-timeline','Tijdlijn van een Show','Elke stap toont de duur en de acties die tegelijk starten.'),(10,'live-effects-summary','Actieve effecten in Live','Het uitklapbare overzicht toont de lagen en hun toestand boven de pads.')])
 
 # Simulation identity and confirmed state after the usability bug fixes.
-CHAPTERS[1][1].append(['note','App preview toont Demo ready en Demo · no hardware: alle waarden en verbindingen zijn gesimuleerd. Save demo changes bewaart wijzigingen alleen binnen deze browsertab; herladen zet de voorbeelden terug. Een scene wordt pas als toegevoegd gemeld nadat hij werkelijk in de catalogus staat. Bij het armen bevestig je het gekozen item en de starttijd. Een bronwissel waarschuwt ook voor een planning met status Armed.'])
+CHAPTERS[1][1].append(['note','App preview toont Demo ready en Demo · no hardware: alle waarden en verbindingen zijn gesimuleerd. Save demo changes bewaart wijzigingen alleen binnen deze browsertab; herladen zet de voorbeelden terug. In Setup zijn netwerk- en accountwijzigingen en apparaatback-ups uitgeschakeld. Gebruik geen echte inloggegevens. Bij het armen bevestig je het gekozen item en de starttijd. Een bronwissel waarschuwt ook voor een planning met status Armed.'])
 
 CHAPTERS[2][1].append(['note','Editing betekent dat er nog een concept openstaat. Unsaved changes betekent dat toegepaste wijzigingen nog niet na een herstart behouden blijven. Saving verschijnt tijdens Save library. Saved verschijnt pas wanneer de opslag is gelukt en er geen concept meer openstaat. Opslaan past een open concept niet automatisch toe.'])
 CHAPTERS[4][1].extend([
@@ -1120,7 +1122,7 @@ CHAPTERS[2][1].append(['note', 'Control source toont Live en het aantal actieve 
 CHAPTERS[9][1].append(['note', 'Klik op Assign effect op een leeg Live-pad om de toewijzing voor dat pad te openen in Program → Pads.'])
 
 CHAPTERS[9][1].append(['h', 'Het tempo veranderen tijdens Live'])
-CHAPTERS[9][1].append(['p', 'Open een opgeslagen chase of Movement in Program en kies bij Live tempo hoeveel beats één volledige cyclus duurt. Own speed gebruikt de geprogrammeerde timing. Open in Live de tempoknop links van Pause all. De knop toont het actieve BPM of snelheidspercentage. Stel in de popup 30–240 BPM in met de slider, typ de waarde of tik twee of meer keer mee met Tap tempo. Playback speed geeft de snelheid als percentage van de geprogrammeerde timing. Ook die waarde kun je schuiven of typen. Use speed schakelt naar de procentuele snelheid. Use BPM haalt je laatst gebruikte BPM terug, ook na herladen in dezelfde browser.'])
+CHAPTERS[9][1].append(['p', 'Open een opgeslagen chase of Movement in Program en kies bij Live tempo hoeveel beats één volledige cyclus duurt. Own speed gebruikt de geprogrammeerde timing. Open in Live de tempoknop links van Pause all. Kies BPM of Speed (%). De geselecteerde modus wordt direct toegepast. Schuif of typ de waarde, of gebruik Tap tempo in BPM-modus. BPM haalt je laatst gebruikte waarde terug. Onder het invoerveld staat hoeveel actieve chases en Movements Follow Live gebruiken.'])
 CHAPTERS[9][1].append(['p', 'Bij een chase met vier even lange stappen geeft vier beats per cyclus één stap per beat. Langere en kortere stappen houden hun onderlinge duur. De snelheid loopt van 25% tot 400%, dus een extreem kort of lang ritme kan buiten het bereik vallen. Tap tempo bepaalt de snelheid zonder de effecten te herstarten of ze op de volgende tel te laten invallen. Scenes, volledige Shows en geplande playbacks houden hun eigen timing. De controller bewaart het actieve tempo, het laatst gebruikte BPM en de Follow Live-keuzes automatisch. Wacht tot Saving tempo is verdwenen als je de controller meteen wilt uitzetten. Sla nieuwe of gewijzigde chases en Movements ook op met Save library. In de demo worden de Follow Live-keuzes bij herladen teruggezet.'])
 CHAPTERS[9][1].append(['figure','live-tempo'])
 SHOTS.append((10,'live-tempo','Tempo in Live','Stel BPM en afspeelsnelheid in met een slider of voer de waarde in.'))

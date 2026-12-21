@@ -80,7 +80,8 @@ $('blackout').addEventListener('click',()=> {
   const queued=new Map(pending);pending.clear();
   enqueue('blackout',{action:'blackout',value:state.blackout?0:1},true);
   for(const [key,value] of queued)if(key!=='blackout')pending.set(key,value);
-  $('blackout').disabled=true;
+  $('blackout').setAttribute('aria-disabled','true');
+  renderState();
 });
 $('master').addEventListener('input',()=> { $('masterValue').textContent=$('master').value+'%'; enqueue('master',{action:'master',value:Math.round(Number($('master').value)*255/100)}); });
 $('picker').addEventListener('input',()=> {
@@ -101,7 +102,7 @@ function renderChannels() {
     const card=document.createElement('div'); card.className='channel'; card.dataset.channel=channel;
     const top=document.createElement('div'); top.className='channel-top';
     const number=document.createElement('strong'); number.textContent=String(channel).padStart(3,'0');
-    const reset=document.createElement('button'); reset.textContent='↺'; reset.className='reset-channel'; reset.title='Reset channel'; reset.setAttribute('aria-label',`Reset channel ${channel} to zero`);
+    const reset=document.createElement('button'); reset.append(stageIcon('reset')); reset.className='reset-channel'; reset.title='Reset channel'; reset.setAttribute('aria-label',`Reset channel ${channel} to zero`);
     reset.addEventListener('click',()=>enqueue('ch:'+channel,{action:'channel',channel,value:0},true)); top.append(number,reset);
     const name=document.createElement('input'); name.className='channel-name'; name.type='text'; name.maxLength=24; name.placeholder='Channel '+channel; name.value=layout.names[channel-1]||''; name.setAttribute('aria-label',`Channel ${channel} name`);
     name.addEventListener('input',()=> { if (new TextEncoder().encode(name.value).length>24) return toast('Channel names are limited to 24 UTF-8 bytes',true); enqueue('name:'+channel,{action:'name',channel,name:name.value}); });
@@ -145,7 +146,7 @@ function renderState() {
   if($('timingDetails'))$('timingDetails').textContent=s.render?`Light engine · max gap ${(s.render.maxGapUs/1000).toFixed(1)} ms · compute ${(s.render.maxWorkUs/1000).toFixed(2)} ms · late ${s.render.late} · lowest heap ${Math.round(s.heapMin/1024)} kB · largest free block ${Math.round(s.heapLargest/1024)} kB`:'';
   $('uptime').textContent=age(s.uptime); $('heap').textContent=Math.round(s.heap/1024)+' kB'; $('version').textContent=s.version; $('errors').textContent=s.failed?'DMX driver error':`${s.dmxErrors} DMX errors · ${s.invalid} invalid packets · ${s.filtered??0} IP-filtered`;
   $('subtitle').textContent=`${s.hostname} · Universe ${s.universe} · ${s.failed?'Driver error':'512 channels available'}`;
-  $('blackout').disabled=!online||blackoutBusy; $('blackout').classList.toggle('engaged',online&&s.blackout); $('blackout').setAttribute('aria-pressed',String(online&&s.blackout)); $('blackout').replaceChildren(document.createTextNode(!online?'BLACKOUT UNKNOWN':s.blackout?'● BLACKOUT ACTIVE':'Blackout = Off'),Object.assign(document.createElement('span'),{textContent:!online?'Controller disconnected':blackoutBusy?'Waiting for confirmation':s.blackout?'Press to release':'Press to activate'}));
+  $('blackout').disabled=!online; $('blackout').setAttribute('aria-disabled',String(!online||blackoutBusy)); $('blackout').classList.toggle('engaged',online&&s.blackout); $('blackout').setAttribute('aria-pressed',String(online&&s.blackout)); $('blackout').replaceChildren(document.createTextNode(!online?'Blackout unknown':blackoutBusy?'Blackout pending…':s.blackout?'● Blackout active':'Blackout = Off'),Object.assign(document.createElement('span'),{textContent:!online?'Controller disconnected':blackoutBusy?'Waiting for confirmation':s.blackout?'Light suppressed · press to release':'Press to activate'}));
   const hints={manual:'Manual controls the universe. Art-Net can still be received without overriding the output.',artnet:'Art-Net controls the output. Select Manual to take over; color values start at zero.',auto:'The RGBW cycle runs red, green, blue, white and blackout on the selected fixture.',show:'The chase controls the universe. Use the timeline transport for pause, speed and stop.',scheduled:'Scheduled show controls the output. View the schedule or choose another source to stop and disarm it.'};
   $('modeHint').textContent=hints[s.mode]; $('fixtureHint').textContent=!s.fixtureWidth?'Choose a fixture below. Add devices under Setup → Fixtures.':manual?(s.blackout?'Manual · editing values while blackout suppresses light output.':'Manual · changes are sent immediately.'):auto?'RGBW test active · adjust intensity and cycle time below.':s.mode==='artnet'?'Art-Net output · select Manual to take over.':s.mode==='show'?'Chase playback · use the playback controls.':'Scheduled show · see schedule status and controls.';
   document.querySelectorAll('[data-mode]').forEach(button=> { button.classList.toggle('selected',button.dataset.mode===s.mode); button.disabled=!online||(button.dataset.mode==='auto'&&!s.fixtureWidth); button.setAttribute('aria-pressed',String(button.dataset.mode===s.mode)); });

@@ -36,20 +36,119 @@ function renderTaskUX(){
  renderLiveTempo();
  if(typeof renderEditorUX==='function')renderEditorUX();
 }
-// New actions select free IDs; stored IDs and advanced slot editors stay intact.
-const newEditors=[['scenesEditor','sceneSlot','sceneName','scenes','New scene'],['chasesEditor','showSlot','showName','shows','New chase'],['sequencesPanel','sequenceSlot','sequenceName','sequences','New show'],['movementPanel','movementSlot','movementName','movements','New movement']];
-for(const [panel,slot,name,list,title]of newEditors){const b=document.createElement('button');b.type='button';b.className='secondary new-object';b.id='new-'+list;b.textContent='+ '+title;b.onclick=()=>{const index=studioData?.[list]?.findIndex(s=>!s);if(index<0)return toast('No free space. Delete an unused item first.',true);$(slot).value=String(index);$(slot).dispatchEvent(new Event('change',{bubbles:true}));if(Number($(slot).value)===index)$(name).focus();};const head=$(panel).querySelector('.panel-head'),capacity=head.querySelector('.badge')||document.createElement('span');capacity.className='badge';head.append(b,capacity);}
-function renderQuickNew(){for(const [,slot,,list]of newEditors){const b=$('new-'+list),items=studioData[list]||[];b.nextElementSibling.textContent=items.filter(Boolean).length+' / '+items.length+' used';b.disabled=!online||studioBusy||['show','scheduled'].includes(state.mode)||state.schedule?.armed||!studioData[list]?.some(s=>!s);b.title=studioData[list]?.some(s=>!s)?'Choose the next free place':'All available places are occupied';}}
-const showTimeline=document.createElement('div');showTimeline.id='showTimeline';showTimeline.className='show-timeline';showTimeline.setAttribute('aria-label','Show timeline preview');showTimeline.tabIndex=0;const showTimelineTitle=document.createElement('h3');showTimelineTitle.textContent='Timeline preview';$('sequenceSteps').before(showTimelineTitle,showTimeline);
-function renderShowTimeline(){if(typeof sequenceSteps==='undefined')return;const key=JSON.stringify([sequenceSteps,studioRevision]);if(showTimeline.dataset.key===key)return;showTimeline.dataset.key=key;showTimeline.replaceChildren();if(!sequenceSteps.length){showTimeline.textContent='Add a step to preview your show.';return;}let start=0;for(const [i,c]of sequenceSteps.entries()){const block=document.createElement('div');block.className='show-timeline-step';block.style.flexGrow=Math.max(1,c.seconds);const title=document.createElement('strong');title.textContent='Step '+(i+1)+' · '+showTime(Math.max(0,c.seconds));const time=document.createElement('small');time.textContent=showTime(start)+'–'+showTime(start+Math.max(0,c.seconds));block.append(title,time);for(const a of c.actions){const label=document.createElement('span');label.textContent=({1:'Scene',2:'Chase',3:'Movement'}[a.kind]||'Action')+' · '+(sequenceList(a.kind)?.[a.target]?.name||'Choose an item');block.append(label);}const issue=sequenceIssues(c);if(issue){block.classList.add('has-conflict');block.title=issue;}showTimeline.append(block);start+=Math.max(0,c.seconds);}}
+// Browse locally. The native slot remains the only selection and draft gate.
+const libraryEditors=[
+  ['sceneSlot','sceneName','scenes','Scenes',1],
+  ['showSlot','showName','shows','Chases',2],
+  ['sequenceSlot','sequenceName','sequences','Shows',4],
+  ['movementSlot','movementName','movements','Movement',3],
+  ['presetSlot','presetName','presets','Color presets',0]
+].map(([id,name,list,title,kind])=>{
+  const slot=$(id),panel=slot.closest('.panel'),head=panel.querySelector('.panel-head');
+  const capacity=head.querySelector('.badge')||document.createElement('span');
+  capacity.className='badge';
+  const tools=document.createElement('div'),results=document.createElement('div');
+  tools.className='library-tools';
+  tools.innerHTML='<input type="search" autocomplete="off"><button type="button" class="secondary">Browse</button><button type="button" class="secondary new-object"></button>';
+  const [filter,browse,create]=tools.children;
+  filter.placeholder='Find by name or slot';
+  filter.setAttribute('aria-label','Find in '+title);
+  results.id='library-'+list;
+  results.className='library-results';
+  results.hidden=true;
+  results.setAttribute('role','group');
+  results.setAttribute('aria-label',title);
+  browse.setAttribute('aria-controls',results.id);
+  browse.setAttribute('aria-expanded','false');
+  create.id='new-'+list;
+  create.textContent='+ New '+({scenes:'scene',shows:'chase',sequences:'show',movements:'movement',presets:'preset'}[list]);
+  head.classList.add('library-head');
+  const creation=document.createElement('div');
+  creation.className='create-group';
+  creation.append(capacity,create);
+  tools.append(creation);
+  head.append(tools);
+  head.after(results);
+  let lastData,lastDraft,lastIndex;
+  function display(open){
+    results.hidden=!open;
+    browse.textContent=open?'Close':'Browse';
+    browse.setAttribute('aria-expanded',String(open));
+    if(open)populate();
+    else filter.value='';
+  }
+  function choose(index){
+    if(index!==Number(slot.value)){
+      slot.value=String(index);
+      slot.dispatchEvent(new Event('change',{bubbles:true}));
+      if(Number(slot.value)!==index)return;
+    }
+    display(false);
+    ($(name).disabled?slot:$(name)).focus();
+  }
+  function populate(){
+    const items=studioData?.[list]||[],query=filter.value.trim().toLowerCase();
+    lastData=studioData;lastDraft=libraryDraftNames().includes(title);lastIndex=Number(slot.value);
+    const fragment=document.createDocumentFragment();
+    items.forEach((item,index)=>{
+      const current=index===lastIndex,draft=current&&lastDraft;
+      if(!item&&!draft)return;
+      const label=draft?$(name).value.trim()||item?.name||'Untitled':item.name;
+      if(!('slot '+(index+1)+' '+label+' '+(item?.name||'')).toLowerCase().includes(query))return;
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='library-entry';
+      button.setAttribute('aria-current',String(current));
+      const number=document.createElement('span'),text=document.createElement('strong'),meta=document.createElement('span');
+      number.textContent='Slot '+(index+1);
+      text.textContent=label;
+      const pads=kind?studioData.pads.flatMap((p,i)=>p?.kind===kind&&p.target===index?[i+1]:[]):[];
+      const detail=kind===1&&item?(item.channels??parseSceneMask(item.maskHex||fullSceneMask).size)+' ch':
+        item?.steps?item.steps.length+(item.steps.length===1?' step':' steps'):kind===3?studioData.fixtures[item?.fixture]?.name:'';
+      meta.textContent=[detail,pads.length?'Pad '+pads.join(', '):'',draft?'Draft':''].filter(Boolean).join(' · ');
+      button.append(number,text,meta);
+      button.onclick=()=>choose(index);
+      fragment.append(button);
+    });
+    results.replaceChildren(fragment.childNodes.length?fragment:items.some(Boolean)?'No matching items.':'Empty library. Use + New to start.');
+  }
+  browse.onclick=()=>{display(results.hidden);if(!results.hidden)filter.focus();};
+  filter.oninput=()=>display(true);
+  filter.onkeydown=e=>{
+    if(e.key==='ArrowDown'||e.key==='Enter'){
+      e.preventDefault();
+      if(results.hidden)display(true);
+      const first=results.querySelector('button');
+      if(e.key==='Enter'&&results.childElementCount===1)first.click();
+      else first?.focus();
+    }
+  };
+  tools.onkeydown=results.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();display(false);filter.focus();}};
+  create.onclick=()=>{const index=studioData[list].findIndex(item=>!item);if(index>=0)choose(index);};
+  slot.addEventListener('change',()=>{if(!results.hidden)populate();});
+  $(name).addEventListener('input',()=>{if(!results.hidden)populate();});
+  return ()=>{
+    if(panel.closest('[hidden]'))return;
+    const items=studioData[list]||[],used=items.filter(Boolean).length,full=used===items.length;
+    const label=used+' / '+items.length+(full?' full':' used');
+    if(capacity.textContent!==label)capacity.textContent=label;
+    create.disabled=full||!online||studioBusy||['show','scheduled'].includes(state.mode)||state.schedule?.armed||state.schedule?.active;
+    create.title=full?'All available places are occupied':'Choose the next free place';
+    if(!results.hidden&&(studioData!==lastData||lastIndex!==Number(slot.value)||lastDraft!==libraryDraftNames().includes(title)))populate();
+  };
+});
+function renderQuickNew(){for(const refresh of libraryEditors)refresh();}
+const showStrip=timingStrip('Show duration');
+const showTimeline=document.createElement('div');showTimeline.id='showTimeline';showTimeline.className='show-timeline';showTimeline.setAttribute('aria-label','Show timeline preview');showTimeline.tabIndex=0;const showTimelineTitle=document.createElement('h3');showTimelineTitle.textContent='Timeline preview';$('sequenceSteps').before(showTimelineTitle,showStrip,showTimeline);
+function renderShowTimeline(){if(typeof sequenceSteps==='undefined')return;const key=JSON.stringify([sequenceSteps,studioRevision]);if(showTimeline.dataset.key===key)return;showTimeline.dataset.key=key;showTimeline.replaceChildren();drawTiming(showStrip,sequenceSteps.map(c=>[0,c.seconds]),showTime);if(!sequenceSteps.length){showTimeline.textContent='Add a step to preview your show.';return;}let start=0;for(const [i,c]of sequenceSteps.entries()){const block=document.createElement('div');block.className='show-timeline-step';block.style.flexGrow=Math.max(1,c.seconds);const title=document.createElement('strong');title.textContent='Step '+(i+1)+' · '+(c.description?.trim()?c.description.trim()+' · ':'')+showTime(Math.max(0,c.seconds));const time=document.createElement('small');time.textContent=showTime(start)+'–'+showTime(start+Math.max(0,c.seconds));block.append(title,time);for(const a of c.actions){const label=document.createElement('span');label.textContent=({1:'Scene',2:'Chase',3:'Movement'}[a.kind]||'Action')+' · '+(sequenceList(a.kind)?.[a.target]?.name||'Choose an item');block.append(label);}const issue=sequenceIssues(c);if(issue){block.classList.add('has-conflict');block.title=issue;}showTimeline.append(block);start+=Math.max(0,c.seconds);}}
 const scheduleOverview=document.createElement('div');scheduleOverview.id='scheduleOverview';scheduleOverview.className='schedule-overview';scheduleOverview.setAttribute('role','status');$('schedulePanel').querySelector('.schedule-clock').before(scheduleOverview);
 function renderScheduleOverview(){const s=state.schedule;if(!s)return;const list=s.show>=8?studioData.sequences:studioData.shows,item=list[s.show>=8?s.show-8:s.show],hasPlan=!!(s.target||s.planSaved||s.armed||s.active);scheduleOverview.textContent=(s.active?'Running':s.armed?'Armed':scheduleDraft?'Editing · plan not saved':hasPlan?'Saved plan · Disarmed':'No saved plan')+(hasPlan?' · '+(item?.name||'Unavailable item')+' · '+(s.date?.replace('T',' ')||'No start time'):'')+' · '+(s.trusted?'Clock synced':'Clock not synced')+(state.simulation?' · simulation only':'');}
 const effects=document.createElement('details');effects.id='activeEffects';effects.className='active-effects';effects.innerHTML='<summary id="activeEffectsLabel">No active effects</summary><ul id="activeEffectsList"></ul>';$('padLivePanel').querySelector('.pad-transport').append(effects);
 function renderActiveEffects(){
  const layers=online?activePadLayers():[],replaced=state.studio.replacedPads||0;
- effects.hidden=!layers.length&&!replaced;if(effects.hidden){effects.open=false;return;}
  const names=layers.map(l=>layerName(l)+' · '+({scene:'Scene',color:'Colors',chase:'Chase',movement:'Movement',sequence:'Show'}[l.kind]||'Playback')+' · '+(l.paused?'Paused':l.running?'Running':'Applied')+' · '+(l.channels||0)+' channels');
- if(replaced)names.push('Channel overlap replaced '+Array.from({length:16},(_,i)=>i).filter(i=>replaced&(1<<i)).map(i=>'pad '+(i+1)).join(', ')+'.');
+ if(replaced&&online)names.push('Channel overlap replaced '+Array.from({length:16},(_,i)=>i).filter(i=>replaced&(1<<i)).map(i=>padTitle(studioData?.pads?.[i])).join(', ')+'.');
+ if(!names.length)names.push(online?'No active effects':'Controller disconnected');
  $('activeEffectsLabel').textContent=layers.length+' active';$('activeEffectsLabel').setAttribute('aria-label',layers.length+' active effect'+(layers.length===1?'':'s'));
  const key=names.join('\n');if(effects.dataset.key===key)return;effects.dataset.key=key;$('activeEffectsList').replaceChildren();
  for(const name of names){const item=document.createElement('li');item.textContent=name;$('activeEffectsList').append(item);}
@@ -65,10 +164,11 @@ tempoPanel.className='live-color-dialog live-tempo';
 tempoPanel.setAttribute('aria-labelledby','liveTempoTitle');
 tempoPanel.innerHTML=`<div class="live-color-dialog-head"><h2 id="liveTempoTitle">Live tempo</h2><form method="dialog"><button class="secondary">Close</button></form></div>
 <div class="live-tempo-controls">
-<div class="tempo-row"><label for="tempoBpm">Tempo (BPM)</label><input id="tempoBpm" aria-label="Tempo slider" type="range" min="30" max="240" step="1" value="120"><input id="tempoBpmValue" aria-label="BPM value" type="number" min="30" max="240" step="1" value="120"></div>
-<div class="studio-actions"><button id="tempoTap" class="secondary" type="button">Tap tempo</button><button id="tempoUseBpm" class="secondary" type="button">Use BPM</button></div>
-<div class="tempo-row"><label for="tempoRate">Playback speed (%)</label><input id="tempoRate" aria-label="Playback speed slider" type="range" min="25" max="400" step="1" value="100"><input id="tempoRateValue" aria-label="Playback speed value" type="number" min="25" max="400" step="1" value="100"></div>
-<div class="studio-actions"><button id="tempoUseSpeed" class="secondary" type="button">Use speed</button></div>
+<div class="tempo-mode" role="group" aria-label="Live tempo mode"><button id="tempoUseBpm" class="secondary" type="button" aria-pressed="false">BPM</button><button id="tempoUseSpeed" class="secondary" type="button" aria-pressed="true">Speed (%)</button></div>
+<div id="tempoBeatControls"><div class="tempo-row"><label for="tempoBpm">Tempo (BPM)</label><input id="tempoBpm" aria-label="Tempo slider" type="range" min="30" max="240" step="1" value="120"><input id="tempoBpmValue" aria-label="BPM value" type="number" min="30" max="240" step="1" value="120"></div>
+<button id="tempoTap" class="secondary" type="button">Tap tempo</button></div>
+<div id="tempoSpeedControls" class="tempo-row"><label for="tempoRate">Playback speed (%)</label><input id="tempoRate" aria-label="Playback speed slider" type="range" min="25" max="400" step="1" value="100"><input id="tempoRateValue" aria-label="Playback speed value" type="number" min="25" max="400" step="1" value="100"></div>
+<small id="tempoScope"></small>
 <small id="tempoStatus" role="status"></small></div>`;
 document.body.append(tempoPanel);
 tempoButton.onclick=()=>tempoPanel.showModal();
@@ -133,6 +233,7 @@ for(const [id,min,max] of [['tempoBpm',30,240],['tempoRate',25,400]]){
     tempoTaps=[];
     slider.value=number.value=value;
     if(id==='tempoBpm')queueTempo(tempoDraft().rate,value);else queueTempo(value,0);
+    renderLiveTempo();
   };
   slider.oninput=()=>update(Number(slider.value));
   number.onchange=()=>{
@@ -142,8 +243,8 @@ for(const [id,min,max] of [['tempoBpm',30,240],['tempoRate',25,400]]){
   };
   number.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();number.blur();}};
 }
-$('tempoUseSpeed').onclick=()=>{tempoTaps=[];queueTempo(tempoDraft().rate,0);};
-$('tempoUseBpm').onclick=()=>{tempoTaps=[];queueTempo(tempoDraft().rate,rememberedBpm);};
+$('tempoUseSpeed').onclick=()=>{if(!tempoDraft().bpm)return;tempoTaps=[];queueTempo(tempoDraft().rate,0);renderLiveTempo();};
+$('tempoUseBpm').onclick=()=>{if(tempoDraft().bpm)return;tempoTaps=[];queueTempo(tempoDraft().rate,rememberedBpm);renderLiveTempo();};
 $('tempoTap').onclick=()=>{
   const now=performance.now(),gap=now-tempoTaps.at(-1);
   if(!(gap>=250&&gap<=2000))tempoTaps=[];
@@ -153,6 +254,7 @@ $('tempoTap').onclick=()=>{
   const bpm=Math.round(60000*(tempoTaps.length-1)/(now-tempoTaps[0]));
   $('tempoBpm').value=$('tempoBpmValue').value=bpm;
   queueTempo(tempoDraft().rate,bpm);
+  renderLiveTempo();
 };
 function liveTempoAvailable(){
   return online&&!sourceBusy&&!scheduleBusy&&['manual','show'].includes(state?.mode)&&!state.schedule?.armed&&!state.schedule?.active&&!state.studio.playbacks?.some(layer=>layer.kind==='sequence');
@@ -172,10 +274,17 @@ function renderLiveTempo(){
   }
   tempoButton.textContent=tempo.bpm?tempo.bpm+' BPM':tempo.rate+'% speed';
   tempoButton.setAttribute('aria-label','Live tempo · '+tempoButton.textContent);
-  $('tempoUseSpeed').disabled=!enabled||!tempoDraft().bpm;
-  $('tempoUseBpm').disabled=!enabled||!!tempoDraft().bpm;
-  for(const id of ['tempoRate','tempoRateValue','tempoBpm','tempoBpmValue','tempoTap'])$(id).disabled=!enabled;
   const draft=tempoDraft();
+  $('tempoUseSpeed').setAttribute('aria-pressed',String(!draft.bpm));
+  $('tempoUseBpm').setAttribute('aria-pressed',String(!!draft.bpm));
+  $('tempoSpeedControls').hidden=!!draft.bpm;
+  $('tempoBeatControls').hidden=!draft.bpm;
+  for(const id of ['tempoUseSpeed','tempoUseBpm','tempoRate','tempoRateValue','tempoBpm','tempoBpmValue','tempoTap'])$(id).disabled=!enabled;
+  const active=activePadLayers().filter(layer=>tempoEditors.some(editor=>editor.kind===layer.kind)&&!layer.finished);
+  const following=active.filter(layer=>tempo[tempoEditors.find(editor=>editor.kind===layer.kind).key]?.[layer.target]>0).length;
+  $('tempoScope').textContent=active.length
+    ?following+' of '+active.length+' active effects follow Live tempo.'
+    :'Applies to chases and Movements set to Follow Live.';
   for(const [id,value] of [['tempoRate',draft.rate],['tempoBpm',draft.bpm||rememberedBpm]]){
     if($(id).value!==String(value))$(id).value=value;
     const number=$(id+'Value');
@@ -185,6 +294,6 @@ function renderLiveTempo(){
     tempoPending||tempoFlight?'Updating tempo…':
     tempo.storage===false?'Controller storage unavailable. Changes last until restart.':
     tempo.pending?'Saving tempo…':
-    tempo.storage?'Tempo saved. Applies to chases and Movements set to follow Live.':'Applies to chases and Movements set to follow Live.';
+    tempo.storage?'Tempo saved.':'Changes apply immediately.';
 }
 renderTaskUX();
