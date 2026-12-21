@@ -102,7 +102,7 @@ function renderChannels() {
     const card=document.createElement('div'); card.className='channel'; card.dataset.channel=channel;
     const top=document.createElement('div'); top.className='channel-top';
     const number=document.createElement('strong'); number.textContent=String(channel).padStart(3,'0');
-    const reset=document.createElement('button'); reset.textContent='↺'; reset.className='reset-channel'; reset.title='Reset channel'; reset.setAttribute('aria-label',`Reset channel ${channel} to zero`);
+    const reset=document.createElement('button'); reset.append(stageIcon('reset')); reset.className='reset-channel'; reset.title='Reset channel'; reset.setAttribute('aria-label',`Reset channel ${channel} to zero`);
     reset.addEventListener('click',()=>enqueue('ch:'+channel,{action:'channel',channel,value:0},true)); top.append(number,reset);
     const name=document.createElement('input'); name.className='channel-name'; name.type='text'; name.maxLength=24; name.placeholder='Channel '+channel; name.value=layout.names[channel-1]||''; name.setAttribute('aria-label',`Channel ${channel} name`);
     name.addEventListener('input',()=> { if (new TextEncoder().encode(name.value).length>24) return toast('Channel names are limited to 24 UTF-8 bytes',true); enqueue('name:'+channel,{action:'name',channel,name:name.value}); });

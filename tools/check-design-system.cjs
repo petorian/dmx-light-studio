@@ -32,6 +32,14 @@ const root=path.resolve(process.argv[3],'demo');
    for(const tab of tabs){
     await open(area,tab);
     if(tab==='fixtures')await page.locator('[data-tab=profiles]').click();
+    const unnamed=await page.locator('button:has(.stage-icon):visible').evaluateAll(buttons=>
+      buttons.filter(b=>!b.getAttribute('aria-label')?.trim()).map(b=>b.id||b.className));
+    assert.deepEqual(unnamed,[],(tab||area)+' icon names');
+    if(tab==='schedule'){
+      const clock=page.locator('.schedule-clock [data-clock-view]');
+      assert(await clock.locator('[data-clock-source]').isVisible());
+      assert(await clock.locator('[data-clock-browser]').isVisible());
+    }
     if(tab==='network'){
       for(const id of ['pageNetworkSave','tryWifi','startHotspot','chooseNetwork'])assert(await page.locator('#'+id).isDisabled(),id);
       assert.equal(await page.locator('input[type=password]').count(),0);
@@ -61,6 +69,16 @@ const root=path.resolve(process.argv[3],'demo');
       if(width===390||width===1366)await shot((tab||area)+'-'+width);
     }
     if(area==='live'){
+     const active=page.locator('#padGrid .launch-pad.is-active');
+     assert.equal(await active.count(),2);
+     assert(await page.locator('#padGrid .launch-pad:not(.is-active)').evaluateAll(pads=>
+       pads.every(p=>getComputedStyle(p,'::before').content==='none')));
+     const icons=()=>active.locator('.pad-status').evaluateAll(labels=>labels.map(label=>
+       getComputedStyle(label,'::before').borderRightWidth));
+     assert.deepEqual(await icons(),['0px','0px']);
+     await page.locator('#padPause').click();
+     await page.waitForFunction(()=>!studioBusy&&$('padPause').textContent==='Resume all');
+     assert.deepEqual(await icons(),['0px','3px']);
      await page.locator('#padStop').click();
      await page.waitForFunction(()=>!studioBusy&&!activePadLayers().length);
     }
@@ -71,6 +89,32 @@ const root=path.resolve(process.argv[3],'demo');
   assert.match(await page.locator('#profileChoiceHint').innerText(),/Editable.*In use.*Demo moving fixture/s);
   await page.locator('#loadProfile').selectOption('2');
   assert.match(await page.locator('#profileChoiceHint').innerText(),/Read-only.*Demo PAR/s);
+  await page.setViewportSize({width:390,height:600});
+  for(const [tab,expand,steps] of [
+    ['chases','#chaseExpand','#timeline'],
+    ['sequences','#sequenceExpand','#sequenceSteps'],
+  ]){
+    await open('program',tab);
+    await page.locator(expand).click();
+    await page.locator(steps+' select').last().focus();
+    let visited=0;
+    for(let i=0;i<32;i++){
+      await page.keyboard.press('Shift+Tab');
+      const focused=await page.evaluate(async list=>{
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        const control=document.activeElement;
+        if(!control.closest(list))return null;
+        const rect=control.getBoundingClientRect();
+        const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+        return {name:control.getAttribute('aria-label')||control.tagName,visible:control.contains(hit)};
+      },steps);
+      if(!focused)break;
+      visited++;
+      assert(focused.visible,`${tab} focused control obscured: ${focused.name}`);
+    }
+    assert(visited>0,tab+' keyboard traversal should cover step controls');
+  }
+  await page.setViewportSize({width:1366,height:900});
   await open('program','sequences');
   const ratio=selector=>page.locator(selector+' span').evaluateAll(nodes=>nodes[0].offsetWidth/nodes[1].offsetWidth);
   assert(Math.abs(await ratio('#sequencesPanel .timing-strip')-2)<.01);

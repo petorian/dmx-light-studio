@@ -10,7 +10,7 @@
 .compact-header .output-monitor{grid-column:auto;grid-row:auto;min-height:44px;gap:6px;padding:2px;overflow:hidden}
 .compact-header .mini-preview{flex-basis:24px;height:24px;border-radius:6px}
 .compact-header .output-monitor strong,.compact-header .output-monitor small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
-.compact-header #outputValues,.compact-header .output-monitor>span:last-child{display:none}
+.compact-header #outputValues{display:none}
 .compact-header .blackout-control .blackout{min-width:0;width:100%;min-height:44px;font-size:11px;letter-spacing:.4px;padding:8px}
 .compact-header .blackout-control .blackout span{display:none}
 .workspace-live main{padding:8px 16px 10px}.compact-header .workspaces{gap:6px;margin-bottom:8px}.compact-header .workspaces button{padding:8px 6px;min-height:44px;font-size:13px}

@@ -63,7 +63,11 @@ const libraryEditors=[
   create.id='new-'+list;
   create.textContent='+ New '+({scenes:'scene',shows:'chase',sequences:'show',movements:'movement',presets:'preset'}[list]);
   head.classList.add('library-head');
-  head.append(capacity,tools);
+  const creation=document.createElement('div');
+  creation.className='create-group';
+  creation.append(capacity,create);
+  tools.append(creation);
+  head.append(tools);
   head.after(results);
   let lastData,lastDraft,lastIndex;
   function display(open){

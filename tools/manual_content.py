@@ -176,7 +176,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'bepaalt waar haar kanaalbereik begint.'),
    ['h', 'Een fixture toevoegen'],
    ['steps',
-    ['Open Setup → Fixtures → Fixture patch en kies Add fixture. De app kiest een vrije plek. Geef de lamp een herkenbare naam.',
+    ['Kies in Setup → Fixtures → Fixture patch de knop + Add fixture naast het aantal gebruikte plekken. De app kiest een vrije plek. Geef de lamp een herkenbare naam.',
      'Kies het profiel én de kanaalmodus die op de fysieke lamp zijn ingesteld. Een 4CH-profiel '
      'past niet bij dezelfde lamp in 7CH.',
      'Controleer het voorgestelde Start address of vul zelf een adres in. Bij overlap zie je onder Start address welke bereiken botsen. Met Use next free address kies je een vrije reeks.',
@@ -299,7 +299,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ['steps',
     ['Stel de gewenste waarden in Control in. Gebruik Manual en geef blackout vrij voordat je de '
      'scene opneemt.',
-     'Open Program → Scenes. Kies + New scene en vul een naam in. Je kunt ook zelf een leeg Scene slot kiezen. Zoek bestaande scenes op naam of slotnummer. Browse toont de kanaalaantallen en gekoppelde pads. Draft markeert je concept. Kies de scene om die te bewerken.',
+     'Kies in Program → Scenes de knop + New scene naast het aantal gebruikte plekken en vul een naam in. Je kunt ook zelf een leeg Scene slot kiezen. Zoek bestaande scenes op naam of slotnummer. Browse toont de kanaalaantallen en gekoppelde pads. Draft markeert je concept. Kies de scene om die te bewerken.',
      'Kies bij Record channels welke kanalen bij deze scene horen. All channels maakt een complete '
      'scene; None maakt de selectie leeg. Een lege selectie kun je niet opnemen.',
      'Kies Add scene. Gebruik Record current values om de actuele uitgang voor de gekozen kanalen in een bestaande scene opnieuw op te nemen.',
@@ -478,14 +478,14 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ('h', 'Een pad aan en uit zetten'),
    ('steps',
     ['Open Live. Neem bewust Manual over als Art-Net of een andere bron nog de uitgang bestuurt.',
-     'Druk eenmaal op een pad om te starten. Een gevulde, oplichtende pad is actief. Druk opnieuw op dezelfde pad om hem uit te zetten.']),
+     'Druk eenmaal op een pad om te starten. Een actieve pad heeft een gekleurde vulling, een rand en een vinkje bij de status. Druk opnieuw op dezelfde pad om hem uit te zetten.']),
    ('figure', 'live-pad-grid'),
    ('figure', 'live-toggle'),
    ('table',
     (['Status', 'Betekenis'],
-     [['Omlijnde pad', 'De pad is toegewezen, maar niet actief.'],
+     [['Pad met kleurstrip', 'De pad is toegewezen en staat uit. Een lege pad heeft een stippelrand.'],
       ['Gevulde pad', 'De playback is actief. Het type rechtsboven blijft SCENE, CHASE, MOVEMENT of SHOW.'],
-      ['Pause all', 'De playbacktijd staat stil; de actieve tegels blijven gevuld. Resume all hervat de playback.'],
+      ['Pause all', 'De tijd staat stil. Gepauzeerde pads tonen twee streepjes bij Paused. Kies Resume all om verder te gaan.'],
       ['Chase afgelopen', 'Een gewone chase is klaar en houdt zijn laatste scene vast.'],
       ['BLACKOUT ACTIVE',
        'De playback blijft actief en de tegel blijft gevuld. Het licht wordt onderdrukt volgens het profiel; positiekanalen blijven doorlopen. De blackoutstatus staat bovenaan, niet op de tegels.']])),
@@ -929,7 +929,7 @@ SHOTS = [(5,
  (11,
   'schedule',
   'De geplande start instellen',
-  'Save schedule bewaart de planning. Arm schakelt de automatische start in.'),
+  'Controleer bovenaan de tijd en de synchronisatiestatus. Save schedule bewaart de planning. Arm schakelt de automatische start in.'),
  (4,
   'fixtures',
   'De twee lampen in de patch',
@@ -990,7 +990,7 @@ SHOTS = [(5,
  (10,
   'live-toggle',
   'Actief en niet actief',
-  'Een gevulde, oplichtende pad is actief. Het type staat rechtsboven. Druk opnieuw op dezelfde pad om die playback uit te zetten. Andere pads met verschillende kanalen blijven actief.'),
+  'Links rood is actief. Het vinkje naast APPLIED geeft aan dat de scene is toegepast. Druk opnieuw op de pad om de scene uit te zetten. Pads op andere kanalen blijven actief.'),
  (12,
   'show-import-file',
   'Een showbestand kiezen',
@@ -1090,7 +1090,7 @@ SHOTS.extend([
 ])
 CHAPTERS[2][1].append(['note','De + New-knoppen in Program kiezen automatisch de eerstvolgende vrije plek voor een scene, chase, Show of Movement. De bestaande selectie blijft beschikbaar om opgeslagen items te openen. De teller toont hoeveel plekken bezet zijn en hoeveel er beschikbaar zijn in totaal. Bij een volle library verwijder je eerst een ongebruikt item.'])
 CHAPTERS[3][1].append(['p','De bezettingsbalk bij Fixture patch toont hoeveel van de 512 DMX-kanalen zijn gepatcht. De kaarten onder de balk tonen de adresreeksen per fixture. De app verandert een handmatig gekozen adres niet vanzelf.'])
-CHAPTERS[8][1].extend([['h','De showtijdlijn lezen'],['p','Elke Show-stap toont de starttijd, duur en het aantal acties. Met View kies je Compact, Accordion of Expanded. Expand all en Collapse all veranderen de hele lijst. De browser onthoudt de gekozen weergave. De strook boven Timeline preview toont de duur per stap op schaal. Twee minuten neemt twee keer zoveel ruimte in als één minuut. Acties binnen één stap staan bij elkaar en beginnen tegelijk. Een gemarkeerde stap heeft een probleem; open de stap voor het kanaalconflict of de ontbrekende actie. De tijdlijn geeft een overzicht en verandert geen output.'],['figure','show-timeline']])
+CHAPTERS[8][1].extend([['h','De showtijdlijn lezen'],['p','Elke Show-stap toont de starttijd, duur en het aantal acties. Met View kies je Compact, Accordion of Expanded. Expand all en Collapse all veranderen de hele lijst. De browser onthoudt de gekozen weergave. Gebruik Tab en Shift+Tab om door de velden van een Show of Chase te gaan. De pagina schuift mee als een vaste balk het geselecteerde veld bedekt. De strook boven Timeline preview toont de duur per stap op schaal. Twee minuten neemt twee keer zoveel ruimte in als één minuut. Acties binnen één stap staan bij elkaar en beginnen tegelijk. Een gemarkeerde stap heeft een probleem; open de stap voor het kanaalconflict of de ontbrekende actie. De tijdlijn geeft een overzicht en verandert geen output.'],['figure','show-timeline']])
 CHAPTERS[9][1].extend([['h','Actieve effecten en overlap'],['p','Een pad toont zijn status, bijvoorbeeld Applied, Playing, Paused of Pending. Open het aantal actieve effecten onder de bedieningsknoppen om de namen en typen te zien. De pads blijven op hun plek. Replaced en de statusregel laten zien welk effect door kanaaloverlap is vervangen. Een aparte laag zonder overlappende kanalen blijft spelen.'],['figure','live-effects-summary']])
 CHAPTERS[10][1].append(['note','De planningssamenvatting toont het gekozen item, de starttijd, de klok en de status samen. Save schedule bewaart alleen het plan; bevestig Arm voor een start zonder bediening. Een planning met status Armed blijft na een herstart staan, maar heeft op tijd een betrouwbare klok nodig. Zonder betrouwbare klok of bij een gemiste start begint de show niet. In hotspotmodus: Disarm, synchroniseer de klok en kies Arm opnieuw. Een bevestigde bronwissel zet de planning uit.'])
 SHOTS.extend([(9,'show-timeline','Tijdlijn van een Show','Elke stap toont de duur en de acties die tegelijk starten.'),(10,'live-effects-summary','Actieve effecten in Live','Het uitklapbare overzicht toont de lagen en hun toestand boven de pads.')])

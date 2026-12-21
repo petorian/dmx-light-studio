@@ -1,3 +1,7 @@
+## UX preview
+
+[Try the latest UX demo](https://petorian.github.io/dmx-light-studio/ux-demo/) · [Validation notes](docs/ux-phase-5-validation.md)
+
 # DMX Light Studio — Standalone ESP32 DMX Controller
 
 [Try the interactive app preview](https://petorian.github.io/dmx-light-studio/preview.html) — explore the actual interface with example data, without hardware.
@@ -13,8 +17,8 @@ The [PolyForm Noncommercial license](LICENSE) is source-available, not an OSI op
 [Official website](https://petorian.github.io/dmx-light-studio/) ·
 [USB webflasher](https://petorian.github.io/dmx-light-studio/flash.html) ·
 [Hardware & wiring](https://petorian.github.io/dmx-light-studio/hardware.html) ·
-[English guide](https://petorian.github.io/dmx-light-studio/manuals/guide-en.html) ·
-[Nederlandse handleiding](https://petorian.github.io/dmx-light-studio/manuals/guide-nl.html) ·
+[English guide](https://petorian.github.io/dmx-light-studio/ux-demo/manuals/guide-en.html) ·
+[Nederlandse handleiding](https://petorian.github.io/dmx-light-studio/ux-demo/manuals/guide-nl.html) ·
 [Community discussions](https://github.com/petorian/dmx-light-studio/discussions) ·
 [Releases](https://github.com/petorian/dmx-light-studio/releases)
 
