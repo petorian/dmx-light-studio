@@ -357,3 +357,6 @@ button.info:focus-visible,:host button.info:focus-visible{outline-offset:-3px}
   .schedule-clock #clockLocal{font-size:var(--title)}
   .schedule-clock .clock-actions{width:100%}
 }
+
+.workspace-live #padGrid .launch-pad.trigger-pad .pad-status{display:block;position:absolute;inset:auto 7px 5px;text-align:center;letter-spacing:0}
+.workspace-live #padGrid .launch-pad.trigger-armed{border-color:var(--pad-color);box-shadow:inset 0 0 0 2px var(--pad-color)}

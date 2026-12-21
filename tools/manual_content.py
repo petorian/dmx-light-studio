@@ -1,5 +1,5 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.28.5'
+VERSION = '0.28.6'
 EDITION = '16 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
@@ -535,9 +535,9 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ('steps',
     ['Kies of maak in Setup → Fixtures een profiel met kanaalfunctie Trigger. Patch de fixture op het DMX-startadres van het apparaat.',
      'Open Program → Pads en kies Action → Trigger. Kies de fixture en het triggerkanaal. Kies eventueel bij Selection channel een Generic- of Control-kanaal van dezelfde fixture. Vul de Selection DMX value (0–255) en Wait before pulse (0–10000 ms) in. Gebruik voor links en rechts de waarden uit de kanaaltabel. Klik Update pad en Save library.',
-     'Open de pad in Live, kies Arm en kies binnen vijf seconden Trigger once. Voor een volgende puls kies je opnieuw Arm.']),
+     'Tik in Live eenmaal op de Trigger-pad. Zodra de afteller op de pad verschijnt, tik je binnen vijf seconden opnieuw op dezelfde pad om de puls te starten. Na afloop van de afteller is de pad weer vergrendeld.']),
    ('p',
-    'Een gepatcht Trigger-kanaal staat in rust op 0. De controller verstuurt eerst de optionele selectiewaarde en wacht de ingestelde tijd. Daarna geeft hij één puls van 250 ms op DMX 255. De selectie blijft tijdens de puls vast. Een andere Trigger-pad moet wachten tot de actie klaar is. Verbindingsverlies, blackout, Stop output en het sluiten van de bediening breken de actie af.')]),
+    'Een gepatcht Trigger-kanaal staat in rust op 0. De controller verstuurt eerst de optionele selectiewaarde en wacht de ingestelde tijd. Daarna geeft hij één puls van 250 ms op DMX 255. De selectie blijft tijdens de puls vast. Een andere Trigger-pad moet wachten tot de actie klaar is. Verbindingsverlies, blackout, Stop output en het verlaten van Live breken de actie af.')]),
  ['Schedule: automatisch starten',
   [['p',
     'Schedule start een opgeslagen chase of Show op een datum en tijd. Een chase speelt voor de '

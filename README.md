@@ -18,7 +18,7 @@ The [PolyForm Noncommercial license](LICENSE) is source-available, not an OSI op
 [Community discussions](https://github.com/petorian/dmx-light-studio/discussions) ·
 [Releases](https://github.com/petorian/dmx-light-studio/releases)
 
-**0.28.5 — pre-1.0 preview.** The app is usable, but setup, recovery and release
+**0.28.6 — pre-1.0 preview.** The app is usable, but setup, recovery and release
 installation still need broader hardware testing before a 1.0 stability promise.
 
 ![Deep-blue DMX Light Studio app with its beam logo, centered toggle pads and separate color and movement playbacks](installer/assets/app-overview.jpg)
@@ -79,6 +79,8 @@ widths without JavaScript errors. Static web assets are compressed at build time
 Wi-Fi transfer size; manifests and firmware URLs are fingerprinted to prevent stale updates.
 The 0.26.0 test was a reinstall of the same version, not a cross-version web upgrade.
 
+Version 0.28.6 arms a Live Trigger pad on the first tap and starts the pulse on a second tap on the same pad. The five-second countdown appears on the pad itself.
+
 Version 0.28.5 adds an optional selection channel and wait time to Live Trigger pads. Use separate pads for a left/right banner with the values from the fixture’s DMX chart. Live also supports hold and timed fog pads. See [Live pads](docs/live.md).
 
 Version 0.28.1 brings the Stage UX improvements to the main app. Live pads distinguish active, paused and empty states, Program groups creation with library capacity, and the Show and Chase timelines keep keyboard focus visible beneath pinned controls.
@@ -130,8 +132,8 @@ of the Stage interface, including phone layout, output feedback and saving the l
 
 | Language | PDF | Standalone offline HTML |
 | --- | --- | --- |
-| Nederlands | [Handleiding](output/pdf/DMX-Light-Studio-Handleiding-NL-v0.28.5.pdf) | [HTML](output/html/DMX-Light-Studio-Handleiding-NL-v0.28.5.html) |
-| English | [User guide](output/pdf/DMX-Light-Studio-User-Guide-EN-v0.28.5.pdf) | [HTML](output/html/DMX-Light-Studio-User-Guide-EN-v0.28.5.html) |
+| Nederlands | [Handleiding](output/pdf/DMX-Light-Studio-Handleiding-NL-v0.28.6.pdf) | [HTML](output/html/DMX-Light-Studio-Handleiding-NL-v0.28.6.html) |
+| English | [User guide](output/pdf/DMX-Light-Studio-User-Guide-EN-v0.28.6.pdf) | [HTML](output/html/DMX-Light-Studio-User-Guide-EN-v0.28.6.html) |
 
 ## Development and checks
 

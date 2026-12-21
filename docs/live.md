@@ -117,7 +117,9 @@ voor de waarde uit de kanaaltabel. Stel **Wait before pulse** in op 0–10.000 m
 Klik **Update pad → Save library**. Maak voor links en rechts aparte pads met
 elk hun eigen selectiewaarde.
 
-Open de pad in **Live** en kies **Arm → Trigger once** binnen vijf seconden.
+Tik in **Live** eenmaal op de Trigger-pad om hem vrij te geven. De afteller op de
+pad toont hoe lang je de tijd hebt om opnieuw op dezelfde pad te tikken. Na
+vijf seconden vervalt de vrijgave. Met **Escape** kun je eerder annuleren.
 De ESP32 verstuurt eerst de selectie, wacht de ingestelde tijd en geeft één puls
 van 250 ms op DMX 255. De selectie blijft vast tijdens de puls. Na de puls keert
 het triggerkanaal terug naar 0 en gaat het selectiekanaal terug naar de waarde

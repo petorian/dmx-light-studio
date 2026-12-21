@@ -78,79 +78,71 @@ let triggerSelection=null;
 function sendTrigger(trigger,selection){
   const {socket,index,token,revision}=selection;
   if(ws!==socket||ws?.readyState!==WebSocket.OPEN)return false;
-  if(trigger!=='disarm'&&ws.bufferedAmount)return false;
+  if((trigger==='fire'||trigger==='keep')&&ws.bufferedAmount)return false;
   ws.send(JSON.stringify({trigger,index,revision,token}));
   return true;
 }
 function disarmTrigger(){
-  if(triggerSelection)sendTrigger('disarm',triggerSelection);
+  if(!triggerSelection)return;
+  sendTrigger('disarm',triggerSelection);
   triggerSelection=null;
-  if($('triggerDialog').open)$('triggerDialog').close();
+  renderPads();
 }
-function triggerReady(){
+function triggerReady(index){
+  return workspace==='live'&&online&&!document.hidden&&
+    padButtons[index].b.getAttribute('aria-disabled')==='false';
+}
+function tapTrigger(index){
+  if(!triggerReady(index))return;
   const selection=triggerSelection;
-  return selection&&selection.socket===ws&&selection.revision===state?.studio?.revision&&
-    workspace==='live'&&online&&!document.hidden&&padButtons[selection.index].b.getAttribute('aria-disabled')==='false';
-}
-function openTrigger(index){
+  if(selection){
+    if(selection.waiting==='fire'||selection.waiting==='run')return;
+    if(selection.index===index&&selection.socket===ws&&selection.revision===state.studio.revision&&performance.now()<selection.expires){
+      if(selection.waiting||!selection.token)return;
+      if(sendTrigger('fire',selection)){
+        selection.waiting='fire';
+        selection.expires=performance.now()+1000;
+        renderPads();
+      }
+      return;
+    }
+    disarmTrigger();
+  }
   const pad=studioData.pads[index];
-  triggerSelection={index,socket:ws,revision:studioRevision,token:0,waiting:'',expires:0,delay:pad.triggerDelayMs||0};
-  $('triggerTitle').textContent=padTitle(studioData.pads[index]);
-  $('triggerState').textContent='Disarmed';
-  $('triggerArm').disabled=false;
-  $('triggerFire').disabled=true;
-  $('triggerDialog').showModal();
+  const next={index,socket:ws,revision:studioRevision,token:0,waiting:'arm',
+    expires:performance.now()+5000,delay:pad.triggerDelayMs||0};
+  if(next.revision!==state.studio.revision||!sendTrigger('arm',next))return;
+  triggerSelection=next;
+  renderPads();
 }
 function triggerReply(reply){
   const selection=triggerSelection;
   if(!selection)return;
   const {index,waiting}=selection;
-  if(reply.triggerArmed===index&&waiting==='arm'&&triggerReady()&&performance.now()<selection.expires){
+  if(reply.triggerArmed===index&&waiting==='arm'&&triggerReady(index)&&performance.now()<selection.expires){
     selection.waiting='';
     selection.token=reply.token;
-    $('triggerState').textContent='Armed for one pulse';
-    $('triggerFire').disabled=false;
   }else if(reply.triggerSent===index&&waiting==='fire'){
     selection.waiting='run';
     selection.expires=performance.now()+selection.delay+500;
-    $('triggerState').textContent='Trigger accepted';
   }else if(reply.triggerRejected===index){
-    selection.token=0;selection.waiting='';
-    $('triggerState').textContent='Disarmed · request rejected';
-    $('triggerArm').disabled=false;
-    $('triggerFire').disabled=true;
-  }
+    selection.waiting='rejected';
+    selection.token=0;
+    selection.expires=performance.now()+2000;
+  }else return;
+  renderPads();
 }
-$('triggerArm').onclick=()=>{
-  if(!triggerReady()||triggerSelection.token||triggerSelection.waiting)return;
-  if(!sendTrigger('arm',triggerSelection))return;
-  triggerSelection.waiting='arm';
-  triggerSelection.expires=performance.now()+5000;
-  $('triggerState').textContent='Waiting for the controller';
-  $('triggerArm').disabled=true;
-};
-$('triggerFire').onclick=()=>{
-  if(!triggerReady()||!triggerSelection.token||performance.now()>=triggerSelection.expires)return;
-  if(!sendTrigger('fire',triggerSelection))return;
-  triggerSelection.waiting='fire';
-  triggerSelection.expires=performance.now()+1000;
-  $('triggerState').textContent='Waiting for the controller';
-  $('triggerFire').disabled=true;
-};
-$('triggerClose').onclick=disarmTrigger;
-$('triggerDialog').addEventListener('cancel',disarmTrigger);
 function monitorTrigger(){
   const selection=triggerSelection;
   if(!selection)return;
-  if(!triggerReady()){disarmTrigger();return;}
-  if(!selection.token&&!selection.waiting)return;
+  if(selection.socket!==ws||selection.revision!==state?.studio?.revision||!triggerReady(selection.index)){
+    disarmTrigger();return;
+  }
   if(performance.now()>=selection.expires){
-    if(selection.waiting!=='run')sendTrigger('disarm',selection);
-    $('triggerState').textContent=selection.waiting==='run'?'Ready to arm':selection.waiting==='fire'?'Disarmed · trigger unconfirmed':'Disarmed · arming expired';
-    selection.token=0;selection.waiting='';
-    $('triggerArm').disabled=false;
-    $('triggerFire').disabled=true;
+    if(selection.waiting!=='run'&&selection.waiting!=='rejected')sendTrigger('disarm',selection);
+    triggerSelection=null;
   }else if(selection.token)sendTrigger('keep',selection);
+  renderPads();
 }
 setInterval(()=>{
   for(const [index,activation] of fogActivations){
@@ -166,6 +158,7 @@ setInterval(()=>{
 function releaseLiveEffects(){releaseFog();disarmTrigger();}
 window.addEventListener('blur',releaseLiveEffects);
 window.addEventListener('pagehide',releaseLiveEffects);
+window.addEventListener('keydown',event=>{if(event.key==='Escape')disarmTrigger();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseLiveEffects();});
 function makePad(index,edit){
   const b=document.createElement('button');b.type='button';b.className='launch-pad';
@@ -179,7 +172,8 @@ function makePad(index,edit){
     if(edit)return selectPad(index);
     if(b.getAttribute('aria-disabled')==='true')return;
     const pad=studioData?.pads[index];
-    if(pad?.kind===6){openTrigger(index);return;}
+    if(pad?.kind===6){tapTrigger(index);return;}
+    if(triggerSelection&&!['fire','run'].includes(triggerSelection.waiting))disarmTrigger();
     if(pad?.kind===5){
       if(pad.fogMs){
         if(fogActivations.has(index)||(state.studio.fogPads&(1<<index)))stopFog(index);
@@ -200,6 +194,7 @@ function makePad(index,edit){
     });
     for(const type of ['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(type,release);
     b.addEventListener('keydown',event=>{
+      if(studioData?.pads[index]?.kind===6&&event.repeat&&[' ','Enter'].includes(event.key))event.preventDefault();
       if(!hold()||![' ','Enter'].includes(event.key))return;
       event.preventDefault();
       if(!event.repeat)startFog(index);
@@ -355,23 +350,30 @@ function renderPads(){
   for(let i=0;i<16;i++){
     const pad=pads[i]||emptyPad(),target=padTarget(pad),assigned=!!pad.kind,ready=assigned&&!!target&&target.channels!==0,layer=layers.find(l=>l.pad===i);
     const fog=pad.kind===5,trigger=pad.kind===6,hold=fog&&!pad.fogMs,fogOn=!!(activeFog&(1<<i));
-    const armed=trigger&&connected&&st?.triggerArmedPad===i;
+    const triggerHere=trigger&&triggerSelection?.index===i?triggerSelection:null;
+    const remaining=triggerHere?Math.max(0,Math.ceil((triggerHere.expires-performance.now())/1000)):0;
+    const armed=!!(triggerHere?.token&&!triggerHere.waiting&&remaining);
+    const triggerStatus=armed?`Armed · ${remaining} s`:triggerHere?.waiting==='arm'?'Arming…':
+      ['fire','run'].includes(triggerHere?.waiting)?'Running…':triggerHere?.waiting==='rejected'?'Rejected':
+      st?.triggerArmedPad===i&&!triggerHere?'Armed elsewhere':'Tap to arm';
     for(const [edit,view] of [[false,padButtons[i]],[true,padEditButtons[i]]]){
       view.b.style.setProperty('--pad-color',padPalette[pad.color]?.[1]||padPalette[5][1]);view.kind.textContent=pad.kind===1?'SCENE':pad.kind===2?'CHASE':pad.kind===3?'MOVEMENT':pad.kind===4?'SHOW':fog?(hold?'FOG · HOLD':'FOG · TIMER'):trigger?'TRIGGER':'—';view.name.textContent=padTitle(pad);view.name.title=padTitle(pad);
       const on=!edit&&(!!layer||fogOn),pulse=!!layer&&on&&layer.kind!=='scene'&&layer.running&&!layer.paused;
       const replaced=!edit&&!on&&connected&&!!(st?.replacedPads&(1<<i));view.b.dataset.paused=String(on&&!!layer.paused);view.b.dataset.replaced=String(replaced);
       view.b.classList.toggle('is-empty',!assigned);view.b.classList.toggle('is-active',on);view.b.classList.toggle('is-pulsing',pulse);view.b.classList.toggle('is-selected',edit&&i===padEditIndex);
       view.b.classList.toggle('fog-hold',!edit&&hold);
+      view.b.classList.toggle('trigger-pad',!edit&&trigger);
+      view.b.classList.toggle('trigger-armed',!edit&&armed);
       const blocked=busy||!canPlay||!ready||(layers.some(l=>l.kind==='sequence')&&!on&&pad.kind!==4)||
         ((fog||trigger)&&(s?.blackout||s?.simulation||ws?.readyState!==WebSocket.OPEN))||
         (trigger&&!Number.isInteger(st?.triggerArmedPad));
-      view.b.setAttribute('aria-pressed',String(edit?i===padEditIndex:on));
+      view.b.setAttribute('aria-pressed',String(edit?i===padEditIndex:on||armed));
       if(edit)view.b.disabled=studioBusy;
       else view.b.setAttribute('aria-disabled',String(assigned?blocked:busy));
       view.status.textContent=edit
         ?i===padEditIndex?'EDITING':ready?view.kind.textContent+' '+(pad.target+1):assigned?'UNAVAILABLE':'UNASSIGNED'
-        :padPending===i?'Pending…':!connected?'Offline':replaced?'Replaced':on?(fogOn?'FOG ON':layerActivity(layer)):!assigned?'Empty':blocked?'Unavailable':fog?(hold?'Hold to spray':`${pad.fogMs/1000} s`):trigger?(armed?'Armed':'Disarmed'):'Ready';
-      view.b.setAttribute('aria-label',(edit?'Edit pad ':'Pad ')+(i+1)+': '+padTitle(pad)+'. '+(assigned?view.kind.textContent+'. ':'')+view.status.textContent+(edit||blocked?'':hold?'. Hold to spray, release to stop.':trigger?'. Open trigger controls.':on?'. Press to turn off.':'. Press to turn on.'));
+        :padPending===i?'Pending…':!connected?'Offline':replaced?'Replaced':on?(fogOn?'FOG ON':layerActivity(layer)):!assigned?'Empty':blocked?'Unavailable':fog?(hold?'Hold to spray':`${pad.fogMs/1000} s`):trigger?triggerStatus:'Ready';
+      view.b.setAttribute('aria-label',(edit?'Edit pad ':'Pad ')+(i+1)+': '+padTitle(pad)+'. '+(assigned?view.kind.textContent+'. ':'')+view.status.textContent+(edit||blocked?'':hold?'. Hold to spray, release to stop.':trigger?(armed?'. Tap again to trigger.':''):on?'. Press to turn off.':'. Press to turn on.'));
       if(!edit&&!assigned){
         view.name.textContent='+ Assign effect';view.name.title='';
         view.b.removeAttribute('aria-pressed');

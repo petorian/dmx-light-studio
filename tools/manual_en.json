@@ -936,12 +936,12 @@
     "en": "Open Program → Pads and set Action to Trigger. Select the fixture and trigger channel. Optionally select a Generic or Control channel on the same fixture under Selection channel. Set Selection DMX value (0–255) and Wait before pulse (0–10000 ms). Use the channel table values for left and right. Click Update pad and Save library."
   },
   "chapter.10.block.30.2": {
-    "source": "Open de pad in Live, kies Arm en kies binnen vijf seconden Trigger once. Voor een volgende puls kies je opnieuw Arm.",
-    "en": "Open the pad in Live, select Arm, then select Trigger once within five seconds. Select Arm again for another pulse."
+    "source": "Tik in Live eenmaal op de Trigger-pad. Zodra de afteller op de pad verschijnt, tik je binnen vijf seconden opnieuw op dezelfde pad om de puls te starten. Na afloop van de afteller is de pad weer vergrendeld.",
+    "en": "Tap the Trigger pad once in Live. When the countdown appears on the pad, tap the same pad again within five seconds to start the pulse. When the countdown expires, the pad disarms."
   },
   "chapter.10.block.31": {
-    "source": "Een gepatcht Trigger-kanaal staat in rust op 0. De controller verstuurt eerst de optionele selectiewaarde en wacht de ingestelde tijd. Daarna geeft hij één puls van 250 ms op DMX 255. De selectie blijft tijdens de puls vast. Een andere Trigger-pad moet wachten tot de actie klaar is. Verbindingsverlies, blackout, Stop output en het sluiten van de bediening breken de actie af.",
-    "en": "A patched Trigger channel stays at 0 when idle. The controller sends the optional selection value first and waits for the configured time. It then sends one 250 ms pulse at DMX 255. The selection is held during the pulse. Another Trigger pad must wait until the action finishes. A lost connection, blackout, Stop output or closing the controls cancels the action."
+    "source": "Een gepatcht Trigger-kanaal staat in rust op 0. De controller verstuurt eerst de optionele selectiewaarde en wacht de ingestelde tijd. Daarna geeft hij één puls van 250 ms op DMX 255. De selectie blijft tijdens de puls vast. Een andere Trigger-pad moet wachten tot de actie klaar is. Verbindingsverlies, blackout, Stop output en het verlaten van Live breken de actie af.",
+    "en": "A patched Trigger channel stays at 0 when idle. The controller sends the optional selection value first and waits for the configured time. It then sends one 250 ms pulse at DMX 255. The selection is held during the pulse. Another Trigger pad must wait until the action finishes. A lost connection, blackout, Stop output or leaving Live cancels the action."
   },
   "chapter.11.title": {
     "source": "Schedule: automatisch starten",
