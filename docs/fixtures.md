@@ -19,8 +19,8 @@ Open **Setup → Fixtures**. **Profiles** beschrijft hoe een type apparaat werkt
    van ongecontroleerde profielen kunnen niet in scenes worden vastgelegd.
 7. Klik Add profile en vervolgens Save library om de bibliotheek te bewaren.
 
-Er zijn vier custom-slots, maximaal 32 kanalen per profiel, 3500 JSON-bytes per
-profiel en 8 KiB voor alle custom-profielen samen. Namen en beschrijvingen hebben
+Er zijn vijf custom-slots, maximaal 32 kanalen per profiel, 3500 JSON-bytes per
+profiel en 9 KiB voor alle custom-profielen samen. Namen en beschrijvingen hebben
 UTF-8-bytegrenzen. Deze grenzen staan in de editor; te grote bestanden worden
 geweigerd, niet stilzwijgend afgekapt. Bij een gebruikt profiel kun je kleurgroepen, positie-instellingen en fine-koppelingen
 aanpassen. Generic/control mag ook Position of Colorwheel worden. Bestaande

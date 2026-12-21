@@ -17,7 +17,7 @@ inline void backupTests(void (*checked)(bool,int)) {
   B(target->library.scenes[11].values[1]==220); B(std::strcmp(target->layout.names[511],s.layout.names[511])==0);
   B(target->library.shows[3].count==16 && target->library.shows[3].steps[15].fade==600000);
   auto invalid=[&](){return !backup::read(doc.as<JsonObjectConst>(),*target);};
-  doc["schema"]=10; B(invalid()); doc["schema"]=9;
+  doc["schema"]=12; B(invalid()); doc["schema"]=11;
   doc["network"]["universe"]=-1; B(invalid()); doc["network"]["universe"]=0;
   doc["network"]["timeoutMs"]=0; B(invalid()); doc["network"]["timeoutMs"]=2500;
   doc["fixtures"][0]["profile"]=99; B(invalid()); doc["fixtures"][0]["profile"]=0;

@@ -2,7 +2,7 @@
 #include <cstdint>
 
 namespace config {
-constexpr char version[] = "0.28.1-stage";
+constexpr char version[] = "0.28.5-stage";
 constexpr int txPin = 1;
 constexpr int ledPin = 35; // AtomS3 Lite, not the LCD AtomS3 LED_BUILTIN.
 constexpr int buttonPin = 41;

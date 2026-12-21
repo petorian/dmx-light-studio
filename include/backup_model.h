@@ -13,7 +13,7 @@ inline bool text(JsonVariantConst v,char* out,size_t capacity) {
   std::memcpy(out,s.c_str(),s.size()+1); return true;
 }
 inline void writeParts(JsonObject r,const settings::Config& network,const control::Layout& layout,const studio::Library& library,const schedule::Plan& plan,bool includeLibrary=true) {
-  r["format"]="dmx-light-studio"; r["schema"]=9;
+  r["format"]="dmx-light-studio"; r["schema"]=11;
   auto n=r.createNestedObject("network"); n["ssid"]=network.ssid; n["password"]=network.password; n["hostname"]=network.hostname;
   n["universe"]=network.universe; n["timeoutMs"]=network.timeoutMs; n["loss"]=unsigned(network.loss); n["staticIp"]=network.staticIp;
   const uint8_t* ips[]={network.ip,network.gateway,network.mask,network.dns}; const char* keys[]={"ip","gateway","mask","dns"};
@@ -28,7 +28,7 @@ inline void writeParts(JsonObject r,const settings::Config& network,const contro
 inline void write(JsonObject r,const Snapshot& s){writeParts(r,s.network,s.layout,s.library,s.plan);}
 inline bool read(JsonObjectConst r,Snapshot& s,bool includeLibrary=true) {
   unsigned v=0;
-  if (!r["format"].is<const char*>() || std::strcmp(r["format"],"dmx-light-studio") || !studio::integer(r["schema"],9,v) || v<1) return false;
+  if (!r["format"].is<const char*>() || std::strcmp(r["format"],"dmx-light-studio") || !studio::integer(r["schema"],11,v) || v<1) return false;
   const unsigned schema=v;
   auto n=r["network"];
   if(!text(n["ssid"],s.network.ssid,33) || !text(n["password"],s.network.password,65) || !text(n["hostname"],s.network.hostname,33)) return false;

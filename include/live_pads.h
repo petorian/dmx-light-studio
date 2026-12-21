@@ -144,7 +144,8 @@ class LayerMixer {
   }
   bool launchPad(const Library& lib,control::Engine& e,unsigned pad,bool restart,bool locked,uint32_t now) {
     if(pad>=padCount||!padReady(lib,lib.pads[pad]))return false;
-    const auto& p=lib.pads[pad];if(p.kind==PadKind::Sequence)return false; // Shows are exclusive and handled by the show runner.
+    const auto& p=lib.pads[pad];
+    if(p.kind!=PadKind::Scene&&p.kind!=PadKind::Chase&&p.kind!=PadKind::Movement)return false;
     if(p.kind==PadKind::Movement)return launchMovement(lib,e,lib.movements[p.target],p.target,int(pad),restart,locked,now);return launch(lib,e,p.kind==PadKind::Chase,p.target,int(pad),restart,locked,now);
   }
   bool matches(unsigned slot,uint32_t instance) const {return slot<playbackCount&&layers[slot].used&&layers[slot].instance==instance;}

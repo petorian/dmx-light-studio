@@ -9,8 +9,18 @@
 namespace studio {
 constexpr size_t fixtureCount=8, sceneCount=32, showCount=8, stepCount=16;
 constexpr size_t padCount=16, padColorCount=8;
-enum class PadKind : uint8_t { Empty, Scene, Chase, Movement, Sequence };
-struct Pad { char name[25]{}; PadKind kind=PadKind::Empty; uint8_t target=0, color=0; };
+enum class PadKind : uint8_t { Empty, Scene, Chase, Movement, Sequence, Fog, Trigger };
+constexpr unsigned fogMinMs=100, fogMaxMs=60000;
+constexpr unsigned triggerMaxDelayMs=10000;
+constexpr uint8_t noSelector=255;
+struct Pad {
+  char name[25]{};
+  PadKind kind=PadKind::Empty;
+  uint8_t target=0, color=0, channelOffset=0;
+  uint16_t fogMs=0; // Zero means hold. A nonzero value is the timer duration.
+  uint8_t selectorOffset=noSelector, selectorValue=0;
+  uint16_t triggerDelayMs=0;
+};
 struct Fixture { char name[25]{}; uint16_t address=1; uint8_t profile=0; bool used=false; };
 using ChannelMask=std::bitset<513>;
 inline ChannelMask allChannels() { ChannelMask m;m.set();m.reset(0);return m; }
@@ -64,10 +74,43 @@ inline bool decodeMask(const std::string& text,ChannelMask& mask) {
   mask=next;return true;
 }
 inline bool padValid(const Pad& pad) {
+  if(pad.kind==PadKind::Trigger)
+    return control::validLabel(pad.name)&&pad.color<padColorCount&&pad.target<fixtureCount&&pad.channelOffset<fixtures::maxChannels&&
+      pad.triggerDelayMs<=triggerMaxDelayMs&&(pad.selectorOffset==noSelector||
+       (pad.selectorOffset<fixtures::maxChannels&&pad.selectorOffset!=pad.channelOffset));
+  if(pad.kind==PadKind::Fog)
+    return control::validLabel(pad.name) && pad.color<padColorCount && pad.target<fixtureCount &&
+      pad.channelOffset<fixtures::maxChannels && (!pad.fogMs||(pad.fogMs>=fogMinMs&&pad.fogMs<=fogMaxMs));
   return control::validLabel(pad.name) && pad.color<padColorCount &&
     (pad.kind==PadKind::Empty ? pad.target==0 : pad.kind==PadKind::Scene ? pad.target<sceneCount : pad.kind==PadKind::Chase ? pad.target<showCount : (pad.kind==PadKind::Movement ? pad.target<movementCount : pad.kind==PadKind::Sequence && pad.target<sequenceCount));
 }
+inline unsigned effectChannel(const Library& lib,const Pad& pad,PadKind kind,fixtures::Function function) {
+  if(pad.kind!=kind||!padValid(pad))return 0;
+  const auto& f=lib.fixtures[pad.target];
+  if(!f.used||pad.channelOffset>=fixtures::width(f.profile,lib.profiles)||
+     fixtures::channel(f.profile,pad.channelOffset,lib.profiles).function!=function)return 0;
+  return f.address+pad.channelOffset;
+}
+inline unsigned fogChannel(const Library& lib,const Pad& pad) {
+  return effectChannel(lib,pad,PadKind::Fog,fixtures::Function::Fog);
+}
+inline unsigned triggerChannel(const Library& lib,const Pad& pad) {
+  return effectChannel(lib,pad,PadKind::Trigger,fixtures::Function::Trigger);
+}
+inline unsigned selectorChannel(const Library& lib,const Pad& pad) {
+  if(pad.selectorOffset==noSelector||!triggerChannel(lib,pad))return 0;
+  const auto& f=lib.fixtures[pad.target];
+  if(pad.selectorOffset>=fixtures::width(f.profile,lib.profiles))return 0;
+  const auto channel=fixtures::channel(f.profile,pad.selectorOffset,lib.profiles);
+  if(channel.position||(channel.function!=fixtures::Function::Generic&&channel.function!=fixtures::Function::Control))return 0;
+  for(unsigned i=0;i<fixtures::width(f.profile,lib.profiles);++i)
+    if(fixtures::channel(f.profile,i,lib.profiles).fine==pad.selectorOffset+1u)return 0;
+  return f.address+pad.selectorOffset;
+}
 inline bool padReady(const Library& lib,const Pad& pad) {
+  if(pad.kind==PadKind::Trigger)
+    return triggerChannel(lib,pad)!=0&&(pad.selectorOffset==noSelector||selectorChannel(lib,pad)!=0);
+  if(pad.kind==PadKind::Fog)return fogChannel(lib,pad)!=0;
   return padValid(pad) && (pad.kind==PadKind::Scene ? lib.scenes[pad.target].used : pad.kind==PadKind::Chase ? lib.shows[pad.target].used : (pad.kind==PadKind::Movement ? lib.movements[pad.target].used : pad.kind==PadKind::Sequence && lib.sequences[pad.target].used));
 }
 inline void defaultPads(Library& lib) {
@@ -98,7 +141,7 @@ inline bool sceneValid(const Library& lib,const Scene& scene) {
   if (!nameValid(scene.name) || scene.values[0] || scene.mask[0]) return false;
   bool permitted[513]{};
   for (const auto& f:lib.fixtures) if (f.used && fixtures::automated(f.profile,lib.profiles) && f.address>=1 && unsigned(f.address)+width(f.profile,lib)-1<=512)
-    for (unsigned c=f.address;c<f.address+width(f.profile,lib);++c) permitted[c]=true;
+    for (unsigned c=f.address;c<f.address+width(f.profile,lib);++c) permitted[c]=fixtures::channel(f.profile,c-f.address,lib.profiles).function!=fixtures::Function::Trigger;
   const bool legacyFull=scene.mask==allChannels();
   for (size_t c=1;c<=512;++c) {
     if(scene.values[c] && (!scene.mask[c] || !permitted[c]))return false;
@@ -198,7 +241,7 @@ inline bool convertMode(Library& lib,unsigned index,unsigned profile) {
 }
 inline std::string patchKey(const Library& lib) {
   std::string key;
-  for (const auto& f:lib.fixtures) if (f.used) { key+=std::to_string(f.profile)+":"+std::to_string(f.address)+";"; if(f.profile>=3 && f.profile<7) { uint32_t hash=2166136261u; for(unsigned char c:lib.profiles[f.profile-3].definition) hash=(hash^c)*16777619u; key+=std::to_string(hash)+";"; } }
+  for (const auto& f:lib.fixtures) if (f.used) { key+=std::to_string(f.profile)+":"+std::to_string(f.address)+";"; if(f.profile>=fixtures::firstCustom && f.profile<=fixtures::lastCustom) { uint32_t hash=2166136261u; for(unsigned char c:lib.profiles[f.profile-3].definition) hash=(hash^c)*16777619u; key+=std::to_string(hash)+";"; } }
   return key;
 }
 inline bool fadeChannel(const Library& lib,unsigned channel) {
@@ -214,6 +257,10 @@ inline bool repatch(Library& lib,unsigned index,const Fixture& next) {
   if(old.used && next.used && old.profile!=next.profile && anyScenes(lib)) return false;
   lib.fixtures[index]=next;
   if(!patchValid(lib)) { lib.fixtures[index]=old; return false; }
+  if(!next.used||next.profile!=old.profile){
+    unlinkPads(lib,PadKind::Fog,index);
+    unlinkPads(lib,PadKind::Trigger,index);
+  }
   for(auto& scene:lib.scenes) if(scene.used) {
     const auto original=scene.values;
     const auto originalMask=scene.mask;

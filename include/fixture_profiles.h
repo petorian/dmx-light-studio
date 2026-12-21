@@ -5,9 +5,10 @@
 #include <string>
 #include <array>
 namespace fixtures {
-constexpr unsigned customCount=4, maxChannels=32, maxProfileBytes=3500, catalogBytes=8192;
-enum class Function : uint8_t { Generic, Dimmer, Red, Green, Blue, White, Strobe, Pan, Tilt, Fog, Control, Position, ColorWheel };
-constexpr const char* functions[]={"generic","dimmer","red","green","blue","white","strobe","pan","tilt","fog","control","position","colorwheel"};
+constexpr unsigned customCount=5, maxChannels=32, maxProfileBytes=3500, catalogBytes=9216;
+constexpr unsigned firstCustom=3, lastCustom=firstCustom+customCount-1;
+enum class Function : uint8_t { Generic, Dimmer, Red, Green, Blue, White, Strobe, Pan, Tilt, Fog, Control, Position, ColorWheel, Trigger };
+constexpr const char* functions[]={"generic","dimmer","red","green","blue","white","strobe","pan","tilt","fog","control","position","colorwheel","trigger"};
 struct Channel { Function function=Function::Generic; uint8_t initial=0,group=0,minimum=0,maximum=255,fine=0; bool fade=false,position=false; int16_t blackout=-2; }; // -2 automatic, -1 keep, 0..255 forced value
 struct Profile { std::string definition; std::array<Channel,maxChannels> channels{}; uint8_t count=0; bool reviewed=false; };
 using Catalog=std::array<Profile,customCount>;
@@ -34,6 +35,7 @@ inline bool read(JsonVariantConst item,Profile& out) {
       else if(integer(c["blackout"],255,off))core.blackout=int16_t(off);
       else return false;
     }
+    if(core.function==Function::Trigger&&(core.initial||core.blackout>0||core.blackout==-1))return false;
     // Compatibility for pre-capability profiles only; new profiles use Position.
     const char* name=c["name"];
     if(!c.containsKey("position") && (core.function==Function::Generic||core.function==Function::Control) && std::strlen(name)==15 && std::strncmp(name,"Beam ",5)==0 && name[5]>='1'&&name[5]<='6' && std::strcmp(name+6," rotation")==0)core.position=true;

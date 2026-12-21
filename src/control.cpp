@@ -53,8 +53,9 @@ void update(uint32_t now,bool force) {
   static uint32_t last=0,previousRevision=0;
   if(!force&&uint32_t(now-last)<render::periodMs&&previousRevision==controller.revision)return;
   last=now;studio::update(now);previousRevision=controller.revision;
-  if(realtime::stats().ready){static render::Plan draft;studio::prepare(draft);realtime::submit(draft);realtime::output(sent);}
-  else {const auto next=controller.output(now);if(next!=sent&&dmx::publish(next))sent=next;}
+  static render::Plan draft;studio::prepare(draft);
+  if(realtime::stats().ready){realtime::submit(draft);realtime::output(sent);}
+  else {auto next=controller.output(now);render::applyEffects(draft,next,now);if(next!=sent&&dmx::publish(next))sent=next;}
 }
 
 bool setName(unsigned channel, const char* name) {

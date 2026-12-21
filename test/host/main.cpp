@@ -354,6 +354,8 @@ void onboardingTests() {
 }
 }
 int main() {
+  fogPadTests(checked);
+  confettiPadTests(checked);
   uxCommandTests(checked);
   colorSceneTests(checked);
   blackoutTests(checked);

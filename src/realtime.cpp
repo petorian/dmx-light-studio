@@ -10,13 +10,17 @@ dmx::Frame latest{},previousSource{};portMUX_TYPE lock=portMUX_INITIALIZER_UNLOC
 realtime::Stats counters;uint32_t generation=0;
 void task(void*) {
   TickType_t wake=xTaskGetTickCount();uint64_t last=0;
+  studio::TriggerOutput triggerOutput;
   for(;;){const auto start=uint64_t(esp_timer_get_time());
     // Queue storage is fixed. No JSON, flash, sockets, or heap allocation here.
     if(xQueueReceive(mailbox,&message,0)==pdTRUE){
-      if(message.freeze){message.plan.count=0;message.plan.sequenceLibrary=nullptr;message.plan.blackout=false;message.plan.automatic=false;message.plan.deadline=0;message.plan.base=latest;xSemaphoreGive(retired);}
+      if(message.freeze){message.plan.count=0;message.plan.sequenceLibrary=nullptr;message.plan.blackout=false;message.plan.automatic=false;message.plan.deadline=0;message.plan.base=latest;message.plan.fogPulses={};message.plan.triggerPulse={};xSemaphoreGive(retired);}
 
     }
-    const auto source=render::calculate(message.plan,millis(),false);auto frame=source;if(message.plan.blackout)message.plan.blackoutPolicy.apply(frame);dmx::publish(frame);
+    const auto now=millis();const auto source=render::calculate(message.plan,now,false);
+    auto frame=source;if(message.plan.blackout)message.plan.blackoutPolicy.apply(frame);
+    const auto frames=message.plan.triggerPulse.selector?dmx::stats().frames:0;
+    render::applyEffects(message.plan,frame,now,&triggerOutput,frames);dmx::publish(frame);
     const uint32_t work=uint32_t(uint64_t(esp_timer_get_time())-start),gap=last?uint32_t(start-last):0;last=start;
     portENTER_CRITICAL(&lock);latest=frame;if(source!=previousSource)++counters.changes;previousSource=source;counters.sequence=message.sequence;++counters.ticks;counters.maxGapUs=std::max(counters.maxGapUs,gap);counters.maxWorkUs=std::max(counters.maxWorkUs,work);if(gap>render::periodMs*1500)++counters.late;portEXIT_CRITICAL(&lock);
     vTaskDelayUntil(&wake,pdMS_TO_TICKS(render::periodMs));

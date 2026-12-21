@@ -6,6 +6,8 @@
 #include "generated_fixture_examples.h"
 #include "show_package.h"
 #include "live_pads.h"
+#include "trigger_pad.h"
+#include "dmx.h"
 #include "tempo_persistence.h"
 #include "color_scene.h"
 #include "ux_commands.h"
@@ -21,6 +23,9 @@ namespace {
 studio::Library store;
 studio::Player player;
 studio::LayerMixer mixer;
+studio::FogPads fog;
+studio::TriggerPad trigger;
+studio::ChannelMask triggerChannels;
 studio::SequenceClock sequence;studio::ChannelMask sequenceFades;uint32_t sequenceGeneration=0x80000000u;
 unsigned selected=0;
 int activePad=-1;
@@ -71,6 +76,11 @@ void saveTempoIfDue(uint32_t now) {
 void syncPatch() {
   auto& e=control::engine(); e.masterChannels.fill(false);
   e.blackoutPolicy=studio::blackoutPolicy(store);
+  triggerChannels.reset();
+  for(const auto& fixture:store.fixtures)if(fixture.used)
+    for(unsigned offset=0;offset<studio::width(fixture.profile,store);++offset)
+      if(fixtures::channel(fixture.profile,offset,store.profiles).function==fixtures::Function::Trigger)
+        triggerChannels.set(fixture.address+offset);
   if (!store.fixtures[selected].used || !studio::rgbwProfile(store.fixtures[selected].profile)) {
     selected=0; for(unsigned i=0;i<studio::fixtureCount;++i) if(store.fixtures[i].used && studio::rgbwProfile(store.fixtures[i].profile)) { selected=i;break; }
   }
@@ -86,14 +96,19 @@ void syncPatch() {
   }
   e.address=active.used?active.address:1; e.rgbOffset=studio::rgbOffset(active.profile); e.fixtureWidth=active.used && studio::rgbwProfile(active.profile)?studio::width(active.profile,store):0; ++e.revision;
 }
-void changed() { dirty=true; ++revision; }
+void changed() { trigger.cancel();dirty=true; ++revision; }
 bool save() {
   if (!dirty) return true;
   const auto now=millis(); if (!disk || (savedAt && uint32_t(now-savedAt)<10000)) return false;
   const bool ok=writeLibraryFile(store);
   if (ok) { dirty=false; savedAt=now; queueTempoSave(); } return ok;
 }
-bool idle() { return control::engine().mode!=control::Mode::Playback && !scheduler::locked(); }
+bool idle() { return control::engine().mode!=control::Mode::Playback && !scheduler::locked() && !fog.activeMask(millis()) && !trigger.pulse.active(millis()); }
+bool effectsAllowed() {
+  const auto& e=control::engine();
+  return !e.blackout&&!sequence.active&&!scheduler::locked()&&
+    (e.mode==control::Mode::Manual||e.mode==control::Mode::Playback);
+}
 }
 namespace studio {
 bool restoreLibrary(const Library& value) {
@@ -110,16 +125,16 @@ void begin() {
   if (disk) {
     auto file=LittleFS.open("/studio.bin","r");
     // Only a genuinely new/reset library receives examples. A saved empty library stays empty.
-    if(!file&&loadExampleProfiles(store,fixtureexamples::profiles))f.profile=3;
+    if(!file&&loadExampleProfiles(store,fixtureexamples::profiles)){f.profile=3;seedEuroliteProfile(store);}
     std::unique_ptr<Library> next(new Library{});
     if(file && file.peek()!='{' && file.size()==sizeof(LegacyLibrary)+8) {
       uint32_t header[2]{}; auto legacy=std::unique_ptr<LegacyLibrary>(new LegacyLibrary{});
       if(file.read(reinterpret_cast<uint8_t*>(header),8)==8 && file.read(reinterpret_cast<uint8_t*>(legacy.get()),sizeof(LegacyLibrary))==sizeof(LegacyLibrary) && header[0]==magic && header[1]==legacyChecksum(*legacy)) {
-        migrateLegacy(*next,*legacy); defaultPads(*next);if(valid(*next)) store=*next;
+        migrateLegacy(*next,*legacy); defaultPads(*next);if(seedEuroliteProfile(*next)&&valid(*next)) store=*next;
       }
     } else if(file && file.size()<=98304) {
       unsigned schema=0;{StaticJsonDocument<128> doc,filter;filter["schema"]=true;if(!deserializeJson(doc,file,DeserializationOption::Filter(filter)))schema=doc["schema"]|0;}
-      if(schema>=2&&schema<=9&&readLibraryStream(file,*next,schema))store=std::move(*next);
+      if(schema>=2&&schema<=11&&readLibraryStream(file,*next,schema))store=std::move(*next);
     }
     file.close();
     loadTempo();
@@ -127,12 +142,55 @@ void begin() {
   mixer.clear();player=Player{}; syncPatch();
 }
 const Library& library() { return store; }
+bool triggerReserved(unsigned channel) {
+  return triggerChannels.test(channel);
+}
 std::string profiles(const char* builtins) {
   std::string out=builtins; if(out.empty() || out.back()!=']') return "[]"; out.pop_back();
   for(const auto& p:store.profiles) out+=","+(p.definition.empty()?std::string("null"):p.definition);
   return out+"]";
 }
-void cancel() { sequence.active=false;sequence.paused=false;mixer.clear();activePad=-1;player.stop(); control::engine().playback.fill(0); }
+void cancel() { sequence.active=false;sequence.paused=false;mixer.clear();fog={};trigger.cancel();activePad=-1;player.stop(); control::engine().playback.fill(0); }
+void disconnectEffects(int owner) { fog.disconnect(owner);trigger.disconnect(owner); }
+std::string effectCommand(const std::string& json,int owner,uint32_t now) {
+  StaticJsonDocument<320> doc;
+  if(json.size()>128||deserializeJson(doc,json,DeserializationOption::NestingLimit(2)))return {};
+  const auto root=doc.as<JsonObjectConst>();
+  unsigned index=0;
+  if(!integer(root["index"],padCount-1,index))return {};
+  const auto& pad=store.pads[index];
+  if(root["trigger"].is<const char*>()){
+    const std::string action=root["trigger"]|"";
+    if(action=="disarm"){trigger.disconnect(owner);return {};}
+    unsigned expected=0,token=0;
+    const auto rejected="{\"triggerRejected\":"+std::to_string(index)+"}";
+    if(!effectsAllowed()||!realtime::stats().ready||dmx::stats().failed||pad.kind!=PadKind::Trigger||
+       !padReady(store,pad)||!integer(root["revision"],0xffffffffu,expected)||expected!=revision)
+      return action=="keep" ? std::string{} : rejected;
+    const auto address=triggerChannel(store,pad);
+    if(action=="arm"){
+      token=trigger.arm(owner,index,address,now);
+      if(!token)return rejected;
+      return "{\"triggerArmed\":"+std::to_string(index)+",\"token\":"+std::to_string(token)+"}";
+    }
+    if(!integer(root["token"],0xffffffffu,token))return rejected;
+    if(action=="keep"){trigger.keep(owner,index,token,now);return {};}
+    if(action=="fire"&&trigger.fire(owner,index,token,address,now,selectorChannel(store,pad),pad.selectorValue,pad.triggerDelayMs))
+      return "{\"triggerSent\":"+std::to_string(index)+"}";
+    return rejected;
+  }
+  const std::string action=root["fog"]|"";
+  if(action=="stop"){fog.pulses[index]={};return {};}
+  if(action=="keep"){
+    if(effectsAllowed())fog.renew(index,owner,now);
+    return {};
+  }
+  if(action!="start")return {};
+  unsigned expected=0;
+  if(effectsAllowed()&&realtime::stats().ready&&integer(root["revision"],0xffffffffu,expected)&&
+     expected==revision&&fog.start(index,fogChannel(store,pad),pad.fogMs,owner,now))return {};
+  return "{\"fogRejected\":"+std::to_string(index)+"}";
+}
 bool color(unsigned index,unsigned group,unsigned expected,const std::array<uint8_t,4>& values,unsigned components) { return expected==revision && !scheduler::locked() && fixtureColor(store,control::engine(),index,group,values,components); }
 bool saved() { return !dirty && disk; }
 bool sequenceStart(unsigned index,int pad,bool scheduled,uint32_t now){
@@ -150,6 +208,8 @@ bool timedStart(unsigned index,uint32_t now) {
   auto& e=control::engine(); e.setMode(control::Mode::Scheduled,now); e.playback=player.frame; return true;
 }
 void update(uint32_t now) {
+  if(effectsAllowed()){fog.update(now);trigger.update(now);}
+  else {fog={};trigger.cancel();}
   saveTempoIfDue(now);
   if(sequence.active){sequence.tick(now);auto& e=control::engine();if(e.mode!=control::Mode::Playback&&e.mode!=control::Mode::Scheduled){sequence.active=false;return;}
     if(sequence.elapsed>=uint64_t(sequenceSeconds(store.sequences[sequence.index]))*1000){sequence.active=false;if(e.mode==control::Mode::Playback){e.setMode(control::Mode::Manual,now);e.manual.fill(0);}}
@@ -161,6 +221,12 @@ void update(uint32_t now) {
 }
 void prepare(render::Plan& plan) {
   const auto& e=control::engine();plan=render::Plan{};plan.blackout=e.blackout;plan.blackoutPolicy=e.blackoutPolicy;
+  for(const auto& pad:store.pads)if(const auto channel=fogChannel(store,pad))plan.effectChannels.set(channel);
+  plan.effectChannels|=triggerChannels;
+  if(effectsAllowed()){
+    plan.fogPulses=fog.pulses;
+    if(trigger.pulse.channel&&!dmx::stats().failed)plan.triggerPulse=trigger.pulse;
+  }
   plan.base=e.sourceOutput(millis());plan.deadline=scheduler::deadline();
   if(e.mode==control::Mode::Automatic){plan.automatic=true;plan.address=e.address;plan.width=e.fixtureWidth;plan.rgbOffset=e.rgbOffset;plan.master=e.master;plan.start=e.programSince;plan.speed=e.stepMs;return;}
   if(sequence.active){plan.base.fill(0);plan.sequenceLibrary=&store;plan.sequence=sequence;plan.sequenceFades=sequenceFades;return;}
@@ -194,6 +260,8 @@ std::string status() {
   if(lead>=0) { for(const auto& l:mixer.layers)if(l.used&&(l.chase||l.movement)){show=&l.player;break;} }
   o["activePad"]=activePad;o["revision"]=revision;o["dirty"]=dirty;o["selected"]=selected;o["profile"]=store.fixtures[selected].profile;
   o["replacedPads"]=mixer.recentReplacements(millis());
+  o["fogPads"]=effectsAllowed()?fog.activeMask(millis()):0;
+  o["triggerArmedPad"]=effectsAllowed()?trigger.armedPad(millis()):-1;
   auto tempo=o.createNestedObject("tempo");tempo["rate"]=mixer.tempoRate;tempo["bpm"]=mixer.tempoBpm;
   tempo["lastBpm"]=lastBpm;tempo["pending"]=tempoDirty;tempo["storage"]=disk;
   auto chaseBeats=tempo.createNestedArray("chases");for(auto beats:mixer.chaseBeats)chaseBeats.add(beats);
@@ -292,6 +360,7 @@ int command(const std::string& json,std::string& message) {
   }
   if(a=="stopOutput") {
     if(!mixer.stopAll(e,scheduler::locked(),millis())) { message="Take manual control before stopping pad output";return 409; }
+    fog={};trigger.cancel();
     return 200;
   }
   if (a=="select") {
@@ -317,7 +386,7 @@ int command(const std::string& json,std::string& message) {
   if (a=="pause" || a=="resume" || a=="stop" || a=="speed") {
     if(scheduler::locked() || !mixer.active()) {message="No Live playback is active";return 409;}
     update(millis());
-    if(a=="stop")return mixer.stopAll(e,false,millis())?200:409;
+    if(a=="stop"){fog={};trigger.cancel();return mixer.stopAll(e,false,millis())?200:409;}
     if(a=="speed") {if(!integer(root["value"],400,n)||n<25)return 400;mixer.speed(n);return 200;}
     return mixer.pause(a=="pause")?200:409;
   }
@@ -355,13 +424,17 @@ int command(const std::string& json,std::string& message) {
   if(a=="clearPads") {
     if(!root["confirm"].is<bool>()||!root["confirm"].as<bool>())return 400;
     unsigned expected=0;if(!integer(root["revision"],0xffffffffu,expected)||expected!=revision){message="Library changed. Review the pad assignments before clearing.";return 409;}
+    const auto previous=store.pads;
     if(!mixer.clearAssignments(store,scheduler::locked())){message="Stop all active pads before clearing their assignments.";return 409;}
+    for(const auto& pad:previous)if(const auto channel=fogChannel(store,pad))e.manual[channel]=0;
     activePad=-1;changed();return 200;
   }
   if(a=="pad") {
     Pad next{};
     if(!integer(root["index"],padCount-1,index) || !readPad(root["item"],next)) return 400;
-    if(next.kind!=PadKind::Empty && !padReady(store,next)) { message="Choose an existing scene, chase or movement";return 409; }
+    if(next.kind!=PadKind::Empty && !padReady(store,next)) { message=next.kind==PadKind::Fog?"Choose a patched Fog channel":next.kind==PadKind::Trigger?"Choose a patched Trigger channel and, optionally, a Generic or Control selector on the same fixture":"Choose an existing scene, chase, movement or show";return 409; }
+    if(const auto oldChannel=fogChannel(store,store.pads[index]))e.manual[oldChannel]=0;
+    if(const auto newChannel=fogChannel(store,next))e.manual[newChannel]=0;
     store.pads[index]=next;for(auto& l:mixer.layers)if(l.used&&l.pad==int(index))l.used=false;
     if(activePad==int(index))activePad=-1;changed();return 200;
   }
@@ -384,7 +457,7 @@ int command(const std::string& json,std::string& message) {
     if(a=="profile" && !fixtures::read(root["item"],next)) { message="Invalid profile. Use 1–32 channels, valid functions/ranges and at most 3500 JSON bytes. Fade is allowed only on intensity/color channels."; return 400; }
     for(const auto& f:store.fixtures) if(f.used && f.profile==index+3 && next.definition!=store.profiles[index].definition && !fixtures::capabilityUpdate(store.profiles[index],next)) { message="Profile is in use. Only capability settings can change; clone to a free slot for layout changes."; return 409; }
     size_t bytes=next.definition.size(); for(unsigned i=0;i<fixtures::customCount;++i) if(i!=index) bytes+=store.profiles[i].definition.size();
-    if(bytes>fixtures::catalogBytes) { message="Profile library is full (8 KiB total). Remove unused profiles or simplify range descriptions."; return 400; }
+    if(bytes>fixtures::catalogBytes) { message="Profile library is full (9 KiB total). Remove unused profiles or simplify range descriptions."; return 400; }
     auto previous=std::move(store.profiles[index]);store.profiles[index]=std::move(next);
     if(!valid(store)){store.profiles[index]=std::move(previous);message="These capabilities invalidate an existing movement or scene. Adjust it first.";return 409;}
     syncPatch(); changed(); return 200;
@@ -392,8 +465,8 @@ int command(const std::string& json,std::string& message) {
   if(a=="fixtureChannel" || a=="fixtureDefaults") {
     if(e.mode!=control::Mode::Manual || !integer(root["index"],fixtureCount-1,index) || !store.fixtures[index].used) { message="Choose Manual and a patched fixture first"; return 409; }
     const auto& f=store.fixtures[index]; const unsigned size=width(f.profile,store);
-    if(a=="fixtureDefaults") { for(unsigned c=0;c<size;++c) e.manual[f.address+c]=fixtures::channel(f.profile,c,store.profiles).initial; }
-    else { unsigned offset=0; if(!integer(root["channel"],size-1,offset) || !integer(root["value"],255,n)) return 400; e.manual[f.address+offset]=uint8_t(n); }
+    if(a=="fixtureDefaults") { for(unsigned c=0;c<size;++c) if(!triggerReserved(f.address+c))e.manual[f.address+c]=fixtures::channel(f.profile,c,store.profiles).initial; }
+    else { unsigned offset=0; if(!integer(root["channel"],size-1,offset) || !integer(root["value"],255,n)) return 400; if(triggerReserved(f.address+offset)){message="Use a Trigger pad in Live";return 409;} e.manual[f.address+offset]=uint8_t(n); }
     ++e.revision; return 200;
   }
   if (a=="convertMode") {
@@ -410,7 +483,7 @@ int command(const std::string& json,std::string& message) {
     if (!integer(root["index"],fixtureCount-1,index)) return 400;
     const auto old=store.fixtures[index]; Fixture next{};
     if(a!="deleteFixture") {
-      if(!label(root["name"],next.name) || !integer(root["profile"],6,n)) return 400;
+      if(!label(root["name"],next.name) || !integer(root["profile"],fixtures::lastCustom,n)) return 400;
       next.profile=uint8_t(n); if(!integer(root["address"],512,n) || n<1) return 400;
       next.address=uint16_t(n); next.used=true;
     }

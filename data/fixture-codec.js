@@ -1,7 +1,7 @@
 'use strict';
 // Shared by the editor and deterministic Node tests. QXF is converted locally.
 const FixtureProfiles=(()=>{
-  const functions=['generic','dimmer','red','green','blue','white','strobe','pan','tilt','fog','control','position','colorwheel'];
+  const functions=['generic','dimmer','red','green','blue','white','strobe','pan','tilt','fog','control','position','colorwheel','trigger'];
   const intensity=f=>['dimmer','red','green','blue','white'].includes(f);
   const bytes=s=>new TextEncoder().encode(s).length;
   function text(value,max,title){if(typeof value!=='string'||!value.trim()||bytes(value)>max||/[\u0000-\u001f\u007f]/u.test(value)||/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(value))throw Error(`${title}: use 1–${max} UTF-8 bytes without control characters.`);return value;}
@@ -15,6 +15,7 @@ const FixtureProfiles=(()=>{
       if(c.fade&&!intensity(c.function))throw Error(`Channel ${i+1}: fade is available only for dimmer/color channels.`);
       const channel={name:text(c.name,48,`Channel ${i+1} name`),function:c.function,default:number(c.default,255,`Channel ${i+1} default`),fade:!!c.fade};
       if(c.blackout!==undefined)channel.blackout=c.blackout==='keep'?'keep':number(c.blackout,255,`Channel ${i+1} blackout value`);
+      if(c.function==='trigger'&&(channel.default!==0||channel.blackout==='keep'||channel.blackout>0))throw Error(`Channel ${i+1}: Trigger channels must default to 0 and use 0 during blackout.`);
       if(c.group!==undefined)channel.group=text(c.group,24,`Channel ${i+1} group`);
       if(c.position!==undefined){const q=c.position;if(!q||typeof q!=='object'||Array.isArray(q)||!['pan','tilt','position','generic','control'].includes(c.function))throw Error(`Channel ${i+1}: position settings require a position/control channel.`);const min=number(q.min,255,'Position minimum'),max=number(q.max,255,'Position maximum');if(min>=max)throw Error('Position minimum must be lower than maximum.');channel.position={min,max};if(q.fine!==undefined){const fine=number(q.fine,p.channels.length,'Fine channel');if(!fine||fine===i+1)throw Error('Choose a different fine channel.');channel.position.fine=fine;}}
       if(c.ranges?.length){if(!Array.isArray(c.ranges)||c.ranges.length>32)throw Error(`Channel ${i+1}: at most 32 ranges.`);let next=0;channel.ranges=c.ranges.map(r=>{const min=number(r.min,255,'Range minimum'),max=number(r.max,255,'Range maximum');if(min>max||min<next)throw Error(`Channel ${i+1}: ranges must be ordered and must not overlap.`);next=max+1;return{min,max,name:text(r.name,64,'Range name')};});}return channel;

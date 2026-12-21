@@ -5,7 +5,7 @@ const fullSceneMask='f'.repeat(128);
 function parseSceneMask(hex){const set=new Set();for(let i=0;i<64;i++){const value=parseInt(hex.slice(i*2,i*2+2),16);for(let bit=0;bit<8;bit++)if(value&(1<<bit))set.add(i*8+bit+1);}return set;}
 function selectedSceneMask(){if(sceneFull)return fullSceneMask;let hex='';for(let i=1;i<=512;i+=8){let value=0;for(let bit=0;bit<8;bit++)if(sceneMask.has(i+bit))value|=1<<bit;hex+=value.toString(16).padStart(2,'0');}return hex;}
 function availableSceneChannels(){
-  return (studioData?.fixtures||[]).flatMap((f,index)=>{const p=f&&profiles[f.profile];return p?p.channels.map((c,offset)=>({fixture:f,profile:p,index,offset,channel:f.address+offset,c,allowed:!!(p.reviewed||p.verified||f.profile===0||f.profile===2)})):[];});
+  return (studioData?.fixtures||[]).flatMap((f,index)=>{const p=f&&profiles[f.profile];return p?p.channels.map((c,offset)=>({fixture:f,profile:p,index,offset,channel:f.address+offset,c,allowed:c.function!=='trigger'&&!!(p.reviewed||p.verified||f.profile===0||f.profile===2)})):[];});
 }
 function makeSceneSelectionPartial(){if(sceneFull){sceneMask=new Set(sceneRows.filter(r=>r.allowed).map(r=>r.channel));sceneFull=false;}}
 function sceneSelectionChanged(){sceneSelectionDirty=true;renderSceneChannels();}

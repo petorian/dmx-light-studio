@@ -43,6 +43,7 @@ authentication::Sessions sessions;
 settings::Config current{};
 
 void closeClient(Client& c) {
+  if(c.ws)studio::disconnectEffects(c.fd);
   adminauth::cancelBasic(c.authTicket);c.authTicket=0;c.authWaiting=false;
   if (c.fd >= 0) close(c.fd);
   c.fd=-1; c.used=c.sent=0; std::string{}.swap(c.response); c.ws=c.upgrading=c.closing=false;
@@ -319,7 +320,11 @@ void process(Client& c,uint32_t now) {
       if (state==websocket::State::Complete) {
         const auto value=websocket::payload(reinterpret_cast<uint8_t*>(c.input),frame);
         if (frame.opcode==9) c.response=websocket::encode(10,value);
-        else if (frame.opcode==8) { c.response=websocket::encode(8,{}); c.closing=true; }
+        else if (frame.opcode==8) { studio::disconnectEffects(c.fd);c.response=websocket::encode(8,{}); c.closing=true; }
+        else if (frame.opcode==1) {
+          const auto reply=studio::effectCommand(value,c.fd,now);
+          if(!reply.empty())c.response=websocket::encode(1,reply);
+        }
         else if (frame.opcode!=10) { closeClient(c); return; }
         c.used-=frame.consumed; std::memmove(c.input,c.input+frame.consumed,c.used); c.sent=0; c.opened=c.lastTx=now;
       }

@@ -1,5 +1,5 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.28.1'
+VERSION = '0.28.5'
 EDITION = '16 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
@@ -214,8 +214,8 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
      'aan.']],
    ['figure', 'fixtures-import'],
    ['p',
-    'Er zijn acht fixtureposities en vier bewerkbare profielposities, met maximaal 32 kanalen per '
-    'profiel. De drie voorbeelden gebruiken bij een nieuwe controller drie van die '
+    'Er zijn acht fixtureposities en vijf bewerkbare profielposities, met maximaal 32 kanalen per '
+    'profiel. De vier voorbeelden gebruiken bij een nieuwe controller vier van die '
     'profielposities. Verwijder ongebruikte voorbeelden om ruimte te maken. Ondersteunde '
     'Pan/Tilt-fineparen kunnen uit QLC+ worden overgenomen. Conditionele Alias en '
     'ActsOn-afhankelijkheden zijn niet ondersteund. Een profielimport start geen lichtoutput.'],
@@ -497,6 +497,14 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'Een Show-pad neemt alle output over en gebruikt de acties van zijn eigen stappen. Andere '
     'scene-/chase-/Movement-pads zijn tijdens de Show uitgeschakeld. Een andere Show-pad vervangt '
     'de huidige Show.'),
+   ('h', 'Een rookpad instellen'),
+   ('steps',
+    ['Patch de rookmachine in Setup → Fixtures. Kies een profiel dat het rookkanaal als Fog markeert. Controleer of DMX 0 de rook uitzet en DMX 255 hem aanzet.',
+     'Open Program → Pads, kies een pad en zet Action op Fog. Kies bij Fixture and fog channel het gewenste kanaal.',
+     'Kies Hold to spray om rook te geven zolang je de pad indrukt. Kies Timed pulse voor een puls van 0,1 tot 60 seconden. Klik Update pad en daarna Save library.',
+     'Open Live met een actieve Live-verbinding. Laat een Hold-pad los om rook te stoppen. Een Timer-pad stopt na de ingestelde tijd. Tik de actieve Timer-pad opnieuw om eerder te stoppen.']),
+   ('p',
+    'Een toegewezen rookpad reserveert zijn DMX-kanaal. Het kanaal blijft op 0 totdat een rookpad het op 255 zet, ook als een andere bron dat kanaal aanstuurt. De overige DMX-kanalen blijven beschikbaar. Bij verbindingsverlies schakelt de ESP32 de rook automatisch uit. Ook Stop output, blackout, het verlaten van Live en bronwissels stoppen de rook.'),
    ('h', 'Pauzeren, stoppen en blackout'),
    ('figure', 'live-transport'),
    ('table',
@@ -518,9 +526,18 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
     'verdwijnen; scenes, chases, Movements en Shows blijven bestaan.'),
    ('figure', 'clear-pads'),
    ('p',
-    'Disconnected zegt dat de browser geen actuele status heeft, niet dat de controller is '
-    'gestopt. Lokale playback kan doorlopen. Een browser sluiten of van tab wisselen is geen '
-    'stopcommando.')]),
+    'Disconnected betekent dat de browser geen actuele status heeft. Scenes, chases, Movements en '
+    'Shows kunnen op de controller doorlopen. Een actieve rookpad stopt zodra de controller de '
+    'verbindingsbevestiging verliest.'),
+   ('h', 'Een triggerpad instellen'),
+   ('p',
+    'Het bewerkbare custom profiel Eurolite Confetti Shot DMX is een voorbeeld. Je kunt het verwijderen nadat je de gekoppelde fixtures uit de patch hebt gehaald. Voer de eerste test met de Eurolite uit met de elektrische confettibuis losgekoppeld.'),
+   ('steps',
+    ['Kies of maak in Setup → Fixtures een profiel met kanaalfunctie Trigger. Patch de fixture op het DMX-startadres van het apparaat.',
+     'Open Program → Pads en kies Action → Trigger. Kies de fixture en het triggerkanaal. Kies eventueel bij Selection channel een Generic- of Control-kanaal van dezelfde fixture. Vul de Selection DMX value (0–255) en Wait before pulse (0–10000 ms) in. Gebruik voor links en rechts de waarden uit de kanaaltabel. Klik Update pad en Save library.',
+     'Open de pad in Live, kies Arm en kies binnen vijf seconden Trigger once. Voor een volgende puls kies je opnieuw Arm.']),
+   ('p',
+    'Een gepatcht Trigger-kanaal staat in rust op 0. De controller verstuurt eerst de optionele selectiewaarde en wacht de ingestelde tijd. Daarna geeft hij één puls van 250 ms op DMX 255. De selectie blijft tijdens de puls vast. Een andere Trigger-pad moet wachten tot de actie klaar is. Verbindingsverlies, blackout, Stop output en het sluiten van de bediening breken de actie af.')]),
  ['Schedule: automatisch starten',
   [['p',
     'Schedule start een opgeslagen chase of Show op een datum en tijd. Een chase speelt voor de '
@@ -684,8 +701,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
    ['p',
     'Een losse Show-export bevat stapverwijzingen naar bestaande scene-/chase-/Movement-slots. De '
     'inhoud van die slots moet op de doelcontroller kloppen. Gebruik een volledige backup om de '
-    'complete opbouw over te dragen. Oude backups blijven importeerbaar; schema 9 met '
-    'gecombineerde Show-acties vraagt firmware 0.25.0 of nieuwer.']]],
+    'complete opbouw over te dragen. Oude backups blijven importeerbaar; schema 11 met Trigger-selectie vraagt firmware 0.28.5 of nieuwer.']]],
  ['Art-Net gebruiken',
   [['p',
     'Een Art-Net-zender, bijvoorbeeld QLC+ op je computer, bestuurt de show. Light Studio ontvangt '

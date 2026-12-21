@@ -1,21 +1,54 @@
 #pragma once
 #include "studio_json.h"
+#include "fixture_examples.h"
 namespace studio {
 inline void writePad(JsonObject o,const Pad& p) {
   o["name"]=p.name;o["kind"]=unsigned(p.kind);o["target"]=p.target;o["color"]=p.color;
+  if(p.kind==PadKind::Fog){o["fogOffset"]=p.channelOffset;o["fogMs"]=p.fogMs;}
+  if(p.kind==PadKind::Trigger){
+    o["triggerOffset"]=p.channelOffset;
+    if(p.selectorOffset!=noSelector){
+      o["selectorOffset"]=p.selectorOffset;
+      o["selectorValue"]=p.selectorValue;
+    }
+    if(p.triggerDelayMs)o["triggerDelayMs"]=p.triggerDelayMs;
+  }
 }
-inline bool readPad(JsonVariantConst o,Pad& p) {
+inline bool readPad(JsonVariantConst o,Pad& p,bool legacyTrigger=false) {
   unsigned v=0;
   if(!o.is<JsonObjectConst>() || !o["name"].is<const char*>()) return false;
   const auto name=o["name"].as<JsonString>();
   if(name.size()>24 || name.size()!=std::strlen(name.c_str()) || !control::validLabel(name.c_str())) return false;
   std::strcpy(p.name,name.c_str());
-  if(!integer(o["kind"],4,v)) return false;
+  if(!integer(o["kind"],unsigned(PadKind::Trigger),v)) return false;
   p.kind=PadKind(v);
   if(!integer(o["target"],sceneCount-1,v)) return false;
   p.target=uint8_t(v);
   if(!integer(o["color"],padColorCount-1,v)) return false;
   p.color=uint8_t(v);
+  p.channelOffset=0;
+  p.fogMs=0;
+  p.selectorOffset=noSelector;p.selectorValue=0;p.triggerDelayMs=0;
+  if(p.kind==PadKind::Fog){
+    if(!integer(o["fogOffset"],fixtures::maxChannels-1,v))return false;
+    p.channelOffset=uint8_t(v);
+    if(!integer(o["fogMs"],fogMaxMs,v))return false;
+    p.fogMs=uint16_t(v);
+  }
+  if(p.kind==PadKind::Trigger&&!legacyTrigger){
+    if(!integer(o["triggerOffset"],fixtures::maxChannels-1,v))return false;
+    p.channelOffset=uint8_t(v);
+    if(o.containsKey("selectorOffset")||o.containsKey("selectorValue")){
+      if(!integer(o["selectorOffset"],fixtures::maxChannels-1,v))return false;
+      p.selectorOffset=uint8_t(v);
+      if(!integer(o["selectorValue"],255,v))return false;
+      p.selectorValue=uint8_t(v);
+    }
+    if(o.containsKey("triggerDelayMs")){
+      if(!integer(o["triggerDelayMs"],triggerMaxDelayMs,v))return false;
+      p.triggerDelayMs=uint16_t(v);
+    }
+  }
   return padValid(p);
 }
 inline void writeMovement(JsonObject o,const Movement& m) {
@@ -87,18 +120,21 @@ inline bool readLibrary(JsonObjectConst r,Library& lib,bool legacy=false,bool re
   lib.presets=colors::defaults();
   if((requirePresets || r.containsKey("presets")) && !readPresets(r["presets"],lib.presets)) return false;
   for(auto& p:lib.profiles) p=::fixtures::Profile{};
+  bool legacyTrigger=legacy;
   if(!legacy) {
-    auto profiles=r["profiles"].as<JsonArrayConst>(); if(profiles.size()!=::fixtures::customCount) return false;
+    auto profiles=r["profiles"].as<JsonArrayConst>(); legacyTrigger=profiles.size()==::fixtures::customCount-1;
+    if(!legacyTrigger&&profiles.size()!=::fixtures::customCount)return false;
     for(unsigned i=0;i<profiles.size();++i) if(!profiles[i].isNull()) {
       if(!profiles[i].is<const char*>() || profiles[i].as<JsonString>().size()>::fixtures::maxProfileBytes || profiles[i].as<JsonString>().size()!=std::strlen(profiles[i].as<const char*>())) return false;
       DynamicJsonDocument doc(16000);
       if(deserializeJson(doc,profiles[i].as<const char*>(),DeserializationOption::NestingLimit(6)) || !::fixtures::read(doc.as<JsonVariantConst>(),lib.profiles[i])) return false;
     }
   }
+  if(legacyTrigger&&!seedEuroliteProfile(lib))return false;
   if(!::fixtures::valid(lib.profiles)) return false;
   auto fixtures=r["fixtures"].as<JsonArrayConst>(); auto scenes=r["scenes"].as<JsonArrayConst>(); auto shows=r["chases"].as<JsonArrayConst>(); unsigned v=0;
   if(fixtures.size()!=fixtureCount || !((scenes.size()==sceneCount && shows.size()==showCount)||(scenes.size()==12 && shows.size()==4))) return false;
-  for(unsigned i=0;i<fixtureCount;++i) { auto item=fixtures[i]; auto& f=lib.fixtures[i]; f.used=false; if(item.isNull()) continue; if(!label(item["name"],f.name) || !integer(item["profile"],legacy?2:6,v)) return false; f.profile=uint8_t(v); if(!integer(item["address"],512,v)) return false; f.address=uint16_t(v); f.used=true; }
+  for(unsigned i=0;i<fixtureCount;++i) { auto item=fixtures[i]; auto& f=lib.fixtures[i]; f.used=false; if(item.isNull()) continue; if(!label(item["name"],f.name) || !integer(item["profile"],legacy?2: ::fixtures::lastCustom,v)) return false; f.profile=uint8_t(v); if(!integer(item["address"],512,v)) return false; f.address=uint16_t(v); f.used=true; }
   if(!patchValid(lib)) return false;
   for(unsigned i=0;i<sceneCount;++i) { auto item=scenes[i]; auto& scene=lib.scenes[i]; scene.used=false; scene.values.fill(0); if(item.isNull()) continue;
     if(!label(item["name"],scene.name) || !item["valuesHex"].is<const char*>()) return false;
@@ -116,7 +152,7 @@ inline bool readLibrary(JsonObjectConst r,Library& lib,bool legacy=false,bool re
   lib.sequences={};if(r.containsKey("sequences")){auto a=r["sequences"].as<JsonArrayConst>();if(!r["sequences"].is<JsonArrayConst>()||a.size()!=sequenceCount)return false;for(unsigned i=0;i<a.size();++i)if(!a[i].isNull()&&!readSequence(a[i],lib,lib.sequences[i]))return false;}
   if(requirePads || r.containsKey("pads")) {
     auto pads=r["pads"].as<JsonArrayConst>();if(pads.size()!=padCount)return false;
-    for(unsigned i=0;i<padCount;++i)if(!readPad(pads[i],lib.pads[i]))return false;
+    for(unsigned i=0;i<padCount;++i)if(!readPad(pads[i],lib.pads[i],legacyTrigger))return false;
   } else defaultPads(lib);
   return valid(lib);
 }

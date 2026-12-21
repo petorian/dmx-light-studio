@@ -102,6 +102,7 @@ int command(const portal::Form& form,std::string& message) {
     engine.setBlackout(v!=0); ok=true;
   } else if (a=="channel") {
     if (!value(form,"channel",512,n) || !value(form,"value",255,v) || n<1) return 400;
+    if(studio::triggerReserved(n)){message="Use a Trigger pad in Live";return 409;}
     ok=engine.setChannel(n,v);
   } else if (a=="fixtureColor") {
     uint32_t index=0,group=0,expected=0,components=0,r=0,g=0,b=0,w=0;

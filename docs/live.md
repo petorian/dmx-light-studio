@@ -67,7 +67,7 @@ Live-keuzes terug na herladen.
 
 1. Open **Program → Pads** of **Configure pads** in Live.
 2. Kies een pad in de kleine matrix. Deze matrix start geen playback.
-3. Kies **Scene**, **Chase**, **Movement**, **Show** of **Empty**, en daarna het opgeslagen item.
+3. Kies **Scene**, **Chase**, **Movement**, **Show**, **Fog**, **Trigger** of **Empty** en selecteer het doel.
 4. Geef eventueel een eigen naam en kies een kleur. Zonder eigen naam gebruikt
    de pad de naam van de scene of chase. De padkleur is een herkenningskleur;
    hij voorspelt niet de kleuren van alle lampen.
@@ -82,6 +82,51 @@ van een andere pad vraagt de editor of hij deze draft mag weggooien.
 Pads verwijzen naar scene-, chase- en bewegingsslots. Vervangen van een scene of chase
 verandert dus wat de bijbehorende pad speelt. Verwijderen maakt de betreffende
 pads leeg. Een verwijzing uit een backup naar een leeg slot is niet afspeelbaar.
+
+## Rookpad
+
+Patch een rookmachine met een **Fog**-kanaal onder **Setup → Fixtures**. Controleer
+in de fixturehandleiding dat DMX 0 uit is en DMX 255 aan. Kies in **Program → Pads**
+de actie **Fog**, het gewenste fixturekanaal en een bedieningsstand.
+
+- **Hold to spray** geeft rook zolang je de pad indrukt. Loslaten stopt de rook.
+- **Timed pulse** geeft rook gedurende 0,1 tot 60 seconden. Een tweede tik stopt de puls eerder.
+
+Kies **Update pad** en daarna **Save library**. Het toegewezen kanaal is voortaan
+voor rookpads gereserveerd. De DMX-uitgang is daarop 0 zolang geen rookpad actief is.
+Andere kanalen kunnen tegelijk via Live worden gebruikt.
+
+Een rookpad vereist de Live-verbinding met de ESP32. Bij het sluiten van de
+verbinding stopt de rook. Als de verbinding stilvalt, zet de uitvoertaak het
+rookkanaal ongeveer één seconde na de laatste bevestiging op 0.
+**Stop output**, blackout en bronwissels beëindigen de puls ook. Hervatten of
+opnieuw verbinden start geen nieuwe puls. Backups met rookpads vereisen firmware 0.28.2 of nieuwer.
+
+## Triggerpad
+
+Markeer het gewenste kanaal als **Trigger** in een custom profiel en patch de
+fixture in **Setup → Fixtures**. De **Eurolite Confetti Shot DMX** is als bewerkbaar
+1CH-voorbeeld aanwezig. Haal de gekoppelde fixtures uit de patch om het profiel
+te kunnen verwijderen. Bestaande Eurolite-fixtures en padtoewijzingen worden
+automatisch overgezet bij een update vanaf 0.28.3.
+
+Kies in **Program → Pads** de actie **Trigger** en selecteer de fixture en het
+triggerkanaal. **Selection channel** is optioneel en kiest een **Generic**- of
+**Control**-kanaal van dezelfde fixture. Gebruik **Selection DMX value** (0–255)
+voor de waarde uit de kanaaltabel. Stel **Wait before pulse** in op 0–10.000 ms.
+Klik **Update pad → Save library**. Maak voor links en rechts aparte pads met
+elk hun eigen selectiewaarde.
+
+Open de pad in **Live** en kies **Arm → Trigger once** binnen vijf seconden.
+De ESP32 verstuurt eerst de selectie, wacht de ingestelde tijd en geeft één puls
+van 250 ms op DMX 255. De selectie blijft vast tijdens de puls. Na de puls keert
+het triggerkanaal terug naar 0 en gaat het selectiekanaal terug naar de waarde
+van de normale uitvoer. Een andere Trigger-pad wacht tot de actie voorbij is.
+Blackout, **Stop output**, verbindingsverlies en het sluiten van de bediening
+breken de actie af.
+
+Voer de eerste Eurolite-functietest uit met de elektrische confettibuis
+losgekoppeld. [Handleiding van Eurolite, p. 18–19](https://www.steinigke.de/download/51707830-Manual-150940-1.0000-eurolite-confetti-shot-dmx-de_en.pdf#page=18)
 
 ## Bestaande bibliotheken en backups
 
