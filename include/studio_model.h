@@ -24,9 +24,9 @@ struct Movement {
   char name[25]{}; bool used=false, reverse=false; uint8_t fixture=0, pattern=0, spread=100, low=87, high=127, count=0;
   uint32_t cycle=4000; std::array<uint8_t,movementChannels> offsets{},from{},to{}; uint16_t custom=0;
 };
-constexpr unsigned sequenceCount=4, cueCount=16, cueActionCount=4;
+constexpr unsigned sequenceCount=4, cueCount=16, cueActionCount=4, cueDescriptionBytes=48;
 struct CueAction { uint8_t kind=1,target=0; };
-struct Cue { uint8_t kind,target;uint16_t seconds;uint8_t count=1;std::array<CueAction,cueActionCount-1> extra{};Cue(uint8_t k=1,uint8_t t=0,uint16_t d=60):kind(k),target(t),seconds(d){} };
+struct Cue { uint8_t kind,target;uint16_t seconds;uint8_t count=1;std::array<CueAction,cueActionCount-1> extra{};char description[cueDescriptionBytes+1]{};Cue(uint8_t k=1,uint8_t t=0,uint16_t d=60):kind(k),target(t),seconds(d){} };
 struct Sequence { char name[25]{};std::array<Cue,cueCount> cues{};uint8_t count=0;bool used=false; };
 struct SequenceClock {
   bool active=false,paused=false;uint8_t index=0;int pad=-1;uint32_t stamp=0,instance=0;uint64_t elapsed=0;

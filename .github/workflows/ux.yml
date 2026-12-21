@@ -1,0 +1,23 @@
+name: Studio UX
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['data/**', 'installer/*.js', 'tools/build*preview*.py', 'tools/check-*.cjs', '.github/workflows/ux.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --ignore-scripts playwright@1.62.1
+      - run: python tools/check-ux-static.py
+      - run: python -c "from pathlib import Path; from tools.build_preview import build_preview; out=Path('tmp/ui'); out.mkdir(parents=True); build_preview(Path.cwd(),out)"
+      - run: node tools/check-design-system.cjs playwright tmp/ui
+      - run: node tools/check-live-reliability.cjs playwright tmp/ui
+      - run: node tools/check-usability.cjs playwright tmp/ui
+      - run: node tools/check-profile-import-ui.cjs playwright

@@ -12,12 +12,18 @@ window.SetupViews.fixtures=(root,context)=>{
   let suggestPatchAddress=false;
   const addFixture=document.createElement('button');addFixture.id='newFixture';addFixture.type='button';addFixture.className='secondary';addFixture.textContent='+ Add fixture';addFixture.disabled=true;$('patch').querySelector('.panel-head').append(addFixture);
   const occupancy=document.createElement('div');occupancy.className='dmx-occupancy';occupancy.setAttribute('role','img');const occupancyLabel=document.createElement('p');occupancyLabel.className='dmx-occupancy-caption';$('patchList').before(occupancy,occupancyLabel);
-  const conflict=document.createElement('div');conflict.className='notice patch-conflict';conflict.hidden=true;conflict.innerHTML='<p id="patchProblem" role="status"></p><button type="button" class="secondary" id="useFreeAddress">Use next free address</button>';$('patchForm').querySelector('.grid').after(conflict);
+  const conflict=document.createElement('div');conflict.className='patch-conflict';conflict.hidden=true;
+  conflict.innerHTML='<p><span aria-hidden="true">⚠</span> <span id="patchProblem" role="status"></span></p><button type="button" class="secondary" id="useFreeAddress">Use next free address</button>';
+  const addressField=$('address');
+  const addressGroup=document.createElement('div');
+  addressField.closest('label').before(addressGroup);
+  addressGroup.append(addressField.closest('label'),conflict);
+  addressField.setAttribute('aria-describedby','patchProblem');
   function ranges(exclude=-1){return (catalog?.fixtures||[]).flatMap((f,i)=>f&&i!==exclude&&profiles[f.profile]?[{first:f.address,last:f.address+profiles[f.profile].channels.length-1,name:f.name}]:[]).sort((a,b)=>a.first-b.first);}
   function firstFree(size,exclude=-1){if(!size)return 0;let address=1;for(const r of ranges(exclude)){if(address+size-1<r.first)break;address=Math.max(address,r.last+1);}return address+size-1<=512?address:0;}
   function patchProblem(){const p=profiles[Number($('profile').value)],address=Number($('address').value);if(!p)return '';if(!Number.isInteger(address)||address<1||address>512)return 'Enter a start address from 1 to 512.';const end=address+p.channels.length-1;if(end>512)return 'This fixture extends beyond DMX channel 512.';const match=ranges(Number($('slot').value)).find(r=>address<=r.last&&end>=r.first);return match?`DMX ${address}–${end} overlaps ${match.name} (${match.first}–${match.last}).`:'';}
   function suggestAddress(){const address=firstFree(profiles[Number($('profile').value)]?.channels.length,Number($('slot').value));$('address').value=address||'';patchHint();}
-  $('useFreeAddress').onclick=()=>{suggestAddress();buttons();};
+  $('useFreeAddress').onclick=()=>{suggestAddress();buttons();addressField.focus();};
   addFixture.onclick=()=>{if(patchDirty()&&!confirm('Discard this fixture draft?'))return;const index=catalog.fixtures.findIndex(f=>!f);if(index<0)return;$('slot').value=index;fillPatch();suggestPatchAddress=true;suggestAddress();buttons();$('name').focus();};
   function status(message,error=false){$('status').hidden=!error;$('status').textContent=message;$('status').className=error?'error':'';}
   async function get(path){const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(r.status===401?'Sign in again and reopen Fixtures.':'Controller unavailable');return r.json();}
@@ -25,9 +31,24 @@ window.SetupViews.fixtures=(root,context)=>{
   async function work(fn){if(busy)return;busy=true;buttons();try{await fn();}catch(e){status(e.message,true);}finally{busy=false;buttons();}}
   function buttons(){$('editor').inert=busy;for(const id of ['applyPatch','remove','applyProfile','deleteProfile','defaults','manual'])$(id).disabled=busy||!online||!csrf; if(context.visible()){$('save').disabled=busy||!online||!state?.studio.dirty; $('save').textContent=context.librarySaveLabel?.(!!state?.studio.dirty)||(state?.studio.dirty?'Save library':'Saved');$('fixtureDraftStatus').textContent=context.libraryStatusText(!!state?.studio.dirty);}$('defaults').disabled=busy||!online||state?.mode!=='manual'||!catalog?.fixtures[controlIndex];$('manual').disabled=busy||!online||state?.mode==='manual';profileActions();$('applyPatch').textContent=catalog?.fixtures[Number($('slot').value)]?'Update fixture':'Add fixture';$('applyPatch').disabled=busy||!online||!csrf||$('profile').selectedIndex<0||!!patchProblem();$('remove').disabled=busy||!online||!catalog?.fixtures[Number($('slot').value)];addFixture.disabled=busy||!online||!catalog?.fixtures.some(f=>!f)||!profileChoices().length;addFixture.title=!catalog?.fixtures.some(f=>!f)?'All eight fixtures are assigned':'Choose the next free fixture and a fitting DMX address';}
   function profileActions(){
-    const index=$('loadProfile').selectedIndex<0?-1:Number($('loadProfile').value),selected=profiles[index],free=profiles.filter((p,i)=>i>=3&&!p).length,used=catalog?.fixtures.filter(f=>f?.profile===index).length||0;
+    const index=$('loadProfile').selectedIndex<0?-1:Number($('loadProfile').value),selected=profiles[index],free=profiles.filter((p,i)=>i>=3&&!p).length,linked=catalog?.fixtures.filter(f=>f?.profile===index).map(f=>f.name)||[];
     $('load').disabled=busy||!online||index<3||!selected;$('copyProfile').disabled=busy||!online||!selected||!free;$('new').disabled=busy||!online||!free;$('import').disabled=busy||!online||!free;
-    $('profileChoiceHint').textContent=!selected?'Choose a profile.':index<3?index===1?'Legacy profile · retained for an existing fixture. Create or import a matching profile for new lamps.':'Legacy example in use · Create copy makes an editable profile. Removing its last fixture removes this legacy entry from the list.':used?'Custom profile · used by '+used+' fixture'+(used===1?'':'s')+'. Create a copy for a different channel layout.':'Custom profile · choose Edit profile to change it, or Create copy for a separate version.';
+    const hint=$('profileChoiceHint'),legacy=index<3;
+    const key=JSON.stringify([index,linked,selected?.channels.length,selected?.reviewed,selected?.verified]);
+    if(hint.dataset.key!==key){
+      hint.dataset.key=key;
+      hint.replaceChildren();
+      if(!selected)hint.textContent='Choose a profile or create one.';
+      else{
+        const status=document.createElement('strong'),usage=document.createElement('span');
+        status.textContent=[legacy?'Legacy · Read-only':'Editable',selected.channels.length+' ch',
+          selected.reviewed||selected.verified?'Reviewed':'Manual only'].join(' · ');
+        usage.textContent=linked.length?'In use · '+linked.join(', '):'Unused';
+        const action=legacy?'Create copy to edit. Legacy profiles cannot be deleted here.':
+          linked.length?'Unpatch linked fixtures before deleting. Create copy for a separate layout.':'Edit profile to change or delete it.';
+        hint.append(status,usage,document.createTextNode(action));
+      }
+    }
     $('profileCapacity').textContent=(4-free)+' / 4 custom profiles used'+(!free?' · remove an unused profile to create or import another.':'.');
     $('applyProfile').textContent=profileKind==='edit'?'Update profile':'Add profile';$('applyProfile').disabled=busy||!online||profileKind==='idle'||(profileKind==='edit'&&!profileDirty());$('deleteProfile').hidden=profileKind!=='edit';const editorUsed=catalog?.fixtures.some(f=>f?.profile===Number($('profileSlot').value)+3);$('deleteProfile').disabled=busy||!online||!!editorUsed;$('deleteProfile').title=editorUsed?'Remove fixtures using this profile before deleting it.':'';
   }
@@ -48,7 +69,7 @@ window.SetupViews.fixtures=(root,context)=>{
   const profileChoices=(legacy=false)=>profiles.flatMap((p,i)=>!p||(i===1&&!legacy)||([0,2].includes(i)&&!catalog.fixtures.some(f=>f?.profile===i))?[]:[[i===0?'Ayra Q-Par 6 · 4CH RGBW (legacy)':i===2?'Ayra Q-Par 6 · 7CH RGBW (legacy)':i===1?'Legacy 23CH · existing fixture':profileName(p),i]]);
   function options(el,items,selected){el.replaceChildren();items.forEach(([label,value])=>el.append(new Option(label,value)));el.value=String(selected);if(el.selectedIndex<0)el.selectedIndex=0;}
   function fillPatch(){suggestPatchAddress=false;$('profileAssignHint').hidden=true;const f=catalog?.fixtures[Number($('slot').value)];options($('profile'),profileChoices(f?.profile===1),f?.profile??$('profile').value);$('name').value=f?.name||'';$('profile').value=f?.profile??$('profile').options[0]?.value;$('address').value=f?.address||1;patchHint();patchBase=patchValue();}
-  function patchHint(){const p=profiles[Number($('profile').value)];$('patchHint').textContent=p?`${p.channels.length} channels · ${p.reviewed||p.verified?'Available for scenes/chases':'Manual channels only until this custom profile is reviewed'}. Set the same channel mode and address on the device.`:'Choose a profile.';const problem=patchProblem(),free=firstFree(p?.channels.length,Number($('slot').value));conflict.hidden=!problem;$('patchProblem').textContent=problem+(problem&&!free?' No free range fits this profile.':'');$('useFreeAddress').hidden=!free;}
+  function patchHint(){const p=profiles[Number($('profile').value)];$('patchHint').textContent=p?`${p.channels.length} channels · ${p.reviewed||p.verified?'Available for scenes/chases':'Manual channels only until this custom profile is reviewed'}. Set the same channel mode and address on the device.`:'Choose a profile.';const problem=patchProblem(),free=firstFree(p?.channels.length,Number($('slot').value));conflict.hidden=!problem;addressField.setAttribute('aria-invalid',String(!!problem));$('patchProblem').textContent=problem+(problem&&!free?' No free range fits this profile.':'');$('useFreeAddress').hidden=!free;}
   const fixtureCapacity=document.createElement('span');fixtureCapacity.className='badge';addFixture.after(fixtureCapacity);
   function renderCatalog(){
     fixtureCapacity.textContent=catalog.fixtures.filter(Boolean).length+' / '+catalog.fixtures.length+' used';
@@ -104,11 +125,11 @@ window.SetupViews.fixtures=(root,context)=>{
   const blank=()=>({manufacturer:'',model:'',mode:'',reviewed:false,channels:[{name:'Channel 1',function:'generic',default:0,fade:false}]});
   function setDraft(p,pending=false){draft=structuredClone(p);$('manufacturer').value=draft.manufacturer;$('model').value=draft.model;$('mode').value=draft.mode;$('reviewed').checked=draft.reviewed;renderEditor();editorBase=pending?'':JSON.stringify(editorValue());buttons();}
   for(const id of ['manufacturer','model','mode','reviewed'])$(id).oninput=size;
-  root.querySelectorAll('[data-tab]').forEach(button=>button.onclick=()=>{button.classList.add('active');for(const panel of ['patch','profiles'])$(panel).hidden=panel!==button.dataset.tab;root.querySelectorAll('[data-tab]').forEach(b=>(b.setAttribute('aria-selected',String(b===button)),b.classList.toggle('active',b===button)));});
+  root.querySelectorAll('[data-tab]').forEach(button=>button.onclick=()=>{button.classList.add('active');for(const panel of ['patch','profiles'])$(panel).hidden=panel!==button.dataset.tab;root.querySelectorAll('[data-tab]').forEach(b=>(b.setAttribute('aria-current',b===button?'page':'false'),b.classList.toggle('active',b===button)));});
   $('slot').onchange=()=>{if(patchBase&&JSON.stringify(JSON.parse(patchValue()).slice(1))!==JSON.stringify(JSON.parse(patchBase).slice(1))&&!confirm('Discard this fixture draft?')){$('slot').value=JSON.parse(patchBase)[0];return;}fillPatch();buttons();};$('profile').onchange=()=>{if(suggestPatchAddress)suggestAddress();else patchHint();buttons();};$('address').oninput=()=>{suggestPatchAddress=false;patchHint();buttons();};
   $('controlFixture').onchange=()=>{queue.clear();controlIndex=Number($('controlFixture').value);renderChannels();};
-  $('patchForm').onsubmit=e=>{e.preventDefault();work(async()=>{const problem=patchProblem();if(problem)throw Error(problem);if(!confirm('Apply this patch change? Scene values move with the fixture. Blackout will be enabled.'))return;await command({action:'fixture',index:Number($('slot').value),name:$('name').value,profile:Number($('profile').value),address:Number($('address').value)});fillPatch();});};
-  $('remove').onclick=()=>work(async()=>{if(confirm('Remove this fixture and clear its values from every scene? Blackout will be enabled.'))await command({action:'deleteFixture',index:Number($('slot').value)});});
+  $('patchForm').onsubmit=e=>{e.preventDefault();const problem=patchProblem();if(problem){status(problem,true);return;}const index=Number($('slot').value),name=$('name').value;const updating=!!catalog?.fixtures[index];if(!confirm((updating?'Update ':'Add ')+name+'? Blackout will be enabled.'+(updating?' Scene values follow address changes.':'')))return;work(async()=>{await command({action:'fixture',index,name,profile:Number($('profile').value),address:Number($('address').value)});fillPatch();});};
+  $('remove').onclick=()=>{const index=Number($('slot').value),fixture=catalog?.fixtures[index];if(fixture&&confirm('Remove '+fixture.name+' and clear its values from every scene? Blackout will be enabled.'))void work(()=>command({action:'deleteFixture',index}));};
   context.hasLocalDrafts=drafts;context.save=()=>work(async()=>{context.setLibrarySaving?.(true);buttons();try{await command({action:'save'});}finally{context.setLibrarySaving?.(false);buttons();}toast(context.libraryStatusText(false));});
   $('defaults').onclick=()=>work(async()=>{if(confirm('Apply all default values to this fixture? This can change the output.'))await command({action:'fixtureDefaults',index:controlIndex},false);});
   async function control(data){const response=await fetch('/api/control',{method:'POST',body:new URLSearchParams({...data,csrf})});if(!response.ok)throw Error('Control command rejected. Reopen this page.');state=await get('/api/state');renderState();}

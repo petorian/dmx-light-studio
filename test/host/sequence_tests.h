@@ -35,7 +35,12 @@ inline void sequenceTests(void (*checked)(bool,int)){
   layered=show;layered.cues[0].count=2;layered.cues[0].extra[0].kind=3;layered.cues[0].extra[0].target=0;Q(studio::sequenceValid(*lib,layered));auto motor=render::sequenceFrame(*lib,layered,250,fades);Q(unsigned(motor[10])*256+motor[11]==studio::movementPosition(movement,0,25000,true));Q(studio::sequenceReferences(*lib,3,0)==false);
   lib->sequences[1]=layered;Q(studio::sequenceReferences(*lib,3,0));studio::writeSequence(doc.to<JsonObject>(),layered);Q(studio::readSequence(doc.as<JsonVariantConst>(),*lib,decoded));
   // Schema-8 single-action Show files remain readable.
-  Q(!deserializeJson(doc,R"({"name":"Old","steps":[{"kind":2,"target":0,"seconds":2}]})"));Q(studio::readSequence(doc.as<JsonVariantConst>(),*lib,decoded));Q(decoded.cues[0].count==1);
+  Q(!deserializeJson(doc,R"({"name":"Old","steps":[{"kind":2,"target":0,"seconds":2}]})"));Q(studio::readSequence(doc.as<JsonVariantConst>(),*lib,decoded));Q(decoded.cues[0].count==1&&decoded.cues[0].description[0]==0);
+  std::strcpy(decoded.cues[0].description,"Golden sparks");
+  doc.clear();studio::writeSequence(doc.to<JsonObject>(),decoded);
+  studio::Sequence named;Q(studio::readSequence(doc.as<JsonVariantConst>(),*lib,named));
+  Q(std::strcmp(named.cues[0].description,"Golden sparks")==0&&named.cues[0].seconds==2);
+  doc["steps"][0]["description"]="Invalid\nline";Q(!studio::readSequence(doc.as<JsonVariantConst>(),*lib,named));
   struct Output {std::string text;size_t limit=100000;size_t write(uint8_t c){if(text.size()>=limit)return 0;text+=char(c);return 1;}size_t write(const uint8_t* v,size_t n){size_t i=0;for(;i<n&&write(v[i]);++i){}return i;}size_t print(char c){return write(uint8_t(c));}size_t print(const char* v){return write(reinterpret_cast<const uint8_t*>(v),std::strlen(v));}} output;
   Q(studio::writeLibraryStream(output,*lib));JsonMemory input;input.text=output.text;auto restored=std::make_unique<studio::Library>();Q(studio::readLibraryStream(input,*restored,8));Q(restored->sequences[0].count==3&&studio::padReady(*restored,restored->pads[0]));
   output.text.clear();output.limit=50;Q(!studio::writeLibraryStream(output,*lib));

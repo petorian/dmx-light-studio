@@ -54,11 +54,17 @@ inline bool readStoredScene(JsonVariantConst item,Scene& scene,bool requireMask=
   auto digit=[](char c)->int{return c>='0'&&c<='9'?c-'0':c>='a'&&c<='f'?c-'a'+10:-1;};
   for(unsigned c=0;c<512;++c){int a=digit(hex.c_str()[c*2]),b=digit(hex.c_str()[c*2+1]);if(a<0||b<0)return false;scene.values[c+1]=uint8_t(a*16+b);}scene.used=true;return true;
 }
-inline void writeSequence(JsonObject o,const Sequence& s){o["name"]=s.name;auto steps=o.createNestedArray("steps");for(unsigned i=0;i<s.count;++i){auto c=steps.createNestedObject();c["seconds"]=s.cues[i].seconds;auto actions=c.createNestedArray("actions");for(unsigned j=0;j<s.cues[i].count;++j){const auto a=cueAction(s.cues[i],j);auto item=actions.createNestedObject();item["kind"]=a.kind;item["target"]=a.target;}}}
+inline void writeSequence(JsonObject o,const Sequence& s){o["name"]=s.name;auto steps=o.createNestedArray("steps");for(unsigned i=0;i<s.count;++i){auto c=steps.createNestedObject();c["seconds"]=s.cues[i].seconds;if(s.cues[i].description[0])c["description"]=s.cues[i].description;auto actions=c.createNestedArray("actions");for(unsigned j=0;j<s.cues[i].count;++j){const auto a=cueAction(s.cues[i],j);auto item=actions.createNestedObject();item["kind"]=a.kind;item["target"]=a.target;}}}
 inline bool readSequence(JsonVariantConst o,const Library& lib,Sequence& s){
   Sequence next;if(!o.is<JsonObjectConst>()||!label(o["name"],next.name)||!o["steps"].is<JsonArrayConst>())return false;
   const auto steps=o["steps"].as<JsonArrayConst>();if(!steps.size()||steps.size()>cueCount)return false;next.count=uint8_t(steps.size());next.used=true;
   for(unsigned i=0;i<steps.size();++i){auto& cue=next.cues[i];unsigned d=0;if(!integer(steps[i]["seconds"],3600,d)||!d)return false;cue.seconds=uint16_t(d);
+    if(steps[i].containsKey("description")){
+      const auto description=steps[i]["description"].as<JsonString>();
+      if(description.isNull()||description.size()>cueDescriptionBytes||description.size()!=std::strlen(description.c_str()))return false;
+      for(size_t j=0;j<description.size();++j)if(static_cast<unsigned char>(description.c_str()[j])<32)return false;
+      std::memcpy(cue.description,description.c_str(),description.size());
+    }
     const bool multiple=steps[i].containsKey("actions");const auto actions=steps[i]["actions"].as<JsonArrayConst>();if(multiple&&(!steps[i]["actions"].is<JsonArrayConst>()||!actions.size()||actions.size()>cueActionCount||steps[i].containsKey("kind")||steps[i].containsKey("target")))return false;
     cue.count=multiple?uint8_t(actions.size()):1;for(unsigned j=0;j<cue.count;++j){auto a=multiple?actions[j]:steps[i];unsigned k=0,t=0;if(!integer(a["kind"],3,k)||!k||!integer(a["target"],sceneCount-1,t))return false;if(!j){cue.kind=uint8_t(k);cue.target=uint8_t(t);}else{cue.extra[j-1].kind=uint8_t(k);cue.extra[j-1].target=uint8_t(t);}}
   }if(!sequenceValid(lib,next))return false;s=next;return true;
