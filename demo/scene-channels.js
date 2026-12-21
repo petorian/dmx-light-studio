@@ -90,8 +90,8 @@ function renderSceneChannels(){
   const count=sceneFull?512:sceneMask.size;
   zeroSceneValues.disabled=!canEditValues||!count;
   $('sceneChannelSummary').textContent=sceneFull?'All channels · complete scene':count+' channels selected · other channels stay untouched';
-  $('sceneSavedStatus').textContent=sceneValueDraft?'Draft values · apply them with '+(saved?'Update scene':'Add scene')+'.':saved?(sceneSelectionDirty?'Draft selection · Update scene records the selected channels and current output.':'Saved scene · edit a checked channel to start a draft.'):'New scene · edit the values here or capture output from Control.';
-  $('discardSceneSelection').hidden=false;$('discardSceneSelection').disabled=locked||(!sceneSelectionDirty&&!sceneNameDirty);$('captureScene').textContent=saved?'Update scene':'Add scene';$('renameScene').hidden=!saved||!sceneNameDirty;$('renameScene').disabled=locked||!saved||!sceneNameDirty||sceneSelectionDirty;librarySaveState();
+  $('sceneSavedStatus').textContent=sceneValueDraft?'Draft values · apply them with '+(saved?'Update scene':'Add scene')+'.':saved?'Record current values captures the selected channels. Edit a channel to update the scene using typed values.':'New scene · edit the values here or capture output from Control.';
+  $('discardSceneSelection').hidden=false;$('discardSceneSelection').disabled=locked||(!sceneSelectionDirty&&!sceneNameDirty);$('captureScene').textContent=saved?(sceneValueDraft?'Update scene':'Record current values'):'Add scene';$('renameScene').hidden=!saved||!sceneNameDirty;$('renameScene').disabled=locked||!saved||!sceneNameDirty||sceneSelectionDirty;librarySaveState();
   document.querySelectorAll('[data-scene-select]').forEach(b=>b.disabled=locked);
   $('captureScene').disabled=locked||(!sceneValueDraft&&(state.mode!=='manual'||state.blackout))||count===0||sceneRows.some(r=>!r.number.disabled&&inputValue(r.number)===null);
 }

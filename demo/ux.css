@@ -3,14 +3,14 @@
 .compact-header .pinned-header .topbar{padding:4px 16px;gap:8px;flex-wrap:nowrap}
 .compact-header .pinned-header .brand{font-size:14px}.compact-header .pinned-header .brandmark{width:24px;height:24px;font-size:16px;border-radius:7px}.compact-header .pinned-header .brand small{display:none}
 .compact-header .pinned-header .badge{font-size:10px;padding:4px 7px}.compact-header .pinned-header .top-actions{width:auto;gap:6px}
-.compact-header .live-statusbar{grid-template-columns:minmax(104px,1fr) minmax(90px,1fr) minmax(125px,.85fr);gap:8px;padding:6px 16px}
+
 .compact-header .source-choice{display:block;position:relative}.compact-header .source-choice>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .compact-header .source-choice>.info,.compact-header .blackout-control>.info{display:none}
 .compact-header .source-choice select{min-height:44px;font-size:13px;padding:8px;min-width:0}
 .compact-header .output-monitor{grid-column:auto;grid-row:auto;min-height:44px;gap:6px;padding:2px;overflow:hidden}
 .compact-header .mini-preview{flex-basis:24px;height:24px;border-radius:6px}
 .compact-header .output-monitor strong,.compact-header .output-monitor small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
-.compact-header #outputValues,.compact-header .output-monitor>span:last-child{display:none}
+.compact-header #outputValues{display:none}
 .compact-header .blackout-control .blackout{min-width:0;width:100%;min-height:44px;font-size:11px;letter-spacing:.4px;padding:8px}
 .compact-header .blackout-control .blackout span{display:none}
 .workspace-live main{padding:8px 16px 10px}.compact-header .workspaces{gap:6px;margin-bottom:8px}.compact-header .workspaces button{padding:8px 6px;min-height:44px;font-size:13px}
@@ -20,13 +20,13 @@
 .workspace-live .pad-head-actions{gap:3px}.workspace-live .pad-head-actions .text-action{font-size:11px}
 .workspace-live .pad-transport{background:none;border:0;border-radius:0;padding:0;margin:0 0 10px;display:flex;flex-direction:row;justify-content:flex-end;gap:0;box-shadow:none}
 .workspace-live .pad-now{display:none}.workspace-live .pad-transport-buttons{gap:6px;width:auto}.workspace-live .pad-transport-buttons button{padding:8px 12px;min-height:44px;font-size:12px;flex:none}
-.workspace-live #padGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border-radius:14px}
+
 .workspace-live #padGrid .launch-pad{height:auto;min-height:clamp(124px,13vh,144px);aspect-ratio:auto;padding:10px;gap:6px;border-radius:12px}
 .workspace-live #padGrid .pad-top{font-size:9px;letter-spacing:.4px;gap:4px}.workspace-live #padGrid .pad-kind{font-size:8px}.workspace-live #padGrid .pad-type{font-size:9px;padding:2px 4px}
 .workspace-live #padGrid .pad-name{font-size:clamp(14px,2.1vw,16px);line-height:1.2}.workspace-live #padGrid .pad-status{font-size:9px;letter-spacing:.4px;line-height:1.35}
 .workspace-live main>footer{margin-top:16px;padding:12px 0}
-@media(max-width:519px){.workspace-live #padGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}.workspace-live main{padding-left:12px;padding-right:12px}.compact-header .live-statusbar{padding-left:12px;padding-right:12px;gap:6px}.workspace-live #padGrid .launch-pad{height:auto;min-height:112px;padding:8px}.workspace-live #padGrid .pad-name{font-size:14px}.workspace-live #padGrid .pad-kind{display:inline-block;font-size:7px;letter-spacing:0;padding:2px 3px}}
-@media(max-width:389px){.workspace-live #padGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.compact-header .live-statusbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px}.compact-header .output-monitor{grid-column:1/-1;grid-row:2;min-height:30px}.compact-header .output-monitor>span{display:flex;gap:8px;align-items:center}.compact-header .output-monitor small{margin:0}.compact-header .mini-preview{flex-basis:20px;height:20px}.workspace-live .pad-transport-buttons{width:100%}.workspace-live .pad-transport-buttons button{flex:1;padding:8px 5px;font-size:11px}}
+@media(max-width:519px){.workspace-live main{padding-left:12px;padding-right:12px}.workspace-live #padGrid .launch-pad{height:auto;min-height:112px;padding:8px}.workspace-live #padGrid .pad-name{font-size:14px}.workspace-live #padGrid .pad-kind{display:inline-block;font-size:7px;letter-spacing:0;padding:2px 3px}}
+@media(max-width:389px){.compact-header .output-monitor>span{display:flex;gap:8px;align-items:center}.compact-header .output-monitor small{margin:0}.compact-header .mini-preview{flex-basis:20px;height:20px}.workspace-live .pad-transport-buttons{width:100%}.workspace-live .pad-transport-buttons button{flex:1;padding:8px 5px;font-size:11px}}
 .preset{min-width:0;overflow-wrap:anywhere}
 .pinned-header .badge{font-size:11px;padding:6px 8px}
 .pinned-header{position:sticky;top:0;z-index:20;background:#0b1019;box-shadow:0 6px 20px #0004}
