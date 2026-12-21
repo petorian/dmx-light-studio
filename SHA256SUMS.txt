@@ -1,4 +1,4 @@
-06ef4e6d38ca7fc35c0a5dd9841fc97c27d030f3c3cc2b3c6e77ec82ff071673  firmware/0.28.1/application-06ef4e6d38ca7fc3.bin
-f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0  firmware/0.28.1/boot_app0.bin
-1776e4dd896a69d0a5c2e79957b0e2a88aa4129b1381d6478683515a1f6af343  firmware/0.28.1/bootloader.bin
-1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c  firmware/0.28.1/partitions.bin
+d552cbbea8d22fc9193fe5f3669915f16172543fe31b32258e55bace3340c8ba  firmware/0.28.5/application-d552cbbea8d22fc9.bin
+f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0  firmware/0.28.5/boot_app0.bin
+1776e4dd896a69d0a5c2e79957b0e2a88aa4129b1381d6478683515a1f6af343  firmware/0.28.5/bootloader.bin
+1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c  firmware/0.28.5/partitions.bin

@@ -184,7 +184,12 @@ function connectSocket() {
   const socket=new WebSocket(`ws://${location.host}/ws?csrf=${encodeURIComponent(csrf)}`);
   ws=socket;socketSeen=Date.now();
   socket.onopen=()=> { if(ws!==socket)return;retry=1000;connection(); };
-  socket.onmessage=event=> { if(ws!==socket)return;try { const next=JSON.parse(event.data);socketSeen=Date.now();apply(next); } catch {} };
+  socket.onmessage=event=> { if(ws!==socket)return;try {
+    const next=JSON.parse(event.data);socketSeen=Date.now();
+    if(Number.isInteger(next.fogRejected)){fogRejected(next.fogRejected);return;}
+    if(['triggerArmed','triggerRejected','triggerSent'].some(key=>Number.isInteger(next[key]))){triggerReply(next);return;}
+    apply(next);
+  } catch {} };
   socket.onerror=()=>socket.close();
   socket.onclose=()=> { if(ws!==socket)return;ws=null;connection();setTimeout(reconnectSocket,retry);retry=Math.min(5000,retry*2); };
 }

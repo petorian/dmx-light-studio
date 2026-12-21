@@ -34,3 +34,6 @@
 #padGrid .launch-pad{grid-template-rows:minmax(0,1fr)}
 #padGrid .pad-top{position:absolute;inset:10px 10px auto;align-items:flex-start}
 .pad-top .pad-type{margin-left:auto}
+.launch-pad.fog-hold{touch-action:none}
+#triggerDialog{box-sizing:border-box;width:min(420px,calc(100vw - 24px));padding:20px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px}
+#triggerDialog::backdrop{background:rgba(0,5,15,.7)}
