@@ -1,0 +1,1 @@
+window.SetupViews.backup=(root,context)=>demoSetup("backup",root,context);

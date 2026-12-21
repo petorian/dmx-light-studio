@@ -1,0 +1,1 @@
+window.SetupViews.network=(root,context)=>demoSetup("network",root,context);

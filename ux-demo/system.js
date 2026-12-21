@@ -1,0 +1,1 @@
+window.SetupViews.system=(root,context)=>demoSetup("system",root,context);
