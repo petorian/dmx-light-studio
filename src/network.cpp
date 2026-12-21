@@ -19,6 +19,8 @@ settings::Config cfg{};
 char secret[64]{},apName[33]{};
 netpolicy::Policy policy;netpolicy::Button button;
 bool ap=false,mdns=false,firstSetup=false,dhcp=false,staWasConnected=false;
+// Wi-Fi callbacks run on a different task. Print from the control loop.
+std::atomic<unsigned> staDisconnect{0}; // Zero means no pending event.
 uint32_t lastDhcpCheck=0,lastApRetry=0,switchAt=0;
 netpolicy::Action pending=netpolicy::Action::None;
 wifiscan::Results found;std::atomic<bool> scanDone{false};bool scanning=false,scanStarted=false,scanTemporarySta=false,scanCancelled=false;
@@ -94,6 +96,10 @@ bool begin(){
   firstSetup=!adminauth::enrolled();const uint64_t mac=ESP.getEfuseMac();
   std::snprintf(apName,sizeof(apName),"DMX-Light-Studio-%06lx",static_cast<unsigned long>((mac>>24)&0xffffff));
   WiFi.onEvent([](WiFiEvent_t event,WiFiEventInfo_t){if(event==ARDUINO_EVENT_WIFI_SCAN_DONE)scanDone.store(true,std::memory_order_release);},ARDUINO_EVENT_WIFI_SCAN_DONE);
+  WiFi.onEvent([](WiFiEvent_t,WiFiEventInfo_t info){
+    staDisconnect.store(unsigned(info.wifi_sta_disconnected.reason)+1);
+  },ARDUINO_EVENT_WIFI_STA_DISCONNECTED);
+  Serial.printf("Wi-Fi diagnostics enabled; reset reason=%u\n",unsigned(esp_reset_reason()));
   const auto now=millis();act(policy.begin(!firstSetup&&configured,now),now);return true;
 }
 bool connected(){return policy.mode!=netpolicy::Mode::Hotspot&&WiFi.status()==WL_CONNECTED&&uint32_t(WiFi.localIP())!=0;}
@@ -127,6 +133,10 @@ uint32_t ledColor(uint32_t now,bool traffic){if(policy.mode==netpolicy::Mode::Ho
 String address(){return connected()?WiFi.localIP().toString():ap?WiFi.softAPIP().toString():String("offline");}
 String dhcpHostname(){auto* netif=esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");const char* name=nullptr;return netif&&esp_netif_get_hostname(netif,&name)==ESP_OK&&name?String(name):String("unknown");}
 void update(uint32_t now){
+  if(const unsigned event=staDisconnect.exchange(0)){
+    Serial.printf("WIFI STA disconnected reason=%u mode=%s previouslyOnline=%s uptimeMs=%lu\n",
+      event-1,netpolicy::name(policy.mode),staWasConnected?"yes":"no",static_cast<unsigned long>(now));
+  }
   if(!firstSetup){
     if(switchPending()&&uint32_t(now-switchAt)>=1000){const auto action=pending;pending=netpolicy::Action::None;act(action==netpolicy::Action::TryClient?policy.client(now):policy.hotspot(now),now);}
     const bool sta=connected();const auto action=policy.tick(sta,now);
