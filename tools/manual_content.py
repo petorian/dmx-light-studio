@@ -1142,3 +1142,11 @@ CHAPTERS[9][1].append(['p', 'Open een opgeslagen chase of Movement in Program en
 CHAPTERS[9][1].append(['p', 'Bij een chase met vier even lange stappen geeft vier beats per cyclus één stap per beat. Langere en kortere stappen houden hun onderlinge duur. De snelheid loopt van 25% tot 400%, dus een extreem kort of lang ritme kan buiten het bereik vallen. Tap tempo bepaalt de snelheid zonder de effecten te herstarten of ze op de volgende tel te laten invallen. Scenes, volledige Shows en geplande playbacks houden hun eigen timing. De controller bewaart het actieve tempo, het laatst gebruikte BPM en de Follow Live-keuzes automatisch. Wacht tot Saving tempo is verdwenen als je de controller meteen wilt uitzetten. Sla nieuwe of gewijzigde chases en Movements ook op met Save library. In de demo worden de Follow Live-keuzes bij herladen teruggezet.'])
 CHAPTERS[9][1].append(['figure','live-tempo'])
 SHOTS.append((10,'live-tempo','Tempo in Live','Stel BPM en afspeelsnelheid in met een slider of voer de waarde in.'))
+
+# Show the armed state at the point where the Trigger-pad procedure explains it.
+trigger_blocks = CHAPTERS[9][1]
+trigger_end = next(i for i, (_, value) in enumerate(trigger_blocks)
+                   if isinstance(value, str) and value.startswith('Een gepatcht Trigger-kanaal'))
+trigger_blocks.insert(trigger_end+1, ('figure', 'trigger-countdown'))
+SHOTS.append((10, 'trigger-countdown', 'Afteller op een Trigger-pad',
+              'Banner left is vrijgegeven en toont de resterende tijd. Tik op diezelfde pad om de puls te starten.'))

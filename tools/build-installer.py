@@ -51,6 +51,7 @@ for source in (root / 'installer').iterdir():
         else:shutil.copyfile(source,out / source.name)
 (out / 'assets').mkdir(exist_ok=True)
 shutil.copyfile(root / 'data/manual-images/overview.jpg',out / 'assets/live-pads.jpg')
+shutil.copyfile(root / 'data/manual-images/trigger-countdown.jpg',out / 'assets/trigger-countdown.jpg')
 (out / '.nojekyll').touch()
 firmware = out / 'firmware' / version
 firmware.mkdir(parents=True)

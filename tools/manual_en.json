@@ -2263,11 +2263,11 @@
     "source": "De actieve kleur wordt door de controller bevestigd met Active en het kleurvakje in de Colors-bediening. In Live toont de Colors-knop de actieve kleur ook wanneer het paneel gesloten is. Blackout blijft onafhankelijk. Colors neemt Art-Net, een geplande show of een complete Show niet automatisch over. Zet Colors uit voordat je de fixturepatch of profielen wijzigt. De fixtureselectie en voorbereide kleur gelden alleen in deze browsertab; een opgeslagen scene hoort bij de library.",
     "en": "The controller confirms the active color with Active and the color chip in the Colors controls. In Live, the Colors button also shows the active color while the panel is closed. Blackout remains independent. Colors does not automatically take over Art-Net, a scheduled show or a complete Show. Turn Colors off before changing the fixture patch or profiles. The fixture selection and prepared color belong to this browser tab; a saved scene belongs to the library."
   },
-  "chapter.10.block.32": {
+  "chapter.10.block.33": {
     "source": "Kleur kiezen naast de pads",
     "en": "Choose a color alongside the pads"
   },
-  "chapter.10.block.33": {
+  "chapter.10.block.34": {
     "source": "De Colors-knop staat naast Configure pads en neemt geen extra rij boven de pads in. Tik erop om het kleurpaneel over de pads te openen. Close, Escape of een tik buiten het paneel sluit het; de gekozen kleur blijft actief. Fixtures, custom color & scene bevat de minder vaak gebruikte instellingen. De pads verschuiven niet en hun grootte en kolommen blijven gelijk. Je kunt bijvoorbeeld een Movement-pad laten lopen en via Colors alle gekozen lampen blauw maken. Een overlappend kleurenpad wordt vervangen; het aparte Movement-pad blijft actief. Kleuren wisselen en Turn color off werken op de Colors-laag, onafhankelijk van niet-overlappende pads.",
     "en": "The Colors button sits next to Configure pads and adds no extra row above the pads. Tap it to open the color panel over the pads. Close, Escape or tapping outside the panel closes it; the chosen color stays active. Fixtures, custom color & scene contains less frequently used settings. The pads do not move, and their sizes and columns stay the same. For example, leave a Movement pad running and use Colors to turn all chosen lamps blue. An overlapping color pad is replaced; the independent Movement pad stays active. Changing colors and Turn color off affect the Colors layer independently of non-overlapping pads."
   },
@@ -2419,11 +2419,11 @@
     "source": "Elke Show-stap toont de starttijd, duur en het aantal acties. Met View kies je Compact, Accordion of Expanded. Expand all en Collapse all veranderen de hele lijst. De browser onthoudt de gekozen weergave. Gebruik Tab en Shift+Tab om door de velden van een Show of Chase te gaan. De pagina schuift mee als een vaste balk het geselecteerde veld bedekt. De strook boven Timeline preview toont de duur per stap op schaal. Twee minuten neemt twee keer zoveel ruimte in als één minuut. Acties binnen één stap staan bij elkaar en beginnen tegelijk. Een gemarkeerde stap heeft een probleem; open de stap voor het kanaalconflict of de ontbrekende actie. De tijdlijn geeft een overzicht en verandert geen output.",
     "en": "Each Show step displays its start time, duration and action count. View offers Compact, Accordion and Expanded. Expand all and Collapse all apply to the entire list. The browser remembers the selected view. Use Tab and Shift+Tab to move through Show or Chase fields. The page scrolls if a pinned bar covers the focused field. The strip above Timeline preview shows each step to scale. A two-minute step is twice as wide as a one-minute step. Actions within a step are grouped and start together. A marked step has an issue; open it to see the channel conflict or missing action. The timeline is an overview and does not change output."
   },
-  "chapter.10.block.35": {
+  "chapter.10.block.36": {
     "source": "Actieve effecten en overlap",
     "en": "Active effects and overlap"
   },
-  "chapter.10.block.36": {
+  "chapter.10.block.37": {
     "source": "Een pad toont zijn status, bijvoorbeeld Applied, Playing, Paused of Pending. Open het aantal actieve effecten onder de bedieningsknoppen om de namen en typen te zien. De pads blijven op hun plek. Replaced en de statusregel laten zien welk effect door kanaaloverlap is vervangen. Een aparte laag zonder overlappende kanalen blijft spelen.",
     "en": "The pad displays its status, such as Applied, Playing, Paused or Pending. Open the active effect count below the transport controls to see the names and types. The pads stay in place. Replaced and the status line identify effects replaced because of channel overlap. A separate layer with no overlapping channels keeps playing."
   },
@@ -2451,19 +2451,19 @@
     "source": "Control source toont Live en het aantal actieve playbacks, ook wanneer er alleen een scene actief is. Kies Manual om de actieve lagen te stoppen.",
     "en": "Control source shows Live and the active playback count, even when only a scene is active. Choose Manual to stop the active layers."
   },
-  "chapter.10.block.38": {
+  "chapter.10.block.39": {
     "source": "Klik op Assign effect op een leeg Live-pad om de toewijzing voor dat pad te openen in Program → Pads.",
     "en": "Click Assign effect on an empty Live pad to open that pad’s assignment in Program → Pads."
   },
-  "chapter.10.block.39": {
+  "chapter.10.block.40": {
     "source": "Het tempo veranderen tijdens Live",
     "en": "Change tempo during Live playback"
   },
-  "chapter.10.block.40": {
+  "chapter.10.block.41": {
     "source": "Open een opgeslagen chase of Movement in Program en kies bij Live tempo hoeveel beats één volledige cyclus duurt. Own speed gebruikt de geprogrammeerde timing. Open in Live de tempoknop links van Pause all. Kies BPM of Speed (%). De geselecteerde modus wordt direct toegepast. Schuif of typ de waarde, of gebruik Tap tempo in BPM-modus. BPM haalt je laatst gebruikte waarde terug. Onder het invoerveld staat hoeveel actieve chases en Movements Follow Live gebruiken.",
     "en": "Open a saved chase or Movement in Program and choose how many beats a full cycle takes under Live tempo. Own speed uses the programmed timing. In Live, open the tempo button to the left of Pause all. Choose BPM or Speed (%). The selected mode takes effect immediately. Drag or type the value, or use Tap tempo in BPM mode. BPM recalls your last value. The line below the control shows how many active chases and Movements use Follow Live."
   },
-  "chapter.10.block.41": {
+  "chapter.10.block.42": {
     "source": "Bij een chase met vier even lange stappen geeft vier beats per cyclus één stap per beat. Langere en kortere stappen houden hun onderlinge duur. De snelheid loopt van 25% tot 400%, dus een extreem kort of lang ritme kan buiten het bereik vallen. Tap tempo bepaalt de snelheid zonder de effecten te herstarten of ze op de volgende tel te laten invallen. Scenes, volledige Shows en geplande playbacks houden hun eigen timing. De controller bewaart het actieve tempo, het laatst gebruikte BPM en de Follow Live-keuzes automatisch. Wacht tot Saving tempo is verdwenen als je de controller meteen wilt uitzetten. Sla nieuwe of gewijzigde chases en Movements ook op met Save library. In de demo worden de Follow Live-keuzes bij herladen teruggezet.",
     "en": "For a chase with four equal steps, four beats per cycle gives one step per beat. Longer and shorter steps keep their relative lengths. Speed ranges from 25% to 400%, so a very short or long rhythm may fall outside that range. Tap tempo sets the rate without restarting effects or aligning them to the next beat. Scenes, full Shows and scheduled playback keep their own timing. The controller automatically saves the active tempo, the last BPM and the Follow Live settings. If you are switching the controller off immediately, wait for Saving tempo to clear. Use Save library to keep newly created or edited chases and Movements. Reloading the demo resets the Follow Live settings."
   },
@@ -2474,5 +2474,13 @@
   "shot.live-tempo.caption": {
     "source": "Stel BPM en afspeelsnelheid in met een slider of voer de waarde in.",
     "en": "Set BPM and playback speed with a slider or by typing a value."
+  },
+  "shot.trigger-countdown.title": {
+    "source": "Afteller op een Trigger-pad",
+    "en": "Countdown on a Trigger pad"
+  },
+  "shot.trigger-countdown.caption": {
+    "source": "Banner left is vrijgegeven en toont de resterende tijd. Tik op diezelfde pad om de puls te starten.",
+    "en": "Banner left is armed and shows the remaining time. Tap the same pad to start the pulse."
   }
 }

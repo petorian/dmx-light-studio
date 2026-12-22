@@ -21,7 +21,7 @@ The [PolyForm Noncommercial license](LICENSE) is source-available, not an OSI op
 **0.28.6 — pre-1.0 preview.** The app is usable, but setup, recovery and release
 installation still need broader hardware testing before a 1.0 stability promise.
 
-![Deep-blue DMX Light Studio app with its beam logo, centered toggle pads and separate color and movement playbacks](installer/assets/app-overview.jpg)
+![Live workspace with an armed Banner left Trigger pad showing a four-second countdown](installer/assets/app-overview.jpg)
 
 Live pads combine independent effects on one DMX universe. Use the Live Tempo button to set BPM with tap tempo, a slider or numeric input, or adjust playback speed as a percentage. Chases and Movements can follow Live tempo, and the ESP32 remembers these choices after restart.
 
