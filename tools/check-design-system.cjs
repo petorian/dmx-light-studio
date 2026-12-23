@@ -130,12 +130,12 @@ const root=path.resolve(process.argv[3],'demo');
   assert.equal(await page.locator('#timeline .cue-start').nth(2).innerText(),'00:16');
   await open('program','scenes');
   await page.evaluate(()=>{
-    studioData.scenes=Array.from({length:32},(_,i)=>studioData.scenes[i]||{...studioData.scenes[0],name:'Skyburst '+(i+1)});
+    studioData.scenes=Array.from({length:32},(_,i)=>studioData.scenes[i]||{...studioData.scenes[0],name:'Catalog entry '+(i+1)});
     renderStudio();renderTaskUX();
   });
   const search=page.locator('#scenesEditor input[type=search]'),rows=page.locator('#library-scenes button.library-entry');
   assert(await page.locator('#new-scenes').isDisabled());
-  await search.fill('skyburst 32');
+  await search.fill('catalog entry 32');
   assert.equal(await rows.count(),1);
   await rows.first().click();
   assert.equal(await page.locator('#sceneSlot').inputValue(),'31');
