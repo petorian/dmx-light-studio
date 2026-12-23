@@ -36,7 +36,7 @@ function renderTaskUX(){
  renderLiveTempo();
  if(typeof renderEditorUX==='function')renderEditorUX();
 }
-// Browse locally. The native slot remains the only selection and draft gate.
+// Browse locally: names open the editor; checkboxes select slots for bulk actions.
 const libraryEditors=[
   ['sceneSlot','sceneName','scenes','Scenes',1],
   ['showSlot','showName','shows','Chases',2],
@@ -58,6 +58,10 @@ const libraryEditors=[
   results.hidden=true;
   results.setAttribute('role','group');
   results.setAttribute('aria-label',title);
+  const bulk=bulkLibraries.find(b=>b.key===list),rows=document.createElement('div');
+  rows.className='library-browse-rows';
+  if(bulk){bulk.list=rows;results.classList.add('has-bulk-selection');results.append(rows,bulk.toolbar);}
+  else results.append(rows);
   browse.setAttribute('aria-controls',results.id);
   browse.setAttribute('aria-expanded','false');
   create.id='new-'+list;
@@ -90,6 +94,7 @@ const libraryEditors=[
     const items=studioData?.[list]||[],query=filter.value.trim().toLowerCase();
     lastData=studioData;lastDraft=libraryDraftNames().includes(title);lastIndex=Number(slot.value);
     const fragment=document.createDocumentFragment();
+    if(bulk)bulk.visible=[];
     items.forEach((item,index)=>{
       const current=index===lastIndex,draft=current&&lastDraft;
       if(!item&&!draft)return;
@@ -108,9 +113,16 @@ const libraryEditors=[
       meta.textContent=[detail,pads.length?'Pad '+pads.join(', '):'',draft?'Draft':''].filter(Boolean).join(' · ');
       button.append(number,text,meta);
       button.onclick=()=>choose(index);
-      fragment.append(button);
+      if(bulk&&item){
+        const row=document.createElement('div'),select=document.createElement('label'),input=document.createElement('input');
+        row.className='library-select-row';select.className='library-select-check';
+        input.type='checkbox';input.value=index;input.setAttribute('aria-label','Select '+label+' (slot '+(index+1)+')');
+        input.onchange=()=>{if(input.checked)bulk.selected.add(index);else bulk.selected.delete(index);renderBulkLibraries();};
+        select.append(input);row.append(select,button);fragment.append(row);bulk.visible.push(index);
+      }else fragment.append(button);
     });
-    results.replaceChildren(fragment.childNodes.length?fragment:items.some(Boolean)?'No matching items.':'Empty library. Use + New to start.');
+    rows.replaceChildren(fragment.childNodes.length?fragment:items.some(Boolean)?'No matching items.':'Empty library. Use + New to start.');
+    renderBulkLibraries();
   }
   browse.onclick=()=>{display(results.hidden);if(!results.hidden)filter.focus();};
   filter.oninput=()=>display(true);
@@ -118,8 +130,8 @@ const libraryEditors=[
     if(e.key==='ArrowDown'||e.key==='Enter'){
       e.preventDefault();
       if(results.hidden)display(true);
-      const first=results.querySelector('button');
-      if(e.key==='Enter'&&results.childElementCount===1)first.click();
+      const entries=rows.querySelectorAll('button.library-entry'),first=entries[0];
+      if(e.key==='Enter'&&entries.length===1)first.click();
       else first?.focus();
     }
   };

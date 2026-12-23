@@ -18,6 +18,7 @@ window.fetch=async(path,options={})=>{
     }else if(path==='/api/schedule'){
       if(c.action==='syncBrowser'){Object.assign(mockState.schedule,{clockSource:'browser',synced:true,trusted:true,syncAge:0,utcMs:c.utcMs,local:'12 Dec 2026 22:15:00'});}
     }else if(path==='/api/studio'){
+      if(c.action==='deleteSelected'||c.action==='duplicateSelected')return mockBulkRequest(c);
       if(c.action==='preset'){mockCatalog.presets[c.index]=c.item;mockState.studio.dirty=true;mockState.studio.revision++;}
       if(c.action==='liveColor'||c.action==='saveColorScene')return mockColorRequest(c);
       if(c.action==='stopLayer'&&mockState.studio.playbacks?.some(l=>l.kind==='color'&&l.slot===Number(c.slot))){const layer=mockState.studio.playbacks.find(l=>l.slot===Number(c.slot));for(let ch=0;ch<512;ch++)if(parseInt(layer.demoMask.slice((ch>>3)*2,(ch>>3)*2+2),16)&(1<<(ch%8)))mockState.web[ch]=mockState.output[ch]=0;mockState.studio.playbacks=mockState.studio.playbacks.filter(l=>l!==layer);return new Response('{"ok":true}',{headers:{'Content-Type':'application/json'}});}
@@ -43,7 +44,7 @@ window.fetch=async(path,options={})=>{
 
       if(c.action==='select')mockState.studio.selected=c.index;
     }
-    value={ok:true};
+    value=path==='/api/studio'&&options.headers?.['X-Studio-State']==='1'?mockState:{ok:true};
   }else value={'/api/bootstrap':{csrf:'offline-test-only'},'/api/state':mockState,'/api/studio':mockCatalog,'/api/profiles':mockProfiles,'/api/layout':mockLayout}[path];
   if(value===undefined&&path.startsWith('/api/export/sequence/')){value={schema:1,kind:'sequence',patch:'test',item:mockCatalog.sequences[Number(path.split('/').at(-1))]};}
   if(value===undefined&&path.startsWith('/api/export/scene/')){const i=Number(path.split('/').at(-1));value={schema:2,kind:'scene',item:{name:mockCatalog.scenes[i]?.name||'Scene',maskHex:mockCatalog.scenes[i]?.maskHex||'f'.repeat(128),values:mockCatalog.scenes[i]?.values||Array(512).fill(0)}};}
@@ -71,6 +72,33 @@ function mockColorRequest(c){
  channels.forEach(ch=>mockState.web[ch-1]=values[ch-1]);mockState.output=mockState.blackout?Array(512).fill(0):[...mockState.web];
  let slot=0;while(keep.some(l=>l.slot===slot))slot++;s.playbacks=[...keep,{kind:'color',slot,instance:(s.colorInstance=(s.colorInstance||1000)+1),pad:-1,target:0,channels:channels.length,rgbw:[...c.rgbw],running:false,paused:false,demoMask:mask}];mockState.mode=keep.some(l=>l.running)?'show':'manual';return reply({ok:true});
 }
+
+/* Memory-only counterpart of the production bulk deletion endpoint. */
+window.mockBulkRequest=c=>{
+  const fail=(message,status=409)=>new Response(JSON.stringify({message}),{status});
+  const s=mockState.studio,key={1:'scenes',2:'shows',4:'sequences'}[c.kind],list=mockCatalog[key];
+  if(c.confirm!==true||!list||!Array.isArray(c.indices)||!c.indices.length||new Set(c.indices).size!==c.indices.length||c.indices.some(i=>!Number.isInteger(i)||i<0||i>=list.length))return fail('Invalid selection',400);
+  if(c.revision!==s.revision)return fail('Library changed. Review the selection before deleting.');
+  if(mockState.mode!=='manual'||s.playbacks?.length||mockState.schedule.armed||mockState.schedule.active)return fail('Stop playback and disarm the schedule.');
+  if(c.action==='duplicateSelected'){
+    const empty=list.flatMap((item,i)=>item?[]:[i]);
+    if(c.indices.some(i=>!list[i])||empty.length<c.indices.length)return fail('Not enough empty slots, or the selection changed. Nothing duplicated.');
+    c.indices.slice().sort((a,b)=>a-b).forEach((source,j)=>{
+      const dest=empty[j],item=structuredClone(list[source]);let name='';for(const character of item.name){if(new TextEncoder().encode(name+character).length>19)break;name+=character;}item.name=name+' copy';list[dest]=item;
+      if(c.kind===2&&s.tempo)s.tempo.chases[dest]=s.tempo.chases[source];
+    });
+    s.dirty=true;s.revision++;return new Response('{"ok":true}',{headers:{'Content-Type':'application/json'}});
+  }
+  for(const i of c.indices){
+    if(!list[i])return fail('Selection changed. Nothing deleted.');
+    const showUse=mockCatalog.sequences.some(show=>show?.steps.some(step=>(step.actions||[step]).some(a=>a.kind===c.kind&&a.target===i)));
+    if(c.kind===1&&(mockCatalog.shows.some(chase=>chase?.steps.some(step=>step.scene===i))||showUse)||c.kind===2&&showUse)return fail(list[i].name+' is used by a chase or Show. Nothing deleted.');
+    if(c.kind===4&&mockState.schedule.target&&mockState.schedule.show===8+i)return fail(list[i].name+' is selected in Schedule. Nothing deleted.');
+  }
+  for(const i of c.indices){list[i]=null;mockCatalog.pads.forEach((pad,j)=>{if(pad.kind===c.kind&&pad.target===i)mockCatalog.pads[j]={kind:0,target:0,name:'',color:5};});if(c.kind===2&&s.tempo)s.tempo.chases[i]=0;}
+  s.dirty=true;s.revision++;
+  return new Response('{"ok":true}',{headers:{'Content-Type':'application/json'}});
+};
 
 const demoMovementProfile={"manufacturer": "Generic", "model": "6-Arm Super Bee Eye Donkey Kong", "mode": "26CH", "reviewed": true, "channels": [{"name": "Pan (X-axis)", "function": "pan", "default": 0, "fade": false, "blackout": "keep"}, {"name": "Pan speed (fast-slow)", "function": "control", "default": 0, "fade": false, "blackout": "keep"}, {"name": "Bee Eye rotation", "function": "control", "default": 0, "fade": false, "ranges": [{"min": 0, "max": 127, "name": "Position 0-180 deg"}, {"min": 128, "max": 191, "name": "Forward slow-fast"}, {"min": 192, "max": 255, "name": "Reverse slow-fast"}], "blackout": "keep"}, {"name": "Beam 1 rotation", "function": "generic", "default": 0, "fade": false, "blackout": "keep", "position": {"min": 0, "max": 255}}, {"name": "Beam 2 rotation", "function": "generic", "default": 0, "fade": false, "blackout": "keep", "position": {"min": 0, "max": 255}}, {"name": "Beam 3 rotation", "function": "generic", "default": 0, "fade": false, "blackout": "keep", "position": {"min": 0, "max": 255}}, {"name": "Beam 4 rotation", "function": "generic", "default": 0, "fade": false, "blackout": "keep", "position": {"min": 0, "max": 255}}, {"name": "Beam 5 rotation", "function": "generic", "default": 0, "fade": false, "blackout": "keep", "position": {"min": 0, "max": 255}}, {"name": "Beam 6 rotation", "function": "generic", "default": 0, "fade": false, "blackout": "keep", "position": {"min": 0, "max": 255}}, {"name": "Master dimmer", "function": "dimmer", "default": 0, "fade": true}, {"name": "Bee Eye + Beam strobe", "function": "strobe", "default": 0, "fade": false, "ranges": [{"min": 0, "max": 9, "name": "No function"}, {"min": 10, "max": 255, "name": "Strobe slow-fast"}]}, {"name": "Bee Eye Red", "function": "red", "default": 0, "fade": true, "group": "Bee Eye"}, {"name": "Bee Eye Green", "function": "green", "default": 0, "fade": true, "group": "Bee Eye"}, {"name": "Bee Eye Blue", "function": "blue", "default": 0, "fade": true, "group": "Bee Eye"}, {"name": "Bee Eye White", "function": "white", "default": 0, "fade": true, "group": "Bee Eye"}, {"name": "Beam Red", "function": "red", "default": 0, "fade": true, "group": "Beam"}, {"name": "Beam Green", "function": "green", "default": 0, "fade": true, "group": "Beam"}, {"name": "Beam Blue", "function": "blue", "default": 0, "fade": true, "group": "Beam"}, {"name": "Beam White", "function": "white", "default": 0, "fade": true, "group": "Beam"}, {"name": "Red laser", "function": "control", "default": 0, "fade": false, "blackout": 0}, {"name": "Green laser", "function": "control", "default": 0, "fade": false, "blackout": 0}, {"name": "White light strobe", "function": "strobe", "default": 0, "fade": false}, {"name": "Golden light flashes", "function": "strobe", "default": 0, "fade": false}, {"name": "Light strip macro", "function": "control", "default": 0, "fade": false, "ranges": [{"min": 0, "max": 12, "name": "No function"}, {"min": 13, "max": 21, "name": "Red"}, {"min": 22, "max": 30, "name": "Green"}, {"min": 31, "max": 39, "name": "Blue"}, {"min": 40, "max": 48, "name": "Yellow"}, {"min": 49, "max": 57, "name": "Purple"}, {"min": 58, "max": 66, "name": "Blue (table *)"}, {"min": 67, "max": 75, "name": "White"}, {"min": 76, "max": 255, "name": "31 running effects"}], "blackout": 0}, {"name": "Light strip speed", "function": "control", "default": 0, "fade": false, "blackout": "keep"}, {"name": "Auto / sound / RESET", "function": "control", "default": 0, "fade": false, "ranges": [{"min": 0, "max": 50, "name": "No function"}, {"min": 51, "max": 150, "name": "Random auto"}, {"min": 151, "max": 250, "name": "Sound auto"}, {"min": 251, "max": 255, "name": "RESET - hold 3 seconds"}], "blackout": 0}]};
 /* Browser-only receiver. Never embedded in firmware and never sends DMX. */
@@ -165,6 +193,7 @@ const DemoEngine=(()=>{
   if(['pause','resume','restartAll','restartLayer','speed'].includes(c.action)){available();tick();for(const l of s.playbacks){if(c.slot!==undefined&&(l.slot!==Number(c.slot)||l.instance!==Number(c.instance)))continue;const d=details.get(l.instance);if(!d||(!l.running&&['pause','resume','speed'].includes(c.action)))continue;d.elapsed+=l.paused?0:(now()-d.started)*l.speed/100;d.started=now();if(c.action==='pause'||c.action==='resume')l.paused=c.action==='pause';if(c.action==='speed'&&!beats(l)&&int(c.value,25,400))l.speed=Number(c.value);if(c.action.startsWith('restart')){d.elapsed=0;l.paused=false;}}return;}
   if(c.action==='select'){const index=Number(c.index),f=mockCatalog.fixtures[index];if(!f)reject('Choose a patched fixture.');s.selected=index;s.profile=f.profile;mockState.address=f.address;mockState.rgbAddress=f.address+(f.profile===2?2:0);mockState.fixtureWidth=mockProfiles[f.profile].channels.length;return;}
   editing();const i=Number(c.index);
+  if(c.action==='deleteSelected'||c.action==='duplicateSelected')return mockBulkRequest(c);
   if(c.action==='capture'||c.action==='captureNew'||c.action==='editScene'||c.action==='scene'){
    if(c.action!=='editScene'&&(mockState.mode!=='manual'||mockState.blackout))reject('Choose Manual and release blackout before capturing.');
    if(c.action==='editScene'&&Number(c.revision)!==s.revision)reject('Library changed. Discard the draft and reopen the scene.');if(!int(i,0,31))reject('Choose a scene.',400);
@@ -200,7 +229,7 @@ const DemoEngine=(()=>{
   if(c.action==='start'||c.action==='test'){if(mockState.blackout)reject('Release blackout first.');start(show>=8?'sequence':'chase',show>=8?show-8:show,-1);s.active=true;s.result='manual_running';s.show=show;s.duration=duration;return;}
   reject('This schedule action is not available in the demo.');
  }
- function request(path,c){try{let result;if(path==='/api/control')result=control(c);else if(path==='/api/studio')result=studio(c);else if(path==='/api/schedule')result=schedule(c);else reject('This device action is unavailable in the demo.');if(result instanceof Response)return result;tick();return demoResponse({ok:true});}catch(e){return demoResponse({message:e.message},e.status||400);}}
+ function request(path,c,includeState=false){try{let result;if(path==='/api/control')result=control(c);else if(path==='/api/studio')result=studio(c);else if(path==='/api/schedule')result=schedule(c);else reject('This device action is unavailable in the demo.');if(result instanceof Response)return result;tick();return demoResponse(includeState?mockState:{ok:true});}catch(e){return demoResponse({message:e.message},e.status||400);}}
  return{request,tick};
 })();
 
@@ -273,7 +302,7 @@ window.fetch=async(input,options={})=>{
   const raw=typeof input==='string'?input:input.url;
   const url=new URL(raw,location.href),route=url.pathname;
   const api=route.slice(route.indexOf('/api/'));
-  if(route.includes('/api/')&&options.method==='POST'&&['/api/control','/api/studio','/api/schedule'].includes(api))return DemoEngine.request(api,demoBody(options));
+  if(route.includes('/api/')&&options.method==='POST'&&['/api/control','/api/studio','/api/schedule'].includes(api))return DemoEngine.request(api,demoBody(options),api==='/api/studio'&&options.headers?.['X-Studio-State']==='1');
   if(api==='/api/state')DemoEngine.tick();
   if(route.includes('/api/ui/'))return demoAssetFetch((api.slice(8)==='network'?'settings':api.slice(8))+'.html');
   if(route.endsWith('.css'))return demoAssetFetch(route.split('/').pop());

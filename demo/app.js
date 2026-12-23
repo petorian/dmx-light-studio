@@ -167,13 +167,15 @@ function renderState() {
     if (writable('ch:'+channel,row.slider)) row.slider.value=s.web[channel-1]; if (writable('ch:'+channel,row.value)) row.value.value=s.web[channel-1];
     row.actual.textContent='Out '+s.output[channel-1]; row.card.classList.toggle('has-output',s.output[channel-1]>0);
   }
-  if (typeof renderStudioState==='function') renderStudioState();
   if (typeof renderScheduleState==='function') renderScheduleState();
-  if (typeof renderUX==='function') renderUX();
+  if (typeof renderStudioState==='function') renderStudioState();
+  else if (typeof renderUX==='function') renderUX();
 }
 function connection() {
   online=Date.now()-seen<5000;window.dispatchEvent(new Event('controller-connection'));
   $('connection').className='badge '+(online?'online':'offline'); $('connection').textContent=state?.simulation?(online?'Demo ready':'Demo unavailable'):online?(ws?.readyState===WebSocket.OPEN?'Live connected':'Connected · HTTP'):'Disconnected';
+  const rssi=state?.rssi,$wifiRssi=$('wifiRssi');$wifiRssi.hidden=!online||!state?.wifi||!Number.isFinite(rssi)||rssi>=0;
+  if(!$wifiRssi.hidden){$wifiRssi.textContent='RSSI '+Math.round(rssi)+' dBm';$wifiRssi.setAttribute('aria-label','Controller Wi-Fi signal strength: '+Math.round(rssi)+' dBm');}
   if (state) renderState();
 }
 function apply(next) {
