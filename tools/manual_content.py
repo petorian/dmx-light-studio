@@ -1,5 +1,5 @@
 """Task-oriented guide: concepts, setup, programming, playback and reference."""
-VERSION = '0.28.6'
+VERSION = '0.28.7'
 EDITION = '16 december 2026'
 PARTS = {1: 'Starten', 6: 'Programmeren', 10: 'Afspelen', 12: 'Bestanden en beheer'}
 CHAPTERS = [['Scenes, chases, Movements en Shows',
@@ -692,7 +692,7 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
      'presets, scenes, chases, Movements, Shows, pads en planning. Ook toegepaste maar nog niet '
      'opgeslagen bibliotheekwijzigingen staan erin.',
      'Voor terugzetten: kies een backupbestand en Check backup. Controleer de samenvatting. Tot '
-     'dit moment verandert er niets.',
+     'dit moment verandert er niets. Bij een afwijzing noemt Backup check failed at het onderdeel waarin de controle vastliep.',
      'Download eerst een actuele backup. Bevestig Restore and restart. Het netwerkadres kan '
      'veranderen. Na herstart blijft blackout aan en staat de planning Disarmed.']],
    ['note',
@@ -742,7 +742,9 @@ CHAPTERS = [['Scenes, chases, Movements en Shows',
  ['Netwerk en systeembeheer',
   [['h', 'Client of hotspot'],
    ['p',
-    'De status bovenaan toont Wi-Fi client of Hotspot. Bij inschakelen probeert de controller het '
+    'De status bovenaan toont Wi-Fi client of Hotspot. Bij een clientverbinding toont de badge '
+    'naast Connected de RSSI van de controllerverbinding in dBm; een waarde dichter bij 0 is '
+    'sterker. In hotspotmodus wordt geen RSSI getoond. Bij inschakelen probeert de controller het '
     'opgeslagen netwerk maximaal dertig seconden. Hij kiest het sterkste gevonden accesspoint met '
     'die netwerknaam en probeert automatisch opnieuw bij tijdelijke verbindingsfouten. Zonder '
     'verbinding of DHCP-adres start de eigen hotspot. Hij blijft daar; er wordt niet voortdurend '
@@ -1150,3 +1152,17 @@ trigger_end = next(i for i, (_, value) in enumerate(trigger_blocks)
 trigger_blocks.insert(trigger_end+1, ('figure', 'trigger-countdown'))
 SHOTS.append((10, 'trigger-countdown', 'Afteller op een Trigger-pad',
               'Banner left is vrijgegeven en toont de resterende tijd. Tik op diezelfde pad om de puls te starten.'))
+
+# Shared bulk selection workflow for Scenes, Chases and Shows.
+CHAPTERS[5][1].append(('h', 'Meerdere items selecteren, dupliceren of verwijderen'))
+CHAPTERS[5][1].append(('p', 'Open in Program → Scenes, Chases of Shows de bestaande Browse-lijst. Zet een vinkje naast elk gewenst slot; de naam aanklikken opent nog steeds de editor. Select all selecteert de zichtbare zoekresultaten. Clear selection maakt alle vinkjes leeg. Bij filteren blijven eerdere vinkjes bewaard; de teller vermeldt hoeveel geselecteerde items buiten het filter vallen. Kies Delete selected en bevestig de namen. Stop eerst alle playback, kies Manual, disarm Schedule en werk open concepten bij of verwerp ze. Als een geselecteerd item nog door een chase of Show wordt gebruikt, of een Show nog in Schedule staat, wordt niets verwijderd. Haal die verwijzing eerst weg. De padtoewijzingen van verwijderde items worden ook gewist; andere items blijven behouden. Kies Duplicate selected om de aangevinkte items naar lege slots te kopiëren. De naam krijgt copy als achtervoegsel. Scenes behouden hun waarden en kanalen; chases en Shows behouden hun bestaande verwijzingen. Padtoewijzingen worden niet gekopieerd. Bij te weinig vrije slots wordt niets gedupliceerd. Kies daarna één keer Save library om de wijzigingen na herstart te behouden.'))
+CHAPTERS[6][1].append(('h', 'Meerdere items selecteren, dupliceren of verwijderen'))
+CHAPTERS[6][1].append(('p', 'Open in Program → Scenes, Chases of Shows de bestaande Browse-lijst. Zet een vinkje naast elk gewenst slot; de naam aanklikken opent nog steeds de editor. Select all selecteert de zichtbare zoekresultaten. Clear selection maakt alle vinkjes leeg. Bij filteren blijven eerdere vinkjes bewaard; de teller vermeldt hoeveel geselecteerde items buiten het filter vallen. Kies Delete selected en bevestig de namen. Stop eerst alle playback, kies Manual, disarm Schedule en werk open concepten bij of verwerp ze. Als een geselecteerd item nog door een chase of Show wordt gebruikt, of een Show nog in Schedule staat, wordt niets verwijderd. Haal die verwijzing eerst weg. De padtoewijzingen van verwijderde items worden ook gewist; andere items blijven behouden. Kies Duplicate selected om de aangevinkte items naar lege slots te kopiëren. De naam krijgt copy als achtervoegsel. Scenes behouden hun waarden en kanalen; chases en Shows behouden hun bestaande verwijzingen. Padtoewijzingen worden niet gekopieerd. Bij te weinig vrije slots wordt niets gedupliceerd. Kies daarna één keer Save library om de wijzigingen na herstart te behouden.'))
+CHAPTERS[8][1].append(('h', 'Meerdere items selecteren, dupliceren of verwijderen'))
+CHAPTERS[8][1].append(('p', 'Open in Program → Scenes, Chases of Shows de bestaande Browse-lijst. Zet een vinkje naast elk gewenst slot; de naam aanklikken opent nog steeds de editor. Select all selecteert de zichtbare zoekresultaten. Clear selection maakt alle vinkjes leeg. Bij filteren blijven eerdere vinkjes bewaard; de teller vermeldt hoeveel geselecteerde items buiten het filter vallen. Kies Delete selected en bevestig de namen. Stop eerst alle playback, kies Manual, disarm Schedule en werk open concepten bij of verwerp ze. Als een geselecteerd item nog door een chase of Show wordt gebruikt, of een Show nog in Schedule staat, wordt niets verwijderd. Haal die verwijzing eerst weg. De padtoewijzingen van verwijderde items worden ook gewist; andere items blijven behouden. Kies Duplicate selected om de aangevinkte items naar lege slots te kopiëren. De naam krijgt copy als achtervoegsel. Scenes behouden hun waarden en kanalen; chases en Shows behouden hun bestaande verwijzingen. Padtoewijzingen worden niet gekopieerd. Bij te weinig vrije slots wordt niets gedupliceerd. Kies daarna één keer Save library om de wijzigingen na herstart te behouden.'))
+CHAPTERS[2][1].append(('p', 'Na inschakelen of herstarten begint de controller in Manual met alle DMX-waarden op nul. Ontvangen Art-Net neemt de uitgang niet automatisch over. Kies bewust Art-Net als je een externe zender zoals QLC+ wilt gebruiken. Een eerder ingeschakelde toekomstige Schedule vormt een uitzondering: die wacht na herstart met nuloutput op een betrouwbare klok en het startmoment.'))
+
+CHAPTERS[5][1].append(('figure', 'bulk-delete'))
+SHOTS.append((6, 'bulk-delete', 'Meerdere items selecteren', 'Zet vinkjes naast de slots in Browse en kies Duplicate selected of Delete selected. Chases en Shows gebruiken dezelfde bediening.'))
+
+CHAPTERS[9][1].append(("note", 'Als Live bij een padactie Output change unconfirmed meldt, heeft de app geen bevestiging ontvangen. Kijk na het herstellen van de verbinding eerst op Live of de pad aan of uit staat voordat je nogmaals tikt.'))

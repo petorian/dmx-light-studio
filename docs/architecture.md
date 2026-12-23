@@ -57,7 +57,8 @@ De originele hardwaretest wordt afzonderlijk zonder netwerkmodules gebouwd.
 
 Na bevestiging van de fysieke RGBW-test is fase 2 toegevoegd. De DMX-driver
 blijft zelfstandig op core 1 met een complete buffersnapshot werken.
-De applicatie publiceert standaard een nulframe en wacht daarna op Art-Net.
+De applicatie publiceert standaard een nulframe. Vanaf 0.28.7 is de standaardbron
+Manual; een externe Art-Net-zender bestuurt de uitgang pas na expliciete bronkeuze.
 De kleurcyclus is beschikbaar via de aparte buildomgeving `phase1-test`.
 
 - `settings.h/.cpp`: begrensde configuratie, IPv4/hostname-validatie en een

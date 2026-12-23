@@ -5,6 +5,55 @@
 #include <random>
 inline void studioTests(void (*checked)(bool,int)) {
 #define verify(v) checked((v),__LINE__)
+  {
+    auto owner=std::make_unique<studio::Library>();auto& copies=*owner;
+    for(unsigned i=0;i<studio::sceneCount;++i){copies.scenes[i].used=true;std::strcpy(copies.scenes[i].name,"Original");copies.scenes[i].values[1]=uint8_t(i);}
+    copies.scenes[30]={};copies.scenes[31]={};copies.pads[0].kind=studio::PadKind::Scene;
+    std::bitset<studio::sceneCount> selected,created;selected.set(0);selected.set(1);
+    verify(studio::duplicateSelection(copies,studio::PadKind::Scene,selected,created));
+    verify(created.count()==2&&created[30]&&created[31]);
+    verify(copies.scenes[31].values==copies.scenes[1].values&&copies.scenes[31].mask==copies.scenes[1].mask);
+    verify(std::strcmp(copies.scenes[0].name,"Original")==0&&std::strcmp(copies.scenes[31].name,"Original copy")==0);
+    verify(copies.pads[0].kind==studio::PadKind::Scene);
+    verify(!studio::duplicateSelection(copies,studio::PadKind::Scene,selected,created));
+    copies.shows[0].used=true;copies.shows[0].count=2;copies.shows[0].steps[1].scene=31;std::strcpy(copies.shows[0].name,"Chase");
+    selected.reset(1);verify(studio::duplicateSelection(copies,studio::PadKind::Chase,selected,created));
+    verify(created.count()==1&&created[1]&&copies.shows[1].count==2&&copies.shows[1].steps[1].scene==31);
+    copies.sequences[0].used=true;copies.sequences[0].count=1;copies.sequences[0].cues[0]=studio::Cue{2,1,7};
+    std::strcpy(copies.sequences[0].name,"123456789012345678\xc3\xa9xxxx");
+    verify(studio::duplicateSelection(copies,studio::PadKind::Sequence,selected,created));
+    verify(copies.sequences[1].count==1&&copies.sequences[1].cues[0].target==1&&copies.sequences[1].cues[0].seconds==7);
+    verify(std::strcmp(copies.sequences[1].name,"123456789012345678 copy")==0);
+    selected.set(studio::sequenceCount);verify(!studio::duplicateSelection(copies,studio::PadKind::Sequence,selected,created));
+    verify(!studio::duplicateSelection(copies,studio::PadKind::Scene,{},created));
+  }
+  {
+    studio::Library bulk{};
+    std::bitset<studio::sceneCount> selection;selection.set(0);selection.set(1);
+    for(unsigned i=0;i<3;++i){bulk.scenes[i].used=true;bulk.shows[i].used=true;bulk.sequences[i].used=true;}
+    bulk.pads[0].kind=studio::PadKind::Scene;bulk.pads[1].kind=studio::PadKind::Chase;bulk.pads[2].kind=studio::PadKind::Sequence;
+    bulk.shows[2].count=1;bulk.shows[2].steps[0].scene=1;
+    verify(!studio::deleteSelection(bulk,studio::PadKind::Scene,selection));
+    verify(bulk.scenes[0].used&&bulk.scenes[1].used&&bulk.pads[0].kind==studio::PadKind::Scene);
+    bulk.shows[2].count=0;bulk.sequences[2].count=1;bulk.sequences[2].cues[0]=studio::Cue{1,1,1};
+    verify(!studio::deleteSelection(bulk,studio::PadKind::Scene,selection));
+    verify(bulk.scenes[0].used&&bulk.scenes[1].used);
+    bulk.sequences[2].cues[0]=studio::Cue{2,1,1};
+    verify(!studio::deleteSelection(bulk,studio::PadKind::Chase,selection));
+    verify(bulk.shows[0].used&&bulk.shows[1].used&&bulk.pads[1].kind==studio::PadKind::Chase);
+    bulk.sequences[2].count=0;
+    auto invalid=selection;invalid.set(studio::showCount);
+    verify(!studio::deleteSelection(bulk,studio::PadKind::Chase,invalid));verify(bulk.shows[0].used);
+    verify(!studio::deleteSelection(bulk,studio::PadKind::Scene,{}));
+    verify(!studio::deleteSelection(bulk,studio::PadKind::Movement,selection));
+    verify(studio::deleteSelection(bulk,studio::PadKind::Scene,selection));
+    verify(!bulk.scenes[0].used&&!bulk.scenes[1].used&&bulk.scenes[2].used&&bulk.pads[0].kind==studio::PadKind::Empty);
+    verify(studio::deleteSelection(bulk,studio::PadKind::Chase,selection));
+    verify(!bulk.shows[0].used&&!bulk.shows[1].used&&bulk.shows[2].used&&bulk.pads[1].kind==studio::PadKind::Empty);
+    verify(studio::deleteSelection(bulk,studio::PadKind::Sequence,selection));
+    verify(!bulk.sequences[0].used&&!bulk.sequences[1].used&&bulk.sequences[2].used&&bulk.pads[2].kind==studio::PadKind::Empty);
+    verify(!studio::deleteSelection(bulk,studio::PadKind::Scene,selection));
+  }
   studio::Library lib{};
   auto& f=lib.fixtures[0]; f.used=true; std::strcpy(f.name,"Ayra");
   verify(studio::valid(lib)); f.address=509; verify(studio::valid(lib)); f.address=510; verify(!studio::valid(lib)); f.address=0; verify(!studio::valid(lib)); f.address=1;

@@ -90,6 +90,7 @@ const DemoEngine=(()=>{
   if(['pause','resume','restartAll','restartLayer','speed'].includes(c.action)){available();tick();for(const l of s.playbacks){if(c.slot!==undefined&&(l.slot!==Number(c.slot)||l.instance!==Number(c.instance)))continue;const d=details.get(l.instance);if(!d||(!l.running&&['pause','resume','speed'].includes(c.action)))continue;d.elapsed+=l.paused?0:(now()-d.started)*l.speed/100;d.started=now();if(c.action==='pause'||c.action==='resume')l.paused=c.action==='pause';if(c.action==='speed'&&!beats(l)&&int(c.value,25,400))l.speed=Number(c.value);if(c.action.startsWith('restart')){d.elapsed=0;l.paused=false;}}return;}
   if(c.action==='select'){const index=Number(c.index),f=mockCatalog.fixtures[index];if(!f)reject('Choose a patched fixture.');s.selected=index;s.profile=f.profile;mockState.address=f.address;mockState.rgbAddress=f.address+(f.profile===2?2:0);mockState.fixtureWidth=mockProfiles[f.profile].channels.length;return;}
   editing();const i=Number(c.index);
+  if(c.action==='deleteSelected'||c.action==='duplicateSelected')return mockBulkRequest(c);
   if(c.action==='capture'||c.action==='captureNew'||c.action==='editScene'||c.action==='scene'){
    if(c.action!=='editScene'&&(mockState.mode!=='manual'||mockState.blackout))reject('Choose Manual and release blackout before capturing.');
    if(c.action==='editScene'&&Number(c.revision)!==s.revision)reject('Library changed. Discard the draft and reopen the scene.');if(!int(i,0,31))reject('Choose a scene.',400);
@@ -125,6 +126,6 @@ const DemoEngine=(()=>{
   if(c.action==='start'||c.action==='test'){if(mockState.blackout)reject('Release blackout first.');start(show>=8?'sequence':'chase',show>=8?show-8:show,-1);s.active=true;s.result='manual_running';s.show=show;s.duration=duration;return;}
   reject('This schedule action is not available in the demo.');
  }
- function request(path,c){try{let result;if(path==='/api/control')result=control(c);else if(path==='/api/studio')result=studio(c);else if(path==='/api/schedule')result=schedule(c);else reject('This device action is unavailable in the demo.');if(result instanceof Response)return result;tick();return demoResponse({ok:true});}catch(e){return demoResponse({message:e.message},e.status||400);}}
+ function request(path,c,includeState=false){try{let result;if(path==='/api/control')result=control(c);else if(path==='/api/studio')result=studio(c);else if(path==='/api/schedule')result=schedule(c);else reject('This device action is unavailable in the demo.');if(result instanceof Response)return result;tick();return demoResponse(includeState?mockState:{ok:true});}catch(e){return demoResponse({message:e.message},e.status||400);}}
  return{request,tick};
 })();

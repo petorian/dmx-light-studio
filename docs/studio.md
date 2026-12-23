@@ -78,3 +78,18 @@ Wisselen tussen de hoofdonderdelen bewaart editorinvoer. De browser waarschuwt
 bij het verlaten van de pagina met onopgeslagen invoer of bibliotheekwijzigingen.
 Netwerkinstellingen gebruiken apart **Save and restart**; de planning heeft
 **Save schedule**, omdat deze geen onderdeel van de showbibliotheek is.
+
+## Meerdere scenes, chases of Shows dupliceren of verwijderen (0.28.7)
+
+Open **Browse** in de betreffende Program-editor. Zet vinkjes naast de slots.
+**Select all** selecteert de zichtbare zoekresultaten; **Clear selection** maakt
+alle vinkjes leeg. De teller vermeldt geselecteerde slots buiten het zoekfilter.
+**Delete selected** toont de namen ter bevestiging. Deze bediening is in alle drie
+editors gelijk. Stop playback, kies Manual, disarm Schedule en werk concepten bij
+of verwerp ze. De hele selectie wordt vooraf gecontroleerd: een gebruikte scene
+of chase of een Show die in Schedule staat blokkeert alles, zonder gedeeltelijk
+te wissen. Verwijder eerst die verwijzing. Bij succes verdwijnen ook de bijbehorende
+padtoewijzingen. **Duplicate selected** maakt kopieën in lege slots met het achtervoegsel copy;
+padtoewijzingen worden niet gekopieerd en verwijzingen blijven gelijk. Bij te
+weinig vrije slots wordt niets gedupliceerd. Klik daarna één keer **Save library**
+om de wijzigingen te bewaren.

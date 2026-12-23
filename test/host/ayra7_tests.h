@@ -16,7 +16,7 @@ inline void ayra7Tests(void (*checked)(bool,int)) {
   lib.fixtures[1]=f; lib.fixtures[1].address=5;
   verify(!studio::convertMode(lib,0,2)); verify(f.profile==0 && s.values==original);
   control::Engine e; e.address=506; e.rgbOffset=2; e.fixtureWidth=7; e.sevenAddresses[0]=506;
-  e.masterChannels.fill(false); e.masterChannels[506]=true; e.setMode(control::Mode::Manual,0);
+  e.masterChannels.fill(false); e.masterChannels[506]=true; e.setMode(control::Mode::ArtNet,0); e.setMode(control::Mode::Manual,0);
   verify(e.manual[506]==255 && e.manual[507]==0 && e.manual[512]==0);
   verify(e.rgbw(255,32,16,8)); verify(e.manual[508]==255 && e.manual[511]==8);
   auto frame=e.output(0); verify(frame[506]==64 && frame[508]==255 && frame[509]==32);

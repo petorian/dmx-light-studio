@@ -19,7 +19,7 @@ de hostname en het numerieke IP hebben elk hun eigen browsercookies.
 
 ## Bedieningsbronnen
 
-- **Art-Net / QLC+**: standaard na iedere boot. Alleen de ontvangen Art-Net-
+- **Art-Net / QLC+**: expliciet te kiezen voor een externe zender. Alleen de ontvangen Art-Net-
   waarden sturen de output. Webfaders zijn alleen-lezen; de preview toont
   de actuele ontvangen kleur. De watchdog en bronselectie uit fase 2 blijven actief.
 - **Webbediening**: bij overnemen worden alle 512 webwaarden eerst nul.
@@ -35,7 +35,7 @@ de hostname en het numerieke IP hebben elk hun eigen browsercookies.
 Er is altijd precies één geselecteerde bron. **Blackout heeft voorrang op
 alle bronnen en blijft actief bij nieuwe netwerkpakketten en bronwisselingen**.
 Klik opnieuw om de gekozen bron bewust te hervatten. Een herstart kiest
-Art-Net en nulwaarden; eerdere webwaarden of een rondgang hervatten niet.
+vanaf 0.28.7 Manual en nulwaarden; eerdere webwaarden of een rondgang hervatten niet.
 
 ## Ayra Q-Par 6
 

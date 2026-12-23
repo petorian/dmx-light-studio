@@ -64,7 +64,9 @@ const server = http.createServer(async (req, res) => {
           await page.evaluate(delay=>{
             const fetchNow=window.testBaseFetch||=window.fetch;
             window.testStudioActions=[];
+            window.testStateReads=0;
             window.fetch=async (input,options)=>{
+              if(String(input).endsWith('/api/state'))window.testStateReads++;
               if(String(input).endsWith('/api/studio')&&options?.method==='POST'){
                 const action=JSON.parse(options.body).action;
                 window.testStudioActions.push(action);
@@ -81,6 +83,7 @@ const server = http.createServer(async (req, res) => {
             await page.evaluate(()=>{$('padStop').click();$('padStop').click();});
             await page.waitForFunction(()=>!stopRequested&&!studioBusy&&!activePadLayers().length);
             assert.deepEqual(await page.evaluate(()=>window.testStudioActions),['launchPad','stopOutput']);
+            assert.equal(await page.evaluate(()=>window.testStateReads),0,'Accepted Live commands carry their own state');
             assert(await page.evaluate(()=>state.output.every(value=>value===0)));
           } else {
             console.log(JSON.stringify({delay,stopAvailable}));

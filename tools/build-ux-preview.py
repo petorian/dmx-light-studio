@@ -36,6 +36,7 @@ window.fetch=async(path,options={})=>{
     }else if(path==='/api/schedule'){
       if(c.action==='syncBrowser'){Object.assign(mockState.schedule,{clockSource:'browser',synced:true,trusted:true,syncAge:0,utcMs:c.utcMs,local:'12 Dec 2026 22:15:00'});}
     }else if(path==='/api/studio'){
+      if(c.action==='deleteSelected'||c.action==='duplicateSelected')return mockBulkRequest(c);
       if(c.action==='preset'){mockCatalog.presets[c.index]=c.item;mockState.studio.dirty=true;mockState.studio.revision++;}
       if(c.action==='liveColor'||c.action==='saveColorScene')return mockColorRequest(c);
       if(c.action==='stopLayer'&&mockState.studio.playbacks?.some(l=>l.kind==='color'&&l.slot===Number(c.slot))){const layer=mockState.studio.playbacks.find(l=>l.slot===Number(c.slot));for(let ch=0;ch<512;ch++)if(parseInt(layer.demoMask.slice((ch>>3)*2,(ch>>3)*2+2),16)&(1<<(ch%8)))mockState.web[ch]=mockState.output[ch]=0;mockState.studio.playbacks=mockState.studio.playbacks.filter(l=>l!==layer);return new Response('{"ok":true}',{headers:{'Content-Type':'application/json'}});}
@@ -61,7 +62,7 @@ window.fetch=async(path,options={})=>{
 
       if(c.action==='select')mockState.studio.selected=c.index;
     }
-    value={ok:true};
+    value=path==='/api/studio'&&options.headers?.['X-Studio-State']==='1'?mockState:{ok:true};
   }else value={'/api/bootstrap':{csrf:'offline-test-only'},'/api/state':mockState,'/api/studio':mockCatalog,'/api/profiles':mockProfiles,'/api/layout':mockLayout}[path];
   if(value===undefined&&path.startsWith('/api/export/sequence/')){value={schema:1,kind:'sequence',patch:'test',item:mockCatalog.sequences[Number(path.split('/').at(-1))]};}
   if(value===undefined&&path.startsWith('/api/export/scene/')){const i=Number(path.split('/').at(-1));value={schema:2,kind:'scene',item:{name:mockCatalog.scenes[i]?.name||'Scene',maskHex:mockCatalog.scenes[i]?.maskHex||'f'.repeat(128),values:mockCatalog.scenes[i]?.values||Array(512).fill(0)}};}
@@ -70,6 +71,7 @@ window.fetch=async(path,options={})=>{
 };
 '''
 mock+='\n'+(root/'tools/color-receiver-fixture.js').read_text(encoding='utf-8')
+mock+='\n'+(root/'tools/bulk-receiver-fixture.js').read_text(encoding='utf-8')
 html=(root/'data/index.html').read_text(encoding='utf-8')
 html=html.replace('<head>','<head><script>'+mock+'</script>')
 html=re.sub(r'(src|href)="/([^"#]+)"',lambda m:f'{m[1]}="{(root/"data"/m[2]).as_uri()}"' if (root/'data'/m[2]).is_file() else m[0],html)

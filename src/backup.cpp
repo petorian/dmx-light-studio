@@ -21,9 +21,10 @@ bool flag(const char* key,bool value) {
   Preferences nvs; if(!nvs.begin("dmx-backup",false)) return false;
   const bool ok=nvs.putBool(key,value)==1; nvs.end(); return ok;
 }
-bool load(const char* path,backup::Snapshot& snapshot) {
+bool load(const char* path,backup::Snapshot& snapshot,const char** stage=nullptr) {
+  if(stage)*stage="uploaded file";
   auto file=LittleFS.open(path,"r");if(!file||!file.size()||file.size()>backup::maxBytes)return false;
-  return backup::readStream(file,snapshot);
+  return backup::readStream(file,snapshot,stage);
 }
 
 std::string summary(const backup::Snapshot& s) {
@@ -101,9 +102,15 @@ int command(const std::string& body,const std::string& owner,std::string& messag
     ++nextChunk; message="Chunk saved"; return 200;
   }
   if(action=="validate") {
+    doc.clear();
+    doc.shrinkToFit();
     auto snapshot=std::unique_ptr<Snapshot>(new(std::nothrow) Snapshot{});
-    validated=snapshot && load(upload,*snapshot);
-    if(!validated) { message="Invalid, damaged or unsupported backup. Current configuration is unchanged."; return 400; }
+    const char* stage="available memory";
+    validated=snapshot && load(upload,*snapshot,&stage);
+    if(!validated) {
+      Serial.printf("Backup validation failed at %s. Free heap %lu, largest block %lu\n",stage,static_cast<unsigned long>(ESP.getFreeHeap()),static_cast<unsigned long>(ESP.getMaxAllocHeap()));
+      message=std::string("Backup check failed at ")+stage+".";return 400;
+    }
     message=summary(*snapshot); return 200;
   }
   if(action=="restore") {

@@ -1260,8 +1260,8 @@
     "en": "Open Setup → Backup and download the configuration. The backup includes network settings, patch, profiles, presets, scenes, chases, Movements, Shows, pads and schedule. Applied library changes that have not yet been saved are included too."
   },
   "chapter.13.block.3.1": {
-    "source": "Voor terugzetten: kies een backupbestand en Check backup. Controleer de samenvatting. Tot dit moment verandert er niets.",
-    "en": "To restore: choose a backup file and Check backup. Review the summary. Nothing changes at this point."
+    "source": "Voor terugzetten: kies een backupbestand en Check backup. Controleer de samenvatting. Tot dit moment verandert er niets. Bij een afwijzing noemt Backup check failed at het onderdeel waarin de controle vastliep.",
+    "en": "To restore: choose a backup file and Check backup. Review the summary. Nothing changes at this point. If the check fails, Backup check failed at identifies the part of the backup that could not be checked."
   },
   "chapter.13.block.3.2": {
     "source": "Download eerst een actuele backup. Bevestig Restore and restart. Het netwerkadres kan veranderen. Na herstart blijft blackout aan en staat de planning Disarmed.",
@@ -1332,8 +1332,8 @@
     "en": "Client or hotspot"
   },
   "chapter.15.block.1": {
-    "source": "De status bovenaan toont Wi-Fi client of Hotspot. Bij inschakelen probeert de controller het opgeslagen netwerk maximaal dertig seconden. Hij kiest het sterkste gevonden accesspoint met die netwerknaam en probeert automatisch opnieuw bij tijdelijke verbindingsfouten. Zonder verbinding of DHCP-adres start de eigen hotspot. Hij blijft daar; er wordt niet voortdurend verder gezocht.",
-    "en": "The status at the top shows Wi-Fi client or Hotspot. At power-on, the controller tries the saved network for up to thirty seconds. It selects the strongest discovered access point with that network name and automatically retries transient connection failures. Without a connection or DHCP address, it starts its own hotspot. It stays there rather than continuously searching."
+    "source": "De status bovenaan toont Wi-Fi client of Hotspot. Bij een clientverbinding toont de badge naast Connected de RSSI van de controllerverbinding in dBm; een waarde dichter bij 0 is sterker. In hotspotmodus wordt geen RSSI getoond. Bij inschakelen probeert de controller het opgeslagen netwerk maximaal dertig seconden. Hij kiest het sterkste gevonden accesspoint met die netwerknaam en probeert automatisch opnieuw bij tijdelijke verbindingsfouten. Zonder verbinding of DHCP-adres start de eigen hotspot. Hij blijft daar; er wordt niet voortdurend verder gezocht.",
+    "en": "The status at the top shows Wi-Fi client or Hotspot. When connected as a Wi-Fi client, the badge next to Connected shows the controller's Wi-Fi RSSI in dBm; a value closer to 0 is stronger. No RSSI is shown in hotspot mode. At power-on, the controller tries the saved network for up to thirty seconds. It selects the strongest discovered access point with that network name and automatically retries transient connection failures. Without a connection or DHCP address, it starts its own hotspot. It stays there rather than continuously searching."
   },
   "chapter.15.block.2": {
     "source": "Een blauwe boord-led betekent clientverbinding, knipperend blauw betekent verbinden, amber betekent hotspot. Een korte groene flits duidt Art-Net-ontvangst aan; rood knipperen duidt een fout aan. Houd FRONT tijdens normaal gebruik drie seconden vast: van client naar hotspot, of van hotspot naar opnieuw proberen van opgeslagen wifi. Laat de knop los vóór een volgende actie.",
@@ -2482,5 +2482,45 @@
   "shot.trigger-countdown.caption": {
     "source": "Banner left is vrijgegeven en toont de resterende tijd. Tik op diezelfde pad om de puls te starten.",
     "en": "Banner left is armed and shows the remaining time. Tap the same pad to start the pulse."
+  },
+  "chapter.6.block.17": {
+    "source": "Meerdere items selecteren, dupliceren of verwijderen",
+    "en": "Select, duplicate or delete multiple items"
+  },
+  "chapter.6.block.18": {
+    "source": "Open in Program → Scenes, Chases of Shows de bestaande Browse-lijst. Zet een vinkje naast elk gewenst slot; de naam aanklikken opent nog steeds de editor. Select all selecteert de zichtbare zoekresultaten. Clear selection maakt alle vinkjes leeg. Bij filteren blijven eerdere vinkjes bewaard; de teller vermeldt hoeveel geselecteerde items buiten het filter vallen. Kies Delete selected en bevestig de namen. Stop eerst alle playback, kies Manual, disarm Schedule en werk open concepten bij of verwerp ze. Als een geselecteerd item nog door een chase of Show wordt gebruikt, of een Show nog in Schedule staat, wordt niets verwijderd. Haal die verwijzing eerst weg. De padtoewijzingen van verwijderde items worden ook gewist; andere items blijven behouden. Kies Duplicate selected om de aangevinkte items naar lege slots te kopiëren. De naam krijgt copy als achtervoegsel. Scenes behouden hun waarden en kanalen; chases en Shows behouden hun bestaande verwijzingen. Padtoewijzingen worden niet gekopieerd. Bij te weinig vrije slots wordt niets gedupliceerd. Kies daarna één keer Save library om de wijzigingen na herstart te behouden.",
+    "en": "In Program → Scenes, Chases or Shows, open the existing Browse list. Check the box next to each desired slot; clicking its name still opens the editor. Select all selects the visible search results. Clear selection unchecks every item. Filtering keeps earlier selections; the count shows how many selected items are outside the filter. Choose Delete selected and confirm the names. First stop all playback, choose Manual, disarm Schedule and update or discard open drafts. If a selected item is still used by a chase or Show, or a Show is still selected in Schedule, nothing is deleted. Remove that reference first. Pad assignments for deleted items are also cleared; other items are kept. Choose Duplicate selected to copy the checked items into empty slots. The name gains a copy suffix. Scenes keep their values and channels; chases and Shows keep their existing references. Pad assignments are not copied. If there are too few empty slots, nothing is duplicated. Then choose Save library once to keep the changes after restart."
+  },
+  "chapter.7.block.12": {
+    "source": "Meerdere items selecteren, dupliceren of verwijderen",
+    "en": "Select, duplicate or delete multiple items"
+  },
+  "chapter.7.block.13": {
+    "source": "Open in Program → Scenes, Chases of Shows de bestaande Browse-lijst. Zet een vinkje naast elk gewenst slot; de naam aanklikken opent nog steeds de editor. Select all selecteert de zichtbare zoekresultaten. Clear selection maakt alle vinkjes leeg. Bij filteren blijven eerdere vinkjes bewaard; de teller vermeldt hoeveel geselecteerde items buiten het filter vallen. Kies Delete selected en bevestig de namen. Stop eerst alle playback, kies Manual, disarm Schedule en werk open concepten bij of verwerp ze. Als een geselecteerd item nog door een chase of Show wordt gebruikt, of een Show nog in Schedule staat, wordt niets verwijderd. Haal die verwijzing eerst weg. De padtoewijzingen van verwijderde items worden ook gewist; andere items blijven behouden. Kies Duplicate selected om de aangevinkte items naar lege slots te kopiëren. De naam krijgt copy als achtervoegsel. Scenes behouden hun waarden en kanalen; chases en Shows behouden hun bestaande verwijzingen. Padtoewijzingen worden niet gekopieerd. Bij te weinig vrije slots wordt niets gedupliceerd. Kies daarna één keer Save library om de wijzigingen na herstart te behouden.",
+    "en": "In Program → Scenes, Chases or Shows, open the existing Browse list. Check the box next to each desired slot; clicking its name still opens the editor. Select all selects the visible search results. Clear selection unchecks every item. Filtering keeps earlier selections; the count shows how many selected items are outside the filter. Choose Delete selected and confirm the names. First stop all playback, choose Manual, disarm Schedule and update or discard open drafts. If a selected item is still used by a chase or Show, or a Show is still selected in Schedule, nothing is deleted. Remove that reference first. Pad assignments for deleted items are also cleared; other items are kept. Choose Duplicate selected to copy the checked items into empty slots. The name gains a copy suffix. Scenes keep their values and channels; chases and Shows keep their existing references. Pad assignments are not copied. If there are too few empty slots, nothing is duplicated. Then choose Save library once to keep the changes after restart."
+  },
+  "chapter.9.block.16": {
+    "source": "Meerdere items selecteren, dupliceren of verwijderen",
+    "en": "Select, duplicate or delete multiple items"
+  },
+  "chapter.9.block.17": {
+    "source": "Open in Program → Scenes, Chases of Shows de bestaande Browse-lijst. Zet een vinkje naast elk gewenst slot; de naam aanklikken opent nog steeds de editor. Select all selecteert de zichtbare zoekresultaten. Clear selection maakt alle vinkjes leeg. Bij filteren blijven eerdere vinkjes bewaard; de teller vermeldt hoeveel geselecteerde items buiten het filter vallen. Kies Delete selected en bevestig de namen. Stop eerst alle playback, kies Manual, disarm Schedule en werk open concepten bij of verwerp ze. Als een geselecteerd item nog door een chase of Show wordt gebruikt, of een Show nog in Schedule staat, wordt niets verwijderd. Haal die verwijzing eerst weg. De padtoewijzingen van verwijderde items worden ook gewist; andere items blijven behouden. Kies Duplicate selected om de aangevinkte items naar lege slots te kopiëren. De naam krijgt copy als achtervoegsel. Scenes behouden hun waarden en kanalen; chases en Shows behouden hun bestaande verwijzingen. Padtoewijzingen worden niet gekopieerd. Bij te weinig vrije slots wordt niets gedupliceerd. Kies daarna één keer Save library om de wijzigingen na herstart te behouden.",
+    "en": "In Program → Scenes, Chases or Shows, open the existing Browse list. Check the box next to each desired slot; clicking its name still opens the editor. Select all selects the visible search results. Clear selection unchecks every item. Filtering keeps earlier selections; the count shows how many selected items are outside the filter. Choose Delete selected and confirm the names. First stop all playback, choose Manual, disarm Schedule and update or discard open drafts. If a selected item is still used by a chase or Show, or a Show is still selected in Schedule, nothing is deleted. Remove that reference first. Pad assignments for deleted items are also cleared; other items are kept. Choose Duplicate selected to copy the checked items into empty slots. The name gains a copy suffix. Scenes keep their values and channels; chases and Shows keep their existing references. Pad assignments are not copied. If there are too few empty slots, nothing is duplicated. Then choose Save library once to keep the changes after restart."
+  },
+  "chapter.3.block.17": {
+    "source": "Na inschakelen of herstarten begint de controller in Manual met alle DMX-waarden op nul. Ontvangen Art-Net neemt de uitgang niet automatisch over. Kies bewust Art-Net als je een externe zender zoals QLC+ wilt gebruiken. Een eerder ingeschakelde toekomstige Schedule vormt een uitzondering: die wacht na herstart met nuloutput op een betrouwbare klok en het startmoment.",
+    "en": "After power-on or restart, the controller starts in Manual with every DMX value at zero. Received Art-Net does not take over the output automatically. Choose Art-Net explicitly when you want to use an external sender such as QLC+. A previously armed future Schedule is an exception: after restart, it waits with zero output for a trusted clock and the start time."
+  },
+  "shot.bulk-delete.title": {
+    "source": "Meerdere items selecteren",
+    "en": "Select multiple items"
+  },
+  "shot.bulk-delete.caption": {
+    "source": "Zet vinkjes naast de slots in Browse en kies Duplicate selected of Delete selected. Chases en Shows gebruiken dezelfde bediening.",
+    "en": "Check the boxes next to slots in Browse and choose Duplicate selected or Delete selected. Chases and Shows use the same controls."
+  },
+  "chapter.10.block.44": {
+    "source": "Als Live bij een padactie Output change unconfirmed meldt, heeft de app geen bevestiging ontvangen. Kijk na het herstellen van de verbinding eerst op Live of de pad aan of uit staat voordat je nogmaals tikt.",
+    "en": "If Live reports Output change unconfirmed after a pad action, the app did not receive confirmation. After reconnecting, check the pad state in Live before pressing again."
   }
 }

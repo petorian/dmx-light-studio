@@ -2,6 +2,8 @@
 
 [Try the interactive app preview](https://petorian.github.io/dmx-light-studio/preview.html) — explore the actual interface with example data, without hardware.
 
+Version **0.28.7** adds bulk selection, duplication and deletion for Scenes, Chases and Shows. The controller starts in Manual; choose Art-Net for an external sender. Wi-Fi signal strength appears beside the connection status while connected as a Wi-Fi client.
+
 Free DMX lighting software for personal projects, running on **M5Stack ATOM S3 Lite**.
 Create scenes, chases, generated movements and light shows with browser-based lighting
 control. Run your saved show without a computer, or use the controller as a WiFi
@@ -18,7 +20,7 @@ The [PolyForm Noncommercial license](LICENSE) is source-available, not an OSI op
 [Community discussions](https://github.com/petorian/dmx-light-studio/discussions) ·
 [Releases](https://github.com/petorian/dmx-light-studio/releases)
 
-**0.28.6 — pre-1.0 preview.** The app is usable, but setup, recovery and release
+**0.28.7 — pre-1.0 preview.** The app is usable, but setup, recovery and release
 installation still need broader hardware testing before a 1.0 stability promise.
 
 ![Live workspace with an armed Banner left Trigger pad showing a four-second countdown](installer/assets/app-overview.jpg)
@@ -127,13 +129,13 @@ updates depend on available spare time; there is no support SLA.
 
 ## Manuals
 
-The two guides cover the same chapters and procedures, with 46 current screenshots
+The two guides cover the same chapters and procedures, with 48 current screenshots
 of the Stage interface, including phone layout, output feedback and saving the library:
 
 | Language | PDF | Standalone offline HTML |
 | --- | --- | --- |
-| Nederlands | [Handleiding](output/pdf/DMX-Light-Studio-Handleiding-NL-v0.28.6.pdf) | [HTML](output/html/DMX-Light-Studio-Handleiding-NL-v0.28.6.html) |
-| English | [User guide](output/pdf/DMX-Light-Studio-User-Guide-EN-v0.28.6.pdf) | [HTML](output/html/DMX-Light-Studio-User-Guide-EN-v0.28.6.html) |
+| Nederlands | [Handleiding](output/pdf/DMX-Light-Studio-Handleiding-NL-v0.28.7.pdf) | [HTML](output/html/DMX-Light-Studio-Handleiding-NL-v0.28.7.html) |
+| English | [User guide](output/pdf/DMX-Light-Studio-User-Guide-EN-v0.28.7.pdf) | [HTML](output/html/DMX-Light-Studio-User-Guide-EN-v0.28.7.html) |
 
 ## Development and checks
 

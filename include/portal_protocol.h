@@ -9,7 +9,7 @@ constexpr size_t maxRequest = 6144, maxHeaders = 1536, maxBody = 4096;
 enum class State { Pending, Complete, Invalid };
 struct Request {
   std::string method, path, authorization, contentType, host, origin, wsKey, wsVersion, cookies, csrf;
-  bool upgrade = false, connectionUpgrade = false, acceptsGzip = false;
+  bool upgrade = false, connectionUpgrade = false, acceptsGzip = false, studioState = false;
   size_t bodyOffset = 0, bodySize = 0;
 };
 inline std::string lower(std::string v) {
@@ -74,6 +74,7 @@ inline State parse(const char* bytes, size_t n, Request& r) {
     } else if (key == "sec-websocket-version") { r.wsVersion=value;
     } else if (key == "cookie") { if (!r.cookies.empty()) return State::Invalid; r.cookies=value;
     } else if (key == "accept-encoding") { r.acceptsGzip=acceptsGzip(value);
+    } else if (key == "x-studio-state") { r.studioState=value=="1";
     } else if (key == "x-csrf-token") { if (!r.csrf.empty()) return State::Invalid; r.csrf=value;
     }
     pos = stop+2;

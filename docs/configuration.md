@@ -34,8 +34,10 @@ bij playback zijn masterwaarden al in de opgenomen scènes verwerkt.
 ## Fase 3
 
 De webbediening staat op `/`, netwerkconfiguratie op `/settings`.
-Runtimekeuze: Art-Net, Web of eenvoudige RGBW-rondgang. Boot kiest altijd
-Art-Net met nulwaarden. De globale blackout heeft voorrang op alle bronnen.
+Runtimekeuze: Art-Net, Web of eenvoudige RGBW-rondgang. Vanaf 0.28.7 start de
+controller in Manual met nulwaarden; kies Art-Net expliciet voor een externe zender.
+Een ingeschakelde toekomstige Schedule behoudt de bestaande wachtmodus na herstart.
+De globale blackout heeft voorrang op alle bronnen.
 De master begint op 64/255 en schaalt alleen de vier Ayra-kanalen bij Web
 en rondgang. Startadres 1..509; rondgangduur per stap 250..10000 ms.
 Deze bedieningswaarden worden niet automatisch opgeslagen of hervat.

@@ -28,7 +28,7 @@ window.fetch=async(input,options={})=>{
   const raw=typeof input==='string'?input:input.url;
   const url=new URL(raw,location.href),route=url.pathname;
   const api=route.slice(route.indexOf('/api/'));
-  if(route.includes('/api/')&&options.method==='POST'&&['/api/control','/api/studio','/api/schedule'].includes(api))return DemoEngine.request(api,demoBody(options));
+  if(route.includes('/api/')&&options.method==='POST'&&['/api/control','/api/studio','/api/schedule'].includes(api))return DemoEngine.request(api,demoBody(options),api==='/api/studio'&&options.headers?.['X-Studio-State']==='1');
   if(api==='/api/state')DemoEngine.tick();
   if(route.includes('/api/ui/'))return demoAssetFetch((api.slice(8)==='network'?'settings':api.slice(8))+'.html');
   if(route.endsWith('.css'))return demoAssetFetch(route.split('/').pop());

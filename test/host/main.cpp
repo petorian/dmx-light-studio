@@ -169,8 +169,10 @@ void http() {
 }
 void controller() {
   control::Engine e;
-  check(e.mode==control::Mode::ArtNet && e.output(0)==dmx::Frame{});
+  check(e.mode==control::Mode::Manual && e.output(0)==dmx::Frame{});
   auto frame=dmx::Frame{}; frame[1]=100; frame[512]=254;
+  e.receive(frame); check(e.output(0)==dmx::Frame{});
+  e.setMode(control::Mode::ArtNet,0);
   e.receive(frame); check(e.output(0)==frame);
   check(!e.setChannel(1,255) && !e.rgbw(255,0,0,0));
   e.setBlackout(true); frame[1]=255; e.receive(frame); check(e.output(1)==dmx::Frame{});

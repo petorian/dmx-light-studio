@@ -133,7 +133,7 @@ const root=path.resolve(process.argv[3],'demo');
     studioData.scenes=Array.from({length:32},(_,i)=>studioData.scenes[i]||{...studioData.scenes[0],name:'Skyburst '+(i+1)});
     renderStudio();renderTaskUX();
   });
-  const search=page.locator('#scenesEditor input[type=search]'),rows=page.locator('#library-scenes button');
+  const search=page.locator('#scenesEditor input[type=search]'),rows=page.locator('#library-scenes button.library-entry');
   assert(await page.locator('#new-scenes').isDisabled());
   await search.fill('skyburst 32');
   assert.equal(await rows.count(),1);

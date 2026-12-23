@@ -245,6 +245,9 @@ void handle(Client& c,const portal::Request& r) {
     const int result=r.path=="/api/backup"?backup::command(body,c.sessionToken,message):r.path=="/api/schedule"?scheduler::command(body,message):studio::command(body,message);
     if (backup::pending()) rebootAt=millis()+2000;
     control::update(millis(),true);
+    if(result==200 && r.path=="/api/studio" && r.studioState){
+      respond(c,200,"OK",webapi::state(true),false,"application/json");return;
+    }
     respond(c,result,result==200?"OK":result==409?"Conflict":"Bad Request","{\"ok\":"+std::string(result==200?"true":"false")+",\"message\":"+webapi::quoted(result==200 && r.path!="/api/backup" && r.path!="/api/show"?"OK":message)+"}",false,"application/json"); return;
   }
   if (r.method != "POST" || (r.path != "/save" && r.path!="/api/control" && r.path!="/admin/password")) { respond(c,404, "Not Found", "Not found"); return; }

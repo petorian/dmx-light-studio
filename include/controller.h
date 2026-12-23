@@ -11,7 +11,7 @@ inline const char* modeName(Mode mode) {
 }
 class Engine {
  public:
-  Mode mode = Mode::ArtNet;
+  Mode mode = Mode::Manual;
   bool blackout = false;
   dmx::Blackout blackoutPolicy;
   uint8_t master = 64;

@@ -1,6 +1,6 @@
 'use strict';
 let pendingPadAssignment=null;
-let padDraft=false, padEditIndex=0, padEditorKey='', padPending=-1;
+let padDraft=false, padEditIndex=0, padPending=-1;
 let stopRequested=false,stopStatus='';
 const padPalette=[['Coral','#ff7488'],['Amber','#ffc66f'],['Lime','#bfdb73'],['Mint','#68dfbc'],['Cyan','#6fd7ed'],['Blue','#8da7ff'],['Violet','#ba98ff'],['Pink','#ee94d0']];
 function suggestedPadColor(values,channels){
@@ -25,6 +25,7 @@ function assignmentPadColor(kind,target){
   return suggestedPadColor(scene.values,availableSceneChannels().filter(row=>row.allowed&&mask.has(row.channel)));
 }
 const padButtons=[],padEditButtons=[];
+let padEditorCatalog=null,padEditorProfiles=null;
 const emptyPad=()=>({kind:0,target:0,name:'',color:5});
 function effectTargets(type){
   return availableSceneChannels().filter(row=>row.c.function===type);
@@ -344,8 +345,10 @@ function renderPads(){
   const canPlay=!!s&&['manual','show'].includes(s.mode)&&!s.schedule?.armed&&!s.schedule?.active&&!s.failed;
   const activeFog=connected?(st?.fogPads||0):0;
   const locked=!connected||studioBusy||sourceBusy||scheduleBusy||['show','scheduled'].includes(s?.mode)||!!s?.schedule?.armed||!!activeFog;
-  const key=JSON.stringify([pads,studioData?.scenes,studioData?.shows,studioData?.movements,studioData?.sequences,studioData?.fixtures,profiles]);
-  if(key!==padEditorKey){padEditorKey=key;if(!padDraft)loadPadFields();else updatePadTargets($('padTarget').value);}
+  if(studioData!==padEditorCatalog||profiles!==padEditorProfiles){
+    padEditorCatalog=studioData;padEditorProfiles=profiles;
+    if(!padDraft)loadPadFields();else updatePadTargets($('padTarget').value);
+  }
   const layers=connected?activePadLayers():[],running=layers.filter(l=>l.kind!=='scene'&&l.running),pulsing=running.some(l=>!l.paused);
   for(let i=0;i<16;i++){
     const pad=pads[i]||emptyPad(),target=padTarget(pad),assigned=!!pad.kind,ready=assigned&&!!target&&target.channels!==0,layer=layers.find(l=>l.pad===i);

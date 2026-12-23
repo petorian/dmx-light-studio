@@ -415,6 +415,34 @@ int command(const std::string& json,std::string& message) {
   }
   if (!idle()) { message="Stop playback or disarm the schedule before editing the library"; return 409; }
   if(!realtime::retire()){message="Light engine busy; retry the edit";return 503;}
+  if(a=="deleteSelected"||a=="duplicateSelected") {
+    if(e.mode!=control::Mode::Manual){message="Choose Manual before changing selected items.";return 409;}
+    if(!root["confirm"].is<bool>()||!root["confirm"].as<bool>())return 400;
+    unsigned expected=0,kindValue=0;
+    if(!integer(root["revision"],0xffffffffu,expected)||expected!=revision){message="Library changed. Review the selection before continuing.";return 409;}
+    if(!integer(root["kind"],4,kindValue)||(kindValue!=1&&kindValue!=2&&kindValue!=4))return 400;
+    if(!root["indices"].is<JsonArrayConst>())return 400;
+    const auto indices=root["indices"].as<JsonArrayConst>();
+    const unsigned count=kindValue==1?sceneCount:kindValue==2?showCount:sequenceCount;
+    if(!indices.size()||indices.size()>count)return 400;
+    std::bitset<sceneCount> selection;
+    for(const auto item:indices){unsigned slot=0;if(!integer(item,count-1,slot)||selection[slot])return 400;selection.set(slot);}
+    if(mixer.active()){message="Stop all active pads before changing selected items.";return 409;}
+    if(a=="duplicateSelected"){
+      std::bitset<sceneCount> created;
+      if(!duplicateSelection(store,static_cast<PadKind>(kindValue),selection,created)){message="Not enough empty slots, or the selection changed. Nothing duplicated.";return 409;}
+      if(kindValue==2){unsigned dest=0;for(unsigned source=0;source<showCount;++source)if(selection[source]){while(!created[dest])++dest;mixer.chaseBeats[dest++]=mixer.chaseBeats[source];}queueTempoSave();}
+      changed();message="Selected items duplicated. Save library to keep this after restart.";return 200;
+    }
+    for(unsigned i=0;i<count;++i)if(selection[i]){
+      const char* name=kindValue==1?store.scenes[i].name:kindValue==2?store.shows[i].name:store.sequences[i].name;
+      if((kindValue==1&&referenced(store,i))||(kindValue==2&&sequenceReferences(store,2,i))){message=std::string(name)+" is used by a chase or Show. Nothing deleted.";return 409;}
+      if(kindValue==4&&scheduler::plan().target&&scheduler::plan().show==showCount+i){message=std::string(name)+" is selected in Schedule. Save a different schedule first. Nothing deleted.";return 409;}
+    }
+    if(!deleteSelection(store,static_cast<PadKind>(kindValue),selection)){message="Selection changed. Review the library before deleting. Nothing deleted.";return 409;}
+    if(kindValue==2){for(unsigned i=0;i<showCount;++i)if(selection[i])mixer.chaseBeats[i]=0;queueTempoSave();}
+    activePad=-1;changed();message="Selected items deleted. Save library to keep this after restart.";return 200;
+  }
   if(a=="movement" || a=="deleteMovement") {
     if(!integer(root["index"],movementCount-1,index))return 400;
     if(a=="deleteMovement"&&sequenceReferences(store,3,index)){message="This movement is used by a Show";return 409;}

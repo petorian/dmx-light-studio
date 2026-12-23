@@ -276,6 +276,49 @@ inline bool referenced(const Library& lib,unsigned scene) {
   for (const auto& s:lib.shows) if (s.used) for (size_t i=0;i<s.count;++i) if (s.steps[i].scene==scene) return true;
   return false;
 }
+// Validate the whole selection before mutating any slot or pad assignment.
+inline bool deleteSelection(Library& lib,PadKind kind,const std::bitset<sceneCount>& selected) {
+  const unsigned count=kind==PadKind::Scene?sceneCount:kind==PadKind::Chase?showCount:kind==PadKind::Sequence?sequenceCount:0;
+  if(selected.none()||!count)return false;
+  for(unsigned i=0;i<sceneCount;++i)if(selected[i]){
+    if(i>=count)return false;
+    if(kind==PadKind::Scene&&(!lib.scenes[i].used||referenced(lib,i)))return false;
+    if(kind==PadKind::Chase&&(!lib.shows[i].used||sequenceReferences(lib,2,i)))return false;
+    if(kind==PadKind::Sequence&&!lib.sequences[i].used)return false;
+  }
+  for(unsigned i=0;i<count;++i)if(selected[i]){
+    if(kind==PadKind::Scene)lib.scenes[i]=Scene{};
+    else if(kind==PadKind::Chase)lib.shows[i]=Show{};
+    else lib.sequences[i]=Sequence{};
+    unlinkPads(lib,kind,i);
+  }
+  return true;
+}
+inline bool duplicateSelection(Library& lib,PadKind kind,const std::bitset<sceneCount>& selected,std::bitset<sceneCount>& created) {
+  const unsigned count=kind==PadKind::Scene?sceneCount:kind==PadKind::Chase?showCount:kind==PadKind::Sequence?sequenceCount:0;
+  if(selected.none()||!count)return false;
+  std::bitset<sceneCount> free;
+  for(unsigned i=0;i<sceneCount;++i){
+    if(i>=count){if(selected[i])return false;continue;}
+    const bool used=kind==PadKind::Scene?lib.scenes[i].used:kind==PadKind::Chase?lib.shows[i].used:lib.sequences[i].used;
+    if(selected[i]&&!used)return false;
+    if(!used)free.set(i);
+  }
+  if(free.count()<selected.count())return false;
+  std::bitset<sceneCount> destinations;unsigned dest=0;
+  for(unsigned source=0;source<count;++source)if(selected[source]){
+    while(!free[dest])++dest;
+    char* name=nullptr;
+    if(kind==PadKind::Scene){lib.scenes[dest]=lib.scenes[source];name=lib.scenes[dest].name;}
+    else if(kind==PadKind::Chase){lib.shows[dest]=lib.shows[source];name=lib.shows[dest].name;}
+    else {lib.sequences[dest]=lib.sequences[source];name=lib.sequences[dest].name;}
+    // Keep the copied name within 24 bytes without splitting a UTF-8 character.
+    size_t length=std::min(size_t(19),std::strlen(name));
+    while(length&&(static_cast<unsigned char>(name[length])&0xc0)==0x80)--length;
+    std::strcpy(name+length," copy");destinations.set(dest++);
+  }
+  created=destinations;return true;
+}
 class Player {
  public:
   bool running=false, paused=false, finished=false;

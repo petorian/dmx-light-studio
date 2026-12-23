@@ -23,6 +23,7 @@ function librarySaveState(){
   if(typeof workspace!=='undefined'&&workspace==='program'){ $('setupSaveLibrary').disabled=!online||studioBusy||sending||pending.size>0||!dirty;$('setupSaveLibrary').textContent=label;$('setupLibraryState').textContent=status;}
   for(const id of ['saveStudio','savePresets','savePads','saveMovements','saveShowLibrary'])if($(id)){ $(id).disabled=!online||studioBusy||sending||pending.size>0||!dirty;$(id).textContent=label;}
   for(const id of ['libraryState','padLibraryState','movementLibraryState'])if($(id))$(id).textContent=status;
+  renderBulkLibraries();
 }
 async function saveLibrary(){if(await studioCommand({action:'save'},false))toast(libraryStatusText(false));}
 function studioSlot(id,count) { for (let i=0;i<count;i++) $(id).append(new Option(`Slot ${i+1} · empty`,i)); }
@@ -50,17 +51,80 @@ async function refreshStudio() {
 }
 async function studioCommand(command,refresh=true,onError) {
   if (!online || studioBusy || sending || pending.size || typeof stopRequested!=='undefined'&&stopRequested&&command.action!=='stopOutput') { toast('Wait until the controller is connected and ready',true); return false; }
-  studioBusy=true;librarySaving=command.action==='save';if(librarySaving)librarySaveError='';if(typeof renderPads==='function')renderPads();if(typeof renderTaskUX==='function')renderTaskUX();
+  studioBusy=true;librarySaving=command.action==='save';if(librarySaving)librarySaveError='';if(typeof renderPads==='function')renderPads();if(typeof renderTaskUX==='function')renderTaskUX();renderBulkLibraries();
+  const liveAction=['launchPad','stopLayer','stopOutput'].includes(command.action);
+  const abort=new AbortController();
+  const timeout=liveAction?setTimeout(()=>abort.abort(),5000):null;
+  let confirmed=false;
   try {
-    const response=await fetch('/api/studio',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify(command)});
+    const headers={'Content-Type':'application/json','X-CSRF-Token':csrf};
+    if(liveAction)headers['X-Studio-State']='1';
+    const response=await fetch('/api/studio',{method:'POST',credentials:'same-origin',headers,body:JSON.stringify(command),signal:abort.signal});
     if (response.status===401) throw new Error('Session expired; refresh the page.');
     const result=await response.json(); if (!response.ok) throw new Error(result.message||'Command rejected');
-    apply(await get('/api/state'));if(refresh&&!await refreshStudio())throw Error('Change accepted, but the library could not be verified. Reconnect and check before retrying.');
+    confirmed=true;
+    apply(liveAction&&result.studio?result:await get('/api/state'));
+    if(refresh&&!await refreshStudio())throw Error('Change accepted, but the library could not be verified. Reconnect and check before retrying.');
     return true;
-  } catch(error) { if(librarySaving)librarySaveError=error.message;onError?.(error.message);toast(error.message,true);return false; }
-  finally { studioBusy=false;librarySaving=false;renderStudioState(); }
+  } catch(error) {
+    let message=error.message;
+    if(liveAction&&(confirmed||error instanceof TypeError||error instanceof SyntaxError||error.name==='AbortError')){
+      message='Output change unconfirmed. Check Live before pressing again.';
+    }
+    if(librarySaving)librarySaveError=message;
+    onError?.(message);toast(message,true);return false;
+  }
+  finally { clearTimeout(timeout);studioBusy=false;librarySaving=false;renderStudioState(); }
 }
 function slots(id,list) { [...$(id).options].forEach((o,i)=>o.textContent=`Slot ${i+1} · ${list[i]?.name||'empty'}`); }
+const bulkLibraries=[
+  {editor:'scenesEditor',key:'scenes',label:'scenes',kind:1},
+  {editor:'chasesEditor',key:'shows',label:'chases',kind:2},
+  {editor:'sequencesPanel',key:'sequences',label:'shows',kind:4}
+];
+for(const bulk of bulkLibraries){
+  bulk.selected=new Set();bulk.revision=-1;bulk.visible=[];
+  bulk.toolbar=document.createElement('div');bulk.toolbar.className='bulk-library';bulk.toolbar.id='bulk-'+bulk.key;
+  const actions=document.createElement('div');actions.className='studio-actions';
+  const button=(text,action)=>{const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=text;b.onclick=action;actions.append(b);return b;};
+  bulk.all=button('Select all',()=>{for(const i of bulk.visible)bulk.selected.add(i);renderBulkLibraries();});
+  bulk.clear=button('Clear selection',()=>{bulk.selected.clear();renderBulkLibraries();});
+  bulk.copy=button('Duplicate selected',async()=>{
+    if(bulk.copy.disabled)return;
+    if(await studioCommand({action:'duplicateSelected',kind:bulk.kind,indices:[...bulk.selected].sort((a,b)=>a-b),revision:bulk.revision,confirm:true})){
+      bulk.selected.clear();renderBulkLibraries();toast('Selected '+bulk.label+' duplicated into empty slots. Save library to keep this after restart.');
+    }
+  });
+  bulk.remove=button('Delete selected',async()=>{
+    const indices=[...bulk.selected].sort((a,b)=>a-b),revision=bulk.revision;
+    if(bulk.remove.disabled||!indices.length)return;
+    const names=indices.map(i=>'• '+studioData[bulk.key][i].name).join('\n');
+    if(!confirm('Delete '+indices.length+' selected '+bulk.label+'?\n\n'+names+'\n\nTheir pad assignments will also be cleared. If an item is still in use, nothing is deleted. Use Save library to keep this after restart.'))return;
+    if(await studioCommand({action:'deleteSelected',kind:bulk.kind,indices,revision,confirm:true})){
+      bulk.selected.clear();renderBulkLibraries();toast('Selected '+bulk.label+' deleted. Save library to keep this after restart.');
+    }
+  });
+  bulk.status=document.createElement('p');bulk.status.className='muted';bulk.status.setAttribute('role','status');
+  bulk.remove.className='danger';
+  bulk.toolbar.append(actions,bulk.status);
+}
+function renderBulkLibraries(){
+  if(!studioData)return;
+  const locked=!online||studioBusy||studioLoading||studioRevision!==state.studio?.revision||sending||pending.size>0||state.mode!=='manual'||state.schedule?.armed||state.schedule?.active||state.studio?.playbacks?.length>0||libraryHasDrafts();
+  for(const bulk of bulkLibraries){
+    if(!bulk.list)continue;
+    const items=studioData[bulk.key]||[];
+    // A changed library invalidates checked slot numbers (including other tabs).
+    if(bulk.revision!==studioRevision){bulk.selected.clear();bulk.revision=studioRevision;}
+    for(const input of bulk.list.querySelectorAll('input')){input.checked=bulk.selected.has(Number(input.value));input.disabled=!!locked;}
+    bulk.all.disabled=!!locked||!bulk.visible.length;bulk.clear.disabled=!!locked||!bulk.selected.size;bulk.remove.disabled=!!locked||!bulk.selected.size;
+    bulk.copy.disabled=!!locked||!bulk.selected.size;
+    bulk.remove.textContent='Delete selected'+(bulk.selected.size?' ('+bulk.selected.size+')':'');
+    bulk.copy.textContent='Duplicate selected'+(bulk.selected.size?' ('+bulk.selected.size+')':'');
+    const hidden=[...bulk.selected].filter(i=>!bulk.visible.includes(i)).length;
+    bulk.status.textContent=locked?'Stop playback, disarm the schedule and update or discard drafts before changing selected items.':!items.some(Boolean)?'No '+bulk.label+' saved.':bulk.selected.size+' selected'+(hidden?' ('+hidden+' outside this filter)':'')+' · Save library keeps changes after restart.';
+  }
+}
 function renderStudio() {
   if (!studioData) return;
   slots('sceneSlot',studioData.scenes); slots('showSlot',studioData.shows);

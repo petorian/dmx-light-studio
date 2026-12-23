@@ -3,10 +3,19 @@
 .schedule-live>strong{display:block;font-size:44px;font-variant-numeric:tabular-nums;letter-spacing:-1px;color:var(--green)}#schedulePanel>.panel{margin-bottom:20px}input[type=datetime-local]{color-scheme:dark;background:#0d1522;border:1px solid var(--line);border-radius:var(--field-radius);color:var(--text);padding:10px;min-height:44px;min-width:0}@media(max-width:700px){#schedulePanel .studio-form{grid-template-columns:1fr}.schedule-live>strong{font-size:35px}}
 
 .seven-controls{border:1px solid var(--line);border-radius:12px;padding:15px;margin:18px 0;background:var(--bg)}.seven-controls>label{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0;color:var(--muted);font-size:13px}.seven-controls input[type=range]{flex:1;min-width:110px}.seven-controls input[type=number]{width:85px}.seven-controls output{color:var(--text);min-width:30px;text-align:right}.seven-controls select{flex:1;min-width:160px}
-@media(max-width:760px){.topbar{flex-wrap:wrap;gap:12px}.top-actions{width:100%;gap:18px}.top-actions .badge{margin-right:auto}.settings-link{font-size:13px}.settings-link span{font-size:13px;margin-left:4px}}
+@media(max-width:760px){.topbar{flex-wrap:wrap;gap:12px}.top-actions{width:100%;gap:12px;flex-wrap:wrap}.top-actions .badge{margin-right:0}.settings-link{font-size:13px}.settings-link span{font-size:13px;margin-left:4px}}
+.rssi-badge{font-variant-numeric:tabular-nums}
 .diagnostics{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}.diagnostics>summary{font-size:13px;color:var(--muted);padding:12px 0;cursor:pointer}.diagnostics[open]>summary{color:var(--text)}.diagnostics .metrics{margin-bottom:0}
 
 /* Browser-only warning pulse; the confirmed active state stays continuously visible. */
 .blackout.engaged,.shell-blackout.engaged{animation:blackout-glow 2s ease-in-out infinite}
 @keyframes blackout-glow{0%,100%{box-shadow:0 0 0 1px #ff8fa355,0 0 8px #dc3e5525}50%{box-shadow:0 0 0 2px #ff8fa3bb,0 0 24px #dc3e5570}}
 @media(prefers-reduced-motion:reduce){.blackout.engaged,.shell-blackout.engaged{animation:none}}
+.library-results.has-bulk-selection{max-height:none;overflow:visible}
+.has-bulk-selection>.library-browse-rows{max-height:min(36vh,20rem);overflow:auto}
+.library-select-row{display:flex;align-items:stretch;gap:4px}
+.library-select-row>.library-entry{flex:1;min-width:0}
+.library-select-check{display:flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;cursor:pointer}
+.library-select-check input[type=checkbox]{width:20px;height:20px;min-height:20px;margin:0}
+.bulk-library{border-top:1px solid var(--line);padding:12px 4px 0;margin-top:8px}
+.bulk-library .studio-actions{flex-wrap:wrap}
